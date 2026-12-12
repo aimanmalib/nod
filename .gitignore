@@ -1,0 +1,33 @@
+# dependencies and build output
+node_modules/
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# runtime state, secrets and local data (never committed)
+/state/
+*.db
+*.db-journal
+*.sqlite
+.env
+.env.*
+!.env.example
+
+# internal working notes (never committed)
+/dalaman/
+/PELAN-*.md
+/PASTE-*.md
+/PRD*.md
+/NEXT.md
+/CLAUDE.md
+/CLAUDE.local.md
+/.autopilot/
+
+# media renders (published elsewhere)
+*.mp4
+*.mov
+*.wav
