@@ -1,0 +1,12 @@
+node_modules
+.next
+.git
+test-results
+playwright-report
+shots
+.env*
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG
+deploy/HISTORY.log
+*.md
+!DESIGN.md

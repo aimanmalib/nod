@@ -31,3 +31,11 @@ test-results/
 *.mp4
 *.mov
 *.wav
+
+# generated or host-only
+next-env.d.ts
+deploy/CURRENT_TAG
+deploy/PREVIOUS_TAG
+deploy/HISTORY.log
+deploy/.deploy.lock
+shots/

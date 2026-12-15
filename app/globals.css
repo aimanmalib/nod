@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Values come from app/tokens.css (generated). This file only maps them onto Tailwind names.
+   No colour or size literals here or in components: tests/static.test.mjs fails the build if one appears. */
+
+@font-face {
+  font-family: Figtree;
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("/fonts/figtree-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-mono-latin.woff2") format("woff2");
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-frame: var(--frame);
+
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-data);
+
+  /* The whole type scale. Tailwind's names are kept so shadcn components land on token sizes. */
+  --text-*: initial;
+  --text-xs: var(--size-small);
+  --text-xs--line-height: 1.4;
+  --text-sm: var(--size-note);
+  --text-sm--line-height: 1.45;
+  --text-base: var(--size-body);
+  --text-base--line-height: 1.55;
+  --text-lg: var(--size-lead);
+  --text-lg--line-height: 1.45;
+  --text-xl: var(--size-h3);
+  --text-xl--line-height: 1.2;
+  --text-3xl: var(--size-h2);
+  --text-3xl--line-height: 1.1;
+  --text-7xl: var(--size-h1);
+  --text-7xl--line-height: 0.96;
+  --tracking-display: -0.035em;
+  --tracking-stamp: 0.14em;
+
+  --spacing: calc(var(--space-unit) / 2);
+  --spacing-section: var(--space-section);
+  --spacing-touch: var(--touch-min);
+  --container-content: var(--content-max);
+  --container-prose: calc(var(--content-max) * 0.5);
+  --container-form: calc(var(--content-max) * 0.375);
+
+  --radius-*: initial;
+  --radius-sm: calc(var(--radius) * 0.4);
+  --radius-md: calc(var(--radius) * 0.65);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-screen: calc(var(--radius) * 2);
+  --radius-frame: calc(var(--radius) * 2.5);
+
+  --shadow-frame: var(--frame-shadow);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-base text-foreground antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: calc(var(--space-unit) / 4) solid var(--ring);
+    outline-offset: calc(var(--space-unit) / 4);
+  }
+}
