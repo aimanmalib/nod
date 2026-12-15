@@ -10,3 +10,5 @@ deploy/PREVIOUS_TAG
 deploy/HISTORY.log
 *.md
 !DESIGN.md
+state
+dalaman

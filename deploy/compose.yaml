@@ -1,19 +1,39 @@
 # <SITE_ID>-web, reached by the Traefik proxy BY NAME on the external `coolify` network. No published ports.
 #   ./deploy/deploy.sh vX.Y.Z   (the normal path: build, start, verify, roll back)
+# The service is named <SITE_ID>-web, never a bare `web`: on a shared network a service name is a global alias.
 name: ${SITE_ID:?set SITE_ID}
 
 services:
-  web:
+  nod-web:
     image: ${SITE_ID}-web:${IMAGE_TAG:?set IMAGE_TAG}
     container_name: ${SITE_ID}-web
     restart: unless-stopped
     networks: [coolify]
+    labels:
+      entri: 2026-kipps-ai-developer-hackathon-season-2-whatsapp-k
+    # Runtime secrets only (never baked into the image): state/ is git-ignored and 0600 on the host.
+    env_file:
+      - path: ../state/nod.env
+        required: true
+      - path: ../state/kipps.env
+        required: false
+    environment:
+      NOD_DATA_DIR: /data
+    volumes:
+      - nod-data:/data
     read_only: true
     tmpfs: [/tmp, /app/.next/cache]
     security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 512m
     logging:
       driver: json-file
       options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  # Fixed name, so `docker compose down -v` from another folder cannot pick a different one; backed up by the host.
+  nod-data:
+    name: nod-data
 
 networks:
   coolify:
