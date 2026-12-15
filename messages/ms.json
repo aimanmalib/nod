@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "title": "{name}: tetamu anda menunggu satu “ya”",
+    "description": "{name} menjawab tetamu hotel di WhatsApp, bertindak dalam peraturan hotel, dan meminta satu keputusan daripada pengurus bertugas bila manusia mesti memutuskan."
+  },
+  "notice": {
+    "text": "Masih dibina untuk {event}. Hotel, tetamu dan tempahan di sini adalah rekaan.",
+    "slides": "Slaid",
+    "video": "Video demo",
+    "source": "Kod sumber"
+  },
+  "nav": {
+    "home": "Laman utama {name}",
+    "language": "Bahasa",
+    "skip": "Terus ke kandungan"
+  },
+  "hero": {
+    "title": "Tetamu anda menunggu satu “ya”.",
+    "lead": "{name} ialah meja depan WhatsApp untuk hotel kecil. Ia bertindak dalam peraturan anda dan bertanya kepada pengurus hanya bila perlu.",
+    "primary": "Hantar mesej tetamu",
+    "secondary": "Lihat ketiga-tiga skrin",
+    "how": "Cara ia berfungsi: peraturan bertulis hotel mengasingkan setiap permintaan. Dalam peraturan, {name} bertindak. Di luar peraturan, pengurus menerima satu kad berisi permintaan, peraturan dan cadangan, lalu mengetik sekali.",
+    "proofTry": "Demo: tanpa log masuk, tanpa nombor telefon, tiada apa dihantar.",
+    "replay": "Main semula",
+    "frameLabel": "Tetamu meminta bilik lain di WhatsApp. Pengurus menerima satu kad keputusan, mengetik Luluskan, dan tetamu dimaklumkan.",
+    "cardGuest": "Apa yang tetamu tulis",
+    "cardManager": "Apa yang pengurus terima"
+  },
+  "steps": {
+    "asked": {
+      "label": "Tetamu bertanya",
+      "detail": "Di WhatsApp, dalam bahasa tetamu sendiri."
+    },
+    "checked": {
+      "label": "Peraturan disemak",
+      "detail": "{name} mencari tempahan dan peraturan hotel untuk permintaan jenis ini."
+    },
+    "sent": {
+      "label": "Pengurus ditanya",
+      "detail": "Satu kad: permintaan, apa yang sudah dicuba, peraturan, cadangan."
+    },
+    "decided": {
+      "label": "Satu ketik",
+      "detail": "Pengurus meluluskan atau menolak. Tiada apa perlu ditaip."
+    },
+    "told": {
+      "label": "Tetamu tahu",
+      "detail": "Tempahan berubah dan tetamu menerima jawapannya."
+    },
+    "reminded": {
+      "label": "Peringatan",
+      "detail": "Tiada jawapan selepas 5 minit, jadi pengurus ditanya sekali lagi."
+    },
+    "backup": {
+      "label": "Sandaran ditanya",
+      "detail": "Masih tiada jawapan selepas 10 minit, jadi pengurus sandaran turut menerima kad itu."
+    },
+    "held": {
+      "label": "Masih terbuka",
+      "detail": "Selepas 30 minit tetamu diberitahu dengan jujur bahawa belum ada keputusan."
+    },
+    "progress": "Kemajuan permintaan",
+    "state": {
+      "done": "selesai",
+      "active": "sedang berjalan",
+      "pending": "belum bermula",
+      "failed": "belum selesai"
+    }
+  },
+  "stamp": {
+    "approved": "Ya",
+    "declined": "Tidak",
+    "auto": "Siap",
+    "open": "Terbuka"
+  },
+  "status": {
+    "waiting": "Sedang berjalan",
+    "auto": "Selesai oleh {name}",
+    "approved": "Diluluskan",
+    "declined": "Ditolak",
+    "open": "Masih terbuka"
+  },
+  "guest": {
+    "empty": "Belum ada mesej",
+    "you": "Tetamu",
+    "desk": "{name}"
+  },
+  "manager": {
+    "quiet": "Tiada apa perlukan anda",
+    "quietDetail": "{name} hanya menulis bila manusia mesti memutuskan.",
+    "title": "Keputusan diperlukan",
+    "asks": "Minta",
+    "tried": "Dicuba",
+    "policy": "Peraturan",
+    "suggested": "Cadangan",
+    "room": "bilik {room}",
+    "approve": "Luluskan",
+    "decline": "Tolak",
+    "by": "Diputuskan oleh {manager} pada {time}",
+    "reminder": "Peringatan dihantar kepada {manager} pada {time}",
+    "backup": "Kad turut dihantar kepada {backup} pada {time}",
+    "unanswered": "Tiada sesiapa menjawab. Tetamu dimaklumkan pada {time}."
+  },
+  "board": {
+    "closed": "Permintaan selesai hari ini",
+    "caption": "Permintaan tetamu hari ini",
+    "guest": "Tetamu",
+    "room": "Bilik",
+    "booking": "Tempahan",
+    "status": "Status"
+  },
+  "try": {
+    "title": "Hantar mesej sebagai tetamu",
+    "lead": "Pilih satu. Kalau ia perlukan pengurus, anda juga jadi pengurusnya.",
+    "pick": "Apa yang tetamu tulis?",
+    "optionManager": "Perlukan pengurus. Anda putuskan.",
+    "optionAuto": "Dalam peraturan hotel.",
+    "optionSilent": "Perlukan pengurus, dan tiada sesiapa menjawab.",
+    "submit": "Hantar mesej",
+    "waiting": "{name} sedang uruskan",
+    "waitingLead": "Skrin ini berubah sendiri.",
+    "decide": "Sekarang anda pengurusnya",
+    "decideLead": "Kad ini sahaja yang anda terima. Satu ketik menyelesaikannya.",
+    "approved": "Diluluskan, dan tetamu sudah tahu",
+    "approvedLead": "Diputuskan pada {time}. Inilah yang tetamu baca:",
+    "declined": "Ditolak, dan tetamu sudah tahu",
+    "declinedLead": "Diputuskan pada {time}. Inilah yang tetamu baca:",
+    "auto": "Selesai tanpa manusia",
+    "autoLead": "Peraturan sudah membenarkannya, jadi tiada pengurus ditanya. Inilah yang tetamu baca:",
+    "open": "Tiada sesiapa menjawab, jadi permintaan kekal terbuka",
+    "openLead": "Dua pengurus sudah ditanya. Tetamu tidak dibiarkan meneka. Inilah yang tetamu baca:",
+    "again": "Hantar mesej lain",
+    "seeStage": "Lihat ketiga-tiga skrin serentak",
+    "guestView": "Apa yang tetamu nampak"
+  },
+  "stage": {
+    "title": "Satu permintaan, tiga skrin",
+    "lead": "Tetamu, pengurus dan papan meja depan, sebelah-menyebelah.",
+    "play": "Main",
+    "replay": "Main semula",
+    "next": "Langkah seterusnya",
+    "reset": "Set semula",
+    "ending": "Cerita",
+    "clock": "Waktu hotel",
+    "storyManager": "Pengurus kata ya",
+    "storyAuto": "Ada dalam peraturan",
+    "storySilent": "Tiada yang menjawab",
+    "guest": "Telefon tetamu",
+    "manager": "Telefon pengurus",
+    "board": "Papan meja depan",
+    "captionIdle": "Tekan Main untuk menghantar mesej tetamu.",
+    "caption": {
+      "asked": "Tetamu menulis di WhatsApp.",
+      "checked": "{name} mencari tempahan dan menyemak peraturan hotel.",
+      "sent": "Peraturan mahukan manusia. Pengurus menerima satu kad.",
+      "decided": "Pengurus membaca kad dan memutuskan.",
+      "told": "Tetamu menerima jawapannya.",
+      "reminded": "Lima minit berlalu. Pengurus diingatkan.",
+      "backup": "Sepuluh minit berlalu. Pengurus sandaran turut menerima kad.",
+      "held": "Setengah jam berlalu dan belum ada jawapan."
+    },
+    "end": {
+      "approved": "Satu ketik. Bilik sudah ditukar dan tetamu sudah tahu.",
+      "auto": "Selesai dalam peraturan. Tiada pengurus ditanya.",
+      "open": "Permintaan kekal terbuka, dan tetamu sudah diberitahu."
+    }
+  },
+  "how": {
+    "title": "Dari mesej tetamu hingga jawapannya",
+    "lead": "Bila manusia mesti memutuskan, inilah seluruh perjalanannya."
+  },
+  "endings": {
+    "title": "Kebanyakan permintaan tidak patut sampai kepada anda",
+    "lead": "Dan bila satu sampai, diam bukan jawapan.",
+    "autoTitle": "Peraturan sudah meliputinya",
+    "autoBody": "Daftar keluar pada 11:30, jemputan lapangan terbang waktu siang, caj kecil. {name} melakukannya dan memberitahu tetamu. Pengurus tidak perlu melihatnya.",
+    "silentTitle": "Pengurus tidak menjawab",
+    "silentBody": "{name} menghantar peringatan selepas 5 minit dan bertanya kepada pengurus sandaran selepas 10. Jika belum ada keputusan selepas 30, tetamu diberitahu bahawa permintaannya masih terbuka.",
+    "cta": "Lihat kedua-duanya berjalan"
+  },
+  "build": {
+    "title": "Apa yang benar dalam binaan ini",
+    "lead": "Minggu bina masih berjalan. Jadual ini berubah apabila bahagiannya mula berfungsi.",
+    "part": "Bahagian",
+    "state": "Keadaan",
+    "note": "Nota",
+    "works": "Berfungsi",
+    "scripted": "Berskrip",
+    "notBuilt": "Belum dibina",
+    "walkthrough": "Demo dalam pelayar",
+    "walkthroughNote": "Tiga permintaan berjalan dalam pelayar anda, dan pilihan Luluskan atau Tolak mengubah apa yang tetamu diberitahu.",
+    "conversation": "Mesej dan jawapan tetamu",
+    "conversationNote": "Ditulis tangan untuk demo ini. Tiada ejen langsung menjawab pada halaman ini.",
+    "rules": "Enjin peraturan",
+    "rulesNote": "Akan memutuskan daripada tetapan hotel sendiri permintaan mana yang perlukan manusia.",
+    "agent": "Ejen WhatsApp Kipps",
+    "agentNote": "Akan berbual dengan tetamu pada nombor WhatsApp sebenar.",
+    "bookings": "Sistem tempahan",
+    "bookingsNote": "Akan menjadi sistem olok dengan tempahan rekaan, bukan sambungan ke hotel sebenar."
+  },
+  "footer": {
+    "built": "Dibina untuk {event}.",
+    "limits": "Hotel, tetamu dan tempahan rekaan.",
+    "source": "Kod sumber"
+  },
+  "dev": {
+    "title": "Galeri komponen",
+    "lead": "Setiap komponen dalam setiap keadaan. Bina skrin baharu daripada ini.",
+    "buttons": "Butang",
+    "fields": "Medan",
+    "field": "Nota kepada tetamu",
+    "fieldHint": "Sarapan dihidang hingga jam 10",
+    "fieldError": "Beginilah bunyi mesej ralat.",
+    "stepper": "Langkah bermasa",
+    "stamp": "Cap dan kiraan naik",
+    "bump": "Tambah satu",
+    "frames": "Bingkai peranti",
+    "toasts": "Toast",
+    "toastOk": "Tunjuk toast berjaya",
+    "toastFail": "Tunjuk toast ralat",
+    "tokens": "Token"
+  },
+  "notFound": {
+    "title": "Halaman ini tidak wujud.",
+    "lead": "Pautan mungkin lama, atau tersilap taip.",
+    "home": "Pergi ke permulaan"
+  }
+}

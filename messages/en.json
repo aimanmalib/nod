@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "title": "{name}: your guest is still waiting for one yes",
+    "description": "{name} answers hotel guests on WhatsApp, acts inside the hotel's rules, and asks the duty manager for one decision when a person must decide."
+  },
+  "notice": {
+    "text": "Work in progress for {event}. The hotel, the guests and their bookings are fictional.",
+    "slides": "Slides",
+    "video": "Demo video",
+    "source": "Source code"
+  },
+  "nav": {
+    "home": "{name} home",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "title": "Your guest is still waiting for one yes.",
+    "lead": "{name} is a WhatsApp front desk for small hotels. It acts inside your rules and asks the manager only when a person must decide.",
+    "primary": "Send a guest message",
+    "secondary": "Watch all three screens",
+    "how": "How it works: the hotel's written rules sort every request. Inside the rules, {name} acts. Outside them, the manager gets one card with the request, the rule and a suggestion, and taps once.",
+    "proofTry": "Demo: no sign-in, no phone number, nothing is sent.",
+    "replay": "Play again",
+    "frameLabel": "A guest asks for another room on WhatsApp. The manager gets one decision card, taps Approve, and the guest is told.",
+    "cardGuest": "What the guest wrote",
+    "cardManager": "What the manager gets"
+  },
+  "steps": {
+    "asked": {
+      "label": "Guest asks",
+      "detail": "On WhatsApp, in the guest's own language."
+    },
+    "checked": {
+      "label": "Rules checked",
+      "detail": "{name} looks up the booking and the hotel's rule for this kind of request."
+    },
+    "sent": {
+      "label": "Manager asked",
+      "detail": "One card: the request, what was tried, the rule, a suggestion."
+    },
+    "decided": {
+      "label": "One tap",
+      "detail": "The manager approves or declines. Nothing to type."
+    },
+    "told": {
+      "label": "Guest told",
+      "detail": "The booking changes and the guest hears the answer."
+    },
+    "reminded": {
+      "label": "Reminder",
+      "detail": "No answer after 5 minutes, so the manager is asked again."
+    },
+    "backup": {
+      "label": "Backup asked",
+      "detail": "Still no answer after 10 minutes, so the backup manager gets the card too."
+    },
+    "held": {
+      "label": "Still open",
+      "detail": "After 30 minutes the guest is told honestly that nobody has decided yet."
+    },
+    "progress": "Request progress",
+    "state": {
+      "done": "done",
+      "active": "in progress",
+      "pending": "not started",
+      "failed": "not settled"
+    }
+  },
+  "stamp": {
+    "approved": "Yes",
+    "declined": "No",
+    "auto": "Done",
+    "open": "Open"
+  },
+  "status": {
+    "waiting": "In progress",
+    "auto": "Settled by {name}",
+    "approved": "Approved",
+    "declined": "Declined",
+    "open": "Still open"
+  },
+  "guest": {
+    "empty": "No messages yet",
+    "you": "Guest",
+    "desk": "{name}"
+  },
+  "manager": {
+    "quiet": "Nothing needs you",
+    "quietDetail": "{name} only writes when a person must decide.",
+    "title": "Decision needed",
+    "asks": "Asks",
+    "tried": "Tried",
+    "policy": "Rule",
+    "suggested": "Suggested",
+    "room": "room {room}",
+    "approve": "Approve",
+    "decline": "Decline",
+    "by": "Decided by {manager} at {time}",
+    "reminder": "Reminder sent to {manager} at {time}",
+    "backup": "Card also sent to {backup} at {time}",
+    "unanswered": "Nobody answered. The guest was told at {time}."
+  },
+  "board": {
+    "closed": "Requests settled today",
+    "caption": "Guest requests today",
+    "guest": "Guest",
+    "room": "Room",
+    "booking": "Booking",
+    "status": "Status"
+  },
+  "try": {
+    "title": "Send a message as a guest",
+    "lead": "Pick one. If it needs a manager, you play the manager too.",
+    "pick": "What does the guest write?",
+    "optionManager": "Needs a manager. You decide.",
+    "optionAuto": "Inside the hotel's rules.",
+    "optionSilent": "Needs a manager, and nobody answers.",
+    "submit": "Send the message",
+    "waiting": "{name} is on it",
+    "waitingLead": "This screen updates on its own.",
+    "decide": "Now you are the manager",
+    "decideLead": "This card is all you get. One tap settles it.",
+    "approved": "Approved, and the guest knows",
+    "approvedLead": "Decided at {time}. This is what the guest reads:",
+    "declined": "Declined, and the guest knows",
+    "declinedLead": "Decided at {time}. This is what the guest reads:",
+    "auto": "Settled without a person",
+    "autoLead": "The rules already allow this, so no manager was asked. This is what the guest reads:",
+    "open": "Nobody answered, so the request stays open",
+    "openLead": "Two managers were asked. The guest is not left guessing. This is what the guest reads:",
+    "again": "Send another message",
+    "seeStage": "See all three screens at once",
+    "guestView": "What the guest sees"
+  },
+  "stage": {
+    "title": "One request, three screens",
+    "lead": "The guest, the manager and the front desk board, side by side.",
+    "play": "Play",
+    "replay": "Play again",
+    "next": "Next step",
+    "reset": "Reset",
+    "ending": "Story",
+    "clock": "Hotel time",
+    "storyManager": "Manager says yes",
+    "storyAuto": "Rules cover it",
+    "storySilent": "Nobody answers",
+    "guest": "Guest's phone",
+    "manager": "Manager's phone",
+    "board": "Front desk board",
+    "captionIdle": "Press Play to send the guest's message.",
+    "caption": {
+      "asked": "The guest writes on WhatsApp.",
+      "checked": "{name} finds the booking and checks the hotel's rules.",
+      "sent": "The rules want a person. The manager gets one card.",
+      "decided": "The manager reads the card and decides.",
+      "told": "The guest hears the answer.",
+      "reminded": "Five minutes pass. The manager is reminded.",
+      "backup": "Ten minutes pass. The backup manager gets the card too.",
+      "held": "Half an hour passes and nobody has answered."
+    },
+    "end": {
+      "approved": "One tap. The room is changed and the guest knows.",
+      "auto": "Settled inside the rules. No manager was asked.",
+      "open": "The request stays open, and the guest has been told so."
+    }
+  },
+  "how": {
+    "title": "From the guest's message to the answer",
+    "lead": "When a person must decide, this is the whole trip."
+  },
+  "endings": {
+    "title": "Most requests should not reach you",
+    "lead": "And when one does, silence is not an answer.",
+    "autoTitle": "The rules already cover it",
+    "autoBody": "A checkout at 11:30, an airport pickup in the daytime, a small fee. {name} does it and tells the guest. The manager never sees it.",
+    "silentTitle": "The manager does not answer",
+    "silentBody": "{name} sends a reminder after 5 minutes and asks the backup manager after 10. If nobody has decided after 30, the guest is told the request is still open.",
+    "cta": "Watch these two play out"
+  },
+  "build": {
+    "title": "What is real in this build",
+    "lead": "Build week is still running. This table changes as parts start working.",
+    "part": "Part",
+    "state": "State",
+    "note": "Note",
+    "works": "Works",
+    "scripted": "Scripted",
+    "notBuilt": "Not built yet",
+    "walkthrough": "Browser walkthrough",
+    "walkthroughNote": "Three requests run in your browser, and your Approve or Decline changes what the guest is told.",
+    "conversation": "Guest messages and replies",
+    "conversationNote": "Written by hand for the walkthrough. No live agent answers on this page.",
+    "rules": "Rules engine",
+    "rulesNote": "Will decide from the hotel's own settings which requests need a person.",
+    "agent": "Kipps WhatsApp agent",
+    "agentNote": "Will talk to guests on a real WhatsApp number.",
+    "bookings": "Booking system",
+    "bookingsNote": "Will be a mock with fictional bookings, not a connection to a real hotel."
+  },
+  "footer": {
+    "built": "Built for {event}.",
+    "limits": "Fictional hotel, guests and bookings.",
+    "source": "Source code"
+  },
+  "dev": {
+    "title": "Component gallery",
+    "lead": "Every component in every state. Build new screens from these.",
+    "buttons": "Buttons",
+    "fields": "Fields",
+    "field": "Note to the guest",
+    "fieldHint": "Breakfast is served until 10",
+    "fieldError": "This is how an error reads.",
+    "stepper": "Timed stepper",
+    "stamp": "Stamp and count-up",
+    "bump": "Add one",
+    "frames": "Device frames",
+    "toasts": "Toasts",
+    "toastOk": "Show success toast",
+    "toastFail": "Show error toast",
+    "tokens": "Tokens"
+  },
+  "notFound": {
+    "title": "This page does not exist.",
+    "lead": "The link may be old, or mistyped.",
+    "home": "Go to the start"
+  }
+}

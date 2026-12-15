@@ -1,0 +1,18 @@
+{
+  "name": "Nod",
+  "slug": "nod",
+  "url": "https://nod.sasateguh.com",
+  "repo": "",
+  "slides": "",
+  "video": "",
+  "event": "Kipps.AI Developer Hackathon Season 2",
+  "track": "Track 02 · Support: WhatsApp Resolution + Escalation",
+  "defaultLocale": "en",
+  "locales": [
+    "en",
+    "ms"
+  ],
+  "theme": "light",
+  "accent": "",
+  "radius": 14
+}

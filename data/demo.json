@@ -1,0 +1,76 @@
+{
+  "property": { "name": "Nod Demo Haveli", "manager": "Meera", "backup": "Arjun" },
+  "hero": { "scenario": "manager" },
+  "steps": {
+    "asked": { "ms": 900, "simSeconds": 2 },
+    "checked": { "ms": 1300, "simSeconds": 1 },
+    "sent": { "ms": 1300, "simSeconds": 3 },
+    "decided": { "ms": 2200, "simSeconds": 19 },
+    "told": { "ms": 1200, "simSeconds": 2 },
+    "reminded": { "ms": 1500, "simSeconds": 300 },
+    "backup": { "ms": 1500, "simSeconds": 300 },
+    "held": { "ms": 1500, "simSeconds": 1200 }
+  },
+  "scenarios": [
+    {
+      "id": "manager",
+      "steps": ["asked", "checked", "sent", "decided", "told"],
+      "ending": "approved",
+      "booking": { "code": "NOD-1004", "guest": "Kavya S.", "room": "104" },
+      "lang": "hi-Latn",
+      "ask": "AC kharab hai, room badal do",
+      "ack": "Maaf kijiye. Standard room abhi khaali nahi hai, isliye manager se pooch rahe hain.",
+      "reply": {
+        "approved": "Update on your request: you are moving to Deluxe room 203 at the same price. The key is at the desk.",
+        "declined": "Update on your request: no other room is free tonight. A technician is coming to fix the AC in room 104."
+      },
+      "card": {
+        "asks": "Change room, the AC in 104 is broken",
+        "tried": "No clean Standard room is free tonight",
+        "policy": "A free upgrade needs a manager",
+        "suggested": "Deluxe 203 at the Standard price"
+      }
+    },
+    {
+      "id": "auto",
+      "steps": ["asked", "checked", "told"],
+      "ending": "auto",
+      "booking": { "code": "NOD-1007", "guest": "Daniel R.", "room": "201" },
+      "lang": "en",
+      "ask": "Can we check out at 11:30 tomorrow?",
+      "reply": { "auto": "Yes. Checkout for room 201 is now 11:30 tomorrow, no extra charge." }
+    },
+    {
+      "id": "silent",
+      "steps": ["asked", "checked", "sent", "reminded", "backup", "held"],
+      "ending": "open",
+      "booking": { "code": "NOD-1010", "guest": "Farah N.", "room": "302" },
+      "lang": "ms",
+      "ask": "Boleh saya dapat balik ₹2,500 untuk lawatan yang dibatalkan?",
+      "ack": "Saya sudah bertanya kepada pengurus bertugas tentang bayaran balik ini.",
+      "reply": { "open": "Pengurus belum menjawab. Permintaan anda masih terbuka dan beliau akan membalas selepas 9 pagi." },
+      "card": {
+        "asks": "Refund ₹2,500 for a cancelled tour",
+        "tried": "Booking found, payment confirmed",
+        "policy": "Every refund needs a manager",
+        "suggested": "Refund the full ₹2,500"
+      }
+    }
+  ],
+  "clock": { "startsAt": "21:14:00" },
+  "board": {
+    "closedBefore": 11,
+    "rows": [
+      { "code": "NOD-1002", "guest": "Rohan M.", "room": "102", "status": "auto" },
+      { "code": "NOD-1009", "guest": "Elena P.", "room": "204", "status": "approved" },
+      { "code": "NOD-1006", "guest": "Imran K.", "room": "106", "status": "auto" }
+    ]
+  },
+  "build": [
+    { "id": "walkthrough", "state": "works" },
+    { "id": "conversation", "state": "scripted" },
+    { "id": "rules", "state": "notBuilt" },
+    { "id": "agent", "state": "notBuilt" },
+    { "id": "bookings", "state": "notBuilt" }
+  ]
+}
