@@ -1,0 +1,18 @@
+{
+  "spike": "S5",
+  "measured_at": "2026-12-16T09:40Z",
+  "question": "Which plan features are allowed: Campaign Feature, Tag Contact, a Contacts API, a voice number?",
+  "passed": false,
+  "status": "pending",
+  "credits_spent": 0,
+  "found": {
+    "plan_card": "dashboard only: plan cards load dynamically and the docs publish no values",
+    "contacts_api": "none found: GET /contacts/ and /kipps/contacts/ answer 404; the docs describe contacts as dashboard features (manual add, CSV upload, custom fields)",
+    "tag_contact": "a built-in agent function (docs); whether the plan allows it shows when it is switched on in the agent",
+    "campaign_feature": "dashboard only",
+    "voice_number": "dashboard only (see S8)"
+  },
+  "consequence": "P12 (Contacts) plans for Tag Contact through the agent only; contact attributes from the server wait for a Contacts API that answers.",
+  "next": "Screenshot the plan card and the agent's built-in function list while applying the agent (kipps/APPLY.md step 9).",
+  "sources": ["https://docs.kipps.ai/billing/plans", "https://docs.kipps.ai/contacts/bulk-upload"]
+}

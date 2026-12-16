@@ -1,0 +1,18 @@
+{
+  "spike": "S8",
+  "measured_at": "2026-12-16T09:40Z",
+  "question": "Monthly credit cost of a voice number, its countries, and an outbound call to the manager.",
+  "passed": false,
+  "status": "pending",
+  "credits_spent": 0,
+  "found": {
+    "monthly_cost": "dashboard only: the button reads 'Buy For [X] credits / month' and the cost is computed from the plan and a currency rate; no figure is published",
+    "countries": "35+ countries (India, US, UK, Canada, Australia, etc.)",
+    "call_cost": "per minute; the rate depends on the voice agent's speech providers; no figure is published",
+    "outbound_call_endpoint": "POST /speech/phone-call/ (from the official n8n node); not called, it needs a voice agent and a number",
+    "phone_numbers_api": "none found: GET /phone-numbers/ and /speech/phone-numbers/ answer 404"
+  },
+  "gate": "G-v only if the dashboard price is at most 150 credits a month; nothing is bought without that reading.",
+  "next": "Read the price on the phone number page without buying (kipps/APPLY.md step 9).",
+  "sources": ["https://docs.kipps.ai/phone-number", "https://docs.kipps.ai/usage"]
+}

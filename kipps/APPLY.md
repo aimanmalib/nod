@@ -42,6 +42,11 @@ Save each screenshot as `evidence/kipps-apply/<YYYY-MM-DD>-<step>.png` (for exam
    the first of them. Expected: the agent says the duty manager has been asked, with a wait in minutes, and the chat shows a
    decision link. Screenshot: `08-test`.
 
+9. Readings for the P0 measurements (read only; buy nothing). Screenshot each: the wallet balance (`09-wallet`), the plan card
+   with its feature list, including Campaign Feature (`09-plan`), the agent's built-in function list showing whether Tag Contact
+   is allowed (`09-tag-contact`), and the phone number purchase page showing "Buy For [X] credits / month" without pressing it
+   (`09-voice-price`). Write the balance and the price into `evidence/credits.json` and `evidence/spikes/S8.json`.
+
 ## After applying
 
 - Record in `evidence/kipps-apply/README.md` the date, which steps were done, and any label that differed from this file.

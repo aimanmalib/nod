@@ -61,8 +61,10 @@ export const nodSchema = z.object({
     send_template_attempts: z.number().int().min(1).max(5),
     /** A Kipps call that takes longer is abandoned and counts as a failed attempt. */
     timeout_ms: z.number().int().min(500).max(30_000),
-    /** Paths under KIPPS_BASE_URL (runtime env). Measured in S0 / S3; changing an endpoint is an edit here. */
-    paths: z.object({ send_template: apiPath, credential_test: apiPath, wallet: apiPath }),
+    /** The API host measured in S0; KIPPS_BASE_URL (runtime env) overrides it. */
+    base_url: z.string().url(),
+    /** Paths under the base URL. Measured in S0 / S3; changing an endpoint is an edit here. */
+    paths: z.object({ send_template: apiPath, credential_test: apiPath, wallet: apiPath, agents: apiPath, templates: apiPath }),
     /** Auth styles tried in order until one is accepted (S0): header templates with {key} and {org} from the env. */
     auth: z.array(z.object({ name: id, headers: z.record(z.string().min(1), z.string().min(1)) })).min(1),
     /** Template name for guest updates; {lang} is one of template_langs, else the fallback (D-N04, D-N14). */

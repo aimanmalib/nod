@@ -1,0 +1,20 @@
+{
+  "spike": "S4",
+  "measured_at": "2026-12-16T09:40Z",
+  "question": "Credit cost of one AI reply, one template, one notification and one function call (wallet read before and after).",
+  "passed": false,
+  "status": "pending",
+  "credits_spent": 0,
+  "found": {
+    "wallet_api": "none found: GET /wallet/, /billing/wallet/, /tenant/wallet/, /billing/, /usage/ all 404 with the working key",
+    "published_costs": {
+      "notification": "1 credit per message, per number (docs: built-in functions, Send WhatsApp Notification)",
+      "ai_reply": "not published",
+      "template": "not published",
+      "function_call": "not published"
+    },
+    "why_pending": "No wallet endpoint answers, and every metered action needs a connected WhatsApp number or an applied agent; neither exists yet."
+  },
+  "next": "Read the wallet in the dashboard before and after one AI reply, one template and one notification, once the number is connected (P14). Until then the budget assumes the highest published cost: 1 credit per notification, and 1 credit per AI reply and per template.",
+  "sources": ["https://docs.kipps.ai/billing/wallet-and-credits", "https://docs.kipps.ai/usage", "https://docs.kipps.ai/whatsapp-agents/whatsapp-ai-agent/function-call/built-in-functions"]
+}

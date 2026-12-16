@@ -1,0 +1,51 @@
+{
+  "spike": "S0",
+  "measured_at": "2026-12-16T09:40:25.496Z",
+  "base_url": "https://backend.kipps.ai",
+  "question": "Is the API key valid, with which auth style, and which read endpoints answer?",
+  "passed": true,
+  "auth_style": "api_key",
+  "credits_spent": 0,
+  "auth_ladder": [
+    {
+      "path": "/test/",
+      "auth": "api_key",
+      "status": 200,
+      "ms": 2545,
+      "shape": "object{message}",
+      "body": "{\"message\":\"Credentials are valid.\"}"
+    },
+    {
+      "path": "/test/",
+      "auth": "bearer",
+      "status": 401,
+      "ms": 417,
+      "shape": "object{detail,code,messages}",
+      "body": "{\"detail\":\"Given token not valid for any token type\",\"code\":\"token_not_valid\",\"messages\":[{\"token_class\":\"AccessToken\",\"token_type\":\"access\",\"message\":\"Token is invalid or expired\"}]}"
+    }
+  ],
+  "reads": [
+    {
+      "path": "/kipps/agents/",
+      "auth": "api_key",
+      "status": 200,
+      "ms": 1927,
+      "shape": "array(0)"
+    },
+    {
+      "path": "/integrations/get-whatsapp-templates/",
+      "auth": "api_key",
+      "status": 404,
+      "ms": 2225,
+      "shape": "object{error}",
+      "body": "{\"error\":\"WhatsApp integration not found for the organization.\"}"
+    },
+    {
+      "path": "/wallet/",
+      "auth": "api_key",
+      "status": 404,
+      "ms": 792,
+      "shape": "text"
+    }
+  ]
+}

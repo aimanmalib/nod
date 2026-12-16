@@ -36,9 +36,10 @@
   "kipps": {
     "send_template_attempts": 2,
     "timeout_ms": 4000,
-    "paths": { "send_template": "/whatsapp/send-template/", "credential_test": "/credential-test/", "wallet": "/wallet/" },
+    "base_url": "https://backend.kipps.ai",
+    "paths": { "send_template": "/integrations/whatsapp-agent/send-template/", "credential_test": "/test/", "wallet": "/wallet/", "agents": "/kipps/agents/", "templates": "/integrations/get-whatsapp-templates/" },
     "auth": [
-      { "name": "api_key", "headers": { "Api-Key": "{key}" } },
+      { "name": "api_key", "headers": { "Authorization": "Api-Key {key}" } },
       { "name": "bearer", "headers": { "Authorization": "Bearer {key}", "X-Organization-ID": "{org}" } }
     ],
     "guest_template": "nod_guest_update_{lang}",

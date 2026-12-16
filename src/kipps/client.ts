@@ -39,8 +39,13 @@ export class KippsClient {
     this.working = env.authStyle;
   }
 
+  /** KIPPS_BASE_URL when set, else the host measured in S0 (config/nod.json kipps.base_url). */
+  get baseUrl() {
+    return this.env.baseUrl || this.cfg.base_url;
+  }
+
   get configured() {
-    return Boolean(this.env.baseUrl && this.env.apiKey);
+    return Boolean(this.baseUrl && this.env.apiKey);
   }
 
   /** The auth style that last worked, if any. */
@@ -82,7 +87,7 @@ export class KippsClient {
     if (!this.configured) return { ok: false, reason: "not_configured", attempts: 0 };
     const allowed = this.guard.allow(use);
     if (!allowed.ok) return { ok: false, reason: "budget", attempts: 0 };
-    const url = `${this.env.baseUrl!.replace(/\/$/, "")}${path}`;
+    const url = `${this.baseUrl.replace(/\/$/, "")}${path}`;
     let last: CallResult = { ok: false, reason: "unavailable", attempts: 0 };
     for (let n = 1; n <= attempts; n++) {
       const r = await this.attempt(method, url, body, n);

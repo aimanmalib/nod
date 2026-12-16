@@ -64,7 +64,14 @@ describe("retries", () => {
     expect(calls).toHaveLength(1);
   });
 
-  test("no base URL or key → not_configured, nothing is sent", async () => {
+  test("without KIPPS_BASE_URL the host measured in S0 (config) is used", async () => {
+    const f = fakeKipps(() => Response.json({}));
+    const c = new KippsClient(k, { apiKey: env.apiKey }, new BudgetGuard(settings.budget), f.fetcher);
+    await c.credentialTest();
+    expect(f.calls[0].url).toBe(`${k.base_url}${k.paths.credential_test}`);
+  });
+
+  test("no key → not_configured, nothing is sent", async () => {
     const f = fakeKipps();
     const c = new KippsClient(k, {}, new BudgetGuard(settings.budget), f.fetcher);
     expect(await c.sendTemplate(msg, "judge_whatsapp")).toMatchObject({ ok: false, reason: "not_configured" });

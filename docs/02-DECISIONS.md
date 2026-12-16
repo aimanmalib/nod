@@ -210,3 +210,22 @@ numbered click path; `npm run kipps:apply` prints the same plan and calls nothin
   templates are built only for `csat.template_langs` (`en`, `hi`, PRD §3.2 G-c).
 
 **Undo.** Revert the commit; the server answers with D9's names only and `kipps/` disappears.
+
+## D11. Kipps API host, auth and paths as measured (16 December 2026)
+
+**Decision.** The Kipps client talks to `https://backend.kipps.ai` (`config/nod.json` `kipps.base_url`; `KIPPS_BASE_URL` overrides
+it) with `Authorization: Api-Key <key>` first, and uses the official n8n node's paths: `/test/` for the credential test and
+`/integrations/whatsapp-agent/send-template/` for templates. The Bearer + organisation style stays second in the ladder.
+
+**Why.** Spike S0 (`evidence/spikes/S0.json`, `docs/P0.md`): the documented host `api.kipps.ai` does not resolve; the
+credential test answers 200 on `backend.kipps.ai/test/` with the Api-Key header and 401 with Bearer. The previous config used a
+bare `Api-Key` header and guessed paths, which would have failed on the first real send.
+
+**Alternatives.** Keep the host in the runtime env only: rejected, because a value measured once and shared by every
+environment belongs in config (owner value 3), and the env still overrides it.
+
+**Open.** No wallet, usage, Contacts or phone-number endpoint answers with this key (404), so S4, S5 and S8 need dashboard
+readings (`kipps/APPLY.md` step 9). The official node also sends `template_components` with each template; whether Kipps needs
+it is measured in S3 once a number is connected (P14).
+
+**Undo.** Revert the commit; the client goes back to `KIPPS_BASE_URL` and the earlier header.
