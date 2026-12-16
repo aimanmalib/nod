@@ -289,3 +289,29 @@ the exact message the guest receives.
   card's sentences stay English, as on the WhatsApp card. Not indexed (`robots`, `noindex`), no Referer.
 
 **Undo.** Revert the commits. The page has no table of its own; decisions stay in `escalations` and the event log.
+
+## D14. Kipps Contacts on every final request (16 December 2026)
+
+**Decision.** Builds D-N15 (`docs/decisions/D-N15-contacts-core.md`). When a request is final (closed, or expired with nothing
+left to decide), `check_status` answers `contact_tag` = `nod:<type>:<outcome>` (pattern in `config/nod.json`
+`kipps.contacts.tag`; outcome = the manager's `approved`, `changed`, `declined`, `taken_over`, `answered` for a taught answer, or
+`expired`), and `kipps/agent.md` tells the agent to tag the contact with it through the built-in Tag Contact function. After the
+guest's update, `src/kipps/contacts.ts` `syncContact` sends the contact's fields (`guest_lang`, `booking_code`, `last_outcome`,
+names in config) to `kipps.contacts.update_path`. That path is `null`: spike S5 found no Contacts API answering this key, so each
+final request logs `kipps.contact_skipped` (`no_contacts_api`) and tags alone are used (`docs/LIMITS.md`).
+
+**Why.** The selection email makes Contacts and the agent both mandatory; D-N15, PRD §5.5 step 8.
+
+**Choices made here.**
+- **The tag travels on `check_status`, not on a call from the server.** Tag Contact is an agent function; the server has no
+  endpoint for it. The agent tags when the guest next asks, which is also when the guest reads the result.
+- **The attribute update is wired but off.** The adapter, body and events are tested against a fake Kipps; turning it on is one
+  config value once the dashboard or the API shows the endpoint. Its body shape is a guess until then and is measured first.
+- **No phone number in any event**: the guest's number stays in memory (D-N11); events carry the tag and field names only.
+- **/board** links each final request to the Kipps contacts page (`kipps.contacts.dashboard_url`) with its tag
+  (`contactLink`); the board itself is P13.
+- **Dashboard screenshots stay out of git** (`evidence/kipps-apply/*` ignored except its `README.md`): they can show the
+  WhatsApp number (D-N11).
+
+**Undo.** Remove the Tag Contact line from `kipps/agent.md` and `contact_tag` from `check_status`; with `update_path` null the
+server makes no Contacts call.

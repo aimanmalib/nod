@@ -46,7 +46,13 @@
     "template_langs": ["en", "hi", "ms"],
     "template_lang_fallback": "en",
     "template_category": "UTILITY",
-    "template_sample_ref": "esc-sample"
+    "template_sample_ref": "esc-sample",
+    "contacts": {
+      "tag": "nod:{type}:{outcome}",
+      "update_path": null,
+      "attributes": { "lang": "guest_lang", "booking": "booking_code", "outcome": "last_outcome" },
+      "dashboard_url": "https://app.kipps.ai/"
+    }
   },
   "learn": {
     "jaccard_min": 0.5,

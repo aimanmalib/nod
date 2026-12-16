@@ -1,5 +1,6 @@
 import { tx } from "@/src/db/open";
 import type { Ctx } from "@/src/kipps/desk";
+import { syncContact } from "@/src/kipps/contacts";
 import { messageGuest } from "@/src/kipps/effect";
 import { statusReply } from "@/src/kipps/functions/status";
 import { answerQuestion } from "@/src/learn/teach";
@@ -106,7 +107,9 @@ export function decideByLink(ctx: Ctx, token: string, choice: Choice): Decided {
     throw e;
   }
   const decided = ctx.store.get(esc.id)!;
-  return { ok: true, esc: decided, later: later ?? (async () => undefined) };
+  const tell = later ?? (async () => undefined);
+  // The guest hears first; then the guest's contact in Kipps carries the result (D-N15).
+  return { ok: true, esc: decided, later: async () => { await tell(); await syncContact(ctx, decided); } };
 }
 
 /** Decide, carry out and close one request. Runs inside the caller's transaction; returns the guest's update. */

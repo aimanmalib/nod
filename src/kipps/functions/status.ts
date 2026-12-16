@@ -2,11 +2,13 @@ import { isDecidable } from "@/src/escalation/machine";
 import type { Escalation } from "@/src/escalation/store";
 import type { Ctx } from "../desk";
 import { fill, textsFor } from "../texts";
+import { contactTag } from "../contacts";
 import { guestUpdateText } from "../effect";
 import { bad, ok, text, type Fn } from "./shape";
 
 // check_status(escalation_id | booking_code, lang): where a request stands, in words for the guest. `handover: true` when a
-// manager took it over or the card could not be delivered (the agent hands the chat to a person).
+// manager took it over or the card could not be delivered (the agent hands the chat to a person). `contact_tag` once the
+// request is final: the agent tags the guest's contact with it through the built-in Tag Contact function (D-N15).
 
 /** The sentence for the guest about where the request stands (also the guest update after a decision on /d/). */
 export function statusReply(ctx: Ctx, esc: Escalation): string {
@@ -38,5 +40,6 @@ export const checkStatus: Fn = (ctx, input) => {
     waiting: isDecidable(esc.state, esc.outcome),
     handover,
     reply: statusReply(ctx, esc),
+    contact_tag: contactTag(ctx.nod.kipps.contacts, esc),
   });
 };

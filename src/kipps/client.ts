@@ -58,6 +58,11 @@ export class KippsClient {
     return this.call("POST", this.cfg.paths.send_template, use, t, this.cfg.send_template_attempts);
   }
 
+  /** Update one contact's tag and custom fields (D-N15). The path is config; null there means no call is made at all. */
+  updateContact(path: string, body: { phone: string; tag: string; attributes: Record<string, string> }, use: Use): Promise<CallResult> {
+    return this.call("POST", path, use, body, 1);
+  }
+
   /** Read the wallet. A numeric balance found in the answer is recorded with the guard. */
   async wallet(use: Use = "measurements"): Promise<CallResult<{ balance: number | null }>> {
     const r = await this.call("GET", this.cfg.paths.wallet, use, undefined, 1);

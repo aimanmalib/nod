@@ -161,7 +161,8 @@
         "state",
         "decision",
         "message_hint",
-        "handover"
+        "handover",
+        "contact_tag"
       ]
     },
     {

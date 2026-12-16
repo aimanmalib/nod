@@ -2,6 +2,7 @@ import type { EscalationConfig } from "@/src/config/schema";
 import type { Fired, SlaEffect } from "@/src/escalation/sla";
 import type { Escalation } from "@/src/escalation/store";
 import { creditUse, deliverCard, isJudge } from "./cards";
+import { syncContact } from "./contacts";
 import type { Ctx } from "./desk";
 import { fill, guestTemplate, textsFor } from "./texts";
 
@@ -9,7 +10,7 @@ import { fill, guestTemplate, textsFor } from "./texts";
 //   remind_primary → the card again to the primary manager, with a fresh link
 //   notify_backup  → the card to every backup manager
 //   update_guest   → nod_guest_update_<lang> to the guest: still open, being followed up
-//   expire         → nod_guest_update_<lang> with the type's on_expire text
+//   expire         → nod_guest_update_<lang> with the type's on_expire text, then the contact update (./contacts.ts)
 //   voice_call     → nothing yet: the call is gated (G-v) and the ladder logs the step as skipped
 // Messages go only to the guest who started the chat and to managers in the managers list (Kipps terms: no spam).
 
@@ -60,6 +61,8 @@ export function deskEffect(ctx: Ctx): SlaEffect {
       case "expire": {
         const text = guestUpdateText(ctx, esc, step);
         if (text) await messageGuest(ctx, esc, text, step.action);
+        // An expiry nobody can decide any more is final: the guest's contact carries it too (D-N15).
+        if (step.action === "expire") await syncContact(ctx, esc);
         return;
       }
       case "voice_call":

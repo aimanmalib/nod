@@ -74,6 +74,17 @@ export const nodSchema = z.object({
     template_category: z.enum(["UTILITY"]),
     /** The request reference used as {{1}} in template examples. */
     template_sample_ref: z.string().min(1),
+    /** Kipps Contacts (D-N15): the tag the agent puts on a guest when a request is final, and the server's attribute update. */
+    contacts: z.object({
+      /** Tag pattern with {type} and {outcome}, for the built-in Tag Contact function. */
+      tag: z.string().regex(/^[a-z0-9:_-]*\{type\}[a-z0-9:_-]*\{outcome\}[a-z0-9:_-]*$/, "a tag with {type} and {outcome}"),
+      /** Endpoint for contact attributes; null while no Contacts API answers (spike S5). */
+      update_path: apiPath.nullable(),
+      /** Custom field names in Kipps for the guest's language, booking code and last outcome. */
+      attributes: z.object({ lang: z.string().min(1), booking: z.string().min(1), outcome: z.string().min(1) }).partial(),
+      /** The Kipps dashboard page where contacts and their tags are seen; /board links to it. */
+      dashboard_url: z.string().url(),
+    }),
   }),
   learn: z.object({ jaccard_min: z.number().gt(0).max(1), stopwords: z.array(z.string().min(1)) }),
   judge: z.object({

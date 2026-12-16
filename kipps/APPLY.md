@@ -12,7 +12,9 @@ Before you start:
   a chat or a ticket. Screenshots of a function's URL must cover the secret.
 - `npm run kipps:kb` has been run and `git status` shows no change under `kipps/` (the files match `config/`).
 
-Save each screenshot as `evidence/kipps-apply/<YYYY-MM-DD>-<step>.png` (for example `2026-12-17-03-instructions.png`).
+Save each screenshot as `evidence/kipps-apply/<YYYY-MM-DD>-<step>.png` (for example `2026-12-17-03-instructions.png`). The
+screenshots stay out of git (`.gitignore`): dashboard pages can show the WhatsApp number or account details. The tracked record
+is the text file `evidence/kipps-apply/README.md` (see «After applying»).
 
 ## Steps
 
@@ -40,12 +42,17 @@ Save each screenshot as `evidence/kipps-apply/<YYYY-MM-DD>-<step>.png` (for exam
    status: `07-templates`.
 8. Test in the agent's test chat: send `judge mode`. Expected: a booking code starting `NOD-J` and three messages to try. Send
    the first of them. Expected: the agent says the duty manager has been asked, with a wait in minutes, and the chat shows a
-   decision link. Screenshot: `08-test`.
+   decision link. Screenshot: `08-test`. Open the link, press Approve, then ask the agent «any news on my request?».
+   Expected: it calls `check_status`, gives the answer, and tags the contact `nod:room_move:approved` with Tag Contact. Open
+   the contact in Kipps Contacts and screenshot its tags: `08-contact-tag`. Put the address of that Contacts page into
+   `config/nod.json` `kipps.contacts.dashboard_url` (the board links to it).
 
 9. Readings for the P0 measurements (read only; buy nothing). Screenshot each: the wallet balance (`09-wallet`), the plan card
    with its feature list, including Campaign Feature (`09-plan`), the agent's built-in function list showing whether Tag Contact
    is allowed (`09-tag-contact`), and the phone number purchase page showing "Buy For [X] credits / month" without pressing it
-   (`09-voice-price`). Write the balance and the price into `evidence/credits.json` and `evidence/spikes/S8.json`.
+   (`09-voice-price`). Write the balance and the price into `evidence/credits.json` and `evidence/spikes/S8.json`. If the dashboard shows an API for
+   contact fields, note its path in `evidence/spikes/S5.json`; `config/nod.json` `kipps.contacts.update_path` turns the server's
+   attribute update on (`docs/LIMITS.md`).
 
 ## After applying
 

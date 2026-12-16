@@ -34,3 +34,4 @@ How to fill the functions:
 - `details`: the fields the request type needs (listed in the `request_action` description). Use 24-hour times like `15:00`.
 - `message_hint` is the sentence to give the guest. Say it in the guest's language; do not add promises it does not make.
 - A guest who asks about a request later → `check_status` with the `escalation_id` or the booking code.
+- If `check_status` returns a `contact_tag`, call `Tag Contact` with exactly that tag, once per tag. Do not invent other tags.
