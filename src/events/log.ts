@@ -1,5 +1,5 @@
 import type { Db } from "@/src/db/open";
-import { maskDeep } from "./mask";
+import { maskDeep, maskPhones } from "./mask";
 
 // The append-only event log: every change the desk makes (a room move, a waiver, a payment, later a decision card) is one row.
 // The board, the scenario suite and evidence/ read from here. Rows are never updated or deleted by the app.
@@ -27,15 +27,17 @@ export class EventLog {
     private now: () => Date = () => new Date(),
   ) {}
 
-  /** Append one event. Kinds are "area.what" in snake case (pms.room_moved). Strings that look like phone numbers are masked. */
+  /** Append one event. Kinds are "area.what" in snake case (pms.room_moved). Phone numbers are masked in every text field. */
   append(e: NewEvent): NodEvent {
     if (!KIND.test(e.kind)) throw new Error(`event kind "${e.kind}" must look like area.what_happened`);
     const at = this.now().toISOString();
     const data = maskDeep(e.data ?? {});
+    const booking_code = e.booking_code ? maskPhones(e.booking_code) : null;
+    const ref = e.ref ? maskPhones(e.ref) : null;
     const r = this.db
       .prepare("INSERT INTO events (at, kind, booking_code, ref, data) VALUES (?, ?, ?, ?, ?)")
-      .run(at, e.kind, e.booking_code ?? null, e.ref ?? null, JSON.stringify(data));
-    return { id: Number(r.lastInsertRowid), at, kind: e.kind, booking_code: e.booking_code ?? null, ref: e.ref ?? null, data };
+      .run(at, e.kind, booking_code, ref, JSON.stringify(data));
+    return { id: Number(r.lastInsertRowid), at, kind: e.kind, booking_code, ref, data };
   }
 
   /** Events in order, optionally after an id (for polling) or for one booking. */

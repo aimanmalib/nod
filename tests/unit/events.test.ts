@@ -1,10 +1,18 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { buildExport, checkExport, writeExport } from "@/src/events/export";
 import { maskPhones } from "@/src/events/mask";
+import { newId } from "@/src/ids";
 import { NOW, world } from "./pms-fixture";
+
+// The random source can be pinned, to prove what happens with an unlucky draw that is nearly all digits.
+const draw = vi.hoisted(() => ({ uuid: null as string | null }));
+vi.mock("node:crypto", async (original) => {
+  const real = await original<typeof import("node:crypto")>();
+  return { ...real, randomUUID: () => draw.uuid ?? real.randomUUID() };
+});
 
 // A made-up number in the shape of an Indian mobile, used only to prove masking.
 const FAKE = ["+91", "90000", "00042"].join(" ");
@@ -38,6 +46,13 @@ describe("event log", () => {
     expect(e.at).toBe(NOW.toISOString());
   });
 
+  test("a phone number in the reference or booking code is masked too", () => {
+    const { log } = world();
+    const e = log.append({ kind: "pms.note_added", booking_code: FAKE, ref: `chat ${FAKE}` });
+    expect(e).toMatchObject({ booking_code: "+•• ••••• •••42", ref: "chat +•• ••••• •••42" });
+    expect(log.list({ afterId: e.id - 1 })).toEqual([e]);
+  });
+
   test("kinds must read area.what_happened", () => {
     const { log } = world();
     for (const kind of ["moved", "PMS.moved", "pms.", "pms moved"]) expect(() => log.append({ kind }), kind).toThrow();
@@ -62,6 +77,28 @@ describe("event export for evidence/", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  test("a run with payments exports whatever the random ids are, even when the draw is all digits", () => {
+    for (const uuid of ["2f26c599-5190-4520-8000-000000000000", "01234567-8901-4345-8789-012345678901"]) {
+      draw.uuid = uuid;
+      try {
+        const { pay, log } = world();
+        const { payment } = pay.charge("NOD-0001", 900, "pickup");
+        pay.confirm(payment.id);
+        expect(payment.id).toMatch(/^pay_[a-z]{16}$/);
+        expect(log.list().at(-1)?.ref).toBe(payment.id);
+        expect(checkExport(buildExport(log, "udaipur", NOW)), uuid).toEqual([]);
+      } finally {
+        draw.uuid = null;
+      }
+    }
+  });
+
+  test("generated ids are letters only and differ", () => {
+    const ids = Array.from({ length: 2000 }, () => newId("pay"));
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.filter((id) => !/^pay_[a-z]{16}$/.test(id))).toEqual([]);
   });
 
   test("an export that lies about its count, holds a phone number or is not fictional is never written", () => {

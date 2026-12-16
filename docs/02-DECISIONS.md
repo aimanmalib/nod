@@ -103,7 +103,8 @@ and the event log, opened through Node's built-in `node:sqlite` (no native packa
 - `PaymentPort` with `MockPayments`: a charge returns a demo pay link and waits (`link_sent`) until confirmed; a refund is recorded at
   once. No money moves and nothing leaves the server (real payments are out of scope).
 - Every change writes one event (`area.what_happened`) in the same transaction. Strings that look like phone numbers (10 or more
-  digits) are masked to the last two digits before they are stored. `src/events/export.ts` builds `evidence/events-<name>.json`
+  digits) are masked to the last two digits before they are stored, in the booking code and reference as well as the data. Ids the
+  desk generates (`src/ids.ts`) are letters only, so a random id can never be mistaken for a phone number. `src/events/export.ts` builds `evidence/events-<name>.json`
   (fictional, counted per kind) and refuses to write a file that fails its schema or holds a phone number.
 
 **Not yet visible.** Nothing on the site calls these modules yet, so the "Booking system" row of "What is real in this build" stays

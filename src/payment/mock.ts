@@ -1,6 +1,6 @@
-import { randomUUID } from "node:crypto";
 import { tx, type Db } from "@/src/db/open";
 import type { EventLog } from "@/src/events/log";
+import { newId } from "@/src/ids";
 import { PaymentError, type Payment, type PaymentPort } from "./port";
 
 // The mock payment provider: nothing leaves the server and no money moves. Every charge, payment and refund is a row in
@@ -27,7 +27,7 @@ export class MockPayments implements PaymentPort {
     this.exists(booking);
     const at = this.now().toISOString();
     const p: Payment = {
-      id: `pay_${randomUUID().replace(/-/g, "").slice(0, 16)}`,
+      id: newId("pay"),
       booking_code: booking,
       kind,
       amount,
