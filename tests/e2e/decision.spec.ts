@@ -37,7 +37,8 @@ function token(claims: { e: string; m: string; x: number; n: string }) {
   return `${body}.${sig}`;
 }
 
-const SHOTS = process.env.AUTOPILOT_BUKTI_DIR || process.env.SHOTS_DIR;
+// Screenshots are written only when SHOTS_DIR names a folder (e.g. SHOTS_DIR=/tmp/shots npx playwright test).
+const SHOTS = process.env.SHOTS_DIR;
 async function shot(page: Page, name: string) {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/decision-${name}-${test.info().project.name}.png`, fullPage: true });
 }
