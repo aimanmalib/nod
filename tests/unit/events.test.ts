@@ -19,6 +19,11 @@ describe("phone masking", () => {
     const s = "2026-12-16T06:00:00.000Z NOD-1001 room 204 ₹2,500 at 15:00";
     expect(maskPhones(s)).toBe(s);
   });
+
+  test("a calendar date next to other digits is not read as a phone number, and a number beside it is still masked", () => {
+    for (const s of ["2026-12-16 12:00", "2026-12-16 2026-12-17", "room 204 2026-12-16"]) expect(maskPhones(s)).toBe(s);
+    expect(maskPhones(`2026-12-16 ${FAKE}`)).toBe("2026-12-16 +•• ••••• •••42");
+  });
 });
 
 describe("event log", () => {
