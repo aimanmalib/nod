@@ -1,0 +1,158 @@
+import { z } from "zod";
+
+// Shapes of the files in config/. The loader (./load.ts) parses every file with these and then runs the
+// cross-file checks in ./checks.ts, so a broken value stops the build instead of reaching a guest.
+
+const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "time as HH:MM");
+const id = z.string().regex(/^[a-z][a-z0-9_]*$/, "snake_case id");
+const positive = z.number().positive();
+const minutes = z.number().int().positive();
+
+export const priority = z.enum(["P0", "P1", "P2", "P3"]);
+export const ladderAction = z.enum(["remind_primary", "notify_backup", "update_guest", "voice_call", "expire"]);
+export const expireOutcome = z.enum([
+  "decline_with_luggage_hold",
+  "same_type_if_free",
+  "stay_open_until_office_hours",
+  "stay_open_with_person",
+  "decline",
+]);
+
+const ladder = z
+  .array(z.object({ at_min: minutes, action: ladderAction }))
+  .min(1)
+  .refine((steps) => steps.every((s, i) => i === 0 || steps[i - 1].at_min <= s.at_min), "ladder steps must be in time order");
+
+export const nodSchema = z.object({
+  property: id,
+  sla: z.object({
+    ladder,
+    ladder_p0: ladder,
+    office_hours: z.object({ from: hhmm, to: hhmm, timezone: z.string().min(1) }),
+  }),
+  links: z.object({ ttl_min: minutes }),
+  board: z.object({ poll_ms: z.number().int().min(500) }),
+  fast_clock: z.object({ real_ms_per_minute: z.number().int().positive() }),
+  rate_limits: z.object({
+    request_action_per_booking_per_hour: z.number().int().positive(),
+    functions_per_hour: z.number().int().positive(),
+  }),
+  functions: z.object({ p95_ms: positive }),
+  kipps: z.object({ send_template_attempts: z.number().int().min(1).max(5) }),
+  learn: z.object({ jaccard_min: z.number().gt(0).max(1), stopwords: z.array(z.string().min(1)) }),
+  judge: z.object({
+    code_prefix: z.string().min(1),
+    last_name: z.string().min(1),
+    room: z.string().min(1),
+    seeded_issue: id,
+    fast_clock: z.boolean(),
+    try_messages: z.array(z.string().min(1)).length(3),
+  }),
+  web_chat: z.object({ turns_per_visitor_per_day: z.number().int().nonnegative() }),
+  csat: z.object({ delay_min: minutes }),
+  judge_data_delete_on: z.iso.date(),
+});
+
+const clauseTypes = [
+  "late_checkout",
+  "room_move",
+  "fee_waiver",
+  "refund",
+  "complaint_compensation",
+  "safety",
+  "human_request",
+  "unknown_question",
+  "pickup",
+  "early_checkin",
+] as const;
+export const escalationType = z.enum(clauseTypes);
+
+export const propertySchema = z.object({
+  id,
+  name: z.string().min(1),
+  city: z.string().min(1),
+  country: z.string().length(2),
+  fictional: z.literal(true),
+  currency: z.string().length(3),
+  currency_symbol: z.string().min(1),
+  timezone: z.string().min(1),
+  guest_languages: z.array(z.string().min(2)).min(1),
+  times: z.object({ checkin: hhmm, checkout: hhmm }),
+  room_types: z.array(z.object({ id, name: z.string().min(1), night_rate: positive })).min(1),
+  rooms: z.array(z.object({ number: z.string().min(1), type: id })).min(1),
+  thresholds: z.object({
+    late_checkout: z.object({
+      auto_until: hhmm,
+      auto_occupancy_below_pct: z.number().min(0).max(100),
+      manager_until: hhmm,
+      suggest_free_from_nights: z.number().int().positive(),
+      suggest_pct_of_night_rate: z.number().min(0).max(100),
+      after_manager_until: z.literal("full_night_rate"),
+    }),
+    room_move: z.object({ uninhabitable_issues: z.array(id).min(1), suggest_free_upgrade_when: id }),
+    fee_waiver: z.object({ auto_max_amount: z.number().nonnegative(), auto_per_stay: z.number().int().nonnegative() }),
+    pickup: z.object({ price: z.number().nonnegative(), window: z.object({ from: hhmm, to: hhmm }) }),
+    early_checkin: z.object({ auto_from: hhmm, needs_clean_room: z.boolean() }),
+  }),
+  clauses: z.record(escalationType, z.string().min(1)),
+  faq: z.array(z.object({ topic: id, question_en: z.string().min(1), answer_en: z.string().min(1) })),
+  emergency: z.object({ front_desk: z.string().min(1), national_line: z.string().regex(/^\d{3}$/) }),
+  enabled: z.boolean(),
+});
+
+export const escalationSchema = z.object({
+  priorities: z.array(priority).min(1),
+  types: z.record(
+    escalationType,
+    z.object({
+      required: z.array(id).min(1),
+      priority,
+      raise: z.object({ to: priority, field: id, in: z.array(id).min(1) }).optional(),
+      auto: z.string().min(1).nullable(),
+      assign_human_now: z.boolean().optional(),
+      offers: z.array(id),
+      decline_reasons: z.array(id),
+      on_expire: expireOutcome,
+    }),
+  ),
+});
+
+const credits = z.number().int().nonnegative();
+export const budgetSchema = z.object({
+  unit: z.string().min(1),
+  starting_credits: credits,
+  allocations: z.object({
+    measurements: credits,
+    development: credits,
+    live_suite: credits,
+    video_recording: credits,
+    slack: credits,
+  }),
+  judge_reserve: credits.min(300, "the judge reserve is at least 300 credits"),
+  judge_reserve_locked_until: z.iso.datetime({ offset: true }),
+  guard: z.object({
+    margin_above_reserve: credits,
+    stops: z.array(id).min(1),
+    keeps: z.array(id).min(1),
+  }),
+  top_up: z.string().min(1),
+});
+
+const text = z.string().min(1);
+export const guestLangSchema = z.object({
+  template: z.object({ guest_update: text }),
+  hint: z.record(z.enum(["auto_done", "needs_info", "sent_to_manager", "refused", "duplicate", "busy", "handover", "safety"]), text),
+  update: z.object({ waiting: text, learned_intro: text }),
+  outcome: z.record(z.enum(["approved", "changed", "declined", "taken_over"]), text),
+  expire: z.record(expireOutcome, text),
+  offer: z.record(id, text),
+  decline_reason: z.record(id, text),
+});
+
+export type NodConfig = z.infer<typeof nodSchema>;
+export type Property = z.infer<typeof propertySchema>;
+export type EscalationConfig = z.infer<typeof escalationSchema>;
+export type EscalationType = z.infer<typeof escalationType>;
+export type Budget = z.infer<typeof budgetSchema>;
+export type GuestLang = z.infer<typeof guestLangSchema>;
+export const escalationTypes = clauseTypes;

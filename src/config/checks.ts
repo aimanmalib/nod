@@ -1,0 +1,64 @@
+import type { Budget, EscalationConfig, GuestLang, NodConfig, Property } from "./schema";
+
+/** Everything the loader validates, before cross-file checks. */
+export type ConfigSet = {
+  nod: NodConfig;
+  properties: Record<string, Property>;
+  escalation: EscalationConfig;
+  budget: Budget;
+  lang: Record<string, GuestLang>;
+};
+
+const placeholders = (s: string) => [...s.matchAll(/\{\{?\w+\}?\}/g)].map((m) => m[0]).sort().join(" ");
+
+const leaves = (node: unknown, prefix = ""): [string, string][] =>
+  typeof node === "string"
+    ? [[prefix, node]]
+    : Object.entries(node as Record<string, unknown>).flatMap(([k, v]) => leaves(v, prefix ? `${prefix}.${k}` : k));
+
+/** Rules that span files. Returns one sentence per problem; an empty list means the set is consistent. */
+export function crossCheck(c: ConfigSet): string[] {
+  const problems: string[] = [];
+  const say = (file: string, msg: string) => problems.push(`${file}: ${msg}`);
+
+  if (!c.properties[c.nod.property]) say("config/nod.json", `property "${c.nod.property}" has no config/property.${c.nod.property}.json`);
+  if (!c.properties[c.nod.property]?.enabled) say("config/nod.json", `property "${c.nod.property}" is not enabled`);
+
+  for (const [pid, p] of Object.entries(c.properties)) {
+    const file = `config/property.${pid}.json`;
+    if (p.id !== pid) say(file, `id "${p.id}" does not match the file name`);
+    const types = new Set(p.room_types.map((t) => t.id));
+    for (const r of p.rooms) if (!types.has(r.type)) say(file, `room ${r.number} has unknown type "${r.type}"`);
+    const numbers = p.rooms.map((r) => r.number);
+    if (new Set(numbers).size !== numbers.length) say(file, "a room number appears twice");
+    const lc = p.thresholds.late_checkout;
+    if (lc.auto_until > lc.manager_until) say(file, "late_checkout.auto_until is later than manager_until");
+  }
+
+  for (const [type, t] of Object.entries(c.escalation.types)) {
+    if (!c.escalation.priorities.includes(t.priority)) say("config/escalation.json", `${type}.priority ${t.priority} is not listed in priorities`);
+    if (t.raise && t.raise.to >= t.priority) say("config/escalation.json", `${type}.raise.to must be more urgent than ${t.priority}`);
+    for (const [lang, l] of Object.entries(c.lang)) {
+      for (const o of t.offers) if (!l.offer[o]) say(`config/lang/${lang}.json`, `offer.${o} (used by ${type}) has no text`);
+      for (const r of t.decline_reasons) if (!l.decline_reason[r]) say(`config/lang/${lang}.json`, `decline_reason.${r} (used by ${type}) has no text`);
+    }
+  }
+
+  const b = c.budget;
+  const planned = Object.values(b.allocations).reduce((a, n) => a + n, 0) + b.judge_reserve;
+  if (planned > b.starting_credits) say("config/budget.json", `allocations plus reserve (${planned}) exceed starting credits (${b.starting_credits})`);
+
+  const [base, ...others] = Object.entries(c.lang);
+  if (base) {
+    const ref = new Map(leaves(base[1]));
+    for (const [lang, l] of others) {
+      const mine = new Map(leaves(l));
+      for (const key of ref.keys()) if (!mine.has(key)) say(`config/lang/${lang}.json`, `missing ${key}`);
+      for (const [key, value] of mine) {
+        if (!ref.has(key)) say(`config/lang/${lang}.json`, `extra key ${key} not in ${base[0]}.json`);
+        else if (placeholders(value) !== placeholders(ref.get(key)!)) say(`config/lang/${lang}.json`, `${key} placeholders differ from ${base[0]}.json`);
+      }
+    }
+  }
+  return problems;
+}

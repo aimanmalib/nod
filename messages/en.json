@@ -201,7 +201,8 @@
   "footer": {
     "built": "Built for {event}.",
     "limits": "Fictional hotel, guests and bookings.",
-    "source": "Source code"
+    "source": "Source code",
+    "settings": "Settings"
   },
   "dev": {
     "title": "Component gallery",
@@ -224,5 +225,142 @@
     "title": "This page does not exist.",
     "lead": "The link may be old, or mistyped.",
     "home": "Go to the start"
+  },
+  "settings": {
+    "title": "Settings",
+    "lead": "Every rule Nod follows is read from these files. Change a file and redeploy: no code changes. This page only shows them.",
+    "rules": {
+      "title": "Who decides what",
+      "lead": "Nod acts alone when a request is inside the rule. Otherwise the duty manager gets one card.",
+      "type": "Request",
+      "needs": "Nod asks for",
+      "alone": "Nod does it alone when",
+      "priority": "Priority",
+      "raise": "{to} when {field} is {values}",
+      "silence": "If nobody answers",
+      "never": "Never: a person decides",
+      "offers": "Manager can offer"
+    },
+    "ladder": {
+      "title": "When nobody answers",
+      "lead": "Minutes after the card is sent. Safety reports use the faster ladder.",
+      "normal": "Every request",
+      "safety": "Safety",
+      "minute": "+{n} min",
+      "hours": "Office hours for open requests: {from} to {to} ({tz})."
+    },
+    "property": {
+      "title": "The hotel",
+      "lead": "{name}, {city}. Fictional: no real guests or bookings.",
+      "rooms": "{rooms} rooms",
+      "perNight": "{price} a night",
+      "checkin": "Check-in {checkin}, checkout {checkout}",
+      "emergency": "Emergency line",
+      "active": "Active hotel",
+      "inactive": "Ready, switched off",
+      "clauses": "Policy lines the agent quotes",
+      "roomCount": "Rooms"
+    },
+    "limits": {
+      "title": "Limits and timing",
+      "link": "Decision link valid for",
+      "minutes": "{n} min",
+      "poll": "Board refreshes every",
+      "seconds": "{n} s",
+      "fastClock": "Judge mode clock: one minute takes",
+      "perBooking": "Requests per booking per hour",
+      "perHour": "Function calls per hour",
+      "learn": "A new question matches a taught answer at word overlap of",
+      "webChat": "Web chat turns per visitor per day",
+      "csat": "Satisfaction question after closing",
+      "lead": "How long things last and how much is allowed."
+    },
+    "credits": {
+      "title": "Kipps credits",
+      "lead": "{total} credits planned. The judge reserve is locked until {until}.",
+      "guard": "When the balance falls to the reserve plus {margin}, Nod stops: {stops}. Judge mode on WhatsApp keeps working.",
+      "total": "{n} credits",
+      "stop": {
+        "live_suite": "live test suite",
+        "development": "live building",
+        "web_chat": "web chat on /try"
+      }
+    },
+    "langs": {
+      "title": "What guests read",
+      "lead": "Fixed texts the server sends, one file per language. The Kipps agent writes the conversation itself.",
+      "texts": "{n} texts",
+      "sample": "Sent when the manager is asked"
+    },
+    "types": {
+      "late_checkout": "Late checkout",
+      "room_move": "Room change",
+      "fee_waiver": "Waive a charge",
+      "refund": "Refund",
+      "complaint_compensation": "Make up for a complaint",
+      "safety": "Safety",
+      "human_request": "Asks for a person",
+      "unknown_question": "Question the desk cannot answer",
+      "pickup": "Pickup",
+      "early_checkin": "Early check-in"
+    },
+    "actions": {
+      "remind_primary": "Remind the duty manager",
+      "notify_backup": "Ask the backup manager",
+      "update_guest": "Tell the guest it is still open",
+      "voice_call": "Phone the manager",
+      "expire": "Close with the fallback"
+    },
+    "expire": {
+      "decline_with_luggage_hold": "Say no, offer to hold luggage",
+      "same_type_if_free": "Move to the same room type if one is free",
+      "stay_open_until_office_hours": "Stay open; guest told when the manager is back",
+      "stay_open_with_person": "Stays with a person",
+      "decline": "Say no, send the guest to the desk"
+    },
+    "offers": {
+      "late_checkout_free": "Later checkout, free",
+      "late_checkout_half": "Later checkout, half a night",
+      "late_checkout_1300": "Checkout at 13:00, free",
+      "upgrade_free": "Upgrade, same price",
+      "upgrade_half": "Upgrade, half the difference",
+      "repair_tonight": "Repair tonight",
+      "waive_half": "Waive half",
+      "waive_full": "Waive all",
+      "refund_full": "Full refund",
+      "refund_half": "Half refund",
+      "credit_next_stay": "Credit for next stay",
+      "free_dinner": "Free dinner tonight",
+      "night_discount_20": "20% off tonight",
+      "pickup_taxi_booked": "Book a taxi instead",
+      "early_checkin_1000": "Check-in from 10:00",
+      "luggage_hold": "Hold luggage until ready"
+    },
+    "declineReasons": {
+      "fully_booked": "Full tomorrow",
+      "room_needed": "Room needed",
+      "policy": "Outside policy",
+      "no_room_free": "No room free",
+      "repair_on_way": "Repair on the way",
+      "already_waived": "Already waived once",
+      "non_refundable": "Non-refundable",
+      "already_resolved": "Already fixed",
+      "cannot_answer": "Cannot answer",
+      "no_driver": "No driver",
+      "room_not_ready": "Room not ready"
+    },
+    "allocations": {
+      "measurements": "Measuring the platform",
+      "development": "Building",
+      "live_suite": "Live test suite",
+      "video_recording": "Recording the video",
+      "slack": "Spare",
+      "judge_reserve": "Kept for judges"
+    },
+    "langNames": {
+      "en": "English",
+      "hi": "Hindi",
+      "ms": "Malay"
+    }
   }
 }

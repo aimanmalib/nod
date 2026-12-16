@@ -1,0 +1,163 @@
+{
+  "id": "udaipur",
+  "name": "Nod Demo Haveli",
+  "city": "Udaipur",
+  "country": "IN",
+  "fictional": true,
+  "currency": "INR",
+  "currency_symbol": "₹",
+  "timezone": "Asia/Kolkata",
+  "guest_languages": [
+    "en",
+    "hi",
+    "hi-Latn"
+  ],
+  "times": {
+    "checkin": "14:00",
+    "checkout": "11:00"
+  },
+  "room_types": [
+    {
+      "id": "standard",
+      "name": "Standard",
+      "night_rate": 3200
+    },
+    {
+      "id": "deluxe",
+      "name": "Deluxe",
+      "night_rate": 4800
+    },
+    {
+      "id": "suite",
+      "name": "Suite",
+      "night_rate": 7500
+    }
+  ],
+  "rooms": [
+    {
+      "number": "101",
+      "type": "standard"
+    },
+    {
+      "number": "102",
+      "type": "standard"
+    },
+    {
+      "number": "103",
+      "type": "standard"
+    },
+    {
+      "number": "104",
+      "type": "standard"
+    },
+    {
+      "number": "105",
+      "type": "standard"
+    },
+    {
+      "number": "106",
+      "type": "standard"
+    },
+    {
+      "number": "204",
+      "type": "standard"
+    },
+    {
+      "number": "201",
+      "type": "deluxe"
+    },
+    {
+      "number": "202",
+      "type": "deluxe"
+    },
+    {
+      "number": "203",
+      "type": "deluxe"
+    },
+    {
+      "number": "301",
+      "type": "deluxe"
+    },
+    {
+      "number": "302",
+      "type": "suite"
+    }
+  ],
+  "thresholds": {
+    "late_checkout": {
+      "auto_until": "12:00",
+      "auto_occupancy_below_pct": 80,
+      "manager_until": "16:00",
+      "suggest_free_from_nights": 3,
+      "suggest_pct_of_night_rate": 50,
+      "after_manager_until": "full_night_rate"
+    },
+    "room_move": {
+      "uninhabitable_issues": [
+        "ac",
+        "water",
+        "leak"
+      ],
+      "suggest_free_upgrade_when": "room_fault"
+    },
+    "fee_waiver": {
+      "auto_max_amount": 300,
+      "auto_per_stay": 1
+    },
+    "pickup": {
+      "price": 900,
+      "window": {
+        "from": "06:00",
+        "to": "23:00"
+      }
+    },
+    "early_checkin": {
+      "auto_from": "12:00",
+      "needs_clean_room": true
+    }
+  },
+  "clauses": {
+    "late_checkout": "Checkout is 11:00. Staying until 12:00 is free when tomorrow is under 80% full. 12:00 to 16:00 needs the duty manager. After 16:00 is charged as a full night.",
+    "room_move": "A move to a clean room of the same type is done at once. An upgrade, or a move when no room of the same type is free, needs the duty manager.",
+    "fee_waiver": "One charge of up to ₹300 can be waived per stay. Larger amounts need the duty manager.",
+    "refund": "Every refund is decided by the duty manager.",
+    "complaint_compensation": "Compensation for a complaint is decided by the duty manager.",
+    "safety": "Safety reports go to a person at once.",
+    "human_request": "A guest who asks for a person is handed to a person.",
+    "unknown_question": "Questions the desk cannot answer go to the duty manager once; the answer is kept for later guests.",
+    "pickup": "Airport or station pickup costs ₹900, between 06:00 and 23:00. Other times need the duty manager.",
+    "early_checkin": "Check-in from 12:00 is free when the room is clean. Earlier needs the duty manager."
+  },
+  "faq": [
+    {
+      "topic": "wifi",
+      "question_en": "What is the wifi network and password?",
+      "answer_en": "The network is NodHaveli-Guest. The password is printed on the card in your room."
+    },
+    {
+      "topic": "breakfast",
+      "question_en": "When is breakfast served?",
+      "answer_en": "Breakfast is served on the roof terrace from 07:30 to 10:30."
+    },
+    {
+      "topic": "parking",
+      "question_en": "Is there parking?",
+      "answer_en": "There is free parking for two cars in the lane beside the gate. Ask the desk for a spot."
+    },
+    {
+      "topic": "laundry",
+      "question_en": "Do you have laundry service?",
+      "answer_en": "Laundry given to the desk before 10:00 comes back the same evening, charged per piece."
+    },
+    {
+      "topic": "lake_view",
+      "question_en": "Which rooms face the lake?",
+      "answer_en": "Rooms 301 and 302 face the lake."
+    }
+  ],
+  "emergency": {
+    "front_desk": "Dial 9 from the room phone for the front desk, at any hour.",
+    "national_line": "112"
+  },
+  "enabled": true
+}

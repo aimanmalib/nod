@@ -1,0 +1,61 @@
+{
+  "template": { "guest_update": "Kemas kini permintaan anda {{1}}: {{2}}. Balas di sini jika anda perlukan apa-apa lagi." },
+  "hint": {
+    "auto_done": "Selesai: {detail}.",
+    "needs_info": "Saya perlukan satu butiran lagi dahulu: {field}.",
+    "sent_to_manager": "Saya sudah bertanya kepada pengurus bertugas. Anda akan menerima jawapan dalam {eta_min} minit.",
+    "refused": "Saya tidak dapat melakukannya di sini. {clause}",
+    "duplicate": "Permintaan anda {escalation_id} sudah ada pada pengurus. Saya akan beritahu sebaik sahaja beliau memutuskan.",
+    "busy": "Kaunter sangat sibuk sekarang. Sila hantar mesej anda semula dalam beberapa minit.",
+    "handover": "Seorang pengurus sedang mengendalikan perkara ini sendiri dan akan membalas dalam sembang ini.",
+    "safety": "Saya sudah memaklumkan petugas di kaunter sekarang. {emergency}"
+  },
+  "update": {
+    "waiting": "Pengurus belum menjawab. Permintaan anda masih terbuka dan saya sedang menyusulinya.",
+    "learned_intro": "Pengurus sudah menjawab soalan anda (dalam bahasa Inggeris):"
+  },
+  "outcome": {
+    "approved": "pengurus meluluskannya. {detail}",
+    "changed": "pengurus menawarkan ini sebagai ganti: {detail}",
+    "declined": "pengurus tidak dapat bersetuju. {detail}",
+    "taken_over": "seorang pengurus sedang mengendalikannya sendiri."
+  },
+  "expire": {
+    "decline_with_luggage_hold": "kami tidak dapat mengesahkan daftar keluar lewat. Kami boleh simpan bagasi anda di kaunter secara percuma sehingga anda bertolak.",
+    "same_type_if_free": "anda berpindah ke bilik {room}, jenis yang sama dengan bilik anda.",
+    "stay_open_until_office_hours": "pengurus belum menjawab. Permintaan anda kekal terbuka dan anda akan menerima jawapan selepas {office_from}.",
+    "stay_open_with_person": "seorang petugas di kaunter sedang menguruskan permintaan anda sekarang.",
+    "decline": "kami tidak mendapat jawapan tepat pada masanya. Sila tanya di kaunter."
+  },
+  "offer": {
+    "late_checkout_free": "daftar keluar dianjak ke {until_time}, tanpa caj",
+    "late_checkout_half": "daftar keluar dianjak ke {until_time} dengan separuh kadar semalam",
+    "late_checkout_1300": "daftar keluar dianjak ke 13:00, tanpa caj",
+    "upgrade_free": "pindah ke bilik yang lebih baik pada harga yang sama",
+    "upgrade_half": "pindah ke bilik yang lebih baik dengan separuh beza harga",
+    "repair_tonight": "juruteknik akan membaiki masalah di bilik anda malam ini",
+    "waive_half": "separuh caj dikecualikan",
+    "waive_full": "seluruh caj dikecualikan",
+    "refund_full": "bayaran balik penuh ke kaedah bayaran asal anda",
+    "refund_half": "bayaran balik separuh jumlah ke kaedah bayaran asal anda",
+    "credit_next_stay": "jumlah itu sebagai kredit untuk penginapan anda yang akan datang",
+    "free_dinner": "makan malam untuk bilik anda malam ini, percuma",
+    "night_discount_20": "diskaun 20% untuk kadar bilik malam ini",
+    "pickup_taxi_booked": "teksi ditempah untuk menjemput anda pada waktu ketibaan",
+    "early_checkin_1000": "daftar masuk dari 10:00",
+    "luggage_hold": "kami simpan bagasi anda sehingga bilik anda siap"
+  },
+  "decline_reason": {
+    "fully_booked": "hotel penuh esok",
+    "room_needed": "bilik itu diperlukan untuk tetamu seterusnya",
+    "policy": "ia di luar polisi kami",
+    "no_room_free": "tiada bilik lain yang kosong malam ini",
+    "repair_on_way": "juruteknik sudah dalam perjalanan",
+    "already_waived": "satu caj sudah dikecualikan untuk penginapan ini",
+    "non_refundable": "tempahan ini tidak boleh dibayar balik",
+    "already_resolved": "masalah itu sudah dibaiki",
+    "cannot_answer": "pengurus tidak dapat menjawab soalan ini",
+    "no_driver": "tiada pemandu yang lapang pada waktu itu",
+    "room_not_ready": "bilik anda belum siap"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "property": "udaipur",
+  "sla": {
+    "ladder": [
+      { "at_min": 5, "action": "remind_primary" },
+      { "at_min": 10, "action": "notify_backup" },
+      { "at_min": 10, "action": "update_guest" },
+      { "at_min": 15, "action": "voice_call" },
+      { "at_min": 30, "action": "expire" }
+    ],
+    "ladder_p0": [
+      { "at_min": 1, "action": "remind_primary" },
+      { "at_min": 2, "action": "notify_backup" },
+      { "at_min": 2, "action": "update_guest" },
+      { "at_min": 3, "action": "voice_call" }
+    ],
+    "office_hours": { "from": "09:00", "to": "21:00", "timezone": "Asia/Kolkata" }
+  },
+  "links": { "ttl_min": 120 },
+  "board": { "poll_ms": 2000 },
+  "fast_clock": { "real_ms_per_minute": 6000 },
+  "rate_limits": { "request_action_per_booking_per_hour": 20, "functions_per_hour": 600 },
+  "functions": { "p95_ms": 1500 },
+  "kipps": { "send_template_attempts": 2 },
+  "learn": {
+    "jaccard_min": 0.5,
+    "stopwords": ["a", "an", "the", "is", "are", "do", "does", "can", "could", "i", "we", "you", "my", "our", "to", "of", "in", "on", "at", "for", "there", "any", "what", "when", "where", "how", "please", "it", "be", "this", "that", "with", "and", "or"]
+  },
+  "judge": {
+    "code_prefix": "NOD-J",
+    "last_name": "Judge",
+    "room": "204",
+    "seeded_issue": "ac_broken",
+    "fast_clock": true,
+    "try_messages": [
+      "AC kharab hai, room badal do",
+      "Can I check out at 15:00 tomorrow?",
+      "Please refund ₹2,500 for the tour that was cancelled"
+    ]
+  },
+  "web_chat": { "turns_per_visitor_per_day": 20 },
+  "csat": { "delay_min": 10 },
+  "judge_data_delete_on": "2026-12-30"
+}

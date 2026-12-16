@@ -1,0 +1,61 @@
+{
+  "template": { "guest_update": "Update on your request {{1}}: {{2}}. Reply here if you need anything else." },
+  "hint": {
+    "auto_done": "Done: {detail}.",
+    "needs_info": "I need one more detail first: {field}.",
+    "sent_to_manager": "I have asked the duty manager. You should hear back within {eta_min} minutes.",
+    "refused": "I cannot do that here. {clause}",
+    "duplicate": "Your request {escalation_id} is already with the manager. I will tell you as soon as they decide.",
+    "busy": "The desk is very busy right now. Please send your message again in a few minutes.",
+    "handover": "A manager is handling this personally and will reply in this chat.",
+    "safety": "I have alerted a person at the desk now. {emergency}"
+  },
+  "update": {
+    "waiting": "The manager has not answered yet. Your request is still open and I am following it up.",
+    "learned_intro": "The manager answered your question (in English):"
+  },
+  "outcome": {
+    "approved": "the manager approved it. {detail}",
+    "changed": "the manager offered this instead: {detail}",
+    "declined": "the manager could not agree. {detail}",
+    "taken_over": "a manager is handling this personally."
+  },
+  "expire": {
+    "decline_with_luggage_hold": "we could not confirm a later checkout. We can keep your luggage at the desk for free until you leave.",
+    "same_type_if_free": "you are moving to room {room}, the same type as yours.",
+    "stay_open_until_office_hours": "the manager has not answered yet. Your request stays open and you will hear back after {office_from}.",
+    "stay_open_with_person": "a person at the desk is with your request now.",
+    "decline": "we could not get an answer in time. Please ask at the desk."
+  },
+  "offer": {
+    "late_checkout_free": "checkout moved to {until_time}, free of charge",
+    "late_checkout_half": "checkout moved to {until_time} for half a night's rate",
+    "late_checkout_1300": "checkout moved to 13:00, free of charge",
+    "upgrade_free": "a move to a better room at the same price",
+    "upgrade_half": "a move to a better room for half the difference in price",
+    "repair_tonight": "a technician will fix the problem in your room tonight",
+    "waive_half": "half of the charge is waived",
+    "waive_full": "the whole charge is waived",
+    "refund_full": "a full refund to your original payment",
+    "refund_half": "a refund of half the amount to your original payment",
+    "credit_next_stay": "the amount as credit for your next stay",
+    "free_dinner": "dinner for your room tonight, on the house",
+    "night_discount_20": "20% off tonight's room rate",
+    "pickup_taxi_booked": "a taxi booked to meet you at your arrival time",
+    "early_checkin_1000": "check-in from 10:00",
+    "luggage_hold": "we keep your luggage until your room is ready"
+  },
+  "decline_reason": {
+    "fully_booked": "the hotel is full tomorrow",
+    "room_needed": "the room is needed for the next guest",
+    "policy": "it is outside our policy",
+    "no_room_free": "no other room is free tonight",
+    "repair_on_way": "a technician is already on the way",
+    "already_waived": "a charge was already waived on this stay",
+    "non_refundable": "this booking is non-refundable",
+    "already_resolved": "the problem has already been fixed",
+    "cannot_answer": "the manager could not answer this one",
+    "no_driver": "no driver is free at that time",
+    "room_not_ready": "your room is not ready yet"
+  }
+}

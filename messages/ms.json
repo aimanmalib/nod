@@ -201,7 +201,8 @@
   "footer": {
     "built": "Dibina untuk {event}.",
     "limits": "Hotel, tetamu dan tempahan rekaan.",
-    "source": "Kod sumber"
+    "source": "Kod sumber",
+    "settings": "Tetapan"
   },
   "dev": {
     "title": "Galeri komponen",
@@ -224,5 +225,142 @@
     "title": "Halaman ini tidak wujud.",
     "lead": "Pautan mungkin lama, atau tersilap taip.",
     "home": "Pergi ke permulaan"
+  },
+  "settings": {
+    "title": "Tetapan",
+    "lead": "Setiap peraturan Nod dibaca dari fail ini. Ubah fail dan deploy semula: tiada kod diubah. Halaman ini hanya memaparkannya.",
+    "rules": {
+      "title": "Siapa memutuskan apa",
+      "lead": "Nod bertindak sendiri bila permintaan dalam peraturan. Selainnya pengurus bertugas menerima satu kad.",
+      "type": "Permintaan",
+      "needs": "Nod meminta",
+      "alone": "Nod buat sendiri bila",
+      "priority": "Keutamaan",
+      "raise": "{to} bila {field} ialah {values}",
+      "silence": "Jika tiada jawapan",
+      "never": "Tidak: manusia memutuskan",
+      "offers": "Pengurus boleh tawar"
+    },
+    "ladder": {
+      "title": "Bila tiada siapa menjawab",
+      "lead": "Minit selepas kad dihantar. Laporan keselamatan memakai tangga yang lebih pantas.",
+      "normal": "Setiap permintaan",
+      "safety": "Keselamatan",
+      "minute": "+{n} min",
+      "hours": "Waktu pejabat untuk permintaan terbuka: {from} hingga {to} ({tz})."
+    },
+    "property": {
+      "title": "Hotel",
+      "lead": "{name}, {city}. Fiksyen: tiada tetamu atau tempahan sebenar.",
+      "rooms": "{rooms} bilik",
+      "perNight": "{price} semalam",
+      "checkin": "Daftar masuk {checkin}, daftar keluar {checkout}",
+      "emergency": "Talian kecemasan",
+      "active": "Hotel aktif",
+      "inactive": "Sedia, dimatikan",
+      "clauses": "Baris polisi yang ejen petik",
+      "roomCount": "Bilik"
+    },
+    "limits": {
+      "title": "Had dan masa",
+      "link": "Pautan keputusan sah selama",
+      "minutes": "{n} min",
+      "poll": "Papan dikemas kini setiap",
+      "seconds": "{n} s",
+      "fastClock": "Jam mod juri: satu minit mengambil",
+      "perBooking": "Permintaan setiap tempahan sejam",
+      "perHour": "Panggilan fungsi sejam",
+      "learn": "Soalan baharu sepadan dengan jawapan yang diajar pada pertindihan perkataan",
+      "webChat": "Giliran sembang web setiap pelawat sehari",
+      "csat": "Soalan kepuasan selepas ditutup",
+      "lead": "Berapa lama sesuatu kekal dan berapa banyak yang dibenarkan."
+    },
+    "credits": {
+      "title": "Kredit Kipps",
+      "lead": "{total} kredit dirancang. Rizab juri dikunci hingga {until}.",
+      "guard": "Bila baki jatuh ke rizab tambah {margin}, Nod berhenti: {stops}. Mod juri di WhatsApp terus berjalan.",
+      "total": "{n} kredit",
+      "stop": {
+        "live_suite": "suite ujian langsung",
+        "development": "pembinaan langsung",
+        "web_chat": "sembang web di /try"
+      }
+    },
+    "langs": {
+      "title": "Apa yang tetamu baca",
+      "lead": "Teks tetap yang pelayan hantar, satu fail setiap bahasa. Ejen Kipps menulis perbualan itu sendiri.",
+      "texts": "{n} teks",
+      "sample": "Dihantar bila pengurus ditanya"
+    },
+    "types": {
+      "late_checkout": "Daftar keluar lewat",
+      "room_move": "Tukar bilik",
+      "fee_waiver": "Kecualikan caj",
+      "refund": "Bayaran balik",
+      "complaint_compensation": "Ganti rugi aduan",
+      "safety": "Keselamatan",
+      "human_request": "Minta bercakap dengan orang",
+      "unknown_question": "Soalan yang kaunter tidak dapat jawab",
+      "pickup": "Jemputan",
+      "early_checkin": "Daftar masuk awal"
+    },
+    "actions": {
+      "remind_primary": "Ingatkan pengurus bertugas",
+      "notify_backup": "Tanya pengurus sandaran",
+      "update_guest": "Beritahu tetamu ia masih terbuka",
+      "voice_call": "Telefon pengurus",
+      "expire": "Tutup dengan jalan sandaran"
+    },
+    "expire": {
+      "decline_with_luggage_hold": "Tolak, tawar simpan bagasi",
+      "same_type_if_free": "Pindah ke jenis bilik sama jika ada",
+      "stay_open_until_office_hours": "Kekal terbuka; tetamu diberitahu bila pengurus kembali",
+      "stay_open_with_person": "Kekal dengan petugas",
+      "decline": "Tolak, minta tetamu ke kaunter"
+    },
+    "offers": {
+      "late_checkout_free": "Daftar keluar lewat, percuma",
+      "late_checkout_half": "Daftar keluar lewat, separuh kadar",
+      "late_checkout_1300": "Daftar keluar 13:00, percuma",
+      "upgrade_free": "Naik taraf, harga sama",
+      "upgrade_half": "Naik taraf, separuh beza",
+      "repair_tonight": "Baiki malam ini",
+      "waive_half": "Kecualikan separuh",
+      "waive_full": "Kecualikan semua",
+      "refund_full": "Bayaran balik penuh",
+      "refund_half": "Bayaran balik separuh",
+      "credit_next_stay": "Kredit untuk penginapan akan datang",
+      "free_dinner": "Makan malam percuma",
+      "night_discount_20": "Diskaun 20% malam ini",
+      "pickup_taxi_booked": "Tempah teksi sebagai ganti",
+      "early_checkin_1000": "Daftar masuk dari 10:00",
+      "luggage_hold": "Simpan bagasi sehingga siap"
+    },
+    "declineReasons": {
+      "fully_booked": "Penuh esok",
+      "room_needed": "Bilik diperlukan",
+      "policy": "Di luar polisi",
+      "no_room_free": "Tiada bilik kosong",
+      "repair_on_way": "Pembaikan dalam perjalanan",
+      "already_waived": "Sudah dikecualikan sekali",
+      "non_refundable": "Tidak boleh dibayar balik",
+      "already_resolved": "Sudah dibaiki",
+      "cannot_answer": "Tidak dapat jawab",
+      "no_driver": "Tiada pemandu",
+      "room_not_ready": "Bilik belum siap"
+    },
+    "allocations": {
+      "measurements": "Mengukur platform",
+      "development": "Membina",
+      "live_suite": "Suite ujian langsung",
+      "video_recording": "Merakam video",
+      "slack": "Lebihan",
+      "judge_reserve": "Disimpan untuk juri"
+    },
+    "langNames": {
+      "en": "Inggeris",
+      "hi": "Hindi",
+      "ms": "Melayu"
+    }
   }
 }

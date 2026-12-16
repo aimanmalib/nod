@@ -43,3 +43,19 @@ Traefik proxy at `nod.sasateguh.com` (one router, one host name). No port is pub
 
 **Undo.** `bash deploy/deploy.sh --rollback` returns to the previous image; `docker compose -p nod down` stops the site and keeps
 the volume.
+
+## D5. Values live in `config/`, checked before they run (16 December 2026)
+
+**Decision.** Every value that a hotel would change (policy thresholds, prices, SLA minutes, link lifetime, rate limits, credit
+budget, guest texts) lives in a JSON file in `config/`. `src/config/load.ts` is the only reader: it parses each file with a schema
+(`src/config/schema.ts`, zod) and then checks rules that span files (`src/config/checks.ts`), such as "every offer has a text in every
+language" and "the budget never spends the judge reserve". A broken file stops the build and the tests with the file name and the field.
+`/settings` shows every value with the file it comes from, read only.
+
+**Why.** A manager's rule should change by editing one file, and a typo should fail in CI, not in a guest's chat.
+
+**Consequences.** Unit tests run on vitest (`tests/unit/`), next to the static floor on `node --test`; `npm test` runs both. The
+tests break copies of the real config to prove each rule bites, and never pin a value the owner may change. The larger decisions
+of the product are in `docs/decisions/` (D-N01 to D-N15).
+
+**Undo.** Revert the files; nothing outside `config/`, `src/config/` and `/settings` reads them yet.

@@ -23,7 +23,9 @@ Code and assets in this repository that we did not write.
 | class-variance-authority | 0.7.1 | Apache-2.0 |
 | lucide-react | 1.83.0 | ISC |
 | sonner | 2.0.8 | MIT |
+| zod | 4.6.7 | MIT |
 | @playwright/test (tests only) | 1.65.1 | Apache-2.0 |
+| vitest (tests only) | 5.1.2 | MIT |
 | typescript (build only) | 5.9.3 | Apache-2.0 |
 
 Licences were read from each package's `package.json` in `node_modules` at install time.

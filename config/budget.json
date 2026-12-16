@@ -1,0 +1,19 @@
+{
+  "unit": "Kipps credits",
+  "starting_credits": 1000,
+  "allocations": {
+    "measurements": 60,
+    "development": 300,
+    "live_suite": 150,
+    "video_recording": 100,
+    "slack": 90
+  },
+  "judge_reserve": 300,
+  "judge_reserve_locked_until": "2026-12-23T23:59:00+05:30",
+  "guard": {
+    "margin_above_reserve": 50,
+    "stops": ["live_suite", "development", "web_chat"],
+    "keeps": ["judge_whatsapp"]
+  },
+  "top_up": "never automatic; the owner decides"
+}

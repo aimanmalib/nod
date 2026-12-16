@@ -1,0 +1,89 @@
+{
+  "priorities": ["P0", "P1", "P2", "P3"],
+  "types": {
+    "late_checkout": {
+      "required": ["booking_code", "until_time"],
+      "priority": "P2",
+      "auto": "until_time up to auto_until and tomorrow under auto_occupancy_below_pct full",
+      "offers": ["late_checkout_free", "late_checkout_half", "late_checkout_1300"],
+      "decline_reasons": ["fully_booked", "room_needed", "policy"],
+      "on_expire": "decline_with_luggage_hold"
+    },
+    "room_move": {
+      "required": ["booking_code", "reason", "desired_room_type"],
+      "priority": "P2",
+      "raise": { "to": "P1", "field": "reason", "in": ["ac", "water", "leak"] },
+      "auto": "a clean, free room of the same type",
+      "offers": ["upgrade_free", "upgrade_half", "repair_tonight"],
+      "decline_reasons": ["no_room_free", "repair_on_way", "policy"],
+      "on_expire": "same_type_if_free"
+    },
+    "fee_waiver": {
+      "required": ["booking_code", "fee", "amount", "reason"],
+      "priority": "P3",
+      "auto": "amount up to auto_max_amount, once per stay",
+      "offers": ["waive_half", "waive_full"],
+      "decline_reasons": ["already_waived", "policy"],
+      "on_expire": "decline"
+    },
+    "refund": {
+      "required": ["booking_code", "amount", "currency", "reason"],
+      "priority": "P2",
+      "auto": null,
+      "offers": ["refund_full", "refund_half", "credit_next_stay"],
+      "decline_reasons": ["non_refundable", "policy"],
+      "on_expire": "stay_open_until_office_hours"
+    },
+    "complaint_compensation": {
+      "required": ["booking_code", "issue", "severity", "ask"],
+      "priority": "P2",
+      "raise": { "to": "P1", "field": "severity", "in": ["high"] },
+      "auto": null,
+      "offers": ["free_dinner", "night_discount_20", "late_checkout_free"],
+      "decline_reasons": ["already_resolved", "policy"],
+      "on_expire": "stay_open_until_office_hours"
+    },
+    "safety": {
+      "required": ["location", "issue"],
+      "priority": "P0",
+      "auto": null,
+      "assign_human_now": true,
+      "offers": [],
+      "decline_reasons": [],
+      "on_expire": "stay_open_with_person"
+    },
+    "human_request": {
+      "required": ["reason"],
+      "priority": "P1",
+      "auto": null,
+      "assign_human_now": true,
+      "offers": [],
+      "decline_reasons": [],
+      "on_expire": "stay_open_with_person"
+    },
+    "unknown_question": {
+      "required": ["question_en", "topic"],
+      "priority": "P3",
+      "auto": "answer_lookup finds an answer",
+      "offers": [],
+      "decline_reasons": ["cannot_answer"],
+      "on_expire": "decline"
+    },
+    "pickup": {
+      "required": ["booking_code", "arrival_mode", "arrival_time"],
+      "priority": "P3",
+      "auto": "arrival_time inside the pickup window",
+      "offers": ["pickup_taxi_booked"],
+      "decline_reasons": ["no_driver", "policy"],
+      "on_expire": "decline"
+    },
+    "early_checkin": {
+      "required": ["booking_code", "time"],
+      "priority": "P3",
+      "auto": "room is clean and time is at or after auto_from",
+      "offers": ["early_checkin_1000", "luggage_hold"],
+      "decline_reasons": ["room_not_ready", "policy"],
+      "on_expire": "decline"
+    }
+  }
+}
