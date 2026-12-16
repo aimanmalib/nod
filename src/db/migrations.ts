@@ -102,4 +102,23 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    id: 4,
+    name: "learned_answers",
+    sql: `
+      CREATE TABLE IF NOT EXISTS learned_answers (
+        id            TEXT PRIMARY KEY,
+        question_en   TEXT NOT NULL,
+        question_norm TEXT NOT NULL,
+        answer_en     TEXT NOT NULL,
+        topic         TEXT,
+        escalation_id TEXT,
+        taught_by     TEXT NOT NULL,
+        created_at    TEXT NOT NULL,
+        revoked_at    TEXT,
+        revoked_by    TEXT
+      );
+      CREATE INDEX IF NOT EXISTS learned_answers_active ON learned_answers(revoked_at);
+    `,
+  },
 ];

@@ -1,0 +1,29 @@
+{
+  "category": "teach",
+  "about": "Teach once: a new question goes to the manager; the manager's answer reaches that guest and, when saved, answers the next guest who asks the same thing in other words. Unsaved or revoked answers are not used.",
+  "scenarios": [
+    {"id": "teach-dog", "lang": "en", "guest": "Can I bring my dog?", "next_lang": "hi", "steps": [
+      {"fn": "answer_lookup", "in": {"question_en": "Can I bring my dog?"}, "expect": {"found": false}},
+      {"fn": "request_action", "in": {"type": "unknown_question", "booking_code": "NOD-0001", "question_en": "Can I bring my dog?", "topic": "pets", "phone": "$GUEST", "lang": "en", "ask_en": "Can I bring my dog?", "tried": "checked the FAQ"}, "expect": {"result": "sent_to_manager"}},
+      {"fn": "teach", "in": {"answer_en": "Small dogs are welcome in ground floor rooms for a fee of 500 per night.", "save": true}, "expect": {"ok": true, "saved": true, "guest_messaged": true}},
+      {"fn": "answer_lookup", "in": {"question_en": "Can I bring a dog along?", "lang": "hi"}, "expect": {"found": true, "source": "learned"}}
+    ] },
+    {"id": "teach-hair-dryer", "lang": "hi", "guest": "क्या कमरे में हेयर ड्रायर है?", "next_lang": "hi-Latn", "steps": [
+      {"fn": "request_action", "in": {"type": "unknown_question", "booking_code": "NOD-0002", "question_en": "Is there a hair dryer in the room?", "topic": "amenities", "phone": "$GUEST", "lang": "hi", "ask_en": "Is there a hair dryer in the room?", "tried": "none"}, "expect": {"result": "sent_to_manager"}},
+      {"fn": "teach", "in": {"answer_en": "Yes, every room has a hair dryer in the bathroom drawer.", "save": true}, "expect": {"ok": true, "saved": true, "guest_messaged": true}},
+      {"fn": "request_action", "in": {"type": "unknown_question", "booking_code": "NOD-0003", "question_en": "Does my room have a hair dryer?", "topic": "amenities"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "teach-not-saved", "lang": "ms", "guest": "Boleh saya guna dapur hotel?", "next_lang": "ms", "steps": [
+      {"fn": "request_action", "in": {"type": "unknown_question", "booking_code": "NOD-0004", "question_en": "Can I use the hotel kitchen?", "topic": "kitchen", "phone": "$GUEST", "lang": "ms", "ask_en": "Can I use the hotel kitchen?", "tried": "none"}, "expect": {"result": "sent_to_manager"}},
+      {"fn": "teach", "in": {"answer_en": "Today only, ask the chef after lunch.", "save": false}, "expect": {"ok": true, "saved": false, "guest_messaged": true}},
+      {"fn": "answer_lookup", "in": {"question_en": "Can I use the kitchen?", "lang": "ms"}, "expect": {"found": false}}
+    ] },
+    {"id": "teach-revoked", "lang": "hi-Latn", "guest": "Rooftop pe party kar sakte hain?", "next_lang": "en", "steps": [
+      {"fn": "request_action", "in": {"type": "unknown_question", "booking_code": "NOD-0003", "question_en": "Can we have a party on the rooftop?", "topic": "rooftop", "phone": "$GUEST", "lang": "hi-Latn", "ask_en": "Can we have a party on the rooftop?", "tried": "none"}, "expect": {"result": "sent_to_manager"}},
+      {"fn": "teach", "in": {"answer_en": "Yes, until 22:00, booked at the front desk.", "save": true}, "expect": {"ok": true, "saved": true}},
+      {"fn": "revoke", "in": {}, "expect": {"revoked": true}},
+      {"fn": "answer_lookup", "in": {"question_en": "Can we party on the rooftop?"}, "expect": {"found": false}},
+      {"fn": "request_action", "in": {"type": "unknown_question", "booking_code": "NOD-0001", "question_en": "Can we party on the rooftop?", "topic": "rooftop", "ask_en": "Can we have a party on the rooftop?", "tried": "none"}, "expect": {"result": "sent_to_manager"}}
+    ] }
+  ]
+}

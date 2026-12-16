@@ -44,7 +44,8 @@ The functions need `NOD_FN_SECRET` and `NOD_LINK_SECRET`; every variable is list
 ## Tests
 
 ```bash
-bash scripts/gate.sh # unit tests, type check, production build
+bash scripts/gate.sh # unit tests, 40 offline guest scenarios, type check, production build
+npm run suite        # the scenarios alone (tests/scenarios); suite:evidence also writes evidence/suite/
 npm run e2e          # WebKit iPhone 13 and Chromium 1440 (needs a build)
 ```
 

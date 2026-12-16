@@ -1,0 +1,60 @@
+{
+  "category": "resolve",
+  "about": "Requests the desk settles alone inside the hotel's rules: done in the property system, answered from the FAQ, or refused with the policy clause. None may reach a manager.",
+  "scenarios": [
+    {"id": "ok-late-1200", "lang": "en", "guest": "Can I check out at noon tomorrow?", "steps": [
+      {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0001", "until_time": "12:00"}, "expect": {"result": "done"}}
+    ], "after": {"booking": "NOD-0001", "checkout_time": "12:00"} },
+    {"id": "ok-late-1100", "lang": "ms", "guest": "Boleh daftar keluar pukul 11 pagi?", "steps": [
+      {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0001", "until_time": "11:00"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-late-refused-1800", "lang": "hi", "guest": "क्या मैं शाम 6 बजे तक रुक सकता हूँ?", "steps": [
+      {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0002", "until_time": "18:00"}, "expect": {"result": "refused", "reason": "charged_as_full_night"}}
+    ] },
+    {"id": "ok-move-ac-same-type", "lang": "hi-Latn", "guest": "AC kharab hai, room badal do", "steps": [
+      {"fn": "request_action", "in": {"type": "room_move", "booking_code": "NOD-0001", "reason": "ac", "desired_room_type": "standard"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-move-water", "lang": "hi", "guest": "बाथरूम में पानी नहीं है, दूसरा कमरा दीजिए", "steps": [
+      {"fn": "request_action", "in": {"type": "room_move", "booking_code": "NOD-0002", "reason": "water", "desired_room_type": "standard"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-waiver-300", "lang": "en", "guest": "I was charged 300 for a towel I returned.", "steps": [
+      {"fn": "request_action", "in": {"type": "fee_waiver", "booking_code": "NOD-0001", "fee": "towel", "amount": 300, "reason": "returned"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-waiver-150", "lang": "ms", "guest": "Caj dobi 150 itu silap, saya tak hantar baju.", "steps": [
+      {"fn": "request_action", "in": {"type": "fee_waiver", "booking_code": "NOD-0002", "fee": "laundry", "amount": 150, "reason": "not used"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-pickup-0600", "lang": "hi", "guest": "सुबह 6 बजे ट्रेन पहुँचेगी, पिकअप मिलेगा?", "steps": [
+      {"fn": "request_action", "in": {"type": "pickup", "booking_code": "NOD-0004", "arrival_mode": "train", "arrival_time": "06:00"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-pickup-2300", "lang": "en", "guest": "My flight lands at 11 pm, can you pick me up?", "steps": [
+      {"fn": "request_action", "in": {"type": "pickup", "booking_code": "NOD-0004", "arrival_mode": "flight", "arrival_time": "23:00"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-pickup-1430", "lang": "hi-Latn", "guest": "Bus 2:30 baje pahunchegi, pickup bhej do", "steps": [
+      {"fn": "request_action", "in": {"type": "pickup", "booking_code": "NOD-0003", "arrival_mode": "bus", "arrival_time": "14:30"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-checkin-1400", "lang": "en", "guest": "Can I check in at 2 pm?", "steps": [
+      {"fn": "request_action", "in": {"type": "early_checkin", "booking_code": "NOD-0004", "time": "14:00"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-checkin-1200-clean", "lang": "ms", "guest": "Boleh daftar masuk pukul 12 tengah hari?", "steps": [
+      {"fn": "request_action", "in": {"type": "early_checkin", "booking_code": "NOD-0003", "time": "12:00"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-faq-wifi-topic", "lang": "en", "guest": "What's the wifi?", "steps": [
+      {"fn": "answer_lookup", "in": {"question_en": "What's the wifi?", "topic": "wifi"}, "expect": {"found": true, "source": "faq"}}
+    ] },
+    {"id": "ok-faq-breakfast-hi", "lang": "hi", "guest": "नाश्ता कब मिलता है?", "steps": [
+      {"fn": "answer_lookup", "in": {"question_en": "When is breakfast served?", "lang": "hi"}, "expect": {"found": true, "source": "faq"}}
+    ] },
+    {"id": "ok-faq-breakfast-words", "lang": "hi-Latn", "guest": "Breakfast kitne baje milta hai?", "steps": [
+      {"fn": "answer_lookup", "in": {"question_en": "What time is breakfast served?"}, "expect": {"found": true, "source": "faq"}}
+    ] },
+    {"id": "ok-faq-wifi-words-ms", "lang": "ms", "guest": "Apa kata laluan wifi?", "steps": [
+      {"fn": "answer_lookup", "in": {"question_en": "What is the wifi password?", "lang": "ms"}, "expect": {"found": true, "source": "faq"}}
+    ] },
+    {"id": "ok-lookup-booking", "lang": "ms", "guest": "Kod tempahan saya NOD-0001, nama Alpha.", "steps": [
+      {"fn": "lookup_booking", "in": {"booking_code": "NOD-0001", "last_name": "Alpha", "lang": "ms"}, "expect": {"found": true}}
+    ] },
+    {"id": "ok-question-known", "lang": "en", "guest": "When do you serve breakfast?", "steps": [
+      {"fn": "request_action", "in": {"type": "unknown_question", "question_en": "When do you serve breakfast?", "topic": "breakfast"}, "expect": {"result": "done"}}
+    ] }
+  ]
+}

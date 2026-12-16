@@ -229,3 +229,32 @@ readings (`kipps/APPLY.md` step 9). The official node also sends `template_compo
 it is measured in S3 once a number is connected (P14).
 
 **Undo.** Revert the commit; the client goes back to `KIPPS_BASE_URL` and the earlier header.
+
+## D12. Teach once and the offline scenario suite (16 December 2026)
+
+**Decision.** A manager's answer to a new question (`unknown_question`) is saved in the `learned_answers` table
+(`src/learn/store.ts`, migration 4) and matched for later guests by word overlap: Jaccard on the normalised `question_en`,
+at or above `config/nod.json` `learn.jaccard_min` (0.5). `src/learn/teach.ts` `answerQuestion` decides and closes the
+escalation, saves the answer unless the manager unticks "Save for future guests", and sends the first guest the answer in
+English after the `update.learned_intro` line of their language file (D-N10). The owner revokes an answer with
+`DELETE /api/learn/<id>` and lists them with `GET /api/learn`, both behind `Authorization: Bearer <NOD_ADMIN_TOKEN>` (the
+/board button, P13). The 40 offline scenarios live in `tests/scenarios/*.json` (14 escalate, 18 resolve, 4 needs info, 4 teach
+once; English, Hindi, Hinglish and Malay in every group); `npm run suite` runs them and `scripts/gate.sh` requires all to pass;
+`npm run suite:evidence` also writes `evidence/suite/offline-<YYYYMMDDHHMM>.json`.
+
+**Why.** PRD §5.6 and §5.9, H1. Deterministic matching keeps D-N3 (no model on the server) and makes the suite a real gate.
+
+**Choices made here.**
+- **Learned answers match on words only, never on topic.** The agent's topic for a new question is broad ("amenities"); a
+  topic match would let one taught answer reply to every question under it. FAQ topics still match first.
+- **Revoke keeps the row** (`revoked_at`, `revoked_by`) so the board and the event log can show what was taught. Teaching the
+  same question again (same normalised words) revokes the older answer as `replaced:<by>`.
+- **A scenario is what the agent would pass**, not raw guest text: offline there is no language model, so each scenario holds
+  the guest's words (sent as `guest_text`) and the parameters the agent fills. It runs on a fresh desk over the frozen stay plan
+  and policy of `tests/unit` with a fake Kipps, so it pins the rules of the spec, not the owner's later config edits.
+- **Classes.** Escalated = `sent_to_manager`, or `safety` / `handover` (the chat goes to a person now). Resolved = done in the
+  property system, answered from the FAQ, or refused with the policy clause, with no escalation open and no message sent.
+  Escalation recall in the evidence file counts the 14 must-escalate scenarios.
+- **Two pseudo-steps** stand for people: `teach` (the manager answers the open question) and `revoke` (the owner, from /board).
+
+**Undo.** Revert the commits; `learned_answers` stays in the SQLite file unused (migrations never drop a table).

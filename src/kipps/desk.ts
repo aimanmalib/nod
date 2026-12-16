@@ -7,6 +7,7 @@ import { startDesk } from "@/src/escalation/runtime";
 import type { Sla } from "@/src/escalation/sla";
 import type { EscalationStore } from "@/src/escalation/store";
 import type { EventLog } from "@/src/events/log";
+import { LearnStore } from "@/src/learn/store";
 import { policyConfig } from "@/src/policy/engine";
 import { HourWindow } from "@/src/policy/rate";
 import type { PolicyConfig } from "@/src/policy/types";
@@ -33,6 +34,8 @@ export type Ctx = {
   nod: NodConfig;
   langs: Langs;
   rate: HourWindow;
+  /** Answers a manager taught once (src/learn/store.ts). */
+  learn: LearnStore;
   /** Guest numbers by escalation id, in memory only (D-N11): enough to send the guest an update while the request is open. */
   phones: Map<string, string>;
   /** Site origin for decision links: NOD_PUBLIC_URL, else kit.config.json url. */
@@ -65,6 +68,7 @@ export function createContext(p: Parts): Ctx {
     nod: settings.nod,
     langs: settings.lang,
     rate: new HourWindow(),
+    learn: new LearnStore(p.db, p.log, settings.nod.learn, now),
     phones: new Map(),
     origin: env.NOD_PUBLIC_URL || kit.url,
     secret: linkSecret(env.NOD_LINK_SECRET),

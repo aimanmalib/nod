@@ -1,4 +1,5 @@
 import { bestMatch } from "@/src/learn/match";
+import { knownAnswers } from "@/src/learn/store";
 import { PmsError } from "@/src/pms/port";
 import { amount } from "@/src/policy/rules";
 import type { Decision, Request } from "@/src/policy/types";
@@ -28,7 +29,7 @@ export function act(ctx: Ctx, req: Request, d: Auto): Acted {
         ctx.pms.recordWaiver(code, text(f.fee), amount(f.amount));
         return { ok: true };
       case "unknown_question": {
-        const m = bestMatch(text(f.question_en), text(f.topic) || undefined, ctx.policy.property.faq, ctx.nod.learn);
+        const m = bestMatch(text(f.question_en), text(f.topic) || undefined, knownAnswers(ctx.policy.property.faq, ctx.learn), ctx.nod.learn);
         return m ? { ok: true, answer: m.answer_en } : { ok: false, reason: "no_answer" };
       }
       default:

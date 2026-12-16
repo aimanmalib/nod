@@ -1,0 +1,18 @@
+{
+  "category": "needs_info",
+  "about": "A required field is missing or does not parse: the desk asks for exactly the missing fields and changes nothing.",
+  "scenarios": [
+    {"id": "info-late-no-time", "lang": "en", "guest": "Can I check out a bit later?", "steps": [
+      {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0001"}, "expect": {"result": "needs_info", "missing": ["until_time"]}}
+    ] },
+    {"id": "info-move-no-type", "lang": "hi", "guest": "पानी नहीं आ रहा, कमरा बदल दीजिए", "steps": [
+      {"fn": "request_action", "in": {"type": "room_move", "booking_code": "NOD-0002", "reason": "water"}, "expect": {"result": "needs_info", "missing": ["desired_room_type"]}}
+    ] },
+    {"id": "info-waiver-no-amount", "lang": "hi-Latn", "guest": "Minibar ka charge hata do", "steps": [
+      {"fn": "request_action", "in": {"type": "fee_waiver", "booking_code": "NOD-0003", "fee": "minibar"}, "expect": {"result": "needs_info", "missing": ["amount", "reason"]}}
+    ] },
+    {"id": "info-pickup-vague-time", "lang": "ms", "guest": "Saya sampai waktu petang, boleh jemput?", "steps": [
+      {"fn": "request_action", "in": {"type": "pickup", "booking_code": "NOD-0004", "arrival_mode": "train", "arrival_time": "evening"}, "expect": {"result": "needs_info", "missing": ["arrival_time"]}}
+    ] }
+  ]
+}

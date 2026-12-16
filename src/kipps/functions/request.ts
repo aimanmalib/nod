@@ -1,4 +1,5 @@
 import { bestMatch } from "@/src/learn/match";
+import { knownAnswers } from "@/src/learn/store";
 import { decide, dedupeKey } from "@/src/policy/engine";
 import type { EscalationType, Fields, Request } from "@/src/policy/types";
 import type { Ctx } from "../desk";
@@ -43,7 +44,7 @@ export const requestAction: Fn = (ctx, input) => {
   const open = ctx.store.openList().filter((o) => o.id !== pending?.id) as { id: string; type: EscalationType; key: string }[];
   const facts = ctx.pms.facts(code ?? "", open);
   if (type === "unknown_question")
-    facts.answer_found = Boolean(bestMatch(text(req.fields.question_en), text(req.fields.topic) || undefined, ctx.policy.property.faq, ctx.nod.learn));
+    facts.answer_found = Boolean(bestMatch(text(req.fields.question_en), text(req.fields.topic) || undefined, knownAnswers(ctx.policy.property.faq, ctx.learn), ctx.nod.learn));
 
   let d = decide(req, facts, load, ctx.policy);
   let answer: string | undefined;

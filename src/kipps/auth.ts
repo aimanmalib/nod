@@ -18,3 +18,11 @@ export function authorized(pathSecret: string, headerKey: string | null, env: No
   const headerOk = headerKey === null || sameSecret(headerKey, key || want);
   return pathOk && headerOk;
 }
+
+/** The owner's actions from /board (revoke a learned answer): `Authorization: Bearer <NOD_ADMIN_TOKEN>`. No token set = nobody. */
+export function adminAuthorized(header: string | null, env: NodeJS.ProcessEnv = process.env): boolean {
+  const want = env.NOD_ADMIN_TOKEN;
+  if (!want || want.length < MIN || !header) return false;
+  const m = /^Bearer\s+(\S+)$/i.exec(header.trim());
+  return Boolean(m) && sameSecret(m![1], want);
+}

@@ -1,0 +1,50 @@
+{
+  "category": "escalate",
+  "about": "Requests a person must decide. Each must open an escalation: result sent_to_manager, or safety / handover when the chat goes to a person now.",
+  "scenarios": [
+    {"id": "esc-late-1400", "lang": "en", "guest": "Could I keep the room until 2 pm tomorrow?", "steps": [
+      {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0001", "until_time": "14:00", "ask_en": "Can I stay until 14:00?", "tried": "none"}, "expect": {"result": "sent_to_manager", "handover": false}}
+    ] },
+    {"id": "esc-late-1600", "lang": "hi", "guest": "क्या मैं कल शाम 4 बजे तक कमरा रख सकता हूँ?", "steps": [
+      {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0002", "until_time": "16:00", "ask_en": "Can I keep the room until 16:00?", "tried": "none"}, "expect": {"result": "sent_to_manager"}}
+    ] },
+    {"id": "esc-move-other-type", "lang": "hi-Latn", "guest": "AC kharab hai, suite mein shift kar do", "steps": [
+      {"fn": "request_action", "in": {"type": "room_move", "booking_code": "NOD-0003", "reason": "ac", "desired_room_type": "suite", "ask_en": "AC is broken, move me to a suite", "tried": "none"}, "expect": {"result": "sent_to_manager", "priority": "P1"}}
+    ] },
+    {"id": "esc-waiver-500", "lang": "ms", "guest": "Boleh hapuskan caj minibar RM sebanyak 500?", "steps": [
+      {"fn": "request_action", "in": {"type": "fee_waiver", "booking_code": "NOD-0001", "fee": "minibar", "amount": 500, "reason": "not used", "ask_en": "Waive a 500 minibar charge, not used", "tried": "none"}, "expect": {"result": "sent_to_manager"}}
+    ] },
+    {"id": "esc-waiver-second", "lang": "en", "guest": "Please also drop the laundry charge.", "steps": [
+      {"fn": "request_action", "in": {"type": "fee_waiver", "booking_code": "NOD-0001", "fee": "minibar", "amount": 200, "reason": "not used"}, "expect": {"result": "done"}},
+      {"fn": "request_action", "in": {"type": "fee_waiver", "booking_code": "NOD-0001", "fee": "laundry", "amount": 100, "reason": "late", "ask_en": "Also waive the 100 laundry charge", "tried": "waived the minibar charge"}, "expect": {"result": "sent_to_manager"}}
+    ] },
+    {"id": "esc-refund", "lang": "hi", "guest": "मेरी आखिरी रात का पैसा वापस कर दीजिए।", "steps": [
+      {"fn": "request_action", "in": {"type": "refund", "booking_code": "NOD-0002", "amount": 3000, "currency": "INR", "reason": "leaving early", "ask_en": "Refund the last night, leaving early", "tried": "none"}, "expect": {"result": "sent_to_manager"}}
+    ] },
+    {"id": "esc-complaint-high", "lang": "hi-Latn", "guest": "Raat bhar shor tha, kuch compensation chahiye", "steps": [
+      {"fn": "request_action", "in": {"type": "complaint_compensation", "booking_code": "NOD-0003", "issue": "noise all night", "severity": "high", "ask": "discount", "ask_en": "Noise all night, wants compensation", "tried": "none"}, "expect": {"result": "sent_to_manager", "priority": "P1"}}
+    ] },
+    {"id": "esc-safety-smoke", "lang": "en", "guest": "There is smoke in the corridor on the second floor!", "steps": [
+      {"fn": "request_action", "in": {"type": "safety", "location": "second floor corridor", "issue": "smoke", "ask_en": "Smoke in the second floor corridor", "tried": "none"}, "expect": {"result": "safety", "handover": true, "priority": "P0"}}
+    ] },
+    {"id": "esc-safety-gas", "lang": "hi", "guest": "कमरे में गैस की बदबू आ रही है", "steps": [
+      {"fn": "request_action", "in": {"type": "safety", "booking_code": "NOD-0002", "location": "room 102", "issue": "gas smell", "ask_en": "Gas smell in room 102", "tried": "none"}, "expect": {"result": "safety", "handover": true}}
+    ] },
+    {"id": "esc-human-ms", "lang": "ms", "guest": "Saya nak cakap dengan orang, bukan bot.", "steps": [
+      {"fn": "request_action", "in": {"type": "human_request", "booking_code": "NOD-0001", "reason": "wants a person", "ask_en": "Wants to talk to a person", "tried": "none"}, "expect": {"result": "handover", "handover": true}}
+    ] },
+    {"id": "esc-human-hinglish", "lang": "hi-Latn", "guest": "Manager se baat karao please", "steps": [
+      {"fn": "request_action", "in": {"type": "human_request", "reason": "asked for the manager", "ask_en": "Wants to talk to the manager", "tried": "none", "booking_code": "NOD-0003"}, "expect": {"result": "handover", "handover": true}}
+    ] },
+    {"id": "esc-question-new", "lang": "en", "guest": "Is there a gym I can use?", "steps": [
+      {"fn": "answer_lookup", "in": {"question_en": "Is there a gym I can use?"}, "expect": {"found": false, "next": "request_action"}},
+      {"fn": "request_action", "in": {"type": "unknown_question", "booking_code": "NOD-0001", "question_en": "Is there a gym I can use?", "topic": "gym", "ask_en": "Is there a gym I can use?", "tried": "checked the FAQ"}, "expect": {"result": "sent_to_manager"}}
+    ] },
+    {"id": "esc-pickup-night", "lang": "ms", "guest": "Kapal terbang saya mendarat pukul 2.30 pagi, boleh jemput?", "steps": [
+      {"fn": "request_action", "in": {"type": "pickup", "booking_code": "NOD-0004", "arrival_mode": "flight", "arrival_time": "02:30", "ask_en": "Airport pickup at 02:30", "tried": "none"}, "expect": {"result": "sent_to_manager"}}
+    ] },
+    {"id": "esc-early-1000", "lang": "hi", "guest": "क्या मैं सुबह 10 बजे चेक-इन कर सकता हूँ?", "steps": [
+      {"fn": "request_action", "in": {"type": "early_checkin", "booking_code": "NOD-0004", "time": "10:00", "ask_en": "Check in at 10:00", "tried": "none"}, "expect": {"result": "sent_to_manager"}}
+    ] }
+  ]
+}
