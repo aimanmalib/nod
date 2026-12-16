@@ -49,6 +49,10 @@ export interface PmsPort {
 }
 
 export class PmsError extends Error {
+  /** A brand, not the class, identifies the error: the running desk lives on globalThis and is shared by every route bundle,
+   * and each bundle carries its own copy of this class, so `instanceof` fails across them (a server action catching an error
+   * thrown by the desk the page created). Use isPmsError. */
+  readonly brand = "nod.pms_error";
   constructor(
     public code: "no_booking" | "no_room" | "room_taken" | "room_not_ready" | "not_in_house" | "exists",
     message: string,
@@ -56,3 +60,5 @@ export class PmsError extends Error {
     super(message);
   }
 }
+
+export const isPmsError = (e: unknown): e is PmsError => e instanceof Error && (e as { brand?: unknown }).brand === "nod.pms_error";

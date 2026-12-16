@@ -60,7 +60,7 @@ export function createContext(p: Parts): Ctx {
   const guard = new BudgetGuard(settings.budget, (r) => p.log.append({ kind: "kipps.wallet", data: { ...r } }));
   const ctx: Ctx = {
     ...p,
-    pms: p.pms ?? new SqlitePms({ db: p.db, property: policy.property, log: p.log, now }),
+    pms: p.pms ?? new SqlitePms({ db: p.db, property: policy.property, log: p.log, now, sandbox: settings.nod.judge.code_prefix }),
     guard,
     client: new KippsClient(settings.nod.kipps, kippsEnv(env), guard, p.fetcher ?? fetch),
     managers: p.managers ?? managersOrNone(env),

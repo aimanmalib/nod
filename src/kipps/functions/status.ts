@@ -8,7 +8,8 @@ import { bad, ok, text, type Fn } from "./shape";
 // check_status(escalation_id | booking_code, lang): where a request stands, in words for the guest. `handover: true` when a
 // manager took it over or the card could not be delivered (the agent hands the chat to a person).
 
-function replyFor(ctx: Ctx, esc: Escalation): string {
+/** The sentence for the guest about where the request stands (also the guest update after a decision on /d/). */
+export function statusReply(ctx: Ctx, esc: Escalation): string {
   const { t } = textsFor(ctx.langs, esc.guest_lang, ctx.nod.kipps.template_lang_fallback);
   if (esc.state === "expired")
     return guestUpdateText(ctx, esc, { action: "expire", outcome: esc.outcome }) ?? t.update.waiting;
@@ -36,6 +37,6 @@ export const checkStatus: Fn = (ctx, input) => {
     choice: esc.choice,
     waiting: isDecidable(esc.state, esc.outcome),
     handover,
-    reply: replyFor(ctx, esc),
+    reply: statusReply(ctx, esc),
   });
 };

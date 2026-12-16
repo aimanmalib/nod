@@ -4,7 +4,7 @@ import { activeProperty } from "@/src/config/load";
 import { PmsError } from "@/src/pms/port";
 import { checkSeed, demoSeed } from "@/src/pms/seed";
 import { quiet } from "./policy-fixture";
-import { seed, world } from "./pms-fixture";
+import { seed, TODAY, world } from "./pms-fixture";
 
 const code = (e: unknown) => (e instanceof PmsError ? e.code : String(e));
 const fails = (fn: () => unknown) => {
@@ -134,5 +134,22 @@ describe("seed data", () => {
     expect(problems).toMatch(/NOD-0001 and NOD-0009: room 101/);
     expect(problems).toMatch(/room 999 is not in the property/);
     expect(problems).toMatch(/NOD-0001: code used twice/);
+  });
+});
+
+describe("sandbox stays (judge mode)", () => {
+  test("judges do not take rooms from each other or raise the occupancy; the seeded hotel still counts", async () => {
+    const { SqlitePms } = await import("@/src/pms/sqlite");
+    const w = world();
+    const pms = new SqlitePms({ db: w.db, property: w.cfg.property, log: w.log, sandbox: "NOD-J" });
+    const before = pms.occupancyPct(TODAY);
+    const upgrade = "301"; // deluxe, free tonight and tomorrow in the fixture plan
+    for (const c of ["NOD-J0001", "NOD-J0002"]) {
+      pms.addBooking({ code: c, guest_name: "Judge", last_name: "Judge", lang: "en", room: "204", nights: 2 });
+      expect(pms.moveRoom(c, upgrade, "ac").to).toBe(upgrade);
+    }
+    expect(pms.occupancyPct(TODAY)).toBe(before);
+    // A seeded stay is still in the way of everyone.
+    expect(fails(() => pms.moveRoom("NOD-J0001", "201", "ac"))).toBe("room_taken");
   });
 });

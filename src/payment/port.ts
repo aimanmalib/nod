@@ -29,6 +29,8 @@ export interface PaymentPort {
 }
 
 export class PaymentError extends Error {
+  /** Identifies the error across route bundles (see isPmsError in src/pms/port.ts). */
+  readonly brand = "nod.payment_error";
   constructor(
     public code: "no_booking" | "bad_amount" | "no_payment" | "not_a_charge",
     message: string,
@@ -36,3 +38,5 @@ export class PaymentError extends Error {
     super(message);
   }
 }
+
+export const isPaymentError = (e: unknown): e is PaymentError => e instanceof Error && (e as { brand?: unknown }).brand === "nod.payment_error";

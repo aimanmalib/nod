@@ -1,6 +1,6 @@
 import { bestMatch } from "@/src/learn/match";
 import { knownAnswers } from "@/src/learn/store";
-import { PmsError } from "@/src/pms/port";
+import { isPmsError } from "@/src/pms/port";
 import { amount } from "@/src/policy/rules";
 import type { Decision, Request } from "@/src/policy/types";
 import type { Ctx } from "../desk";
@@ -38,7 +38,7 @@ export function act(ctx: Ctx, req: Request, d: Auto): Acted {
         return { ok: true };
     }
   } catch (e) {
-    if (e instanceof PmsError) return { ok: false, reason: `pms_${e.code}` };
+    if (isPmsError(e)) return { ok: false, reason: `pms_${e.code}` };
     throw e;
   }
 }

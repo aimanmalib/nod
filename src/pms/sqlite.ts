@@ -14,15 +14,25 @@ type RoomRow = { number: string; type: string; clean: number; issue: string | nu
 
 const norm = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
 
-export type SqlitePmsOptions = { db: Db; property: Property; log: EventLog; now?: () => Date; seed?: Seed };
+export type SqlitePmsOptions = {
+  db: Db;
+  property: Property;
+  log: EventLog;
+  now?: () => Date;
+  seed?: Seed;
+  /** Booking-code prefix of sandbox stays (judge mode, D-N13): see `taken`. */
+  sandbox?: string;
+};
 
 export class SqlitePms implements PmsPort {
   private db: Db;
   private property: Property;
   private log: EventLog;
   private now: () => Date;
+  private sandbox?: string;
 
   constructor(o: SqlitePmsOptions) {
+    this.sandbox = o.sandbox;
     this.db = o.db;
     this.property = o.property;
     this.log = o.log;
@@ -72,9 +82,15 @@ export class SqlitePms implements PmsPort {
     return this.db.prepare("SELECT code, room, check_in, nights FROM bookings WHERE status = 'booked'").all() as never;
   }
 
-  /** Rooms with a stay on the night of `date`, except the stay `except`. */
+  /**
+   * Rooms with a stay on the night of `date`, except the stay `except`. Sandbox stays never count: each judge plays against
+   * the fictional hotel as seeded plus their own stay, so one judge's upgrade does not use up the room the next judge needs,
+   * and judges do not raise each other's occupancy (D13).
+   */
   private taken(date: string, except?: string) {
-    return new Set(this.stays().filter((s) => s.code !== except && coversNight(s.check_in, s.nights, date)).map((s) => s.room));
+    const sandbox = this.sandbox;
+    const counts = (code: string) => code !== except && !(sandbox && code.startsWith(sandbox));
+    return new Set(this.stays().filter((s) => counts(s.code) && coversNight(s.check_in, s.nights, date)).map((s) => s.room));
   }
 
   occupancyPct(date: string) {

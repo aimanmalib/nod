@@ -258,3 +258,34 @@ once; English, Hindi, Hinglish and Malay in every group); `npm run suite` runs t
 - **Two pseudo-steps** stand for people: `teach` (the manager answers the open question) and `revoke` (the owner, from /board).
 
 **Undo.** Revert the commits; `learned_answers` stays in the SQLite file unused (migrations never drop a table).
+
+## D13. The decision page /d/<token> and what a decision does (16 December 2026)
+
+**Decision.** The manager decides on `/d/<token>` (`app/d/[token]/page.tsx`, D-N02). Opening the page only reads
+(`src/escalation/brief.ts`), so a chat app's link preview or a reload never uses the link up. The one write is
+`src/escalation/decide.ts` `decideByLink`, called by the page's server action: in one transaction it uses up the link, records
+the decision, carries it out in the mock property system (`src/escalation/execute.ts`) and closes the request; the guest's
+`nod_guest_update_<lang>` goes out afterwards (Hinglish on `_en`, D-N14). Approve carries out the suggestion; Change offers the
+type's other `offers` from `config/escalation.json`; Decline needs one of the type's `decline_reasons`; Take over closes the
+request as `taken_over`, so `check_status` answers `handover: true`. A new question shows an answer box and "Save for future
+guests" (ticked) and calls `answerQuestion` (D12). After a decision the page is read-only: the stamp, who decided and when, and
+the exact message the guest receives.
+
+**Why.** PRD §3.1 (5, 6), §5.4, §5.5 steps 6–7.
+
+**Choices made here.**
+- **Refused on the way = nothing happened.** No free upgrade room, a used or expired link: the transaction rolls back, the link
+  stays usable, and the page says what to do next.
+- **What each offer does** in the mock: late checkout sets the checkout time (`late_checkout_1300` reads the time from its id);
+  upgrades move into the first room above the guest's type that is free for the rest of the stay; waivers and refunds record
+  the full or half amount; dinner, discount, credit, taxi and early check-in are one `desk.offer_executed` event.
+- **Errors are recognised by a brand, not `instanceof`.** The running desk lives on `globalThis` and is shared by all route
+  bundles, each with its own copy of `PmsError`; `isPmsError` / `isPaymentError` work across them (the API functions use it too).
+- **Sandbox stays do not count against each other.** `SqlitePms` ignores judge-mode bookings (`judge.code_prefix`) when it works
+  out which rooms are taken, so every judge plays against the fictional hotel as seeded plus their own stay.
+- **Seed.** The fictional stay NOD-1008 now arrives in two days instead of one, so the deluxe room 301 is free for a two-night
+  judge stay and the "AC kharab hai, room badal do" upgrade can be approved.
+- **Labels** follow the manager's page language (`messages/*.json`, offers and reasons from `config/lang/<locale>.json`); the
+  card's sentences stay English, as on the WhatsApp card. Not indexed (`robots`, `noindex`), no Referer.
+
+**Undo.** Revert the commits. The page has no table of its own; decisions stay in `escalations` and the event log.
