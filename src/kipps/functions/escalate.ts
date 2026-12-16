@@ -1,0 +1,85 @@
+import type { GuestLang } from "@/src/config/schema";
+import { ladderFor } from "@/src/escalation/sla";
+import type { Escalation } from "@/src/escalation/store";
+import { dedupeKey } from "@/src/policy/engine";
+import type { Decision, Request } from "@/src/policy/types";
+import { fill } from "../texts";
+import { CHAT, cardFor, deliverCard, FIRST, isJudge, type CardMemo } from "../cards";
+import type { Ctx } from "../desk";
+import { ok, text, type FnResult, type Input } from "./shape";
+
+// Opening an escalation (PRD §5.5 steps 1–4): store it, build the card with a signed link, start the SLA ladder, answer the
+// agent, and only then send the card through Kipps. The answer says `handover: true` when the chat must go to a person now
+// (safety, a guest asking for a person, or nobody to send the card to), so the agent calls Assign to Human Agent.
+// Judge mode (D-N13): the judge plays the manager, so the decision link comes back in the same chat and no manager is messaged.
+
+type Manager = Extract<Decision, { kind: "manager" }>;
+
+export type EscalateArgs = {
+  req: Request;
+  d: Manager;
+  input: Input;
+  lang: string;
+  reply: (extra: { etaMin?: number; escalationId?: string }) => string;
+  t: GuestLang;
+  /** The same request, stopped at incomplete earlier: filled now instead of opening a second one. */
+  pending: Escalation | null;
+};
+
+/** Card slots the agent fills through a request_action parameter. */
+const SLOT_PARAM: Record<string, string> = { ask: "ask_en", tried: "tried", guest: "guest_name", room: "room" };
+
+export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
+  const { req, d, input } = a;
+  const code = text(req.fields.booking_code) || null;
+  const judge = isJudge(ctx, code);
+  const memo: CardMemo = { reason: d.reason, policy: d.clause.text, ...(d.suggest ? { suggest: d.suggest } : {}) };
+  const filled = { guest_text: text(input.guest_text), ask_en: text(input.ask_en), tried: text(input.tried) };
+  const esc = a.pending
+    ? ctx.store.patch(a.pending.id, {
+        ...Object.fromEntries(Object.entries(filled).filter(([, v]) => v)),
+        fields: { ...a.pending.fields, ...req.fields } as Record<string, string | number | null>,
+      })
+    : ctx.store.open({
+        type: req.type,
+        priority: d.priority,
+        dedupe_key: dedupeKey(req),
+        booking_code: code,
+        guest_lang: a.lang,
+        ...filled,
+        fields: req.fields as Record<string, string | number | null>,
+        decision: memo,
+        fast_clock: judge && ctx.nod.judge.fast_clock,
+      });
+  const phone = text(input.phone);
+  if (phone) ctx.phones.set(esc.id, phone);
+
+  const primary = judge ? undefined : ctx.managers.primary;
+  const { card, link } = cardFor(ctx, esc, primary?.id ?? CHAT);
+  const sent = ctx.sla.send(esc.id, card);
+
+  if (sent.state === "incomplete") {
+    // H3: no card with an empty slot. The agent is asked for the missing detail; its next call fills this escalation.
+    const missing = sent.missing.map((slot) => SLOT_PARAM[slot] ?? slot);
+    const reply = fill(a.t.hint.needs_info, { field: missing.join(", ").replace(/_/g, " ") });
+    return ok({ result: "needs_info", escalation_id: esc.id, state: sent.state, missing, handover: d.assign_human_now, reply });
+  }
+
+  const nobody = !judge && !primary;
+  if (nobody) ctx.log.append({ kind: "kipps.handover", booking_code: code, ref: esc.id, data: { reason: "no_manager", step: FIRST } });
+  const guestStep = ladderFor(d.priority, ctx.nod.sla).find((s) => s.action === "update_guest");
+  const body = {
+    result: d.hint,
+    escalation_id: esc.id,
+    priority: d.priority,
+    reason: d.reason,
+    clause: d.clause.text,
+    offers: d.offers,
+    state: sent.state,
+    handover: d.assign_human_now || nobody,
+    ...(judge ? { decision_link: link } : {}),
+    reply: a.reply({ etaMin: guestStep?.at_min, escalationId: esc.id }),
+  };
+  const later = primary ? async () => void (await deliverCard(ctx, sent, primary, FIRST)) : undefined;
+  return ok(body, later);
+}

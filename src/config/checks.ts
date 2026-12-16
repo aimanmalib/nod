@@ -48,8 +48,12 @@ export function crossCheck(c: ConfigSet): string[] {
     for (const [lang, l] of Object.entries(c.lang)) {
       for (const o of t.offers) if (!l.offer[o]) say(`config/lang/${lang}.json`, `offer.${o} (used by ${type}) has no text`);
       for (const r of t.decline_reasons) if (!l.decline_reason[r]) say(`config/lang/${lang}.json`, `decline_reason.${r} (used by ${type}) has no text`);
+      if (t.auto && !l.done[type as keyof typeof l.done]) say(`config/lang/${lang}.json`, `done.${type} (the desk can do it alone) has no text`);
     }
   }
+
+  const k = c.nod.kipps;
+  if (!k.template_langs.includes(k.template_lang_fallback)) say("config/nod.json", `kipps.template_lang_fallback "${k.template_lang_fallback}" is not in template_langs`);
 
   const b = c.budget;
   const planned = Object.values(b.allocations).reduce((a, n) => a + n, 0) + b.judge_reserve;

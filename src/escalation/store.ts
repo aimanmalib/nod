@@ -51,7 +51,9 @@ const parse = (r: Row): Escalation => ({
   fast_clock: r.fast_clock === 1,
 });
 
-const COLUMNS = new Set(["outcome", "ladder_step", "sent_at", "next_due_at", "choice", "decided_at", "decided_by", "missing", "fields"]);
+const COLUMNS = new Set([
+  "outcome", "ladder_step", "sent_at", "next_due_at", "choice", "decided_at", "decided_by", "missing", "fields", "ask_en", "tried", "guest_text",
+]);
 
 export class EscalationStore {
   private dueStmt?: ReturnType<Db["prepare"]>;
@@ -104,6 +106,25 @@ export class EscalationStore {
       .prepare("SELECT id, type, dedupe_key AS key FROM escalations WHERE state NOT IN ('closed', 'executed') ORDER BY created_at")
       .all() as { id: string; type: string; key: string }[];
     return rows;
+  }
+
+  /** The newest escalation for a booking, for check_status when the agent has no escalation id. */
+  latestFor(bookingCode: string): Escalation | null {
+    const r = this.db
+      .prepare("SELECT * FROM escalations WHERE booking_code = ? ORDER BY created_at DESC, rowid DESC LIMIT 1")
+      .get(bookingCode.trim().toUpperCase()) as Row | undefined;
+    return r ? parse(r) : null;
+  }
+
+  /** An escalation stopped at incomplete with this dedupe key: the agent's next call fills it instead of opening another. */
+  incompleteFor(key: string): Escalation | null {
+    const r = this.db.prepare("SELECT * FROM escalations WHERE dedupe_key = ? AND state = 'incomplete' ORDER BY created_at DESC LIMIT 1").get(key) as Row | undefined;
+    return r ? parse(r) : null;
+  }
+
+  /** Was an event of this kind logged for the escalation (for example kipps.handover when its card could not be delivered)? */
+  hasEvent(id: string, kind: string): boolean {
+    return Boolean(this.db.prepare("SELECT 1 FROM events WHERE ref = ? AND kind = ? LIMIT 1").get(id, kind));
   }
 
   /** Escalations whose next SLA step is due at or before `at`, oldest first. */

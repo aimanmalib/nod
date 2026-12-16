@@ -192,11 +192,11 @@
     "conversation": "Guest messages and replies",
     "conversationNote": "Written by hand for the walkthrough. No live agent answers on this page.",
     "rules": "Rules engine",
-    "rulesNote": "Will decide from the hotel's own settings which requests need a person.",
+    "rulesNote": "Decides from the hotel's own settings which requests need a person, on the server behind the agent's functions. The walkthrough on this page is still scripted.",
     "agent": "Kipps WhatsApp agent",
     "agentNote": "Will talk to guests on a real WhatsApp number.",
     "bookings": "Booking system",
-    "bookingsNote": "Will be a mock with fictional bookings, not a connection to a real hotel."
+    "bookingsNote": "A mock with fictional bookings that the agent's functions read and change. Not a connection to a real hotel."
   },
   "footer": {
     "built": "Built for {event}.",

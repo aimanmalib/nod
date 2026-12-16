@@ -135,3 +135,55 @@ and the event log, opened through Node's built-in `node:sqlite` (no native packa
   step is an event only.
 
 **Undo.** Revert the commit. Migration 3 only adds two tables; an old build ignores them.
+
+## D9. The agent's API functions and the Kipps client (16 December 2026)
+
+**Decision.** `POST /api/kipps/<secret>/<function>` serves the five functions of the Kipps agent. Code lives in `src/kipps/`
+(one file per function under `src/kipps/functions/`); `/api/health` reports the desk without secrets.
+
+| Function | Parameters | Answer (besides `ok` and `reply`, the sentence for the guest from `config/lang`) |
+|---|---|---|
+| `lookup_booking` | `booking_code`, `last_name`, `lang` | `found`, `booking` (code, name, room, dates). Both must match. |
+| `answer_lookup` | `question_en`, `topic`, `lang` | `found`, `answer_en`; no match → `next: request_action`, `type: unknown_question` |
+| `request_action` | `type`, `booking_code`, `lang`, `guest_text`, `ask_en`, `tried`, `phone`, the type's fields | `result` (`done`, `needs_info` + `missing`, `refused` + `clause`, `duplicate`, `busy` with HTTP 429, `sent_to_manager` / `handover` / `safety` + `escalation_id`), `handover` |
+| `check_status` | `escalation_id` or `booking_code`, `lang` | `state`, `outcome`, `choice`, `waiting`, `handover` |
+| `judge_mode` | `lang` | `booking_code`, `last_name`, `room`, `try_messages` |
+
+- **Access.** The path secret (`NOD_FN_SECRET`, at least 32 characters) is compared as SHA-256 digests with `timingSafeEqual`; a
+  wrong secret answers 404 like a missing page. An `X-Nod-Key` header is checked when sent and required when `NOD_FN_KEY` is set.
+  Parameters may arrive flat or inside `parameters` / `arguments` until S1 shows which one Kipps sends.
+- **Answer first, card after.** The card goes to the primary manager in Next.js `after()`, so a slow Kipps call never delays the
+  agent's reply. Sends are tried `kipps.send_template_attempts` times (timeouts, network errors and 5xx only). When the first card
+  cannot be delivered, or there is no manager to send it to, the escalation logs `kipps.handover` and `check_status` answers
+  `handover: true`: the agent hands the chat to a person (Assign to Human Agent). Safety reports and "a person, please" always
+  answer `handover: true`. A failed reminder does not, because the manager already has the card.
+- **Card completeness (H3) from the chat.** A card slot left empty (no `ask_en`) answers `needs_info`; the agent's next call with the
+  same request fills the same escalation and sends it. A safety or person request without a booking uses `card.unknown_guest` for
+  the guest slot and the issue for the ask, so it never waits for a name.
+- **Doing it alone.** An allowed request changes the mock property system at once (checkout time, room move, waiver; pickup and
+  early check-in are recorded as events). A change the property system refuses at that moment (the room was just taken) goes to
+  the manager with reason `pms_<code>`: unknown never becomes yes.
+- **Judge mode (D-N13).** A booking `NOD-J####` in the judge room with the seeded fault. Its requests run on the fast clock, return
+  `decision_link` in the chat and send no card or reminder to a real manager; guest updates still reach the judge.
+- **SLA effects (D8).** Reminder → the card again to the primary with a fresh link; backup step → the card to each backup; guest
+  update and expiry → `nod_guest_update_<lang>` with the `config/lang` text (Hinglish and languages without a template get the
+  fallback, D-N14); the voice step waits for G-v. The effect is wired before the first tick, so steps that came due during a
+  restart are sent too.
+- **Numbers (D-N11).** Manager numbers come from `NOD_MANAGERS` (JSON in `state/nod.env`) or `state/managers.json`. A guest's number
+  passed as `phone` stays in memory for the open request only, never in the database or the log; after a restart the guest hears
+  through the agent's `check_status` instead of a template.
+- **Kipps client.** Base URL, key and organisation come from `state/kipps.env`; paths, auth header styles, timeout and template
+  names from `config/nod.json kipps`. Auth styles are tried in order and a 401/403 moves to the next one (S0); `KIPPS_AUTH_STYLE`
+  pins the measured one. The path values follow the shape read in the Kipps n8n node and are confirmed by S0 / S3: changing one is
+  an edit to that file.
+- **Credit guard (D-N05, PRD §5.8).** Every call names a use. Uses in `budget.json guard.stops` are refused once the last known
+  balance is at or below `judge_reserve + margin_above_reserve`; `guard.keeps` (judge WhatsApp) always passes. A 402
+  "Insufficient credits" records a zero balance. Each reading is logged as `kipps.wallet`. Live sends count as
+  `NOD_CREDIT_USE` (default `judge_whatsapp`); a development server sets it to `development`.
+- **Speed.** `tests/unit/kipps-route.test.ts` calls each function 60 times through the real route handler and fails above
+  `functions.p95_ms`; it prints one `kipps functions p95` line in the CI log.
+
+**Not decided here.** The agent's instructions and function schemas (`kipps/`, P8) must use these parameter names.
+
+**Undo.** Revert the commit: no table was added (the store gained three patchable text columns it already had), and
+`instrumentation.ts` goes back to starting the timer without effects.

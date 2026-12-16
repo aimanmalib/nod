@@ -23,6 +23,8 @@ const ladder = z
   .min(1)
   .refine((steps) => steps.every((s, i) => i === 0 || steps[i - 1].at_min <= s.at_min), "ladder steps must be in time order");
 
+const apiPath = z.string().regex(/^\/[a-z0-9/_-]*$/, "a path like /send-template/");
+
 export const nodSchema = z.object({
   property: id,
   sla: z.object({
@@ -40,6 +42,8 @@ export const nodSchema = z.object({
     body: z.string().min(1),
     max_words: z.number().int().positive(),
     no_suggestion: z.string().min(1),
+    /** The guest slot of a safety or "a person, please" card when the guest gave no booking: these never wait for a name. */
+    unknown_guest: z.string().min(1),
   }),
   board: z.object({ poll_ms: z.number().int().min(500) }),
   fast_clock: z.object({ real_ms_per_minute: z.number().int().positive() }),
@@ -48,12 +52,25 @@ export const nodSchema = z.object({
     functions_per_hour: z.number().int().positive(),
   }),
   functions: z.object({ p95_ms: positive }),
-  kipps: z.object({ send_template_attempts: z.number().int().min(1).max(5) }),
+  kipps: z.object({
+    send_template_attempts: z.number().int().min(1).max(5),
+    /** A Kipps call that takes longer is abandoned and counts as a failed attempt. */
+    timeout_ms: z.number().int().min(500).max(30_000),
+    /** Paths under KIPPS_BASE_URL (runtime env). Measured in S0 / S3; changing an endpoint is an edit here. */
+    paths: z.object({ send_template: apiPath, credential_test: apiPath, wallet: apiPath }),
+    /** Auth styles tried in order until one is accepted (S0): header templates with {key} and {org} from the env. */
+    auth: z.array(z.object({ name: id, headers: z.record(z.string().min(1), z.string().min(1)) })).min(1),
+    /** Template name for guest updates; {lang} is one of template_langs, else the fallback (D-N04, D-N14). */
+    guest_template: z.string().regex(/^[a-z0-9_]*\{lang\}[a-z0-9_]*$/, "a template name with {lang}"),
+    template_langs: z.array(z.string().min(2)).min(1),
+    template_lang_fallback: z.string().min(2),
+  }),
   learn: z.object({ jaccard_min: z.number().gt(0).max(1), stopwords: z.array(z.string().min(1)) }),
   judge: z.object({
     code_prefix: z.string().min(1),
     last_name: z.string().min(1),
     room: z.string().min(1),
+    nights: z.number().int().positive(),
     seeded_issue: id,
     fast_clock: z.boolean(),
     try_messages: z.array(z.string().min(1)).length(3),
@@ -157,6 +174,11 @@ export const guestLangSchema = z.object({
   expire: z.record(expireOutcome, text),
   offer: z.record(id, text),
   decline_reason: z.record(id, text),
+  /** What the guest is told after the desk did it alone, per request type ({placeholders} from the decision detail). */
+  done: z.partialRecord(escalationType, text),
+  lookup: z.object({ found: text, not_found: text }),
+  answer: z.object({ none: text }),
+  judge: z.object({ intro: text }),
 });
 
 export type NodConfig = z.infer<typeof nodSchema>;

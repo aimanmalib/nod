@@ -57,5 +57,21 @@
     "cannot_answer": "pengurus tidak dapat menjawab soalan ini",
     "no_driver": "tiada pemandu yang lapang pada waktu itu",
     "room_not_ready": "bilik anda belum siap"
+  },
+  "done": {
+    "late_checkout": "daftar keluar anda kini pada {until_time}",
+    "room_move": "sila pindah ke bilik {room}; kunci baharu ada di kaunter",
+    "fee_waiver": "caj sebanyak {amount} dikecualikan",
+    "pickup": "jemputan ditempah untuk {arrival_time}; harganya {price}",
+    "early_checkin": "anda boleh daftar masuk dari {time}",
+    "unknown_question": "{answer}"
+  },
+  "lookup": {
+    "found": "Tempahan anda ditemui: bilik {room}, sehingga {check_out}.",
+    "not_found": "Saya tidak menemui tempahan dengan kod dan nama akhir itu. Sila semak kedua-duanya dan hantar semula."
+  },
+  "answer": { "none": "Saya belum tahu jawapannya, jadi saya akan bertanya kepada pengurus." },
+  "judge": {
+    "intro": "Mod juri dihidupkan. Tempahan kotak pasir anda ialah {code}, nama akhir {last_name}, bilik {room}, dan penyaman udaranya rosak. Cuba salah satu daripada ini:"
   }
 }

@@ -23,13 +23,25 @@
     "template": "nod_manager_card_en",
     "body": "Nod: decision needed ({{1}}). Guest {{2}}, room {{3}}, asks: {{4}}. Tried: {{5}}. Policy: {{6}}. Suggested: {{7}}. Decide here: {{8}} (link valid 2 hours).",
     "max_words": 60,
-    "no_suggestion": "none, choose on the page"
+    "no_suggestion": "none, choose on the page",
+    "unknown_guest": "not identified yet"
   },
   "board": { "poll_ms": 2000 },
   "fast_clock": { "real_ms_per_minute": 6000 },
   "rate_limits": { "request_action_per_booking_per_hour": 20, "functions_per_hour": 600 },
   "functions": { "p95_ms": 1500 },
-  "kipps": { "send_template_attempts": 2 },
+  "kipps": {
+    "send_template_attempts": 2,
+    "timeout_ms": 4000,
+    "paths": { "send_template": "/whatsapp/send-template/", "credential_test": "/credential-test/", "wallet": "/wallet/" },
+    "auth": [
+      { "name": "api_key", "headers": { "Api-Key": "{key}" } },
+      { "name": "bearer", "headers": { "Authorization": "Bearer {key}", "X-Organization-ID": "{org}" } }
+    ],
+    "guest_template": "nod_guest_update_{lang}",
+    "template_langs": ["en", "hi", "ms"],
+    "template_lang_fallback": "en"
+  },
   "learn": {
     "jaccard_min": 0.5,
     "stopwords": ["a", "an", "the", "is", "are", "do", "does", "can", "could", "i", "we", "you", "my", "our", "to", "of", "in", "on", "at", "for", "there", "any", "what", "when", "where", "how", "please", "it", "be", "this", "that", "with", "and", "or"]
@@ -38,6 +50,7 @@
     "code_prefix": "NOD-J",
     "last_name": "Judge",
     "room": "204",
+    "nights": 2,
     "seeded_issue": "ac_broken",
     "fast_clock": true,
     "try_messages": [

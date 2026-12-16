@@ -1,0 +1,98 @@
+import kit from "@/kit.config.json";
+import { settings } from "@/src/config/load";
+import type { NodConfig } from "@/src/config/schema";
+import type { Db } from "@/src/db/open";
+import { linkSecret } from "@/src/escalation/links";
+import { startDesk } from "@/src/escalation/runtime";
+import type { Sla } from "@/src/escalation/sla";
+import type { EscalationStore } from "@/src/escalation/store";
+import type { EventLog } from "@/src/events/log";
+import { policyConfig } from "@/src/policy/engine";
+import { HourWindow } from "@/src/policy/rate";
+import type { PolicyConfig } from "@/src/policy/types";
+import { SqlitePms } from "@/src/pms/sqlite";
+import { BudgetGuard } from "./budget";
+import { KippsClient, kippsEnv } from "./client";
+import { deskEffect } from "./effect";
+import { loadManagers, Managers } from "./managers";
+import type { Langs } from "./texts";
+
+// Everything an API function needs, built once per server process on top of the SLA desk (src/escalation/runtime.ts), so
+// the routes, the timer and the property system share one SQLite connection. Tests build their own with createContext.
+
+export type Ctx = {
+  db: Db;
+  log: EventLog;
+  store: EscalationStore;
+  sla: Sla;
+  pms: SqlitePms;
+  client: KippsClient;
+  guard: BudgetGuard;
+  managers: Managers;
+  policy: PolicyConfig;
+  nod: NodConfig;
+  langs: Langs;
+  rate: HourWindow;
+  /** Guest numbers by escalation id, in memory only (D-N11): enough to send the guest an update while the request is open. */
+  phones: Map<string, string>;
+  /** Site origin for decision links: NOD_PUBLIC_URL, else kit.config.json url. */
+  origin: string;
+  secret: string;
+  now: () => Date;
+};
+
+export type Parts = Pick<Ctx, "db" | "log" | "store" | "sla"> & {
+  fetcher?: typeof fetch;
+  env?: NodeJS.ProcessEnv;
+  now?: () => Date;
+  managers?: Managers;
+  policy?: PolicyConfig;
+  pms?: SqlitePms;
+};
+
+export function createContext(p: Parts): Ctx {
+  const env = p.env ?? process.env;
+  const now = p.now ?? (() => new Date());
+  const policy = p.policy ?? policyConfig(env.NOD_PROPERTY);
+  const guard = new BudgetGuard(settings.budget, (r) => p.log.append({ kind: "kipps.wallet", data: { ...r } }));
+  const ctx: Ctx = {
+    ...p,
+    pms: p.pms ?? new SqlitePms({ db: p.db, property: policy.property, log: p.log, now }),
+    guard,
+    client: new KippsClient(settings.nod.kipps, kippsEnv(env), guard, p.fetcher ?? fetch),
+    managers: p.managers ?? managersOrNone(env),
+    policy,
+    nod: settings.nod,
+    langs: settings.lang,
+    rate: new HourWindow(),
+    phones: new Map(),
+    origin: env.NOD_PUBLIC_URL || kit.url,
+    secret: linkSecret(env.NOD_LINK_SECRET),
+    now,
+  };
+  p.sla.setEffect(deskEffect(ctx));
+  return ctx;
+}
+
+const slot = globalThis as typeof globalThis & { __nodCtx?: Ctx };
+
+/** The running server's context. The first call starts the desk and wires the SLA ladder to Kipps. */
+export function nodContext(): Ctx {
+  if (slot.__nodCtx) return slot.__nodCtx;
+  // The desk's first tick (steps that came due while the server was down) runs inside startDesk, before the context exists.
+  // Effects run on a later microtask, by which time `ctx` is set, so those steps still reach Kipps.
+  let ctx: Ctx | undefined;
+  const desk = startDesk((esc, step) => (ctx ? deskEffect(ctx)(esc, step) : undefined));
+  ctx = createContext(desk);
+  slot.__nodCtx = ctx;
+  return ctx;
+}
+
+function managersOrNone(env: NodeJS.ProcessEnv): Managers {
+  try {
+    return new Managers(loadManagers(env));
+  } catch (e) {
+    console.error("nod: no decision cards will be sent:", e instanceof Error ? e.message : e);
+    return new Managers([]);
+  }
+}

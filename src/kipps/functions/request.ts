@@ -1,0 +1,74 @@
+import { bestMatch } from "@/src/learn/match";
+import { decide, dedupeKey } from "@/src/policy/engine";
+import type { EscalationType, Fields, Request } from "@/src/policy/types";
+import type { Ctx } from "../desk";
+import { hintText, textsFor } from "../texts";
+import { act, toManager } from "./act";
+import { escalate } from "./escalate";
+import { bad, META, ok, text, type Fn, type Input } from "./shape";
+
+// request_action(type, booking_code, lang, guest_text, ask_en, tried, phone, ...fields): the one function that changes
+// something. The policy engine decides (D6); the desk acts alone when allowed, refuses with the clause, asks for a missing
+// field, or opens an escalation and sends the manager's card after answering (./escalate.ts).
+
+export function fieldsOf(input: Input): Fields {
+  const f: Fields = {};
+  for (const [k, v] of Object.entries(input)) {
+    if (META.has(k)) continue;
+    if (typeof v === "string") f[k] = v.trim();
+    else if (typeof v === "number" || v === null) f[k] = v;
+  }
+  if (typeof f.booking_code === "string") f.booking_code = f.booking_code.toUpperCase();
+  return f;
+}
+
+/** The guest's language: what the agent passed, else the booking's, else the fallback file. */
+export function guestLang(ctx: Ctx, input: Input, code: string | undefined) {
+  return text(input.lang) || text(input.guest_lang) || (code && ctx.pms.booking(code)?.lang) || ctx.nod.kipps.template_lang_fallback;
+}
+
+export const requestAction: Fn = (ctx, input) => {
+  const type = text(input.type);
+  const types = Object.keys(ctx.policy.escalation.types);
+  if (!types.includes(type)) return bad("unknown_type", `type must be one of: ${types.join(", ")}`);
+  const req: Request = { type: type as EscalationType, fields: fieldsOf(input) };
+  const code = text(req.fields.booking_code) || undefined;
+
+  const now = ctx.now().getTime();
+  const load = ctx.rate.load(code, now);
+  ctx.rate.hit(code, now);
+  const pending = ctx.store.incompleteFor(dedupeKey(req));
+  const open = ctx.store.openList().filter((o) => o.id !== pending?.id) as { id: string; type: EscalationType; key: string }[];
+  const facts = ctx.pms.facts(code ?? "", open);
+  if (type === "unknown_question")
+    facts.answer_found = Boolean(bestMatch(text(req.fields.question_en), text(req.fields.topic) || undefined, ctx.policy.property.faq, ctx.nod.learn));
+
+  let d = decide(req, facts, load, ctx.policy);
+  let answer: string | undefined;
+  if (d.kind === "auto") {
+    const done = act(ctx, req, d);
+    if (done.ok) answer = done.answer;
+    else d = toManager(ctx, d, done.reason);
+  }
+  ctx.log.append({ kind: "desk.decided", booking_code: code ?? null, data: { type, kind: d.kind, reason: "reason" in d ? d.reason : null } });
+
+  const lang = guestLang(ctx, input, code);
+  const { t } = textsFor(ctx.langs, lang, ctx.nod.kipps.template_lang_fallback);
+  const reply = (extra: { etaMin?: number; escalationId?: string } = {}) =>
+    hintText(d, t, { property: ctx.policy.property, fields: req.fields, answer, ...extra });
+
+  switch (d.kind) {
+    case "busy":
+      return { status: 429, body: { ok: false, result: "busy", scope: d.scope, reply: reply() } };
+    case "needs_info":
+      return ok({ result: "needs_info", missing: d.missing, reply: reply() });
+    case "duplicate":
+      return ok({ result: "duplicate", escalation_id: d.of, reply: reply() });
+    case "refuse":
+      return ok({ result: "refused", reason: d.reason, clause: d.clause.text, detail: d.detail ?? {}, reply: reply() });
+    case "auto":
+      return ok({ result: "done", reason: d.reason, detail: d.detail ?? {}, ...(answer ? { answer_en: answer } : {}), reply: reply() });
+    case "manager":
+      return escalate(ctx, { req, d, input, lang, reply, t, pending });
+  }
+};

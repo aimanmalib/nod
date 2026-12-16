@@ -69,8 +69,8 @@
   "build": [
     { "id": "walkthrough", "state": "works" },
     { "id": "conversation", "state": "scripted" },
-    { "id": "rules", "state": "notBuilt" },
+    { "id": "rules", "state": "works" },
     { "id": "agent", "state": "notBuilt" },
-    { "id": "bookings", "state": "notBuilt" }
+    { "id": "bookings", "state": "works" }
   ]
 }

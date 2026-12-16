@@ -19,6 +19,8 @@ export type Booking = {
   status: BookingStatus;
 };
 
+export type NewBooking = Pick<Booking, "code" | "guest_name" | "last_name" | "lang" | "room" | "nights">;
+
 export type Room = { number: string; type: string; clean: boolean; issue: string | null };
 
 export type OpenRequest = NonNullable<Facts["open"]>[number];
@@ -37,6 +39,8 @@ export interface PmsPort {
   /** Everything the policy engine needs about this booking now. `open` comes from the request store. */
   facts(code: string, open?: OpenRequest[]): Facts;
 
+  /** A sandbox stay (judge mode, D-N13) starting tonight. The code must be new. */
+  addBooking(b: NewBooking): Booking;
   moveRoom(code: string, to: string, why: string): { from: string; to: string };
   setCheckoutTime(code: string, time: string): void;
   recordWaiver(code: string, fee: string, amount: number): void;
@@ -46,7 +50,7 @@ export interface PmsPort {
 
 export class PmsError extends Error {
   constructor(
-    public code: "no_booking" | "no_room" | "room_taken" | "room_not_ready" | "not_in_house",
+    public code: "no_booking" | "no_room" | "room_taken" | "room_not_ready" | "not_in_house" | "exists",
     message: string,
   ) {
     super(message);

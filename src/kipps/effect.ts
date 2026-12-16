@@ -1,0 +1,69 @@
+import type { EscalationConfig } from "@/src/config/schema";
+import type { Fired, SlaEffect } from "@/src/escalation/sla";
+import type { Escalation } from "@/src/escalation/store";
+import { creditUse, deliverCard, isJudge } from "./cards";
+import type { Ctx } from "./desk";
+import { fill, guestTemplate, textsFor } from "./texts";
+
+// What each SLA ladder step does on WhatsApp (PRD §5.5 step 5, wired here in P7):
+//   remind_primary → the card again to the primary manager, with a fresh link
+//   notify_backup  → the card to every backup manager
+//   update_guest   → nod_guest_update_<lang> to the guest: still open, being followed up
+//   expire         → nod_guest_update_<lang> with the type's on_expire text
+//   voice_call     → nothing yet: the call is gated (G-v) and the ladder logs the step as skipped
+// Messages go only to the guest who started the chat and to managers in the managers list (Kipps terms: no spam).
+
+/** The guest's update text for a fired step, in the guest's language file. */
+export function guestUpdateText(ctx: Ctx, esc: Escalation, step: Pick<Fired, "action" | "outcome">): string | null {
+  const { t } = textsFor(ctx.langs, esc.guest_lang, ctx.nod.kipps.template_lang_fallback);
+  if (step.action === "update_guest") return t.update.waiting;
+  if (step.action !== "expire") return null;
+  const outcome = (step.outcome ?? "decline") as EscalationConfig["types"][keyof EscalationConfig["types"]]["on_expire"];
+  const room = esc.booking_code ? ctx.pms.booking(esc.booking_code)?.room : undefined;
+  return fill(t.expire[outcome], { room, office_from: ctx.nod.sla.office_hours.from });
+}
+
+export async function messageGuest(ctx: Ctx, esc: Escalation, text: string, why: string) {
+  const to = ctx.phones.get(esc.id);
+  if (!to) {
+    ctx.log.append({ kind: "kipps.guest_update_skipped", booking_code: esc.booking_code, ref: esc.id, data: { why, reason: "no_contact" } });
+    return;
+  }
+  const template_name = guestTemplate(ctx.nod.kipps, esc.guest_lang);
+  const r = await ctx.client.sendTemplate({ to, template_name, parameters: { body: [esc.id, text] } }, creditUse());
+  ctx.log.append({
+    kind: r.ok ? "kipps.guest_updated" : "kipps.send_failed",
+    booking_code: esc.booking_code,
+    ref: esc.id,
+    data: { why, template: template_name, ...(r.ok ? { attempts: r.attempts } : { reason: r.reason }) },
+  });
+}
+
+export function deskEffect(ctx: Ctx): SlaEffect {
+  return async (esc, step) => {
+    const toManagers = step.action === "remind_primary" || step.action === "notify_backup";
+    if (toManagers && isJudge(ctx, esc.booking_code)) {
+      // The judge plays the manager and already has the link in the chat: no message to a real manager's phone.
+      ctx.log.append({ kind: "kipps.card_skipped", booking_code: esc.booking_code, ref: esc.id, data: { step: step.action, reason: "judge_chat" } });
+      return;
+    }
+    switch (step.action) {
+      case "remind_primary": {
+        const m = ctx.managers.primary;
+        if (m) await deliverCard(ctx, esc, m, step.action);
+        return;
+      }
+      case "notify_backup":
+        for (const m of ctx.managers.backups) await deliverCard(ctx, esc, m, step.action);
+        return;
+      case "update_guest":
+      case "expire": {
+        const text = guestUpdateText(ctx, esc, step);
+        if (text) await messageGuest(ctx, esc, text, step.action);
+        return;
+      }
+      case "voice_call":
+        return;
+    }
+  };
+}

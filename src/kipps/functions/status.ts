@@ -1,0 +1,41 @@
+import { isDecidable } from "@/src/escalation/machine";
+import type { Escalation } from "@/src/escalation/store";
+import type { Ctx } from "../desk";
+import { fill, textsFor } from "../texts";
+import { guestUpdateText } from "../effect";
+import { bad, ok, text, type Fn } from "./shape";
+
+// check_status(escalation_id | booking_code, lang): where a request stands, in words for the guest. `handover: true` when a
+// manager took it over or the card could not be delivered (the agent hands the chat to a person).
+
+function replyFor(ctx: Ctx, esc: Escalation): string {
+  const { t } = textsFor(ctx.langs, esc.guest_lang, ctx.nod.kipps.template_lang_fallback);
+  if (esc.state === "expired")
+    return guestUpdateText(ctx, esc, { action: "expire", outcome: esc.outcome }) ?? t.update.waiting;
+  if (esc.outcome && esc.outcome in t.outcome && ["decided", "executed", "closed"].includes(esc.state)) {
+    const offer = esc.choice ? (t.offer[esc.choice] ?? t.decline_reason[esc.choice]) : undefined;
+    const detail = offer ? fill(offer, esc.fields as Record<string, string>) : "";
+    return fill(t.outcome[esc.outcome as keyof typeof t.outcome], { detail }).trim();
+  }
+  return t.update.waiting;
+}
+
+export const checkStatus: Fn = (ctx, input) => {
+  const id = text(input.escalation_id);
+  const code = text(input.booking_code);
+  if (!id && !code) return bad("missing_parameters", "escalation_id or booking_code is required");
+  const esc = id ? ctx.store.get(id) : ctx.store.latestFor(code);
+  if (!esc) return ok({ found: false });
+  const handover = esc.outcome === "taken_over" || ctx.store.hasEvent(esc.id, "kipps.handover");
+  return ok({
+    found: true,
+    escalation_id: esc.id,
+    type: esc.type,
+    state: esc.state,
+    outcome: esc.outcome,
+    choice: esc.choice,
+    waiting: isDecidable(esc.state, esc.outcome),
+    handover,
+    reply: replyFor(ctx, esc),
+  });
+};

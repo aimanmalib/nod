@@ -192,11 +192,11 @@
     "conversation": "Mesej dan jawapan tetamu",
     "conversationNote": "Ditulis tangan untuk demo ini. Tiada ejen langsung menjawab pada halaman ini.",
     "rules": "Enjin peraturan",
-    "rulesNote": "Akan memutuskan daripada tetapan hotel sendiri permintaan mana yang perlukan manusia.",
+    "rulesNote": "Memutuskan daripada tetapan hotel sendiri permintaan mana yang perlukan manusia, di pelayan di belakang fungsi ejen. Demo pada halaman ini masih berskrip.",
     "agent": "Ejen WhatsApp Kipps",
     "agentNote": "Akan berbual dengan tetamu pada nombor WhatsApp sebenar.",
     "bookings": "Sistem tempahan",
-    "bookingsNote": "Akan menjadi sistem olok dengan tempahan rekaan, bukan sambungan ke hotel sebenar."
+    "bookingsNote": "Sistem olok dengan tempahan rekaan yang dibaca dan diubah oleh fungsi ejen. Bukan sambungan ke hotel sebenar."
   },
   "footer": {
     "built": "Dibina untuk {event}.",

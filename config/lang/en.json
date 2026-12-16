@@ -57,5 +57,21 @@
     "cannot_answer": "the manager could not answer this one",
     "no_driver": "no driver is free at that time",
     "room_not_ready": "your room is not ready yet"
+  },
+  "done": {
+    "late_checkout": "your checkout is now at {until_time}",
+    "room_move": "please move to room {room}; the desk has your new key",
+    "fee_waiver": "the charge of {amount} is waived",
+    "pickup": "a pickup is booked for {arrival_time}; it costs {price}",
+    "early_checkin": "you can check in from {time}",
+    "unknown_question": "{answer}"
+  },
+  "lookup": {
+    "found": "I found your stay: room {room}, until {check_out}.",
+    "not_found": "I could not find a booking with that code and last name. Please check both and send them again."
+  },
+  "answer": { "none": "I do not know this yet, so I will ask the manager." },
+  "judge": {
+    "intro": "Judge mode is on. Your sandbox booking is {code}, last name {last_name}, room {room}, and its air conditioning is broken. Try one of these:"
   }
 }

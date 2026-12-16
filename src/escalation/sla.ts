@@ -41,6 +41,12 @@ export class Sla {
     private effect: SlaEffect = () => {},
   ) {}
 
+  /** Wire what a fired step does outside the database (the Kipps sender, src/kipps/effect.ts). The timer keeps running. */
+  setEffect(effect: SlaEffect): this {
+    this.effect = effect;
+    return this;
+  }
+
   private get now() {
     return this.store.now();
   }

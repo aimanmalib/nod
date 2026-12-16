@@ -3,7 +3,7 @@ import { tx, type Db } from "@/src/db/open";
 import type { EventLog } from "@/src/events/log";
 import type { Facts } from "@/src/policy/types";
 import { addDays, coversNight, localDate } from "./dates";
-import { PmsError, type Booking, type BookingStatus, type OpenRequest, type PmsPort, type Room } from "./port";
+import { PmsError, type Booking, type BookingStatus, type NewBooking, type OpenRequest, type PmsPort, type Room } from "./port";
 import { demoSeed, loadSeed, type Seed } from "./seed";
 
 // The mock property system on SQLite. It holds rooms, stays and waivers of one fictional property and changes them when
@@ -121,6 +121,19 @@ export class SqlitePms implements PmsPort {
     const r = this.room(number);
     if (!r) throw new PmsError("no_room", `no room ${number}`);
     return r;
+  }
+
+  addBooking(b: NewBooking) {
+    return tx(this.db, () => {
+      this.mustRoom(b.room);
+      const code = b.code.trim().toUpperCase();
+      if (this.booking(code)) throw new PmsError("exists", `booking ${code} already exists`);
+      this.db
+        .prepare("INSERT INTO bookings (code, guest_name, last_name, lang, room, check_in, nights) VALUES (?, ?, ?, ?, ?, ?, ?)")
+        .run(code, b.guest_name, b.last_name, b.lang, b.room, this.today(), b.nights);
+      this.log.append({ kind: "pms.booking_added", booking_code: code, data: { room: b.room, nights: b.nights, sandbox: true } });
+      return this.booking(code)!;
+    });
   }
 
   moveRoom(code: string, to: string, why: string) {
