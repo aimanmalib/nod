@@ -109,6 +109,11 @@ describe("the loader refuses broken config", () => {
     expect(problems(broken((r: Obj) => delete r.lang.en.offer.upgrade_free))).toMatch(/offer\.upgrade_free \(used by room_move\)/);
   });
 
+  it("a card body that drops a slot, or promises a link life the config does not give", () => {
+    expect(problems(broken((r: Obj) => (r.nod.card.body = r.nod.card.body.replace(" {{8}}", ""))))).toMatch(/eight slots/);
+    expect(problems(broken((r: Obj) => (r.nod.links.ttl_min = r.nod.links.ttl_min + 60)))).toMatch(/card\.body says the link is valid/);
+  });
+
   it("a default property that does not exist", () => {
     expect(problems(broken((r: Obj) => (r.nod.property = "goa")))).toMatch(/property "goa"/);
   });

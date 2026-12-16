@@ -29,8 +29,18 @@ export const nodSchema = z.object({
     ladder,
     ladder_p0: ladder,
     office_hours: z.object({ from: hhmm, to: hhmm, timezone: z.string().min(1) }),
+    /** How often the in-process timer looks for due ladder steps (D-N09). */
+    tick_ms: z.number().int().min(100).max(30_000),
+    /** The voice-call step (G-v) runs only when this is on; otherwise it is logged as skipped. */
+    voice_enabled: z.boolean(),
   }),
-  links: z.object({ ttl_min: minutes }),
+  links: z.object({ ttl_min: minutes, path: z.string().regex(/^\/[a-z]+\/$/, "a path like /d/") }),
+  card: z.object({
+    template: id,
+    body: z.string().min(1),
+    max_words: z.number().int().positive(),
+    no_suggestion: z.string().min(1),
+  }),
   board: z.object({ poll_ms: z.number().int().min(500) }),
   fast_clock: z.object({ real_ms_per_minute: z.number().int().positive() }),
   rate_limits: z.object({

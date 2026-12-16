@@ -24,6 +24,13 @@ export function crossCheck(c: ConfigSet): string[] {
   if (!c.properties[c.nod.property]) say("config/nod.json", `property "${c.nod.property}" has no config/property.${c.nod.property}.json`);
   if (!c.properties[c.nod.property]?.enabled) say("config/nod.json", `property "${c.nod.property}" is not enabled`);
 
+  const card = c.nod.card.body;
+  const slots = [...card.matchAll(/\{\{(\d+)\}\}/g)].map((m) => Number(m[1]));
+  if (slots.join() !== "1,2,3,4,5,6,7,8") say("config/nod.json", "card.body must use the eight slots {{1}} to {{8}} once each, in order");
+  const valid = card.match(/valid (\d+) hours?/);
+  if (valid && Number(valid[1]) * 60 !== c.nod.links.ttl_min)
+    say("config/nod.json", `card.body says the link is valid ${valid[1]} hours but links.ttl_min is ${c.nod.links.ttl_min}`);
+
   for (const [pid, p] of Object.entries(c.properties)) {
     const file = `config/property.${pid}.json`;
     if (p.id !== pid) say(file, `id "${p.id}" does not match the file name`);

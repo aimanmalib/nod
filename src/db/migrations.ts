@@ -63,4 +63,43 @@ export const migrations: Migration[] = [
       CREATE INDEX IF NOT EXISTS events_at ON events(at);
     `,
   },
+  {
+    id: 3,
+    name: "escalations",
+    sql: `
+      CREATE TABLE IF NOT EXISTS escalations (
+        id           TEXT PRIMARY KEY,
+        type         TEXT NOT NULL,
+        priority     TEXT NOT NULL CHECK (priority IN ('P0', 'P1', 'P2', 'P3')),
+        state        TEXT NOT NULL,
+        outcome      TEXT,
+        dedupe_key   TEXT NOT NULL,
+        booking_code TEXT,
+        guest_lang   TEXT NOT NULL DEFAULT 'en',
+        guest_text   TEXT NOT NULL DEFAULT '',
+        ask_en       TEXT NOT NULL DEFAULT '',
+        tried        TEXT NOT NULL DEFAULT '',
+        fields       TEXT NOT NULL DEFAULT '{}',
+        decision     TEXT NOT NULL DEFAULT '{}',
+        fast_clock   INTEGER NOT NULL DEFAULT 0,
+        missing      TEXT NOT NULL DEFAULT '[]',
+        ladder_step  INTEGER NOT NULL DEFAULT 0,
+        sent_at      TEXT,
+        next_due_at  TEXT,
+        choice       TEXT,
+        decided_at   TEXT,
+        decided_by   TEXT,
+        created_at   TEXT NOT NULL,
+        updated_at   TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS escalations_due ON escalations(next_due_at);
+      CREATE INDEX IF NOT EXISTS escalations_open ON escalations(state, dedupe_key);
+      CREATE TABLE IF NOT EXISTS link_uses (
+        nonce         TEXT PRIMARY KEY,
+        escalation_id TEXT NOT NULL REFERENCES escalations(id),
+        manager_id    TEXT NOT NULL,
+        used_at       TEXT NOT NULL
+      );
+    `,
+  },
 ];

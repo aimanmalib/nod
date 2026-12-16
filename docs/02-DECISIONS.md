@@ -111,3 +111,27 @@ and the event log, opened through Node's built-in `node:sqlite` (no native packa
 "Not built yet" until the agent functions use it (P7), as D2 requires.
 
 **Undo.** Revert the commit; the volume file can be deleted or kept, nothing else reads it.
+
+## D8. Escalation states, the SLA ladder, the manager card and decision links (16 December 2026)
+
+- `src/escalation/machine.ts` is the closed state table of PRD §5.5; `src/escalation/store.ts` writes each move in one transaction
+  with its `escalation.<state>` event and refuses any move the table does not allow. A fifth small module (`store.ts`) keeps SQL out of
+  the pure machine.
+- **Completeness (H3).** A card with an empty slot is never sent: the request stops at `incomplete` with the missing slot names and
+  goes back to `draft` when the agent fills them.
+- **SLA ladder (D-N09, H4).** Steps come from `config/nod.json sla.ladder` (`ladder_p0` for P0). The next due time is a column, the
+  timer is a 1 s in-process tick (`sla.tick_ms`) started from `instrumentation.ts`. After a restart the first tick fires every step
+  that came due while the server was down, once each and in order, so a guest update or a backup page is late but never lost. A
+  later step never moves the state backwards. The voice step (G-v) only changes the state when `sla.voice_enabled` is true; until
+  then it is logged as `escalation.ladder` with `skipped: true`. The last step expires the request with the type's `on_expire`
+  outcome; outcomes starting `stay_open` can still be decided by a manager.
+- **Card (H2).** `config/nod.json card.body` holds the template text with slots `{{1}}`..`{{8}}`; a config check refuses a body that
+  drops a slot or names a link life other than `links.ttl_min`. Line breaks and tabs become spaces. A body over `card.max_words`
+  is shortened in the free-text slots (ask, tried, policy, suggestion), at most halving one slot per pass; the room and link never are.
+- **Links (D-N02).** `base64url(claims).base64url(HMAC-SHA256)`, claims = escalation, manager, expiry, one-time nonce. Opening the
+  page only verifies (the page can still be shown read-only); acting consumes the nonce in `link_uses`, so a link acts once. The
+  token is never logged. `NOD_LINK_SECRET` shorter than 32 characters stops the server instead of signing weak links.
+- The SLA effects (messages to managers and guests) are an injected function; P7 wires it to the Kipps client. Until then a fired
+  step is an event only.
+
+**Undo.** Revert the commit. Migration 3 only adds two tables; an old build ignores them.

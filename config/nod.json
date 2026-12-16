@@ -14,9 +14,17 @@
       { "at_min": 2, "action": "update_guest" },
       { "at_min": 3, "action": "voice_call" }
     ],
-    "office_hours": { "from": "09:00", "to": "21:00", "timezone": "Asia/Kolkata" }
+    "office_hours": { "from": "09:00", "to": "21:00", "timezone": "Asia/Kolkata" },
+    "tick_ms": 1000,
+    "voice_enabled": false
   },
-  "links": { "ttl_min": 120 },
+  "links": { "ttl_min": 120, "path": "/d/" },
+  "card": {
+    "template": "nod_manager_card_en",
+    "body": "Nod: decision needed ({{1}}). Guest {{2}}, room {{3}}, asks: {{4}}. Tried: {{5}}. Policy: {{6}}. Suggested: {{7}}. Decide here: {{8}} (link valid 2 hours).",
+    "max_words": 60,
+    "no_suggestion": "none, choose on the page"
+  },
   "board": { "poll_ms": 2000 },
   "fast_clock": { "real_ms_per_minute": 6000 },
   "rate_limits": { "request_action_per_booking_per_hour": 20, "functions_per_hour": 600 },
