@@ -54,6 +54,7 @@ export function crossCheck(c: ConfigSet): string[] {
 
   const k = c.nod.kipps;
   if (!k.template_langs.includes(k.template_lang_fallback)) say("config/nod.json", `kipps.template_lang_fallback "${k.template_lang_fallback}" is not in template_langs`);
+  for (const l of c.nod.csat.template_langs) if (!k.template_langs.includes(l)) say("config/nod.json", `csat.template_langs "${l}" is not in kipps.template_langs`);
 
   const b = c.budget;
   const planned = Object.values(b.allocations).reduce((a, n) => a + n, 0) + b.judge_reserve;

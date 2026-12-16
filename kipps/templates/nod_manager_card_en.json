@@ -1,0 +1,17 @@
+{
+  "name": "nod_manager_card_en",
+  "category": "UTILITY",
+  "language": "en",
+  "body": "Nod: decision needed ({{1}}). Guest {{2}}, room {{3}}, asks: {{4}}. Tried: {{5}}. Policy: {{6}}. Suggested: {{7}}. Decide here: {{8}} (link valid 2 hours).",
+  "parameter_count": 8,
+  "example": [
+    "room_move",
+    "Judge",
+    "204",
+    "move from room 204, the AC is broken",
+    "same-type room: none clean",
+    "An upgrade needs the duty manager",
+    "free upgrade to Deluxe",
+    "https://nod.sasateguh.com/d/sample"
+  ]
+}

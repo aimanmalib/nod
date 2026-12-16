@@ -1,0 +1,11 @@
+{
+  "name": "nod_guest_update_en",
+  "category": "UTILITY",
+  "language": "en",
+  "body": "Update on your request {{1}}: {{2}}. Reply here if you need anything else.",
+  "parameter_count": 2,
+  "example": [
+    "esc-sample",
+    "the manager approved it"
+  ]
+}

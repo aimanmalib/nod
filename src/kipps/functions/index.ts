@@ -4,6 +4,7 @@ import { checkStatus } from "./status";
 import { judgeMode } from "./judge";
 import { lookupBooking } from "./lookup";
 import { requestAction } from "./request";
+import { withPrdNames } from "./prd";
 import { bad, type Fn, type FnResult, type Input } from "./shape";
 
 // The API functions the Kipps agent calls (PRD §5.2): POST /api/kipps/<secret>/<name> with the parameters as JSON.
@@ -36,11 +37,12 @@ export async function runFunction(ctx: Ctx, name: string, body: unknown): Promis
   if (name !== "request_action") {
     const now = ctx.now().getTime();
     const busy = ctx.rate.load(undefined, now).functions_last_hour >= ctx.nod.rate_limits.functions_per_hour;
-    if (busy) return { status: 429, body: { ok: false, result: "busy" } };
+    if (busy) return { status: 429, body: withPrdNames(name, { ok: false, result: "busy" }) };
     ctx.rate.hit(undefined, now);
   }
   try {
-    return await fn(ctx, input);
+    const r = await fn(ctx, input);
+    return { ...r, body: withPrdNames(name, r.body) };
   } catch (e) {
     ctx.log.append({ kind: "desk.function_failed", data: { fn: name, error: e instanceof Error ? e.message : String(e) } });
     return { status: 500, body: { ok: false, error: "failed", handover: true } };

@@ -7,13 +7,15 @@ import { act, toManager } from "./act";
 import { escalate } from "./escalate";
 import { bad, META, ok, text, type Fn, type Input } from "./shape";
 
-// request_action(type, booking_code, lang, guest_text, ask_en, tried, phone, ...fields): the one function that changes
+// request_action(type, booking_code, details{} or flat fields, guest_lang | lang, guest_text, ask_en, tried, sentiment, phone): the one function that changes
 // something. The policy engine decides (D6); the desk acts alone when allowed, refuses with the clause, asks for a missing
 // field, or opens an escalation and sends the manager's card after answering (./escalate.ts).
 
 export function fieldsOf(input: Input): Fields {
   const f: Fields = {};
-  for (const [k, v] of Object.entries(input)) {
+  // The type's fields may come flat or inside `details{}` (PRD §5.2); a flat value wins over the same name in details.
+  const details = input.details && typeof input.details === "object" && !Array.isArray(input.details) ? (input.details as Input) : {};
+  for (const [k, v] of Object.entries({ ...details, ...input })) {
     if (META.has(k)) continue;
     if (typeof v === "string") f[k] = v.trim();
     else if (typeof v === "number" || v === null) f[k] = v;
@@ -50,7 +52,7 @@ export const requestAction: Fn = (ctx, input) => {
     if (done.ok) answer = done.answer;
     else d = toManager(ctx, d, done.reason);
   }
-  ctx.log.append({ kind: "desk.decided", booking_code: code ?? null, data: { type, kind: d.kind, reason: "reason" in d ? d.reason : null } });
+  ctx.log.append({ kind: "desk.decided", booking_code: code ?? null, data: { type, kind: d.kind, reason: "reason" in d ? d.reason : null, sentiment: text(input.sentiment) || null } });
 
   const lang = guestLang(ctx, input, code);
   const { t } = textsFor(ctx.langs, lang, ctx.nod.kipps.template_lang_fallback);

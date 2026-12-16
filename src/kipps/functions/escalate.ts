@@ -76,6 +76,7 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
     clause: d.clause.text,
     offers: d.offers,
     state: sent.state,
+    eta_min: guestStep?.at_min ?? null,
     handover: d.assign_human_now || nobody,
     ...(judge ? { decision_link: link } : {}),
     reply: a.reply({ etaMin: guestStep?.at_min, escalationId: esc.id }),

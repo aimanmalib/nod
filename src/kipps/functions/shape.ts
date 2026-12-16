@@ -18,4 +18,4 @@ export const bad = (error: string, detail: string): FnResult => ({ status: 400, 
 export const text = (v: unknown) => (typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "");
 
 /** Fields the agent may pass that are not request fields. */
-export const META = new Set(["type", "lang", "guest_lang", "guest_text", "ask_en", "tried", "phone"]);
+export const META = new Set(["type", "lang", "guest_lang", "guest_text", "ask_en", "tried", "phone", "details", "sentiment"]);

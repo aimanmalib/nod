@@ -1,0 +1,10 @@
+{
+  "name": "nod_csat_en",
+  "category": "UTILITY",
+  "language": "en",
+  "body": "How did we do with your request {{1}}? Reply with one number from 1 (poor) to 5 (great).",
+  "parameter_count": 1,
+  "example": [
+    "esc-sample"
+  ]
+}

@@ -11,7 +11,8 @@ export const answerLookup: Fn = (ctx, input) => {
   if (!q) return bad("missing_parameters", "question_en is required");
   const m = bestMatch(q, text(input.topic) || undefined, ctx.policy.property.faq, ctx.nod.learn);
   ctx.log.append({ kind: "desk.answer_lookup", data: { found: Boolean(m), topic: m?.topic ?? null } });
-  if (m) return ok({ found: true, topic: m.topic ?? null, answer_en: m.answer_en, score: Number(m.score.toFixed(2)) });
+  // source: the property FAQ (answers learned from a manager join in with the learn step); an FAQ answer has no policy clause.
+  if (m) return ok({ found: true, topic: m.topic ?? null, answer_en: m.answer_en, source: "faq", clause: null, score: Number(m.score.toFixed(2)) });
   const { t } = textsFor(ctx.langs, text(input.lang) || undefined, ctx.nod.kipps.template_lang_fallback);
   return ok({ found: false, next: "request_action", type: "unknown_question", reply: t.answer.none });
 };

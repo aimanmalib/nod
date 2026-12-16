@@ -1,0 +1,247 @@
+{
+  "_about": "API functions of the Nod Desk agent (PRD §5.2). Each is a POST with a JSON body to url + name. Functions with a gate are not served until that gate opens (docs/02-DECISIONS.md D10).",
+  "url": "https://nod.sasateguh.com/api/kipps/{NOD_FN_SECRET}/",
+  "method": "POST",
+  "content_type": "application/json",
+  "headers": {
+    "X-Nod-Key": "{NOD_FN_KEY} (only when S1 shows custom headers are supported)"
+  },
+  "response_limit_ms": 5000,
+  "functions": [
+    {
+      "name": "lookup_booking",
+      "gate": null,
+      "description": "Find the guest's stay. Call before any booking action, with the booking code and last name the guest gave.",
+      "parameters": [
+        {
+          "name": "booking_code",
+          "type": "string",
+          "required": true,
+          "description": "Booking code, for example NOD-1234."
+        },
+        {
+          "name": "last_name",
+          "type": "string",
+          "required": true,
+          "description": "Guest's last name as on the booking."
+        },
+        {
+          "name": "guest_lang",
+          "type": "string",
+          "required": false,
+          "description": "Guest's language: en, hi, hi-Latn or ms."
+        }
+      ],
+      "returns": [
+        "found",
+        "booking{code, first_name, room, room_type, check_in, check_out, nights}",
+        "message_hint"
+      ]
+    },
+    {
+      "name": "answer_lookup",
+      "gate": null,
+      "description": "Answer a guest question from the hotel's policies and FAQ. Call first for every question.",
+      "parameters": [
+        {
+          "name": "question_en",
+          "type": "string",
+          "required": true,
+          "description": "The question in English."
+        },
+        {
+          "name": "topic",
+          "type": "string",
+          "required": false,
+          "description": "One word topic, for example wifi, breakfast, parking."
+        }
+      ],
+      "returns": [
+        "found",
+        "answer_en",
+        "source",
+        "clause",
+        "message_hint"
+      ]
+    },
+    {
+      "name": "request_action",
+      "gate": null,
+      "description": "Ask the desk to do something for the guest. It decides by hotel policy: done at once, a missing field, refused with the policy line, or sent to the duty manager.",
+      "parameters": [
+        {
+          "name": "type",
+          "type": "string",
+          "required": true,
+          "description": "Request type.",
+          "enum": [
+            "late_checkout",
+            "room_move",
+            "fee_waiver",
+            "refund",
+            "complaint_compensation",
+            "safety",
+            "human_request",
+            "unknown_question",
+            "pickup",
+            "early_checkin"
+          ]
+        },
+        {
+          "name": "booking_code",
+          "type": "string",
+          "required": false,
+          "description": "Booking code from lookup_booking (not needed for safety, human_request, unknown_question)."
+        },
+        {
+          "name": "details",
+          "type": "object",
+          "required": false,
+          "description": "Fields for the request type, as an object. late_checkout: until_time; room_move: reason, desired_room_type; fee_waiver: fee, amount, reason; refund: amount, currency, reason; complaint_compensation: issue, severity, ask; safety: location, issue; human_request: reason; unknown_question: question_en, topic; pickup: arrival_mode, arrival_time; early_checkin: time. Times as HH:MM (24-hour), amounts as numbers."
+        },
+        {
+          "name": "ask_en",
+          "type": "string",
+          "required": true,
+          "description": "What the guest wants, in English, at most 18 words."
+        },
+        {
+          "name": "guest_lang",
+          "type": "string",
+          "required": true,
+          "description": "Guest's language: en, hi, hi-Latn or ms."
+        },
+        {
+          "name": "tried",
+          "type": "string",
+          "required": true,
+          "description": "What was already done or offered in this chat, in English; none when nothing."
+        },
+        {
+          "name": "sentiment",
+          "type": "string",
+          "required": false,
+          "description": "calm, upset or angry."
+        },
+        {
+          "name": "guest_text",
+          "type": "string",
+          "required": false,
+          "description": "The guest's own words, unchanged."
+        }
+      ],
+      "returns": [
+        "status (auto_done | needs_info | sent_to_manager | refused | duplicate | busy)",
+        "missing[]",
+        "message_hint",
+        "eta_min",
+        "escalation_id",
+        "handover"
+      ]
+    },
+    {
+      "name": "check_status",
+      "gate": null,
+      "description": "Where an earlier request stands. Give the escalation_id, or the booking code for the latest request.",
+      "parameters": [
+        {
+          "name": "escalation_id",
+          "type": "string",
+          "required": false,
+          "description": "escalation_id from request_action."
+        },
+        {
+          "name": "booking_code",
+          "type": "string",
+          "required": false,
+          "description": "Booking code, when the escalation_id is not known."
+        }
+      ],
+      "returns": [
+        "state",
+        "decision",
+        "message_hint",
+        "handover"
+      ]
+    },
+    {
+      "name": "judge_mode",
+      "gate": null,
+      "description": "Start a sandbox stay for a judge when the message is judge mode. Returns a booking to use and three messages to try.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Name the judge gave, if any."
+        },
+        {
+          "name": "guest_lang",
+          "type": "string",
+          "required": false,
+          "description": "Language of the chat: en, hi, hi-Latn or ms."
+        }
+      ],
+      "returns": [
+        "booking_code",
+        "last_name",
+        "room",
+        "try_messages[3]",
+        "message_hint"
+      ]
+    },
+    {
+      "name": "manager_reply",
+      "gate": "G-p",
+      "description": "A duty manager's button reply to a decision card (Approve, Change, Take over). Added only when gate G-p opens.",
+      "parameters": [
+        {
+          "name": "decision",
+          "type": "string",
+          "required": true,
+          "description": "approve, change or take_over."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "description": "Manager's note."
+        }
+      ],
+      "returns": [
+        "ok",
+        "escalation_id",
+        "message_hint"
+      ]
+    },
+    {
+      "name": "voice_decision",
+      "gate": "G-v",
+      "description": "The decision a duty manager gave on the Kipps voice call. Voice agent only; added only when gate G-v opens.",
+      "parameters": [
+        {
+          "name": "escalation_id",
+          "type": "string",
+          "required": true,
+          "description": "The escalation the call is about."
+        },
+        {
+          "name": "decision",
+          "type": "string",
+          "required": true,
+          "description": "approve, change, decline or take_over."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "description": "Manager's note."
+        }
+      ],
+      "returns": [
+        "ok",
+        "message_hint"
+      ]
+    }
+  ]
+}

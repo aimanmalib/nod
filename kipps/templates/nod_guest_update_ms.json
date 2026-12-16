@@ -1,0 +1,11 @@
+{
+  "name": "nod_guest_update_ms",
+  "category": "UTILITY",
+  "language": "ms",
+  "body": "Kemas kini permintaan anda {{1}}: {{2}}. Balas di sini jika anda perlukan apa-apa lagi.",
+  "parameter_count": 2,
+  "example": [
+    "esc-sample",
+    "pengurus meluluskannya"
+  ]
+}

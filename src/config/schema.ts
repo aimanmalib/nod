@@ -44,6 +44,11 @@ export const nodSchema = z.object({
     no_suggestion: z.string().min(1),
     /** The guest slot of a safety or "a person, please" card when the guest gave no booking: these never wait for a name. */
     unknown_guest: z.string().min(1),
+    /** G-p: the same card with quick-reply buttons (Meta allows up to 3, each ≤ 20 characters). */
+    button_template: id,
+    buttons: z.array(z.string().min(1).max(20)).min(1).max(3),
+    /** Example values Meta asks for when a template is submitted ({{1}}…{{8}}); fiction, no phone numbers. */
+    sample: z.array(z.string().min(1)).length(8),
   }),
   board: z.object({ poll_ms: z.number().int().min(500) }),
   fast_clock: z.object({ real_ms_per_minute: z.number().int().positive() }),
@@ -64,6 +69,9 @@ export const nodSchema = z.object({
     guest_template: z.string().regex(/^[a-z0-9_]*\{lang\}[a-z0-9_]*$/, "a template name with {lang}"),
     template_langs: z.array(z.string().min(2)).min(1),
     template_lang_fallback: z.string().min(2),
+    template_category: z.enum(["UTILITY"]),
+    /** The request reference used as {{1}} in template examples. */
+    template_sample_ref: z.string().min(1),
   }),
   learn: z.object({ jaccard_min: z.number().gt(0).max(1), stopwords: z.array(z.string().min(1)) }),
   judge: z.object({
@@ -76,7 +84,12 @@ export const nodSchema = z.object({
     try_messages: z.array(z.string().min(1)).length(3),
   }),
   web_chat: z.object({ turns_per_visitor_per_day: z.number().int().nonnegative() }),
-  csat: z.object({ delay_min: minutes }),
+  /** G-c: one 1–5 question after closed; template {lang} only for the languages listed (else the fallback). */
+  csat: z.object({
+    delay_min: minutes,
+    template: z.string().regex(/^[a-z0-9_]*\{lang\}[a-z0-9_]*$/, "a template name with {lang}"),
+    template_langs: z.array(z.string().min(2)).min(1),
+  }),
   judge_data_delete_on: z.iso.date(),
 });
 
@@ -167,7 +180,8 @@ export const budgetSchema = z.object({
 
 const text = z.string().min(1);
 export const guestLangSchema = z.object({
-  template: z.object({ guest_update: text }),
+  /** Bodies of the WhatsApp templates in this language (kipps/templates/ is built from them for the template languages). */
+  template: z.object({ guest_update: text, csat: text }),
   hint: z.record(z.enum(["auto_done", "needs_info", "sent_to_manager", "refused", "duplicate", "busy", "handover", "safety"]), text),
   update: z.object({ waiting: text, learned_intro: text }),
   outcome: z.record(z.enum(["approved", "changed", "declined", "taken_over"]), text),

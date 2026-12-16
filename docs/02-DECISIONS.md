@@ -187,3 +187,26 @@ and the event log, opened through Node's built-in `node:sqlite` (no native packa
 
 **Undo.** Revert the commit: no table was added (the store gained three patchable text columns it already had), and
 `instrumentation.ts` goes back to starting the timer without effects.
+
+## D10. The agent as code: `kipps/` (16 December 2026)
+
+**Decision.** Everything the Kipps dashboard holds for Nod Desk lives in `kipps/`: `agent.md` (the ten rules of PRD §5.2, word
+for word), `functions.json` (seven API functions; `manager_reply` and `voice_decision` carry gates G-p and G-v and are not served
+yet), `knowledge/udaipur.md` and `templates/*.json`, the last two built by `npm run kipps:kb` from `config/`. `APPLY.md` is the
+numbered click path; `npm run kipps:apply` prints the same plan and calls nothing until spike S0 shows the API can write agents.
+
+- **One source.** Template bodies stay in `config/nod.json card` (manager card, its buttons and Meta samples) and
+  `config/lang/<lang>.json template` (guest update, CSAT); the property file feeds the knowledge base. `tests/kipps.test.mjs`
+  fails when a generated file differs from a fresh build, so a config edit without `kipps:kb` cannot ship.
+- **Names aligned with PRD §5.2 (checking D9).** The agent's rules read `status`, `message_hint` and `eta_min`, so every answer
+  now also carries them: `message_hint` = `reply`; request_action `status` from `result` (`done` → `auto_done`; `handover` and
+  `safety` → `sent_to_manager`, with `handover: true`); check_status `decision` = `outcome`. Requests accept the type's fields
+  flat or in `details{}` (flat wins), `guest_lang` as well as `lang`, and `sentiment` (logged only). lookup_booking adds
+  `first_name`; answer_lookup adds `source` (`faq`) and `clause`; judge_mode takes an optional `name` for the sandbox booking.
+  D9's names stay, so nothing already tested changes meaning.
+- **Judge links.** PRD §5.2 lists `decision_link` under judge_mode, but no request exists yet when it runs. The link comes back
+  from `request_action` on the judge booking instead (D9), which is the moment it can point at something.
+- **CSAT text in every language file.** The language files must share their keys (config check), so Malay has a CSAT line too;
+  templates are built only for `csat.template_langs` (`en`, `hi`, PRD §3.2 G-c).
+
+**Undo.** Revert the commit; the server answers with D9's names only and `kipps/` disappears.

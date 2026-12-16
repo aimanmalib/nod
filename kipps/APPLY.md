@@ -1,0 +1,49 @@
+# Putting Nod Desk into Kipps
+
+Everything the Kipps dashboard holds for Nod is kept in this folder; the dashboard is a copy of it. Change the files first, then
+apply them again with these steps. Screen labels below are the ones the Kipps documentation uses; if the dashboard shows another
+label for the same thing, follow the dashboard and note the label in the evidence file.
+
+Before you start:
+
+- The WhatsApp number is connected to the Kipps account (Integrations → WhatsApp → Login with Facebook).
+- The demo server answers: `https://nod.sasateguh.com/api/health` returns `ok`.
+- You have the function path secret `NOD_FN_SECRET` from the server's runtime secrets. Never paste it into a file, a screenshot,
+  a chat or a ticket. Screenshots of a function's URL must cover the secret.
+- `npm run kipps:kb` has been run and `git status` shows no change under `kipps/` (the files match `config/`).
+
+Save each screenshot as `evidence/kipps-apply/<YYYY-MM-DD>-<step>.png` (for example `2026-12-17-03-instructions.png`).
+
+## Steps
+
+1. Open app.kipps.ai and sign in. Open **WhatsApp Agents** and create a **WhatsApp AI Agent** named `Nod Desk` (or open it if it
+   exists). Screenshot: `01-agent`.
+2. In the agent's settings, set **End Conversation After Inactivity** to `1440`. Save. Screenshot: `02-settings`.
+3. Open the agent's instructions. Paste everything below the line in `kipps/agent.md`, unchanged. Save. Screenshot:
+   `03-instructions`.
+4. Open the agent's knowledge base. Add `kipps/knowledge/udaipur.md` (upload the file, or paste its text as one document named
+   `udaipur`). Remove any older copy. Screenshot: `04-knowledge`.
+5. Open **Function Call** and add one **API Function** for each entry of `kipps/functions.json` whose `gate` is `null`
+   (`lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`):
+   1. Name and description: copied from the file.
+   2. Method `POST`; URL = the file's `url` with `{NOD_FN_SECRET}` replaced by the secret, followed by the function name.
+   3. Parameters: one per entry of `parameters`, with its name, type, description and required flag. For `type`, list the
+      `enum` values in the description if the dashboard has no list field.
+   4. Leave the session phone number setting at its default (the active WhatsApp session's number).
+   Screenshot each function with the URL covered: `05-<function name>`.
+6. Turn on the built-in functions **Assign to Human Agent** (assignee: the owner's Kipps account), **Send WhatsApp
+   Notification** (template `nod_manager_card_en`, number list: the duty managers only) and **Tag Contact**. Screenshot:
+   `06-built-in`.
+7. Templates: for each file in `kipps/templates/`, create a WhatsApp template with the file's `name`, `category`, `language`
+   and `body`, the `example` values as the samples for `{{1}}`, `{{2}}`, … in order, and the `buttons` (quick replies) when the
+   file has them. Submit each for approval as soon as the number is connected. Screenshot the template list with its review
+   status: `07-templates`.
+8. Test in the agent's test chat: send `judge mode`. Expected: a booking code starting `NOD-J` and three messages to try. Send
+   the first of them. Expected: the agent says the duty manager has been asked, with a wait in minutes, and the chat shows a
+   decision link. Screenshot: `08-test`.
+
+## After applying
+
+- Record in `evidence/kipps-apply/README.md` the date, which steps were done, and any label that differed from this file.
+- If the Kipps API shows it can write an agent's instructions and functions (spike S0), `npm run kipps:apply` prints the same
+  plan from these files and is the place to automate these steps; until then it prints the plan only.

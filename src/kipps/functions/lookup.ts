@@ -13,7 +13,7 @@ export const lookupBooking: Fn = (ctx, input) => {
   if (!b || b.status !== "booked") return ok({ found: false, reply: t.lookup.not_found });
   return ok({
     found: true,
-    booking: { code: b.code, guest_name: b.guest_name, room: b.room, room_type: b.room_type, check_in: b.check_in, check_out: b.check_out, nights: b.nights, lang: b.lang },
+    booking: { code: b.code, first_name: b.guest_name.split(/\s+/)[0], guest_name: b.guest_name, room: b.room, room_type: b.room_type, check_in: b.check_in, check_out: b.check_out, nights: b.nights, lang: b.lang },
     reply: fill(t.lookup.found, { room: b.room, check_out: b.check_out }),
   });
 };
