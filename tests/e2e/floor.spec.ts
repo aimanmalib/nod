@@ -3,7 +3,7 @@ import { en, ms, expectFloor, watch } from "./helpers";
 
 // Visual floor, measured not eyeballed: no horizontal overflow (also at 320 px, also in the long language),
 // every tappable thing at least 44 px, a clean console, on every page and in every state a judge can reach.
-const PAGES = ["/", "/try", "/stage", "/dev"];
+const PAGES = ["/", "/try", "/stage", "/dev", "/settings"];
 const NARROW = { width: 320, height: 640 };
 
 for (const path of PAGES) {
@@ -64,4 +64,12 @@ test("floor: step labels never run into each other, in the longer language at 32
     });
     expect(clashes, story).toEqual([]);
   }
+});
+
+test("settings: every request type shows its rule, in both languages", async ({ page }) => {
+  await page.goto("/settings");
+  await expect(page.locator('[data-testid^="rule-"]')).toHaveCount(10);
+  await expect(page.getByText("config/escalation.json").first()).toBeVisible();
+  await page.getByRole("button", { name: "BM" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.settings.title);
 });
