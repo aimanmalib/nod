@@ -59,3 +59,26 @@ tests break copies of the real config to prove each rule bites, and never pin a 
 of the product are in `docs/decisions/` (D-N01 to D-N15).
 
 **Undo.** Revert the files; nothing outside `config/`, `src/config/` and `/settings` reads them yet.
+
+## D6. How the policy engine decides (16 December 2026)
+
+**Decision.** `src/policy/engine.ts` `decide(request, facts, load, config)` is a pure function. Gates run in this order: rate limits
+(`busy`, HTTP 429: 20 requests per booking per hour, 600 function calls per hour, from `config/nod.json`), completeness (`needs_info` with
+the `missing` fields from `config/escalation.json`), duplicates (an open request with the same `dedupeKey`), then one rule per type in
+`src/policy/rules.ts`. A rule answers `auto`, `manager` or `refuse`, with a reason id and the clause and threshold path it used.
+
+- Edges follow the clause wording: "up to", "until" and "from" include the edge (₹300, 12:00, 16:00, 06:00 and 23:00, 3 nights);
+  "under 80 % full" excludes it.
+- A fact the rule needs but the property system did not give (occupancy, free rooms, waivers used, room state) sends the request to the
+  manager. Unknown never becomes yes.
+- A late checkout after `manager_until` is `refuse` with the full night rate of the guest's room: the desk does not grant it, the guest can
+  book another night.
+- A time that is not `HH:MM` or an amount that is not a number counts as a missing field, so the agent asks again instead of guessing.
+- Safety reports and requests for a person skip the rate limits: they always reach someone.
+- Rate counts live in memory (`src/policy/rate.ts`); one process serves the demo (D-N08). A restart forgets them, which is only less strict.
+
+**Tests.** `tests/unit/policy.test.ts` holds one table per type on a frozen fixture of the thresholds, a row on each side of every edge.
+`tests/unit/policy-gates.test.ts` covers the gates, priorities, hints and the same edges read from the live `config/`, so an owner's edit
+moves the decision and the tests stay green. Changing any comparison by one (for example `>` to `>=` on ₹300) turns them red.
+
+**Undo.** The engine is not wired to a route yet; removing `src/policy/` and its two test files undoes it.
