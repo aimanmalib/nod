@@ -1,0 +1,21 @@
+{
+  "fictional": true,
+  "bookings": [
+    { "code": "NOD-1001", "guest_name": "Meera Sharma", "last_name": "Sharma", "lang": "hi", "room": "101", "arrive_in_days": -2, "nights": 4 },
+    { "code": "NOD-1002", "guest_name": "Tom Fischer", "last_name": "Fischer", "lang": "en", "room": "102", "arrive_in_days": -1, "nights": 2 },
+    { "code": "NOD-1003", "guest_name": "Rohan Verma", "last_name": "Verma", "lang": "hi-Latn", "room": "103", "arrive_in_days": -3, "nights": 3 },
+    { "code": "NOD-1004", "guest_name": "Claire Dubois", "last_name": "Dubois", "lang": "en", "room": "201", "arrive_in_days": -1, "nights": 3 },
+    { "code": "NOD-1005", "guest_name": "Anjali Rao", "last_name": "Rao", "lang": "hi", "room": "202", "arrive_in_days": 0, "nights": 2 },
+    { "code": "NOD-1006", "guest_name": "Daniel Okafor", "last_name": "Okafor", "lang": "en", "room": "302", "arrive_in_days": -2, "nights": 5 },
+    { "code": "NOD-1007", "guest_name": "Kabir Mehta", "last_name": "Mehta", "lang": "hi-Latn", "room": "105", "arrive_in_days": 0, "nights": 1 },
+    { "code": "NOD-1008", "guest_name": "Sofia Rossi", "last_name": "Rossi", "lang": "en", "room": "301", "arrive_in_days": 1, "nights": 2 },
+    { "code": "NOD-1009", "guest_name": "Priya Nair", "last_name": "Nair", "lang": "hi", "room": "203", "arrive_in_days": -4, "nights": 4 },
+    { "code": "NOD-1010", "guest_name": "Arjun Singh", "last_name": "Singh", "lang": "hi-Latn", "room": "104", "arrive_in_days": 1, "nights": 3 },
+    { "code": "NOD-1011", "guest_name": "Emma Clarke", "last_name": "Clarke", "lang": "en", "room": "106", "arrive_in_days": -1, "nights": 4 },
+    { "code": "NOD-1012", "guest_name": "Vikram Joshi", "last_name": "Joshi", "lang": "hi", "room": "103", "arrive_in_days": 1, "nights": 2 }
+  ],
+  "rooms": {
+    "103": { "clean": false },
+    "203": { "clean": false }
+  }
+}

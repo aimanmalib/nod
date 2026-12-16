@@ -1,0 +1,72 @@
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, test } from "vitest";
+import { buildExport, checkExport, writeExport } from "@/src/events/export";
+import { maskPhones } from "@/src/events/mask";
+import { NOW, world } from "./pms-fixture";
+
+// A made-up number in the shape of an Indian mobile, used only to prove masking.
+const FAKE = ["+91", "90000", "00042"].join(" ");
+
+describe("phone masking", () => {
+  test("numbers of 10 or more digits keep only their last two", () => {
+    expect(maskPhones(`call ${FAKE} now`)).toBe("call +•• ••••• •••42 now");
+    expect(maskPhones(FAKE.replace(/\s/g, ""))).toBe("+•• ••••• •••42");
+  });
+
+  test("dates, times, booking codes and amounts are left alone", () => {
+    const s = "2026-12-16T06:00:00.000Z NOD-1001 room 204 ₹2,500 at 15:00";
+    expect(maskPhones(s)).toBe(s);
+  });
+});
+
+describe("event log", () => {
+  test("appends in order, masks phone numbers and filters by booking and id", () => {
+    const { log } = world();
+    const first = log.count();
+    const e = log.append({ kind: "pms.note_added", booking_code: "NOD-0001", data: { note: `guest phone ${FAKE}` } });
+    expect(e.data.note).toBe("guest phone +•• ••••• •••42");
+    expect(log.list({ afterId: e.id - 1 })).toEqual([e]);
+    expect(log.list({ booking: "NOD-0001" })).toEqual([e]);
+    expect(log.count()).toBe(first + 1);
+    expect(e.at).toBe(NOW.toISOString());
+  });
+
+  test("kinds must read area.what_happened", () => {
+    const { log } = world();
+    for (const kind of ["moved", "PMS.moved", "pms.", "pms moved"]) expect(() => log.append({ kind }), kind).toThrow();
+  });
+});
+
+describe("event export for evidence/", () => {
+  test("a run exports as a valid, fictional file with per-kind counts", () => {
+    const { pms, pay, log } = world();
+    pms.moveRoom("NOD-0001", "104", "ac");
+    pay.charge("NOD-0001", 900, "pickup");
+    const doc = buildExport(log, "udaipur", NOW);
+    expect(checkExport(doc)).toEqual([]);
+    expect(doc).toMatchObject({ format: "nod-events/1", fictional: true, count: 3 });
+    expect(doc.kinds).toEqual({ "pms.seeded": 1, "pms.room_moved": 1, "payment.link_sent": 1 });
+
+    const dir = mkdtempSync(join(tmpdir(), "nod-ev-"));
+    try {
+      const path = writeExport(doc, "unit-run", dir);
+      expect(path).toBe(join(dir, "events-unit-run.json"));
+      expect(checkExport(JSON.parse(readFileSync(path, "utf8")))).toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  test("an export that lies about its count, holds a phone number or is not fictional is never written", () => {
+    const { log } = world();
+    const doc = buildExport(log, "udaipur", NOW);
+    expect(checkExport({ ...doc, count: doc.count + 1 }).join()).toMatch(/count/);
+    expect(checkExport({ ...doc, fictional: false }).join()).toMatch(/fictional/);
+    const leaky = { ...doc, events: doc.events.map((e) => ({ ...e, data: { ...e.data, to: FAKE } })) };
+    expect(checkExport(leaky)).toContain("contains a phone number");
+    expect(() => writeExport(leaky, "leaky", mkdtempSync(join(tmpdir(), "nod-ev-")))).toThrow(/not written/);
+    expect(() => writeExport(doc, "../escape")).toThrow(/lower case/);
+  });
+});

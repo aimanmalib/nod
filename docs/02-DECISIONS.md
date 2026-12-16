@@ -82,3 +82,31 @@ the `missing` fields from `config/escalation.json`), duplicates (an open request
 moves the decision and the tests stay green. Changing any comparison by one (for example `>` to `>=` on ₹300) turns them red.
 
 **Undo.** The engine is not wired to a route yet; removing `src/policy/` and its two test files undoes it.
+
+## D7. The mock property system, payments and event log (16 December 2026)
+
+**Decision.** One SQLite file (`nod.db` in `NOD_DATA_DIR`, the `nod-data` volume) holds the mock property system, the mock payments
+and the event log, opened through Node's built-in `node:sqlite` (no native package to compile in the image).
+
+- `src/db/migrations.ts` lists numbered schema steps; `migrate` runs each once inside a transaction and records it in
+  `schema_migrations`, so every boot can call it. Steps only create tables or add columns: a table is never dropped or rebuilt
+  (in SQLite a rebuild silently loses child rows). `tests/unit/db.test.ts` fails on a step that drops or renames a table.
+- `PmsPort` (`src/pms/port.ts`) is what the desk may ask and change: bookings, rooms, occupancy, free clean rooms, waivers, and
+  `facts(code, open)`, which returns exactly the `Facts` the policy engine reads. `SqlitePms` implements it. "Tonight" and "tomorrow"
+  are dates in the property's time zone at an injected clock. A booking that is unknown, cancelled or checked out gives no booking
+  facts, so the engine sends the request to a person.
+- A room move is refused into a room that is taken on any remaining night of the stay, dirty, or has an open fault. The old room
+  is marked dirty. A late checkout stores the new time; a waiver is a row, and counts against "once per stay".
+- The demo guests and stays are fictional and live in `data/pms.seed.json`, as days from today, so a fresh volume or `reset()`
+  always shows guests in house. Rooms come from `config/property.<id>.json`. The seed is checked against the property: known rooms
+  and languages, one stay per room per night, unique codes.
+- `PaymentPort` with `MockPayments`: a charge returns a demo pay link and waits (`link_sent`) until confirmed; a refund is recorded at
+  once. No money moves and nothing leaves the server (real payments are out of scope).
+- Every change writes one event (`area.what_happened`) in the same transaction. Strings that look like phone numbers (10 or more
+  digits) are masked to the last two digits before they are stored. `src/events/export.ts` builds `evidence/events-<name>.json`
+  (fictional, counted per kind) and refuses to write a file that fails its schema or holds a phone number.
+
+**Not yet visible.** Nothing on the site calls these modules yet, so the "Booking system" row of "What is real in this build" stays
+"Not built yet" until the agent functions use it (P7), as D2 requires.
+
+**Undo.** Revert the commit; the volume file can be deleted or kept, nothing else reads it.
