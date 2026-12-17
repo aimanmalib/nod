@@ -1,0 +1,128 @@
+{
+  "tajuk": "Nod",
+  "bahasa": "en",
+  "label": "Kipps.AI Developer Hackathon Season 2",
+  "sumber": [
+    "README.md",
+    "evidence/suite/offline-202612161005.json",
+    "evidence/templates.json",
+    "evidence/whatsapp.json",
+    "evidence/contacts/live-20261217.json"
+  ],
+  "tema": [
+    "app/tokens.css",
+    "deck/fon.css"
+  ],
+  "slaid": [
+    {
+      "jenis": "kulit",
+      "tajuk": "Nod",
+      "lead": "A WhatsApp front desk for small hotels that acts inside the house rules and asks the manager only for the one yes.",
+      "kaki": [
+        "https://nod.sasateguh.com",
+        "Aiman Malib (Malaysia). Solo. Track: Support, resolution and escalation."
+      ]
+    },
+    {
+      "jenis": "petikan",
+      "tajuk": "The night without Nod",
+      "kriteria": "Problem clarity",
+      "kiri": {
+        "sumber": "Today",
+        "teks": "11 at night: the air conditioning is broken, can we change rooms? The person on the phone cannot say yes, the manager is off shift, and the guest waits in silence.",
+        "nada": "lama"
+      },
+      "kanan": {
+        "sumber": "With Nod",
+        "teks": "Nod settles what the hotel's rules already allow, and puts one clear question in front of the duty manager for the rest. The guest is told what is happening at every step.",
+        "nada": "kini"
+      }
+    },
+    {
+      "jenis": "langkah",
+      "tajuk": "Save, action, follow-up",
+      "kriteria": "Workflow depth",
+      "poin": [
+        "The Kipps agent talks; the Nod server decides. No language model on the server."
+      ],
+      "langkah": [
+        {
+          "nama": "Save",
+          "kecil": "lookup_booking finds the stay and saves the guest as a Kipps contact with six custom fields."
+        },
+        {
+          "nama": "Action",
+          "kecil": "request_action runs the policy engine: act inside the rules, or send the duty manager one card with a signed decision link.",
+          "utama": true
+        },
+        {
+          "nama": "Follow-up",
+          "kecil": "Reminder at 5 minutes, backup manager and guest update at 10, fallback at 30, then a 1 to 5 satisfaction question."
+        }
+      ]
+    },
+    {
+      "jenis": "biasa",
+      "tajuk": "How Nod uses Kipps",
+      "kriteria": "Kipps usage",
+      "poin": [
+        "Agent Nod Desk, rules kept as files in the repo",
+        "API functions call the Nod server",
+        "Assign to Human Agent and Tag Contact",
+        "Contacts with custom fields, written live",
+        "send-template, and the ladder as an n8n flow"
+      ],
+      "gambar": "../docs/img/architecture.png"
+    },
+    {
+      "jenis": "angka",
+      "tajuk": "Escalation, measured offline",
+      "kriteria": "Escalation design",
+      "angka": [
+        {
+          "nilai": "40 of 40",
+          "label": "guest scenarios pass against a fake Kipps"
+        },
+        {
+          "nilai": "14 of 14",
+          "label": "scenarios that need a manager reach one"
+        },
+        {
+          "nilai": "0",
+          "label": "wrong escalations"
+        }
+      ],
+      "kaki": [
+        "English, Hindi, Hinglish and Malay. Source: evidence/suite/offline-202612161005.json"
+      ]
+    },
+    {
+      "jenis": "seterusnya",
+      "tajuk": "Honest limits, and what lifts them",
+      "jalan": [
+        "Kipps agent applied; the hosted server answers its functions",
+        "WhatsApp number connected to the agent",
+        "Card, decision page and ladder tested against a fake Kipps"
+      ],
+      "had": [
+        "Templates not submitted for approval yet, so cards cannot reach a phone",
+        "No guest conversation on WhatsApp measured yet",
+        "Voice call to the manager built and tested, switched off"
+      ],
+      "langkah": [
+        {
+          "nama": "Approve the templates",
+          "buka": "The manager card and guest updates reach real phones."
+        },
+        {
+          "nama": "Measure live chats",
+          "buka": "Guest conversations on WhatsApp, scored like the offline suite."
+        },
+        {
+          "nama": "Try it now",
+          "buka": "Open nod.sasateguh.com/stage and press Play."
+        }
+      ]
+    }
+  ]
+}

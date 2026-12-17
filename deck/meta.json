@@ -1,0 +1,34 @@
+[
+ {
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nNOD\n\nA WhatsApp front desk for small hotels that acts inside the house rules and asks the manager only for the one yes.\n\nhttps://nod.sasateguh.com\n\nAiman Malib (Malaysia). Solo. Track: Support, resolution and escalation.",
+  "links": [
+   {
+    "href": "https://nod.sasateguh.com/",
+    "x": 136,
+    "y": 864.21875,
+    "w": 400,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nPROBLEM CLARITY\nTHE NIGHT WITHOUT NOD\n\n11 at night: the air conditioning is broken, can we change rooms? The person on the phone cannot say yes, the manager is off shift, and the guest waits in silence.\n\nTODAY\n\nNod settles what the hotel's rules already allow, and puts one clear question in front of the duty manager for the rest. The guest is told what is happening at every step.\n\nWITH NOD",
+  "links": []
+ },
+ {
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nWORKFLOW DEPTH\nSAVE, ACTION, FOLLOW-UP\nThe Kipps agent talks; the Nod server decides. No language model on the server.\nSave\nlookup_booking finds the stay and saves the guest as a Kipps contact with six custom fields.\nAction\nrequest_action runs the policy engine: act inside the rules, or send the duty manager one card with a signed decision link.\nFollow-up\nReminder at 5 minutes, backup manager and guest update at 10, fallback at 30, then a 1 to 5 satisfaction question.",
+  "links": []
+ },
+ {
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nKIPPS USAGE\nHOW NOD USES KIPPS\nAgent Nod Desk, rules kept as files in the repo\nAPI functions call the Nod server\nAssign to Human Agent and Tag Contact\nContacts with custom fields, written live\nsend-template, and the ladder as an n8n flow",
+  "links": []
+ },
+ {
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nESCALATION DESIGN\nESCALATION, MEASURED OFFLINE\n40 of 40\nguest scenarios pass against a fake Kipps\n14 of 14\nscenarios that need a manager reach one\n0\nwrong escalations\n\nEnglish, Hindi, Hinglish and Malay. Source: evidence/suite/offline-202612161005.json",
+  "links": []
+ },
+ {
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nHONEST LIMITS, AND WHAT LIFTS THEM\nApprove the templates\nThe manager card and guest updates reach real phones.\nMeasure live chats\nGuest conversations on WhatsApp, scored like the offline suite.\nTry it now\nOpen nod.sasateguh.com/stage and press Play.\nWORKS\nKipps agent applied; the hosted server answers its functions\nWhatsApp number connected to the agent\nCard, decision page and ladder tested against a fake Kipps\nKNOWN LIMITS\nTemplates not submitted for approval yet, so cards cannot reach a phone\nNo guest conversation on WhatsApp measured yet\nVoice call to the manager built and tested, switched off",
+  "links": []
+ }
+]

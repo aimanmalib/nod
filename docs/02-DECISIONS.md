@@ -505,3 +505,23 @@ in step with the template files and functions. The live WhatsApp test waits for 
 - **Submitting templates stays a dashboard step** (`kipps/APPLY.md` step 7): the developer API has no documented create call.
 
 **Undo.** Delete the script and the reading; `kipps/APPLY.md` screenshots remain the record.
+
+## D26. The demo-day deck is generated, and its numbers are checked against evidence (17 December 2026)
+
+**Decision.** The six demo-day slides are data in `deck/kandungan.json`; the house deck engine turns them into
+`deck/index.html` and `docs/deck.pdf`, with `deck/JANA.json` holding the sha256 of the inputs and the PDF. Each number on a
+slide must appear in one of the listed sources (`README.md`, `evidence/suite/…`, `evidence/templates.json`,
+`evidence/whatsapp.json`, `evidence/contacts/…`), or the build fails. The three-minute talk is `docs/PRESENTATION.md`; the
+phone session for the video is `docs/OWNER-SESSION.md`.
+
+**Choices made here.**
+- **Six slides: a cover and five content slides** (problem, save/action/follow-up, Kipps parts, escalation evidence, limits).
+  The engine requires a closing "what's next" slide, so the limits slide is that slide.
+- **Tokens come from `app/tokens.css`**; `deck/fon.css` adds only the embedded product fonts and maps the deck accent to the
+  brand red, because the site's `--accent` is the soft tint.
+- **Limits are stated on a slide**, in the same words as the README table: templates not approved, no WhatsApp guest chat
+  measured, voice switched off.
+- **The phone session falls back to judge mode** while the templates wait for approval: the decision link arrives in the guest
+  chat, so the flow can be recorded without the manager template.
+
+**Undo.** Delete `deck/` and `docs/deck.pdf`; the talk can run from `/stage` alone.
