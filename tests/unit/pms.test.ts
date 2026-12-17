@@ -4,7 +4,7 @@ import { activeProperty } from "@/src/config/load";
 import { PmsError } from "@/src/pms/port";
 import { checkSeed, demoSeed } from "@/src/pms/seed";
 import { quiet } from "./policy-fixture";
-import { seed, TODAY, world } from "./pms-fixture";
+import { NOW, seed, TODAY, world } from "./pms-fixture";
 
 const code = (e: unknown) => (e instanceof PmsError ? e.code : String(e));
 const fails = (fn: () => unknown) => {
@@ -141,7 +141,8 @@ describe("sandbox stays (judge mode)", () => {
   test("judges do not take rooms from each other or raise the occupancy; the seeded hotel still counts", async () => {
     const { SqlitePms } = await import("@/src/pms/sqlite");
     const w = world();
-    const pms = new SqlitePms({ db: w.db, property: w.cfg.property, log: w.log, sandbox: "NOD-J" });
+    // The fixture clock, not the wall clock: the seeded stays are dated from NOW, so a later run day must not move them.
+    const pms = new SqlitePms({ db: w.db, property: w.cfg.property, log: w.log, sandbox: "NOD-J", now: () => NOW });
     const before = pms.occupancyPct(TODAY);
     const upgrade = "301"; // deluxe, free tonight and tomorrow in the fixture plan
     for (const c of ["NOD-J0001", "NOD-J0002"]) {
