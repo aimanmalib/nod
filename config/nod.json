@@ -93,11 +93,27 @@
     "dashboard_url": "https://app.kipps.ai/"
     },
     "voice": {
-      "path": "/speech/phone-call/",
+      "route": "phone_call",
+      "routes": {
+        "phone_call": {
+          "path": "/speech/phone-call/",
+          "source": "official n8n-nodes-kipps 1.1.0 node; not in the published API schema",
+          "body": { "voicebot": "{voicebot}", "to_phone_number": "{to}", "room_name": "{room}", "call_origin": "outbound", "call_end_status": "started" }
+        },
+        "sip_call": {
+          "path": "/speech/outbound-sip-call/",
+          "source": "path named in public Kipps projects; not in the published API schema; body keys from the schema's PhoneCall model",
+          "body": { "voicebot": "{voicebot}", "to_phone_number": "{to}", "room_name": "{room}", "call_origin": "outbound" }
+        },
+        "flow_webhook": {
+          "path": "/campaign/webhook/{campaign}/inbound/",
+          "source": "published API schema: workflow builder API/Webhook trigger, body = one contact object; the workflow's voice-call node phones the contact",
+          "body": { "phone_number": "{to}", "first_name": "{manager}", "custom_fields": { "nod_ref": "{ref}", "nod_call_script": "{script}" } }
+        }
+      },
       "voicebot_id": "",
+      "campaign_id": "",
       "credit_use": "voice_call",
-      "body": { "voicebot": "voicebot", "to": "to_phone_number", "room": "room_name", "script": null },
-      "fixed": { "call_origin": "outbound", "call_end_status": "started" },
       "room": "nod-{id}",
       "script": "Hello {manager}, this is Nod at the front desk. A guest request needs your decision. Need: {need}. Guest: {guest}, room {room}. They ask: {ask}. Already tried: {tried}. Policy: {policy}. Suggested: {suggested}. Please say approve, decline or take over.",
       "decisions": { "approve": "approved", "decline": "declined", "take_over": "taken_over" },

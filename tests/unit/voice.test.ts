@@ -3,18 +3,34 @@ import type { NodConfig } from "@/src/config/schema";
 import { optionsFor } from "@/src/escalation/decide";
 import { ladderFor } from "@/src/escalation/sla";
 import { runFunction } from "@/src/kipps/functions";
-import { callBody, voiceScript } from "@/src/kipps/voice";
+import { voiceSchema } from "@/src/config/voice-schema";
+import { settings } from "@/src/config/load";
+import { callRequest, voiceScript } from "@/src/kipps/voice";
 import { deskCtx, GUEST, PRIMARY, settle, type Call } from "./kipps-fixture";
 
 // The Kipps Voice Agent call on the ladder's voice_call step (J9, G-v) and the voice_decision function. The voice config is
 // frozen here, so an owner's edit of the script, the voicebot or the body keys in config/nod.json turns nothing red.
 
+const ROUTES: NodConfig["kipps"]["voice"]["routes"] = {
+  phone_call: {
+    path: "/speech/phone-call/",
+    source: "test",
+    body: { voicebot: "{voicebot}", to_phone_number: "{to}", room_name: "{room}", call_origin: "outbound", call_end_status: "started" },
+  },
+  sip_call: { path: "/speech/outbound-sip-call/", source: "test", body: { voicebot: "{voicebot}", to_phone_number: "{to}", room_name: "{room}", call_origin: "outbound" } },
+  flow_webhook: {
+    path: "/campaign/webhook/{campaign}/inbound/",
+    source: "test",
+    body: { phone_number: "{to}", first_name: "{manager}", custom_fields: { nod_ref: "{ref}", nod_call_script: "{script}" } },
+  },
+};
+
 const VOICE: NodConfig["kipps"]["voice"] = {
-  path: "/speech/phone-call/",
+  route: "phone_call",
+  routes: ROUTES,
   voicebot_id: "voicebot-test",
+  campaign_id: "campaign-test",
   credit_use: "voice_call",
-  body: { voicebot: "voicebot", to: "to_phone_number", room: "room_name", script: null },
-  fixed: { call_origin: "outbound", call_end_status: "started" },
   room: "nod-{id}",
   script: "Hello {manager}. Need {need}. Guest {guest}, room {room}. Asks {ask}. Tried {tried}. Policy {policy}. Suggested {suggested}. Say approve, decline or take over.",
   decisions: { approve: "approved", decline: "declined", take_over: "taken_over" },
@@ -29,7 +45,8 @@ const withVoice = (on: boolean, voice: Partial<NodConfig["kipps"]["voice"]> = {}
 
 const refund = { type: "refund", booking_code: "NOD-0002", amount: "2500", currency: "INR", reason: "tour cancelled", ask_en: "Refund the cancelled tour", lang: "en" };
 
-const isCall = (c: Call) => c.url.endsWith(VOICE.path);
+const PATHS = ["/speech/phone-call/", "/speech/outbound-sip-call/", "/campaign/webhook/campaign-test/inbound/"];
+const isCall = (c: Call) => PATHS.some((p) => c.url.endsWith(p));
 
 /** Open a refund request and run the ladder up to `upTo` (the voice step by default). */
 async function toStep(d: ReturnType<typeof deskCtx>, upTo = "voice_call", input: Record<string, unknown> = refund) {
@@ -65,7 +82,7 @@ describe("voice call on the ladder", () => {
     expect(d.ctx.store.get(id)!.state).toBe("voice");
     const placed = events(d, "voice.call_placed");
     expect(placed).toHaveLength(1);
-    expect(placed[0].data).toMatchObject({ manager: PRIMARY.id, script_sent: false });
+    expect(placed[0].data).toMatchObject({ manager: PRIMARY.id, route: "phone_call", script_sent: false });
     expect(JSON.stringify(d.ctx.log.list())).not.toContain(PRIMARY.phone.slice(-6));
   });
 
@@ -77,8 +94,10 @@ describe("voice call on the ladder", () => {
     expect(script).toContain(PRIMARY.name);
     expect(script).not.toMatch(/\{\w+\}/);
     expect(script).not.toContain("http");
-    d.ctx.nod = { ...d.ctx.nod, kipps: { ...d.ctx.nod.kipps, voice: { ...VOICE, body: { ...VOICE.body, script: "context" } } } };
-    expect(callBody(d.ctx, esc, PRIMARY.phone, script).context).toBe(script);
+    expect(JSON.stringify(callRequest(d.ctx, esc, PRIMARY.phone, script).body)).not.toContain(script);
+    const withScript = { ...ROUTES, phone_call: { ...ROUTES.phone_call, body: { ...ROUTES.phone_call.body, context: "{script}" } } };
+    d.ctx.nod = { ...d.ctx.nod, kipps: { ...d.ctx.nod.kipps, voice: { ...VOICE, routes: withScript } } };
+    expect(callRequest(d.ctx, esc, PRIMARY.phone, script).body.context).toBe(script);
   });
 
   test("a failed call is logged and the ladder goes on to expire", async () => {
@@ -111,6 +130,62 @@ describe("voice call on the ladder", () => {
     await toStep(poor);
     expect(poor.calls.filter(isCall)).toHaveLength(0);
     expect(events(poor, "voice.call_failed")[0].data.reason).toBe("budget");
+  });
+});
+
+describe("voice routes (JG11): the route config names is the one called, each with its own body", () => {
+  const on = (route: string, voice: Partial<NodConfig["kipps"]["voice"]> = {}) => withVoice(true, { route, ...voice });
+
+  test("phone_call, sip_call and flow_webhook: one POST each to their own path with their own body", async () => {
+    const want: Record<string, (id: string) => [string, unknown]> = {
+      phone_call: (id) => ["/speech/phone-call/", { voicebot: "voicebot-test", to_phone_number: PRIMARY.phone, room_name: `nod-${id}`, call_origin: "outbound", call_end_status: "started" }],
+      sip_call: (id) => ["/speech/outbound-sip-call/", { voicebot: "voicebot-test", to_phone_number: PRIMARY.phone, room_name: `nod-${id}`, call_origin: "outbound" }],
+      flow_webhook: (id) => ["/campaign/webhook/campaign-test/inbound/", { phone_number: PRIMARY.phone, first_name: PRIMARY.name, custom_fields: { nod_ref: id, nod_call_script: expect.stringContaining(PRIMARY.name) } }],
+    };
+    for (const [route, expected] of Object.entries(want)) {
+      const d = deskCtx({ nod: on(route) });
+      const { id } = await toStep(d);
+      const calls = d.calls.filter(isCall);
+      const [path, body] = expected(id);
+      expect(calls, route).toHaveLength(1);
+      expect(calls[0].url.endsWith(path), route).toBe(true);
+      expect(calls[0].body, route).toEqual(body);
+      expect(events(d, "voice.call_placed")[0].data, route).toMatchObject({ route, script_sent: route === "flow_webhook" });
+      expect(JSON.stringify(d.ctx.log.list()), route).not.toContain(PRIMARY.phone.slice(-6));
+    }
+  });
+
+  test("a route whose own id is empty is not configured: the workflow needs campaign_id, the speech routes need voicebot_id", async () => {
+    for (const [route, voice] of [["flow_webhook", { campaign_id: "" }], ["sip_call", { voicebot_id: "" }]] as const) {
+      const d = deskCtx({ nod: on(route, voice) });
+      await toStep(d);
+      expect(d.calls.filter(isCall), route).toHaveLength(0);
+      expect(events(d, "voice.call_skipped")[0].data.reason, route).toBe("not_configured");
+    }
+    // The workflow route does not need a voicebot id: the voice agent is chosen in the workflow.
+    const flow = deskCtx({ nod: on("flow_webhook", { voicebot_id: "" }) });
+    await toStep(flow);
+    expect(flow.calls.filter(isCall)).toHaveLength(1);
+  });
+
+  test("the schema refuses a route that is not listed and a token it does not know", () => {
+    expect(voiceSchema.safeParse({ ...VOICE, route: "carrier_pigeon" }).success).toBe(false);
+    const bad = { ...ROUTES, sip_call: { ...ROUTES.sip_call, body: { to: "{phone}" } } };
+    expect(voiceSchema.safeParse({ ...VOICE, routes: bad }).success).toBe(false);
+    expect(voiceSchema.safeParse(VOICE).success).toBe(true);
+  });
+
+  test("shipped config: the chosen route exists, every route fills every token (shape only, not the values)", () => {
+    const v = settings.nod.kipps.voice;
+    expect(Object.keys(v.routes)).toContain(v.route);
+    const d = deskCtx({ nod: (n) => ({ ...n, kipps: { ...n.kipps, voice: { ...v, voicebot_id: "vb", campaign_id: "cp" } } }) });
+    const esc = { id: "R-1" } as Parameters<typeof callRequest>[1];
+    for (const route of Object.keys(v.routes)) {
+      d.ctx.nod = { ...d.ctx.nod, kipps: { ...d.ctx.nod.kipps, voice: { ...d.ctx.nod.kipps.voice, route } } };
+      const r = callRequest(d.ctx, esc, "to", "said", "name");
+      expect(r.path, route).toMatch(/^\/[a-z0-9/_-]+\/$/);
+      expect(JSON.stringify(r.body), route).not.toMatch(/\{\w+\}/);
+    }
   });
 });
 

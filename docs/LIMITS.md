@@ -61,14 +61,19 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 ## Voice call to the manager: built and tested, switched off
 
 - **What works.** On the ladder's `voice_call` step the server calls the duty manager through the Kipps Voice Agent
-  (`POST /speech/phone-call/`, the official n8n node's body) and the function `voice_decision` records the manager's
+  (the route `kipps.voice.route` names, below) and the function `voice_decision` records the manager's
   approve, decline or take over through the same transaction as the decision page (D-N19). Tested against a fake Kipps:
   one call, none when switched off, a failed call leaves the ladder running, no call below the credit reserve.
 - **Switched off.** `sla.voice_enabled` is `false` and `kipps.voice.voicebot_id` is empty: no voice number has been bought
   (S8: the price is shown only in the dashboard) and no call has been placed. Lifting it needs a voice number, a voice
   agent with `voice_decision`, then the switch.
-- **The script is not sent to Kipps yet.** The call body has no measured field for call context; the voice agent's own
-  prompt must ask for the request until one is measured.
+- **No outbound-call path is published.** The Kipps API schema (64 paths, read 17 Dec, `npm run kipps:schema` →
+  `evidence/spikes/S10-voice-routes.json`) lists neither `/speech/phone-call/` (the official n8n node) nor
+  `/speech/outbound-sip-call/`; it does list the workflow builder's webhook trigger. All three are routes in config, each a
+  path and a body template, tested for its body against a fake Kipps; `route` picks one. None has rung a phone yet: one call
+  per route is the live measurement still to come, and the route is chosen from it.
+- **The script reaches Kipps only on the workflow route** (as a contact custom field); on the speech routes the body has no
+  measured field for call context, so the voice agent's own prompt must ask for the request until one is measured.
 
 ## The /try page: a walkthrough, not a live chat
 

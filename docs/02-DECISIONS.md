@@ -804,3 +804,29 @@ it as the manager. Nothing appears while the number is unset.
   git). The first server keeps the default, so both states are tested: no number = no link, no code; a number = link and code.
 - **The number stays unset on the live site** until a real chat has been measured (D24); setting it is one line in
   `state/nod.env` and a restart, no build.
+
+
+## D40. The manager's voice call has three routes in config, because no outbound-call path is published (17 December 2026)
+
+**Decision.** `kipps.voice` holds `routes` (each a path, a plain-words `source` and a JSON body template) and `route`, the one
+the ladder's `voice_call` step uses. The body template may hold `{voicebot}` `{campaign}` `{to}` `{manager}` `{room}` `{ref}`
+`{script}`; any of them that a route uses and that is empty when the call is due means not configured: no call, one
+`voice.call_skipped` event. The schema lives in `src/config/voice-schema.ts` (the main schema file stays under 300 lines).
+
+**Measured.** `npm run kipps:schema` reads the public schema (no key, no credits) into `evidence/spikes/S10-voice-routes.json`:
+64 paths, nine under `/speech/`, none of them a call; `/speech/phone-call/` and `/speech/outbound-sip-call/` are not listed;
+`POST /campaign/webhook/{campaign_uuid}/inbound/` is, with a body of one contact object; the contact `source` enum names
+`WEB_CALL`.
+
+**Choices made here.**
+- **`phone_call` stays the chosen route**: it is the official node's call and keeps the J9 body unchanged. Nothing rings
+  until `sla.voice_enabled` is on and a voice agent exists, so the choice is changed by config after one live call per route.
+- **`sip_call` body keys come from the schema's `PhoneCall` model** (`to_phone_number`, `room_name`, `call_origin`); the path
+  itself is not in the schema. Said in its `source` so nobody reads it as documented.
+- **`flow_webhook` sends the contact** (`phone_number`, `first_name`, custom fields `nod_ref` and `nod_call_script`) to a
+  Kipps workflow whose voice-call node rings that contact. It needs `campaign_id`, not `voicebot_id`; the workflow is JG13's.
+- **The browser web call (`WEB_CALL`)** is the video's fallback when no voice number is bought: a dashboard step, not code.
+- **Events carry the route**, never the number (D-N11).
+
+**Undo.** Set `route` back to `phone_call` (the J9 body is byte for byte the same); removing a route is one config edit.
+

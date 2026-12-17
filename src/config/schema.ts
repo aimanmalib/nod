@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { apiPath, key } from "./atoms";
+import { apiPath } from "./atoms";
 import { contactsSchema } from "./contacts-schema";
+import { voiceSchema } from "./voice-schema";
 
 // Shapes of the files in config/. The loader (./load.ts) parses every file with these and then runs the
 // cross-file checks in ./checks.ts, so a broken value stops the build instead of reaching a guest.
@@ -103,25 +104,8 @@ export const nodSchema = z.object({
     built_in: z.array(z.object({ label: z.string().min(1), pattern: z.string().min(1) })).min(1),
     /** Kipps Contacts (D-N15, D-N17, D32): ./contacts-schema.ts. */
     contacts: contactsSchema,
-    /** Kipps Voice Agent call to the duty manager on the ladder's voice_call step (G-v, J9). Body keys from n8n-nodes-kipps 1.1.0. */
-    voice: z.object({
-      path: apiPath,
-      /** The Kipps voice agent that places the call; empty = no voice agent yet, the step is logged as not configured. */
-      voicebot_id: z.string(),
-      /** The config/budget.json guard use the call counts against. */
-      credit_use: id,
-      /** Key names in the call body; script null = the script is built and counted but not sent (no measured key yet). */
-      body: z.object({ voicebot: key, to: key, room: key, script: key.nullable() }),
-      fixed: z.record(key, z.string()),
-      /** Room name with {id} (the escalation id), so the call can be matched to its request. */
-      room: z.string().regex(/\{id\}/, "a room name with {id}"),
-      /** What the voice agent reads: the card's slots ({need} … {suggested}) and {manager}; no link on a call. */
-      script: z.string().min(1),
-      /** Words the manager may say on the call → the decision recorded (approved, declined, taken_over). */
-      decisions: z.record(id, z.enum(["approved", "declined", "taken_over"])),
-      /** What the voice agent says back after voice_decision ({decision} = the word the manager said). */
-      replies: z.object({ recorded: z.string().min(1), ask_again: z.string().min(1), closed: z.string().min(1) }),
-    }),
+    /** Kipps Voice Agent call to the duty manager (G-v, J9, JG11): ./voice-schema.ts. */
+    voice: voiceSchema,
   }),
   learn: z.object({ jaccard_min: z.number().gt(0).max(1), stopwords: z.array(z.string().min(1)) }),
   judge: z.object({

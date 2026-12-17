@@ -4,11 +4,15 @@ import type { CallResult } from "./client";
 import type { Ctx } from "./desk";
 import type { Escalation } from "@/src/escalation/store";
 import { fill } from "./texts";
+import { routeTokens, type VoiceToken } from "@/src/config/voice-schema";
 
-// The Kipps Voice Agent call to the duty manager (PRD §3.2 G-v, J9): the ladder's voice_call step phones the primary manager in
-// state/managers.json through POST /speech/phone-call/ (body keys from the official n8n-nodes-kipps node, config/nod.json
-// kipps.voice). The voice agent reads the decision card aloud (the card's slots, with "say approve, decline or take over" in
-// place of the link) and reports what the manager said with the voice_decision function (./functions/voice.ts).
+// The Kipps Voice Agent call to the duty manager (PRD §3.2 G-v, J9, JG11): the ladder's voice_call step phones the primary
+// manager in state/managers.json through the route config/nod.json kipps.voice.route names. Three routes are kept because the
+// published Kipps API schema lists no outbound-call path (evidence/spikes/S10-voice-routes.json): /speech/phone-call/ (official
+// n8n node), /speech/outbound-sip-call/, and a Kipps workflow's webhook trigger whose voice-call node rings the contact. Each
+// route is a path and a body template with {voicebot} {campaign} {to} {manager} {room} {ref} {script}; a token that is empty
+// when the call is due = not configured, no call. The voice agent reads the decision card aloud (the card's slots, with "say
+// approve, decline or take over" in place of the link) and reports what the manager said with voice_decision (./functions/voice.ts).
 // The call is gated: with sla.voice_enabled false nothing is called. A call that fails never stops the ladder: the step is
 // logged and the next step (expire) still comes due. Numbers stay out of the event log (D-N11).
 
@@ -25,17 +29,28 @@ export function voiceScript(ctx: Ctx, esc: Escalation, managerName: string): str
   return fill(ctx.nod.kipps.voice.script, { ...Object.fromEntries(slots), manager: managerName });
 }
 
-/** The request body for one call. The script is sent only under a key config names (none is measured yet). */
-export function callBody(ctx: Ctx, esc: Escalation, to: string, script: string): Record<string, string> {
+type Vars = Record<VoiceToken, string>;
+
+/** Fill a body template: every string value gets its {tokens}; keys, numbers and nesting are kept. */
+function fillJson(v: unknown, vars: Vars): unknown {
+  if (typeof v === "string") return fill(v, vars);
+  if (Array.isArray(v)) return v.map((x) => fillJson(x, vars));
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, fillJson(x, vars)]));
+  return v;
+}
+
+/** The words a call fills in. */
+function callVars(ctx: Ctx, esc: Escalation, to: string, manager: string, script: string): Vars {
   const v = ctx.nod.kipps.voice;
-  const body: Record<string, string> = {
-    ...v.fixed,
-    [v.body.voicebot]: v.voicebot_id,
-    [v.body.to]: to,
-    [v.body.room]: v.room.replace("{id}", esc.id),
-  };
-  if (v.body.script) body[v.body.script] = script;
-  return body;
+  return { voicebot: v.voicebot_id, campaign: v.campaign_id, to, manager, room: v.room.replace("{id}", esc.id), ref: esc.id, script };
+}
+
+/** The path and request body for one call on the configured route. */
+export function callRequest(ctx: Ctx, esc: Escalation, to: string, script: string, manager = "") {
+  const v = ctx.nod.kipps.voice;
+  const r = v.routes[v.route];
+  const vars = callVars(ctx, esc, to, manager, script);
+  return { route: v.route, path: fill(r.path, vars), body: fillJson(r.body, vars) as Record<string, unknown>, tokens: routeTokens(r), vars };
 }
 
 /** Place the voice call for one escalation. Never throws; every outcome is one event. */
@@ -50,21 +65,22 @@ export async function placeCall(ctx: Ctx, esc: Escalation): Promise<VoiceOutcome
   if (isJudge(ctx, esc.booking_code)) return skip("judge_chat");
   const m = ctx.managers.primary;
   if (!m) return skip("no_manager");
-  const v = ctx.nod.kipps.voice;
-  if (!v.voicebot_id) return skip("not_configured");
+  const probe = callRequest(ctx, esc, m.phone, "-", m.name);
+  if (probe.tokens.some((t) => !probe.vars[t])) return skip("not_configured");
   const script = voiceScript(ctx, esc, m.name);
   if (!script) return skip("card_incomplete");
+  const call = callRequest(ctx, esc, m.phone, script, m.name);
   let result: CallResult;
   try {
-    result = await ctx.client.request("POST", v.path, v.credit_use, callBody(ctx, esc, m.phone, script));
+    result = await ctx.client.request("POST", call.path, ctx.nod.kipps.voice.credit_use, call.body);
   } catch {
     result = { ok: false, reason: "unavailable", attempts: 1 };
   }
   const words = script.split(/\s+/).length;
   ctx.log.append(
     result.ok
-      ? { kind: "voice.call_placed", ...base, data: { manager: m.id, words, script_sent: Boolean(v.body.script) } }
-      : { kind: "voice.call_failed", ...base, data: { manager: m.id, reason: result.reason, status: result.status ?? null } },
+      ? { kind: "voice.call_placed", ...base, data: { manager: m.id, route: call.route, words, script_sent: call.tokens.includes("script") } }
+      : { kind: "voice.call_failed", ...base, data: { manager: m.id, route: call.route, reason: result.reason, status: result.status ?? null } },
   );
   return { placed: true, result };
 }

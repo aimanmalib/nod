@@ -1,0 +1,38 @@
+{
+  "read_at": "2026-12-17T23:04:44.258Z",
+  "source": "published Kipps API schema (GET /api/schema/?format=json, no key)",
+  "schema_version": "1.0.0 (v1)",
+  "paths_total": 64,
+  "speech_paths": [
+    "/speech/voicebot/",
+    "/speech/voicebot-functions/{id}/",
+    "/speech/voicebot-templates/",
+    "/speech/voicebot-templates/{id}/",
+    "/speech/voicebot-templates/{id}/instantiate/",
+    "/speech/voicebot/{id}/",
+    "/speech/voicebot/{id}/duplicate/",
+    "/speech/voicebot/{voicebot_id}/speech-config/",
+    "/speech/voicebot/{voicebot_id}/versions/{version_id}/"
+  ],
+  "routes": {
+    "phone_call": {
+      "path": "/speech/phone-call/",
+      "in_schema": false,
+      "methods": []
+    },
+    "sip_call": {
+      "path": "/speech/outbound-sip-call/",
+      "in_schema": false,
+      "methods": []
+    },
+    "flow_webhook": {
+      "path": "/campaign/webhook/{campaign}/inbound/",
+      "in_schema": true,
+      "methods": [
+        "post"
+      ]
+    }
+  },
+  "web_call_source_listed": true,
+  "route_chosen": "phone_call"
+}
