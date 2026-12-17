@@ -88,7 +88,7 @@
         "stays_open": "in_progress",
         "reopened": "reopened"
       },
-      "assignee": { "member": "", "on_stages": ["waiting_manager"] },
+      "assignee": { "member": "", "on_stages": ["waiting_manager", "reopened"] },
       "dashboard_url": "https://app.kipps.ai/"
     },
     "voice": {
@@ -122,6 +122,18 @@
   },
   "web_chat": { "turns_per_visitor_per_day": 20 },
   "csat": { "delay_min": 10, "template": "nod_csat_{lang}", "template_langs": ["en", "hi"], "draft_langs": ["ta"] },
-  "fix_check": { "template": "nod_fix_check_{lang}", "template_langs": ["en", "hi"] },
+  "fix_check": {
+    "delay_min": 30,
+    "template": "nod_fix_check_{lang}",
+    "template_langs": ["en", "hi"],
+    "on_offers": ["upgrade_free", "upgrade_half", "repair_tonight"]
+  },
+  "reopen": {
+    "csat_at_or_below": 2,
+    "priority": { "P0": "P0", "P1": "P1", "P2": "P1", "P3": "P2" },
+    "need": "{need}, reopened",
+    "tried": "Guest says {why} after: {first}",
+    "why": { "fix_check": "it is still not fixed", "csat": "rated it {score} of 5" }
+  },
   "judge_data_delete_on": "2026-12-30"
 }

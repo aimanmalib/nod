@@ -122,6 +122,12 @@ export class EscalationStore {
     return r ? parse(r) : null;
   }
 
+  /** The newest escalation with this dedupe key, in any state (a reopened request is opened once: src/followup/reopen.ts). */
+  byKey(key: string): Escalation | null {
+    const r = this.db.prepare("SELECT * FROM escalations WHERE dedupe_key = ? ORDER BY created_at DESC, rowid DESC LIMIT 1").get(key) as Row | undefined;
+    return r ? parse(r) : null;
+  }
+
   /** Was an event of this kind logged for the escalation (for example kipps.handover when its card could not be delivered)? */
   hasEvent(id: string, kind: string): boolean {
     return Boolean(this.db.prepare("SELECT 1 FROM events WHERE ref = ? AND kind = ? LIMIT 1").get(id, kind));

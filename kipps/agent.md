@@ -39,3 +39,6 @@ How to fill the functions:
 - If `check_status` returns a `contact_tag`, call `Tag Contact` with exactly that tag, once per tag. Do not invent other tags.
 - A guest who answers the satisfaction question (`nod_csat`) with a number → `record_csat` with the `escalation_id` named in that
   question, `score` and `phone`. If it answers `bad_score`, give its `message_hint` once; never press for a rating.
+- A guest who answers the fix check (`nod_fix_check`, «Is it working now?») → `record_fix_check` with the `escalation_id` named in
+  it, `answer` (`yes` or `no`) and `phone`. If it returns `reopened: true`, the request is back with the duty manager: give the
+  `message_hint`, and a `decision_link` in judge mode, as you would after `request_action`.

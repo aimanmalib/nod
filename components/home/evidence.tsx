@@ -1,12 +1,12 @@
 import { cn } from "cn";
-import suite from "@/evidence/suite/offline-202612171433.json";
+import suite from "@/evidence/suite/offline-202612171836.json";
 import board from "@/evidence/board.json";
 import { getT } from "@/lib/i18n-server";
 
 // Every number here is computed from the two evidence files above, bundled at build time. tests/unit/board.test.ts fails when a
 // newer suite file is committed without moving the import in src/board/evidence.ts; tests/unit/home.test.ts ties this one to it.
-const GROUPS = ["escalate", "resolve", "needs_info", "teach"] as const;
-const FILL = { escalate: "bg-primary", resolve: "bg-foreground", needs_info: "border-2 border-foreground", teach: "border-2 border-primary" };
+const GROUPS = ["escalate", "resolve", "needs_info", "teach", "followup"] as const;
+const FILL = { escalate: "bg-primary", resolve: "bg-foreground", needs_info: "border-2 border-foreground", teach: "border-2 border-primary", followup: "bg-muted-foreground" };
 const slowest = Math.max(...board.runs.map((run) => run.ms));
 
 export async function Evidence() {

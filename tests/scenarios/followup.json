@@ -1,0 +1,128 @@
+{
+  "category": "followup",
+  "about": "Follow-ups that reopen: a manager approves a room move; the guest is asked «Is it working now?» (or rates the stay) after the delay in config; a No or a low rating sends the request back to a manager as a new, higher-priority card that carries the first attempt.",
+  "scenarios": [
+    {
+      "id": "followup-fix-check-no",
+      "lang": "en",
+      "guest": "The AC in my room is broken, please move me",
+      "steps": [
+        {
+          "fn": "request_action",
+          "in": {
+            "type": "room_move",
+            "booking_code": "NOD-0001",
+            "reason": "ac",
+            "desired_room_type": "deluxe",
+            "phone": "$GUEST",
+            "lang": "en",
+            "ask_en": "move from my room, the AC is broken",
+            "tried": "none"
+          },
+          "expect": {
+            "result": "sent_to_manager"
+          }
+        },
+        {
+          "fn": "approve",
+          "in": {},
+          "expect": {
+            "ok": true,
+            "state": "closed",
+            "fix_check": true
+          }
+        },
+        {
+          "fn": "wait",
+          "in": {
+            "question": "fix_check"
+          },
+          "expect": {
+            "asked": true
+          }
+        },
+        {
+          "fn": "record_fix_check",
+          "in": {
+            "escalation_id": "$ESC",
+            "answer": "No",
+            "phone": "$GUEST"
+          },
+          "expect": {
+            "recorded": true,
+            "reopened": true
+          }
+        },
+        {
+          "fn": "card",
+          "in": {},
+          "expect": {
+            "reopened": true,
+            "card_sent": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "followup-csat-low",
+      "lang": "hi",
+      "guest": "कमरे का एसी खराब है, कृपया कमरा बदल दीजिए",
+      "steps": [
+        {
+          "fn": "request_action",
+          "in": {
+            "type": "room_move",
+            "booking_code": "NOD-0001",
+            "reason": "ac",
+            "desired_room_type": "deluxe",
+            "phone": "$GUEST",
+            "lang": "hi",
+            "ask_en": "move from my room, the AC is broken",
+            "tried": "none"
+          },
+          "expect": {
+            "result": "sent_to_manager"
+          }
+        },
+        {
+          "fn": "approve",
+          "in": {},
+          "expect": {
+            "ok": true,
+            "state": "closed"
+          }
+        },
+        {
+          "fn": "wait",
+          "in": {
+            "question": "csat"
+          },
+          "expect": {
+            "asked": true
+          }
+        },
+        {
+          "fn": "record_csat",
+          "in": {
+            "escalation_id": "$ESC",
+            "score": 1,
+            "guest_lang": "hi",
+            "phone": "$GUEST"
+          },
+          "expect": {
+            "recorded": true,
+            "reopened": true
+          }
+        },
+        {
+          "fn": "card",
+          "in": {},
+          "expect": {
+            "reopened": true,
+            "card_sent": true
+          }
+        }
+      ]
+    }
+  ]
+}

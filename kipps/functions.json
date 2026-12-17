@@ -206,7 +206,7 @@
     {
       "name": "record_csat",
       "gate": null,
-      "description": "Save the guest's rating after the satisfaction question (template nod_csat). Call when the guest answers it with one number from 1 to 5.",
+      "description": "Save the guest's rating after the satisfaction question (template nod_csat). Call when the guest answers it with one number from 1 to 5. A low rating sends the request back to the duty manager (reopened: true, message_hint says so).",
       "parameters": [
         {
           "name": "escalation_id",
@@ -235,6 +235,44 @@
       ],
       "returns": [
         "recorded",
+        "message_hint"
+      ]
+    },
+    {
+      "name": "record_fix_check",
+      "gate": null,
+      "description": "Save the guest's Yes or No to the fix check (template nod_fix_check: «Is it working now?»). Call when the guest taps Yes or No, or says it in words. No sends the request back to the duty manager at a higher priority (reopened: true).",
+      "parameters": [
+        {
+          "name": "escalation_id",
+          "type": "string",
+          "required": true,
+          "description": "The request id named in the fix check message."
+        },
+        {
+          "name": "answer",
+          "type": "string",
+          "required": true,
+          "description": "yes or no (the button text in any language is accepted too)."
+        },
+        {
+          "name": "guest_lang",
+          "type": "string",
+          "required": false,
+          "description": "Guest's language: en, hi, hi-Latn, ms or ta."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": false,
+          "description": "The guest's WhatsApp number in this chat, with country code. Lets Nod tell the guest what the manager decides on a reopened request."
+        }
+      ],
+      "returns": [
+        "recorded",
+        "reopened",
+        "escalation_id",
+        "decision_link",
         "message_hint"
       ]
     },

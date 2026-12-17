@@ -1,4 +1,5 @@
 import { scheduleCsat } from "@/src/csat/runner";
+import { scheduleFixCheck } from "@/src/fixcheck/runner";
 import { tx } from "@/src/db/open";
 import type { Ctx } from "@/src/kipps/desk";
 import { syncContact } from "@/src/kipps/contacts";
@@ -109,8 +110,11 @@ export function decideAs(ctx: Ctx, id: string, choice: Choice, by: string, claim
     tx(ctx.db, () => {
       claim();
       later = record(ctx, esc, choice, by);
-      // Every decision closes the request; the satisfaction question is scheduled with the close, or rolled back with it.
-      scheduleCsat(ctx, ctx.store.get(esc.id)!);
+      // Every decision closes the request; the follow-up questions are scheduled with the close, or rolled back with it:
+      // CSAT always, the fix check when the decision moved the guest or sent a repair (D34).
+      const closed = ctx.store.get(esc.id)!;
+      scheduleCsat(ctx, closed);
+      scheduleFixCheck(ctx, closed);
     });
   } catch (e) {
     if (e instanceof Refused) return { ok: false, error: e.reason };

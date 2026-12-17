@@ -182,4 +182,26 @@ export const migrations: Migration[] = [
       CREATE INDEX IF NOT EXISTS function_calls_at ON function_calls(at);
     `,
   },
+  {
+    id: 8,
+    name: "fix_checks",
+    // The «Is it working now?» question after an approved fix (JG8, D34, src/fixcheck): same first columns as csat_surveys, then
+    // the guest's Yes / No and the request it reopened. No phone number and no guest text.
+    sql: `
+      CREATE TABLE IF NOT EXISTS fix_checks (
+        escalation_id TEXT PRIMARY KEY REFERENCES escalations(id),
+        booking_code  TEXT,
+        guest_lang    TEXT NOT NULL,
+        due_at        TEXT NOT NULL,
+        sent_at       TEXT,
+        send_status   TEXT CHECK (send_status IN ('sent', 'failed', 'skipped')),
+        send_detail   TEXT,
+        answer        TEXT CHECK (answer IN ('yes', 'no')),
+        answered_at   TEXT,
+        reopened_id   TEXT,
+        created_at    TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS fix_checks_due ON fix_checks(sent_at, due_at);
+    `,
+  },
 ];

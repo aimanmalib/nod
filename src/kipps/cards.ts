@@ -32,7 +32,8 @@ export function cardInput(ctx: Ctx, esc: Escalation, link: string): CardInput {
   const offer = memo.suggest ? en.offer[memo.suggest] : undefined;
   const urgent = ctx.policy.escalation.types[esc.type as keyof typeof ctx.policy.escalation.types]?.assign_human_now === true;
   return {
-    need: needLabel(esc.priority, esc.type),
+    // A request the guest sent back (src/followup/reopen.ts, D34) says so in the card's first slot.
+    need: esc.fields.reopened_from ? fill(ctx.nod.reopen.need, { need: needLabel(esc.priority, esc.type) }) : needLabel(esc.priority, esc.type),
     guest: b ? `${b.last_name} (${b.code})` : str(esc.fields.guest_name) || (urgent ? ctx.nod.card.unknown_guest : ""),
     room: b?.room ?? str(esc.fields.room ?? esc.fields.location),
     ask: esc.ask_en || esc.guest_text || (urgent ? str(esc.fields.issue ?? esc.fields.reason) : ""),

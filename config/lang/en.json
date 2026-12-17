@@ -74,5 +74,6 @@
   "judge": {
     "intro": "Judge mode is on. Your sandbox booking is {code}, last name {last_name}, room {room}, and its air conditioning is broken. Try one of these:"
   },
-  "csat": { "thanks": "Thank you, your rating has been saved.", "ask_again": "Please reply with one number from 1 (poor) to 5 (great)." }
+  "csat": { "thanks": "Thank you, your rating has been saved.", "ask_again": "Please reply with one number from 1 (poor) to 5 (great)." },
+  "fix_check": { "thanks": "Glad it is working now. Thank you for telling us.", "reopened": "Sorry it is still not right. I have sent it back to the duty manager as urgent, and we will update you here soon.", "ask_again": "Please tap Yes if it is working now, or No if it is not." }
 }

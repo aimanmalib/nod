@@ -7,6 +7,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Fix check: after a manager approves a room move or a repair, the guest is asked «Is it working now?» (template
+  `nod_fix_check_<lang>`, Yes / No) after `fix_check.delay_min`; the agent passes the answer to `record_fix_check`.
+- Reopen: a No, or a rating at or below `reopen.csat_at_or_below`, opens the request again once at the next priority up;
+  the second card says «reopened» and carries the first attempt, and the contact stage reads `reopened`.
+- Two offline scenarios for it (English fix check, Hindi rating): the suite is 46 of 46
+  (`evidence/suite/offline-202612171836.json`).
+
+### Fixed
+
+- A sandbox-stay test read the wall clock and failed on days after its fixture date.
+
 ## [0.2.9] - 2026-12-17
 
 ### Added

@@ -2,6 +2,7 @@ import type { Ctx } from "../desk";
 import { recordCall } from "@/src/live/calls";
 import { answerLookup } from "./answer";
 import { recordCsat } from "./csat";
+import { recordFixCheck } from "./fixcheck";
 import { checkStatus } from "./status";
 import { judgeMode } from "./judge";
 import { lookupBooking } from "./lookup";
@@ -19,6 +20,7 @@ export const FUNCTIONS: Record<string, Fn> = {
   check_status: checkStatus,
   judge_mode: judgeMode,
   record_csat: recordCsat,
+  record_fix_check: recordFixCheck,
 };
 
 /** Functions behind a gate in kipps/functions.json: served, but each answers gate_closed until its gate opens (G-v: sla.voice_enabled). */

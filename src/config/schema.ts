@@ -143,8 +143,22 @@ export const nodSchema = z.object({
   }),
   /** Event follow-up after an approved fix: «Is it working now?» with Yes / No quick replies (JG8). */
   fix_check: z.object({
+    delay_min: minutes,
     template: z.string().regex(/^[a-z0-9_]*\{lang\}[a-z0-9_]*$/, "a template name with {lang}"),
     template_langs: z.array(z.string().min(2)).min(1),
+    /** Offers after which the guest is asked (a room move, a repair). */
+    on_offers: z.array(id).min(1),
+  }),
+  /** A «No» to the fix check, or a rating at or below csat_at_or_below, reopens the request as a new card (JG8, D34). */
+  reopen: z.object({
+    csat_at_or_below: z.number().int().min(1).max(5),
+    /** The reopened request's priority, by the first one's (one step up; P0 stays for safety). */
+    priority: z.record(z.enum(["P0", "P1", "P2", "P3"]), z.enum(["P0", "P1", "P2", "P3"])),
+    /** The second card's «Need» slot: {need} = the usual "P1, room move". */
+    need: z.string().includes("{need}"),
+    /** The second card's «Tried» slot: {why} = one of `why`, {first} = what was done. The card may shorten its end. */
+    tried: z.string().min(1),
+    why: z.object({ fix_check: z.string().min(1), csat: z.string().min(1) }),
   }),
   judge_data_delete_on: z.iso.date(),
 });
@@ -256,6 +270,8 @@ export const guestLangSchema = z.object({
   judge: z.object({ intro: text }),
   /** record_csat: thanks for the 1–5 answer, or ask again when it was not one number from 1 to 5. */
   csat: z.object({ thanks: text, ask_again: text }),
+  /** record_fix_check: the answer to «Is it working now?»; `reopened` when No sends the request back to a manager. */
+  fix_check: z.object({ thanks: text, reopened: text, ask_again: text }),
 });
 
 export type NodConfig = z.infer<typeof nodSchema>;

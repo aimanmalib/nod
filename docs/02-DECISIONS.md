@@ -679,3 +679,34 @@ so a change on the Kipps side would show in the evidence as a second write.
 **Pages.** README, `/` and the must-show row now cite the stage evidence and say «seven custom fields».
 
 **Undo.** As D32.
+
+## D34. A fix check after an approved fix, and a No or a low rating reopens the request (17 December 2026)
+
+**Context.** The idea sheet asks for at least two automated follow-ups, time- or event-based. The guest had one event-based
+follow-up (the rating, D-N18) and the time-based ladder. Nothing sent a request back to a manager when the fix did not work.
+
+**Decision.**
+- **Fix check.** When a manager's decision carries out one of `fix_check.on_offers` (an upgrade or a repair tonight), the
+  transaction that closes the request also schedules «Is it working now?» `fix_check.delay_min` later (30; judge mode's fast
+  clock shortens the minute). The table `fix_checks` (migration 8) shares its first columns and its send path with
+  `csat_surveys`: `src/followup/questions.ts` (schedule, claim, finish) and `src/followup/ask.ts` (send what is due, once, also
+  after a restart; no number in memory = skipped). The guest taps Yes / No on `nod_fix_check_<lang>`; the agent passes it to
+  the new function `record_fix_check` (any language's button label is accepted).
+- **Reopen.** A No, or a rating at or below `reopen.csat_at_or_below` (2), reopens the request once
+  (`src/followup/reopen.ts`). The state machine keeps `closed` final: a NEW request opens with the same type, guest and
+  fields, `fields.reopened_from` = the first id, dedupe key `reopen:<first id>` (a second No or low score finds it and stops),
+  priority from `reopen.priority` (one step up, P0 kept for safety). Its card's «Need» slot says «reopened» and «Tried» starts
+  with why it came back, then the first attempt, so the card's word limit cuts the attempt before the reason. The offer that
+  did not work is not suggested again. The contact stage reads `reopened` while the manager is asked
+  (`assignee.on_stages` includes it).
+- Texts: `config/lang/*.json fix_check` (thanks, reopened, ask again) in en, hi, ms and ta; card words in `config/nod.json reopen`.
+- Suite: category `followup`, one English (fix check No) and one Hindi (rating 1) scenario, with pseudo-steps `approve`,
+  `wait` and `card` (`tests/scenarios/run.ts`). 46 of 46: `evidence/suite/offline-202612171836.json`.
+
+**Not live yet.** `record_fix_check` is not on the Kipps agent (`evidence/templates.json` lists it missing) and the
+templates are pending review; the reading of 17 Dec 18:33 UTC shows `nod_guest_update_en` / `_hi` recategorised to
+MARKETING by Meta, which KJ11 answers with new UTILITY names (a separate slice).
+
+**Undo.** The schema refuses an empty `fix_check.on_offers` and a threshold below 1, so turning it off is a code change: drop the
+`scheduleFixCheck` call in `src/escalation/decide.ts` and the `reopen` call in `src/kipps/functions/csat.ts`, and
+`record_fix_check` from `FUNCTIONS`. The `fix_checks` table is harmless left in place.

@@ -8,6 +8,7 @@ import type { Sla } from "@/src/escalation/sla";
 import type { EscalationStore } from "@/src/escalation/store";
 import type { EventLog } from "@/src/events/log";
 import { CsatStore } from "@/src/csat/store";
+import { FixCheckStore } from "@/src/fixcheck/store";
 import { startCsat } from "@/src/csat/runner";
 import { FollowupOutbox } from "@/src/followup/outbox";
 import { ladderEffect } from "@/src/followup/runner";
@@ -43,6 +44,8 @@ export type Ctx = {
   learn: LearnStore;
   /** The one satisfaction question after a request closes (src/csat). */
   csat: CsatStore;
+  /** «Is it working now?» after an approved room move or repair (src/fixcheck, D34). */
+  fixChecks: FixCheckStore;
   /** Guest numbers by escalation id, in memory only (D-N11): enough to send the guest an update while the request is open. */
   phones: Map<string, string>;
   /** Site origin for decision links: NOD_PUBLIC_URL, else kit.config.json url. */
@@ -78,6 +81,7 @@ export function createContext(p: Parts): Ctx {
     learn: new LearnStore(p.db, p.log, settings.nod.learn, now),
     outbox: new FollowupOutbox(p.db, p.log, now),
     csat: new CsatStore(p.db, p.log, now),
+    fixChecks: new FixCheckStore(p.db, p.log, now),
     phones: new Map(),
     origin: env.NOD_PUBLIC_URL || kit.url,
     secret: linkSecret(env.NOD_LINK_SECRET),

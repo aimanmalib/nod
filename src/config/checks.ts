@@ -66,6 +66,8 @@ export function crossCheck(c: ConfigSet): string[] {
   for (const l of c.nod.csat.template_langs) if (!k.template_langs.includes(l)) say("config/nod.json", `csat.template_langs "${l}" is not in kipps.template_langs`);
   for (const l of c.nod.fix_check.template_langs) if (!k.template_langs.includes(l)) say("config/nod.json", `fix_check.template_langs "${l}" is not in kipps.template_langs`);
   if (!c.nod.fix_check.template_langs.includes(k.template_lang_fallback)) say("config/nod.json", `fix_check.template_langs has no template for the fallback "${k.template_lang_fallback}"`);
+  const offers = new Set(Object.values(c.escalation.types).flatMap((t) => t.offers));
+  for (const o of c.nod.fix_check.on_offers) if (!offers.has(o)) say("config/nod.json", `fix_check.on_offers "${o}" is no request type's offer`);
   for (const l of k.draft_langs) if (k.template_langs.includes(l)) say("config/nod.json", `kipps.draft_langs "${l}" is also in template_langs`);
 
   const b = c.budget;

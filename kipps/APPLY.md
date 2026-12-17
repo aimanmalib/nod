@@ -26,7 +26,7 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
 4. Open the agent's knowledge base. Add `kipps/knowledge/udaipur.md` (upload the file, or paste its text as one document named
    `udaipur`). Remove any older copy. Screenshot: `04-knowledge`.
 5. Open **Function Call** and add one **API Function** for each entry of `kipps/functions.json` whose `gate` is `null`
-   (`lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`):
+   (`lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`, `record_fix_check`):
    1. Name and description: copied from the file.
    2. Method `POST`; URL = the file's `url` with `{NOD_FN_SECRET}` replaced by the secret, followed by the function name.
    3. Parameters: one per entry of `parameters`, with its name, type, description and required flag. For `type`, list the

@@ -37,11 +37,11 @@ The guest only talks to one Kipps WhatsApp agent, "Nod Desk". My server sits beh
 
 4. Action: requests inside the rules (a later checkout when the hotel isn't full, an airport pickup, a fee waived once) are done on the spot. Anything else goes to the duty manager as one WhatsApp card sent with Kipps send-template: who asks, what they want, what was tried, the rule, a suggestion, and a signed link to Approve or Decline. Safety words or "I want a person" go to Assign to Human Agent.
 
-5. Follow-up: if the manager stays quiet, the server reminds them at 5 minutes, asks the backup manager and updates the guest at 10, and closes the request with the rule's fallback at 30. The deadlines are stored in the database, so a restart loses none. When a request closes, the guest is asked for a rating from 1 to 5, saved on their contact. The same ladder also ships as an n8n flow file that sends through the Kipps API.
+5. Follow-up: if the manager stays quiet, the server reminds them at 5 minutes, asks the backup manager and updates the guest at 10, and closes the request with the rule's fallback at 30. The deadlines are stored in the database, so a restart loses none. When a request closes, the guest is asked for a rating from 1 to 5, saved on their contact. After an approved room move or repair, the guest is also asked whether it works now; a No or a low rating reopens the request at a higher priority, with the first try on the new card (tested offline). The same ladder also ships as an n8n flow file that sends through the Kipps API.
 
 Against the idea sheet's must-show list: a contact with fields and tags (live), book and quote actions, time- and event-based follow-ups, a stage change on the contact (live), and a voice fallback built but switched off.
 
-The rules, prices, minutes and every sentence the server sends live in config/, so a hotel can change Nod without touching code. Offline, against a fake Kipps, 44 of 44 guest conversations pass: all 16 that need a manager are escalated and none of the other 28 are.
+The rules, prices, minutes and every sentence the server sends live in config/, so a hotel can change Nod without touching code. Offline, against a fake Kipps, 46 of 46 guest conversations pass: all 16 that need a manager are escalated and none of the other 28 are.
 
 The agent's WhatsApp number is connected. Not live yet: the message templates aren't approved, so the card, the reminders and the rating have only run against a fake Kipps, and I haven't measured a guest conversation on WhatsApp yet.
 <!-- kipps end -->
@@ -55,6 +55,6 @@ The agent's WhatsApp number is connected. Not live yet: the message templates ar
 | Contacts written live with a fictional number | `evidence/contacts/live-20261217.json` |
 | Manager card, signed link, follow-up ladder, rating | `src/escalation/`, `src/csat/`, `app/d/`, tests in `tests/` |
 | n8n flow | `n8n/nod-follow-up.json`, `n8n/README.md` |
-| 44 of 44, 16 escalated, 0 wrong | `evidence/suite/offline-202612171433.json` |
+| 46 of 46, 16 escalated, 0 wrong | `evidence/suite/offline-202612171836.json` |
 | WhatsApp number connected, no template submitted | `evidence/whatsapp.json` |
 | What is not live | `docs/LIMITS.md` |
