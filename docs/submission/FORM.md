@@ -29,7 +29,7 @@ Nod is a WhatsApp front desk for a small hotel. I built it around a made-up heri
 <!-- kipps start -->
 The guest only talks to one Kipps WhatsApp agent, "Nod Desk". My server sits behind its function calls and makes the decisions; it never starts a conversation with a guest.
 
-1. Agent: the instructions and the hotel knowledge base live as files in the repo (kipps/agent.md, kipps/knowledge/). I applied them in the Kipps dashboard and read them back. The agent answers in the guest's language.
+1. Agent: the instructions and the hotel knowledge base live as files in the repo (kipps/agent.md, kipps/knowledge/). I applied them in the Kipps dashboard and read them back.
 
 2. API Functions: lookup_booking, answer_lookup, request_action, check_status and judge_mode are set on the agent and call my hosted server. request_action returns auto_done, needs_info, sent_to_manager or refused, so the agent can't say something is done unless the server did it.
 
@@ -37,11 +37,11 @@ The guest only talks to one Kipps WhatsApp agent, "Nod Desk". My server sits beh
 
 4. Action: requests inside the rules (a later checkout when the hotel isn't full, an airport pickup, a fee waived once) are done on the spot. Anything else goes to the duty manager as one WhatsApp card sent with Kipps send-template: who asks, what they want, what was tried, the rule, a suggestion, and a signed link to Approve or Decline. Safety words or "I want a person" go to Assign to Human Agent.
 
-5. Follow-up: if the manager stays quiet, the server reminds them at 5 minutes, asks the backup manager and updates the guest at 10, and closes the request with the rule's fallback at 30. The deadlines are stored in the database, so a restart loses none. When a request closes, the guest is asked for a rating from 1 to 5, saved on their contact. After an approved room move or repair, the guest is also asked whether it works now; a No or a low rating reopens the request at a higher priority, with the first try on the new card (tested offline). The same ladder also ships as an n8n flow file that sends through the Kipps API.
+5. Follow-up: if the manager stays quiet, the server reminds them at 5 minutes, asks the backup manager and updates the guest at 10, and closes the request with the rule's fallback at 30. When a request closes, the guest is asked for a rating from 1 to 5, saved on their contact. After an approved fix it asks whether it works; a No or a low rating reopens the request (tested offline). The same ladder also ships as an n8n flow file that sends through the Kipps API.
 
 Against the idea sheet's must-show list: a contact with fields and tags (live), book and quote actions, time- and event-based follow-ups, a stage change on the contact (live), and a voice fallback built but switched off.
 
-The rules, prices, minutes and every sentence the server sends live in config/, so a hotel can change Nod without touching code. Offline, against a fake Kipps, 46 of 46 guest conversations pass: all 16 that need a manager are escalated and none of the other 28 are.
+The rules, prices, minutes and every sentence the server sends live in config/, so a hotel can change Nod without touching code. Offline, against a fake Kipps, 46 of 46 guest conversations pass: all 16 that need a manager are escalated and none of the 24 it should settle alone are.
 
 The agent's WhatsApp number is connected. Not live yet: the message templates aren't approved, so the card, the reminders and the rating have only run against a fake Kipps, and I haven't measured a guest conversation on WhatsApp yet.
 <!-- kipps end -->
