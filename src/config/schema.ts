@@ -56,7 +56,15 @@ export const nodSchema = z.object({
     /** Example values Meta asks for when a template is submitted ({{1}}…{{8}}); fiction, no phone numbers. */
     sample: z.array(z.string().min(1)).length(8),
   }),
-  board: z.object({ poll_ms: z.number().int().min(500) }),
+  board: z.object({
+    poll_ms: z.number().int().min(500),
+    /** Requests read per refresh, newest first; each lane then shows at most lane_max. */
+    scan_max: z.number().int().positive(),
+    lane_max: z.number().int().positive(),
+    events_max: z.number().int().positive(),
+    /** Longest English ask shown on a public card. */
+    ask_chars: z.number().int().min(20),
+  }),
   fast_clock: z.object({ real_ms_per_minute: z.number().int().positive() }),
   rate_limits: z.object({
     request_action_per_booking_per_hour: z.number().int().positive(),

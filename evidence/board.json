@@ -1,0 +1,17 @@
+{
+  "what": "Time from the API call returning to the request being visible on an open /board (production build, poll from config/nod.json board.poll_ms)",
+  "limit_ms": 3000,
+  "at": "2026-12-17T12:41:27.173Z",
+  "runs": [
+    {
+      "project": "webkit-iphone13",
+      "what": "request_waiting",
+      "ms": 2130
+    },
+    {
+      "project": "chromium-1440",
+      "what": "request_waiting",
+      "ms": 2203
+    }
+  ]
+}

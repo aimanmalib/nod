@@ -113,7 +113,9 @@ npm run start        # http://localhost:3000
 | `/` | The problem, the product, and what is real in this build |
 | `/try` | Send a guest message, then play the manager |
 | `/stage` | Guest, manager and front desk board on one screen |
+| `/board` | The live desk: requests waiting for a manager with their follow-up countdown, decisions, requests the rules settled, and the event log; refreshes every 2 s |
 | `/settings` | The hotel's rules and the desk's settings, read-only |
+| `GET /api/board` | What `/board` shows, as JSON (no names, numbers or chat text) |
 | `/api/health` | Whether the desk can read its data and whether Kipps is configured |
 | `POST /api/kipps/<secret>/<function>` | The agent's functions |
 | `GET /api/followup/due`, `POST /api/followup/ack` | The follow-up ladder for the n8n flow (admin token) |

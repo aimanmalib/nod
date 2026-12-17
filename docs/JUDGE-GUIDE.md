@@ -13,7 +13,10 @@ account, a key or a phone number. The hotel, its guests and their bookings are f
 | 4 | Open [/try](https://nod.sasateguh.com/try) and play the manager | You approve or decline; the reply the guest gets changes with your decision |
 | 5 | Open [/settings](https://nod.sasateguh.com/settings) | The rules, ladder minutes and texts that drive all of the above, read from `config/` |
 
-The pages replay the states the server goes through. They are a labelled walkthrough, not a live chat; see
+[/board](https://nod.sasateguh.com/board) is the live desk itself: anything sent to the server's functions (judge mode on
+WhatsApp, the e2e tests) appears there within 3 s (`evidence/board.json`).
+
+The pages above replay the states the server goes through. They are a labelled walkthrough, not a live chat; see
 [LIMITS.md](LIMITS.md) for what is live.
 
 ## The criteria, and where to look

@@ -12,7 +12,8 @@
   "nav": {
     "home": "Laman utama {name}",
     "language": "Bahasa",
-    "skip": "Terus ke kandungan"
+    "skip": "Terus ke kandungan",
+    "board": "Meja langsung"
   },
   "hero": {
     "title": "Tetamu anda menunggu satu “ya”.",
@@ -432,5 +433,83 @@
       "unavailable": "Kaunter tidak dapat dihubungi sekarang. Cuba lagi dalam seminit."
     },
     "problemTitle": "Pautan ini tidak boleh digunakan"
+  },
+  "live": {
+    "title": "Meja langsung",
+    "lead": "Setiap permintaan yang meja Nod uruskan, ketika ia berlaku: apa yang menunggu pengurus dan berapa lama lagi peringatan seterusnya, apa yang diputuskan orang, dan apa yang meja selesaikan sendiri. Hotel dan tempahannya fiksyen.",
+    "updated": "Dikemas kini {time}, dimuat semula setiap beberapa saat",
+    "stale": "Tidak dapat dimuat semula. Papan dari {time} dipaparkan; cuba lagi setiap {seconds} s.",
+    "unavailable": "Papan tidak dapat membaca data meja sekarang. Pautan keputusan dan ejen WhatsApp masih berjalan; muat semula halaman ini seminit lagi.",
+    "kpi": {
+      "self": "Selesai tanpa orang",
+      "selfNote": "{settled} daripada {total} permintaan",
+      "human": "Median tunggu orang",
+      "humanNote": "daripada {n} keputusan",
+      "seconds": "{n} s",
+      "csat": "Penilaian tetamu",
+      "csatNote": "{answered} jawapan kepada {asked} soalan",
+      "recall": "Eskalasi ditangkap",
+      "recallNote": "suite senario luar talian, larian {date}",
+      "credits": "Kredit Kipps",
+      "creditsNote": "baki terakhir yang pelayan ini baca",
+      "creditsUnknown": "tiada API dompet; baca di papan pemuka Kipps",
+      "none": "–"
+    },
+    "waiting": {
+      "title": "Menunggu pengurus",
+      "lead": "Langkah paling awal di atas. Bar ialah tangga susulan: hitam untuk langkah yang sudah diambil, merah untuk yang seterusnya.",
+      "empty": "Tiada apa yang menunggu sekarang. Hantar «judge mode» kepada ejen WhatsApp Nod dan minta tukar bilik, atau",
+      "emptyLink": "cuba di sini",
+      "ladder": "Tangga susulan"
+    },
+    "decided": {
+      "title": "Diputuskan",
+      "lead": "Apa yang orang pilih, berapa lama tetamu menunggu, dan tag yang ditinggalkan pada kenalan Kipps tetamu.",
+      "empty": "Belum ada keputusan."
+    },
+    "settled": {
+      "title": "Diselesaikan meja",
+      "lead": "Dalam peraturan hotel, jadi tiada pengurus ditanya.",
+      "empty": "Belum ada yang selesai.",
+      "question": "Permintaan"
+    },
+    "log": {
+      "title": "Log peristiwa",
+      "lead": "Entri terbaru log meja yang hanya ditambah. Nombor telefon tidak pernah muncul di sini.",
+      "empty": "Log kosong."
+    },
+    "room": "Bilik {room}",
+    "urgent": "Segera",
+    "fastClock": "Mod juri, jam pantas",
+    "humanTime": "Orang ambil {n} s",
+    "contactTag": "Tag kenalan Kipps",
+    "contactOpen": "Buka kenalan Kipps",
+    "step": {
+      "remind_primary": "Ingatkan pengurus bertugas",
+      "notify_backup": "Tanya pengurus sandaran",
+      "update_guest": "Kemas kini tetamu",
+      "voice_call": "Telefon pengurus",
+      "expire": "Jawab sendiri"
+    },
+    "state": {
+      "draft": "Sedang diisi",
+      "incomplete": "Butiran kurang",
+      "sent": "Kad dihantar",
+      "reminded": "Pengurus diingatkan",
+      "backup": "Pengurus sandaran ditanya",
+      "voice": "Pengurus ditelefon",
+      "decided": "Diputuskan",
+      "executed": "Siap",
+      "closed": "Ditutup",
+      "expired": "Tiada jawapan"
+    },
+    "outcome": {
+      "approved": "Diluluskan",
+      "changed": "Diubah",
+      "declined": "Ditolak",
+      "taken_over": "Diambil alih",
+      "answered": "Dijawab",
+      "expired": "Tiada jawapan"
+    }
   }
 }

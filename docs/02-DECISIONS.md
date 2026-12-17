@@ -453,3 +453,23 @@ from.
   `evidence/suite/offline-202612161005.json`. The count can return once the final run writes it to `evidence/`.
 - **Plain step names in the form** ("Save", "Action", "Follow-up"): the form is read as prose, and the house style rejects
   upper-case words there; the README keeps its SAVE / ACTION / FOLLOW-UP table.
+
+## D23. The live desk /board reads the desk's own tables and shows nothing personal (17 December 2026)
+
+**Decision.** `/board` (PRD §3.1 item 8, §5.10) is a server read of the escalations and events tables (`src/board/read.ts`),
+served at `GET /api/board` and polled by the page every `board.poll_ms`. Lanes: waiting for a manager (with the ladder and the
+next step's countdown), decided (outcome, seconds from card to decision, Kipps contact tag once final), settled by the desk
+(`desk.decided` with kind `auto`). Figures: share settled without a person, median seconds to a person's decision, guest rating
+(J7), escalations caught by the offline suite, last credit balance. The H6 delay is measured by `tests/e2e/board.spec.ts`
+into `evidence/board.json`.
+
+**Choices made here.**
+- **Public page, so no guest name, phone number or guest wording.** A card shows type, room, booking code (fictional stays)
+  and the English one-line ask the agent wrote, phone-like digits masked and clipped to `board.ask_chars`.
+- **Polling, not a stream** (PRD §5.11): one small JSON every 2 s; a failed poll keeps the last board and says so.
+- **Suite recall is bundled at build time** from the newest `evidence/suite/offline-*.json` (the container has no `evidence/`);
+  a unit test fails when a newer suite file is committed and the import was not moved.
+- **Credits show «–» with the reason** while the API has no wallet endpoint (`evidence/credits.json`); no estimate.
+- **The admin «undo a taught answer» control is not on this page**: it needs the admin token and belongs on a page that
+  asks for it; `/api/learn` already does this.
+- Lane and log lengths, scan size and ask length are in `config/nod.json board`.

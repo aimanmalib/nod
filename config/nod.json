@@ -31,7 +31,7 @@
     "buttons": ["Approve", "Change", "Take over"],
     "sample": ["room_move", "Judge", "204", "move from room 204, the AC is broken", "same-type room: none clean", "An upgrade needs the duty manager", "free upgrade to Deluxe", "https://nod.sasateguh.com/d/sample"]
   },
-  "board": { "poll_ms": 2000 },
+  "board": { "poll_ms": 2000, "scan_max": 200, "lane_max": 12, "events_max": 14, "ask_chars": 120 },
   "fast_clock": { "real_ms_per_minute": 6000 },
   "rate_limits": { "request_action_per_booking_per_hour": 20, "functions_per_hour": 600 },
   "functions": { "p95_ms": 1500 },

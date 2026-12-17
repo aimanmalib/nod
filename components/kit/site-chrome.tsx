@@ -48,6 +48,9 @@ export async function SiteHeader() {
         <Link href="/stage" prefetch={false} className={`${linkClass} max-md:hidden`}>
           {t("hero.secondary")}
         </Link>
+        <Link href="/board" prefetch={false} className={`${linkClass} max-md:hidden`}>
+          {t("nav.board")}
+        </Link>
         <LangToggle />
       </nav>
     </header>
@@ -68,6 +71,9 @@ export async function SiteFooter() {
           </Link>
           <Link href="/stage" prefetch={false} className={linkClass}>
             {t("hero.secondary")}
+          </Link>
+          <Link href="/board" prefetch={false} className={linkClass}>
+            {t("nav.board")}
           </Link>
           <Link href="/settings" prefetch={false} className={linkClass}>
             {t("footer.settings")}

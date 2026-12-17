@@ -9,6 +9,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The live desk `/board` and `GET /api/board` (D23): requests waiting for a manager with the follow-up ladder and a
+  countdown to its next step, decided requests with the person's seconds and the Kipps contact tag, requests the rules
+  settled, five figures (share settled without a person, median wait for a person, guest rating, suite escalations caught,
+  Kipps credits) and the event log; polled every `board.poll_ms`, English and Malay.
 - The submission form draft, `docs/submission/FORM.md` (D22): the Problem and How you used Kipps answers, each claim
   mapped to the file that backs it.
 

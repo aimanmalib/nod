@@ -12,7 +12,8 @@
   "nav": {
     "home": "{name} home",
     "language": "Language",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "board": "Live desk"
   },
   "hero": {
     "title": "Your guest is still waiting for one yes.",
@@ -432,5 +433,83 @@
       "unavailable": "The desk is not reachable right now. Try again in a minute."
     },
     "problemTitle": "This link cannot be used"
+  },
+  "live": {
+    "title": "Live desk",
+    "lead": "Every request the Nod desk handles, as it happens: what waits for a manager and how long until the next nudge, what a person decided, and what the desk settled on its own. The hotel and its stays are fictional.",
+    "updated": "Updated {time}, refreshes every few seconds",
+    "stale": "Could not refresh. Showing the board from {time}; trying again every {seconds} s.",
+    "unavailable": "The board cannot read the desk's data right now. The decision links and the WhatsApp agent keep working; reload this page in a minute.",
+    "kpi": {
+      "self": "Settled without a person",
+      "selfNote": "{settled} of {total} requests",
+      "human": "Median wait for a person",
+      "humanNote": "over {n} decisions",
+      "seconds": "{n} s",
+      "csat": "Guest rating",
+      "csatNote": "{answered} answers to {asked} questions",
+      "recall": "Escalations caught",
+      "recallNote": "offline scenario suite, run {date}",
+      "credits": "Kipps credits",
+      "creditsNote": "last balance this server read",
+      "creditsUnknown": "no wallet API; read in the Kipps dashboard",
+      "none": "–"
+    },
+    "waiting": {
+      "title": "Waiting for a manager",
+      "lead": "Oldest step first. The bar is the follow-up ladder: ink for steps already taken, red for the next one.",
+      "empty": "Nothing waits right now. Send «judge mode» to the Nod WhatsApp agent and ask for a room change, or",
+      "emptyLink": "try it here",
+      "ladder": "Follow-up ladder"
+    },
+    "decided": {
+      "title": "Decided",
+      "lead": "What a person chose, how long the guest waited for it, and the tag left on the guest's Kipps contact.",
+      "empty": "No decisions yet."
+    },
+    "settled": {
+      "title": "Settled by the desk",
+      "lead": "Inside the hotel's rules, so no manager was asked.",
+      "empty": "Nothing settled yet.",
+      "question": "Request"
+    },
+    "log": {
+      "title": "Event log",
+      "lead": "The newest entries of the desk's append-only log. Phone numbers never appear here.",
+      "empty": "The log is empty."
+    },
+    "room": "Room {room}",
+    "urgent": "Urgent",
+    "fastClock": "Judge mode, fast clock",
+    "humanTime": "Person took {n} s",
+    "contactTag": "Kipps contact tag",
+    "contactOpen": "Open Kipps contacts",
+    "step": {
+      "remind_primary": "Remind the duty manager",
+      "notify_backup": "Ask the backup manager",
+      "update_guest": "Update the guest",
+      "voice_call": "Call the manager",
+      "expire": "Answer on its own"
+    },
+    "state": {
+      "draft": "Being filled in",
+      "incomplete": "Missing details",
+      "sent": "Card sent",
+      "reminded": "Manager reminded",
+      "backup": "Backup manager asked",
+      "voice": "Manager called",
+      "decided": "Decided",
+      "executed": "Done",
+      "closed": "Closed",
+      "expired": "Nobody answered"
+    },
+    "outcome": {
+      "approved": "Approved",
+      "changed": "Changed",
+      "declined": "Declined",
+      "taken_over": "Taken over",
+      "answered": "Answered",
+      "expired": "Nobody answered"
+    }
   }
 }
