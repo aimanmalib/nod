@@ -14,13 +14,15 @@ const fn = (request: APIRequestContext, name: string, body: Record<string, unkno
   });
 
 const H6_MS = 3000;
+// The board polls this endpoint; a poll cut by the test's own navigation is not a page fault (helpers.ts watch).
+const POLLS = ["/api/board"];
 // Screenshots only when SHOTS_DIR names a folder.
 const shot = (page: Page, name: string) =>
   process.env.SHOTS_DIR ? page.screenshot({ path: `${process.env.SHOTS_DIR}/board-${name}-${test.info().project.name}.png`, fullPage: true }) : undefined;
 const seen: { project: string; what: string; ms: number }[] = [];
 
 test("a new request appears within 3 s with its countdown, a decision moves it to decided", async ({ page, request }, info) => {
-  const log = watch(page);
+  const log = watch(page, { polls: POLLS });
   await page.goto("/board");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.live.title);
   await expect(page.getByTestId("live-board")).toBeVisible();
@@ -59,6 +61,25 @@ test("a new request appears within 3 s with its countdown, a decision moves it t
   await expect(done).toContainText(new RegExp(`${before}\\d+${after}`));
   await expect(page.getByTestId("event-tail")).toContainText("escalation.decided");
   await shot(page, "decided");
+  log.expectClean();
+});
+
+// Regression: one WebKit run in three failed when the decision-link navigation cut a poll in flight. The poll is held
+// open here so the cut always happens; other faults on the page still fail the test.
+test("leaving /board while a poll is in flight is not reported as a fault", async ({ page }) => {
+  const log = watch(page, { polls: POLLS });
+  let held = false;
+  await page.route("**/api/board", async (route) => {
+    held = true;
+    await new Promise((r) => setTimeout(r, 4000));
+    await route.continue().catch(() => undefined);
+  });
+  await page.goto("/board");
+  await expect(page.getByTestId("live-board")).toBeVisible();
+  await expect.poll(() => held, { timeout: 10_000 }).toBe(true);
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await page.unrouteAll({ behavior: "ignoreErrors" });
   log.expectClean();
 });
 

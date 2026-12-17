@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The `/board` browser test no longer fails when leaving the page cuts a poll in flight (WebKit reported it as an
+  access-control error about one run in three); a new test holds a poll open to show the cut is ignored and other
+  faults still fail.
+- Git tags for every release named here (`v0.1.1`, `v0.2.2` to `v0.2.6` were missing).
+
 ## [0.2.7] - 2026-12-17
 
 ### Fixed

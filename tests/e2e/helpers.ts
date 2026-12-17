@@ -15,11 +15,14 @@ export const fill = (text: string, vars: Record<string, string | number> = {}) =
 };
 
 /** Collects console errors, page errors and failed requests; call `expectClean()` at the end of a test. */
-export function watch(page: Page) {
+export function watch(page: Page, opts: { polls?: string[] } = {}) {
   const problems: string[] = [];
   // A route prefetch (?_rsc=) cut short by navigation: Chromium reports a failed request, WebKit a page error.
   // Our own links do not prefetch; this keeps the watcher honest if one is added that does.
-  const prefetchCut = (text: string) => text.includes("_rsc=") && /cancel|abort|access control checks/i.test(text);
+  // `polls` names same-origin endpoints a page polls (e.g. /api/board): when the test navigates away while one is in
+  // flight, WebKit reports the cut request as "... due to access control checks" even after the page aborts it.
+  const cutPaths = ["_rsc=", ...(opts.polls ?? [])];
+  const prefetchCut = (text: string) => cutPaths.some((p) => text.includes(p)) && /cancel|abort|access control checks/i.test(text);
   page.on("console", (m) => m.type() === "error" && !prefetchCut(m.text()) && problems.push(`console: ${m.text()}`));
   page.on("pageerror", (e) => !prefetchCut(e.message) && problems.push(`pageerror: ${e.message}`));
   page.on("requestfailed", (r) => {
