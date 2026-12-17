@@ -99,7 +99,7 @@ export async function Flow() {
         title={t("flow.followTitle")}
         body={t("flow.followBody")}
         action={
-          <Button asChild variant="outline" className="mt-6 h-auto min-h-touch max-w-full whitespace-normal">
+          <Button asChild variant="outline" className="mt-6 h-auto min-h-touch max-w-full py-2 whitespace-normal">
             <Link href="/stage" prefetch={false}>{t("flow.cta")}</Link>
           </Button>
         }
