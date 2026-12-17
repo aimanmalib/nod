@@ -23,6 +23,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - 40 offline guest scenarios with a recorded run.
 - The signed one-time decision page `/d/<token>`: Approve, Change, Decline or Take over.
 - A tag on the guest's Kipps contact for each final request.
+- `docs/KIPPS-FEEDBACK.md`: functional issues met on the Kipps API and dashboard, each with the file that records it.
 - Fifteen product decisions, one file each, in `docs/decisions/`.
 
 ## [0.1.1] - 2026-12-15
