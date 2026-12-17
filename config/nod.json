@@ -49,6 +49,11 @@
     "template_lang_fallback": "en",
     "template_category": "UTILITY",
     "template_sample_ref": "esc-sample",
+    "built_in": [
+      { "label": "Assign to Human Agent", "pattern": "^assign_to_human" },
+      { "label": "Send WhatsApp Notification", "pattern": "notification" },
+      { "label": "Tag Contact", "pattern": "^tag_" }
+    ],
     "contacts": {
       "enabled": true,
       "tag": "nod:{type}:{outcome}",

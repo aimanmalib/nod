@@ -22,3 +22,12 @@ Labels that differ from `APPLY.md`:
 - Knowledge "upload the file" accepts PDF only; markdown goes in "Paste text", which has no document name field.
 - API Function parameters are called **Attributes**; types offered: string, number, integer, boolean, object, array; there is no enum field, so enum values are listed in the description.
 - There is no "session phone number" setting on the API Function form.
+
+## 17 December 2026
+
+| Step | State | Record |
+|---|---|---|
+| 3 Instructions | Applied again from `kipps/agent.md` after the CSAT rule was added. | `2026-12-17-03-instructions.png` |
+| 5 API functions | `record_csat` (added to `kipps/functions.json` with the satisfaction question) is not on the agent yet. | `templates.json` `functions_missing` |
+| 6 Built-in | **Tag Contact** added as `tag_room_move_approved` (one Tag Contact function per tag; the dashboard asks for a fixed tag list). **Send WhatsApp Notification** not added: it needs the approved `nod_manager_card_en`. | `2026-12-17-06-tag-contact.png`, `templates.json` `built_in` |
+| 7 Templates | The number is connected and active on Nod Desk (`evidence/whatsapp.json`); none of the seven templates is submitted yet. | `templates.json` (`npm run kipps:status`) |

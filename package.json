@@ -19,6 +19,7 @@
     "og": "node scripts/og.mjs",
     "kipps:kb": "node scripts/kipps-kb.mjs",
     "kipps:contacts-live": "NOD_LIVE=1 vitest run",
+    "kipps:status": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-status.mjs",
     "kipps:apply": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON kipps/apply.ts"
   },
   "dependencies": {

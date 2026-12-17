@@ -88,6 +88,8 @@ export const nodSchema = z.object({
     template_category: z.enum(["UTILITY"]),
     /** The request reference used as {{1}} in template examples. */
     template_sample_ref: z.string().min(1),
+    /** Built-in agent functions the dashboard must hold (kipps/APPLY.md step 6), found by function-name pattern (npm run kipps:status). */
+    built_in: z.array(z.object({ label: z.string().min(1), pattern: z.string().min(1) })).min(1),
     /** Kipps Contacts (D-N15, D-N17): the guest's contact is saved with custom fields, and tagged when a request is final. */
     contacts: z.object({
       /** Server writes to the Contacts API. Off = no call; the agent's Tag Contact (contact_tag in check_status) still works. */

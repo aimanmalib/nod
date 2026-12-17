@@ -42,3 +42,4 @@ shots/
 # Kipps dashboard screenshots (may show the WhatsApp number); the text record README.md is tracked (kipps/APPLY.md)
 /evidence/kipps-apply/*
 !/evidence/kipps-apply/README.md
+!/evidence/kipps-apply/templates.json

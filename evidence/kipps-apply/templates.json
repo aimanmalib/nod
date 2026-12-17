@@ -1,0 +1,104 @@
+{
+  "question": "Does the Kipps dashboard hold the templates, functions and built-ins that kipps/ defines (kipps/APPLY.md steps 5-7)?",
+  "measured_at": "2026-12-17T14:04:46.153Z",
+  "credits_spent": 0,
+  "reads": [
+    {
+      "method": "GET",
+      "path": "/integrations/get-whatsapp-templates/",
+      "status": 200,
+      "count": 0
+    },
+    {
+      "method": "GET",
+      "path": "/kipps/agents/",
+      "status": 200,
+      "count": 1
+    }
+  ],
+  "agent": "Nod Desk",
+  "number_on_agent": true,
+  "number_status": [
+    "active"
+  ],
+  "templates": [
+    {
+      "name": "nod_csat_en",
+      "language": "en",
+      "category": "UTILITY",
+      "status": "NOT_SUBMITTED"
+    },
+    {
+      "name": "nod_csat_hi",
+      "language": "hi",
+      "category": "UTILITY",
+      "status": "NOT_SUBMITTED"
+    },
+    {
+      "name": "nod_guest_update_en",
+      "language": "en",
+      "category": "UTILITY",
+      "status": "NOT_SUBMITTED"
+    },
+    {
+      "name": "nod_guest_update_hi",
+      "language": "hi",
+      "category": "UTILITY",
+      "status": "NOT_SUBMITTED"
+    },
+    {
+      "name": "nod_guest_update_ms",
+      "language": "ms",
+      "category": "UTILITY",
+      "status": "NOT_SUBMITTED"
+    },
+    {
+      "name": "nod_manager_card_btn_en",
+      "language": "en",
+      "category": "UTILITY",
+      "status": "NOT_SUBMITTED"
+    },
+    {
+      "name": "nod_manager_card_en",
+      "language": "en",
+      "category": "UTILITY",
+      "status": "NOT_SUBMITTED"
+    }
+  ],
+  "templates_submitted": 0,
+  "templates_approved": 0,
+  "templates_unknown": [],
+  "functions_present": [
+    "lookup_booking",
+    "answer_lookup",
+    "request_action",
+    "check_status",
+    "judge_mode"
+  ],
+  "functions_missing": [
+    "record_csat"
+  ],
+  "built_in": [
+    {
+      "label": "Assign to Human Agent",
+      "present": true,
+      "names": [
+        "assign_to_human_agent"
+      ]
+    },
+    {
+      "label": "Send WhatsApp Notification",
+      "present": false,
+      "names": []
+    },
+    {
+      "label": "Tag Contact",
+      "present": true,
+      "names": [
+        "tag_room_move_approved"
+      ]
+    }
+  ],
+  "ready_for_live_test": false,
+  "note": "Only names, languages, categories and review states are recorded. The answers also carry the number, ids, function URLs with the path secret and access tokens; none of it is kept."
+}

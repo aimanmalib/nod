@@ -26,7 +26,7 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
 4. Open the agent's knowledge base. Add `kipps/knowledge/udaipur.md` (upload the file, or paste its text as one document named
    `udaipur`). Remove any older copy. Screenshot: `04-knowledge`.
 5. Open **Function Call** and add one **API Function** for each entry of `kipps/functions.json` whose `gate` is `null`
-   (`lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`):
+   (`lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`):
    1. Name and description: copied from the file.
    2. Method `POST`; URL = the file's `url` with `{NOD_FN_SECRET}` replaced by the secret, followed by the function name.
    3. Parameters: one per entry of `parameters`, with its name, type, description and required flag. For `type`, list the
@@ -57,5 +57,8 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
 ## After applying
 
 - Record in `evidence/kipps-apply/README.md` the date, which steps were done, and any label that differed from this file.
+- Read back what the dashboard holds: `npm run kipps:status -- --write` (two free GETs, key in the environment) compares the
+  live template list and the agent's functions with this folder and writes `evidence/kipps-apply/templates.json`: each
+  template's review state, the functions still missing, the built-ins found, and `ready_for_live_test` (step 8 can start).
 - If the Kipps API shows it can write an agent's instructions and functions (spike S0), `npm run kipps:apply` prints the same
   plan from these files and is the place to automate these steps; until then it prints the plan only.

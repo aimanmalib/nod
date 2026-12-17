@@ -1,0 +1,63 @@
+import { expect, test } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { applyStatus, compareFunctions, compareTemplates, NOT_SUBMITTED } from "@/src/kipps/apply-status";
+import { settings } from "@/src/config/load";
+
+const want = [
+  { name: "nod_csat_en", language: "en", category: "UTILITY" },
+  { name: "nod_csat_hi", language: "hi", category: "UTILITY" },
+];
+const rules = [
+  { label: "Assign to Human Agent", pattern: "^assign_to_human" },
+  { label: "Tag Contact", pattern: "^tag_" },
+];
+
+test("templates not in the live list are NOT_SUBMITTED; states are upper-cased; locale suffixes match", () => {
+  const { rows, unknown } = compareTemplates(want, [
+    { name: "nod_csat_en", language: "en_US", status: "pending" },
+    { name: "hello_world", language: "en_US", status: "APPROVED" },
+  ]);
+  expect(rows.map((r) => r.status)).toEqual(["PENDING", NOT_SUBMITTED]);
+  expect(unknown).toEqual(["hello_world"]);
+});
+
+test("a template with the right name in another language does not count", () => {
+  const { rows } = compareTemplates(want, [{ name: "nod_csat_hi", language: "en", status: "APPROVED" }]);
+  expect(rows[1].status).toBe(NOT_SUBMITTED);
+});
+
+test("only names, languages, categories and states leave the comparison", () => {
+  const secret = ["tok", "en-", "abc"].join("");
+  const { rows } = compareTemplates(want, [{ name: "nod_csat_en", language: "en", status: "APPROVED", access_token: secret, id: 7 }]);
+  expect(JSON.stringify(rows)).not.toContain(secret);
+  expect(Object.keys(rows[0]).sort()).toEqual(["category", "language", "name", "status"]);
+});
+
+test("functions: missing ones are named; built-ins are found by pattern", () => {
+  const f = compareFunctions(["lookup_booking", "record_csat"], ["lookup_booking", "assign_to_human_agent", "enrich_with_rag_x"], rules);
+  expect(f.missing).toEqual(["record_csat"]);
+  expect(f.built_in).toEqual([
+    { label: "Assign to Human Agent", present: true, names: ["assign_to_human_agent"] },
+    { label: "Tag Contact", present: false, names: [] },
+  ]);
+});
+
+test("ready for the live test only when every template is approved and every function and built-in is there", () => {
+  const expected = { templates: want, functions: ["lookup_booking"], builtIn: rules };
+  const all = ["lookup_booking", "assign_to_human_agent", "tag_room_move_approved"];
+  const approved = want.map((t) => ({ ...t, status: "APPROVED" }));
+  expect(applyStatus(expected, { templates: approved, functionNames: all }).ready_for_live_test).toBe(true);
+  const one = applyStatus(expected, { templates: [approved[0]], functionNames: all });
+  expect([one.templates_submitted, one.templates_approved, one.ready_for_live_test]).toEqual([1, 1, false]);
+  expect(applyStatus(expected, { templates: approved, functionNames: all.slice(0, 2) }).ready_for_live_test).toBe(false);
+});
+
+test("the committed reading covers every template file and every ungated function", () => {
+  const reading = JSON.parse(readFileSync("evidence/kipps-apply/templates.json", "utf8"));
+  const files = readdirSync("kipps/templates").filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, "")).sort();
+  expect(reading.templates.map((t: { name: string }) => t.name).sort()).toEqual(files);
+  const fns = JSON.parse(readFileSync("kipps/functions.json", "utf8")).functions.filter((f: { gate: unknown }) => f.gate === null);
+  expect([...reading.functions_present, ...reading.functions_missing].sort()).toEqual(fns.map((f: { name: string }) => f.name).sort());
+  expect(reading.built_in.map((b: { label: string }) => b.label)).toEqual(settings.nod.kipps.built_in.map((b) => b.label));
+  expect(JSON.stringify(reading)).not.toMatch(/\d{8,}|https?:\/\//);
+});

@@ -488,3 +488,18 @@ results and questions.
 - **The WhatsApp chat link is a runtime value** (`NOD_WA_NUMBER`), so the number stays out of git (D-N11). It stays unset until
   a live chat has been measured: a link to a chat nobody has tested would be worse than none.
 - **The architecture is drawn in HTML**, not the English SVG, so it reads at 320 px and in Malay.
+
+## D25. What the Kipps dashboard holds is read back by the API, not from screenshots (17 December 2026)
+
+**Decision.** `npm run kipps:status` reads the WhatsApp template list and the agent list (two GETs, no credits) and compares
+them with `kipps/` in `src/kipps/apply-status.ts`. The result is `evidence/kipps-apply/templates.json`; a unit test keeps it
+in step with the template files and functions. The live WhatsApp test waits for `ready_for_live_test`.
+
+**Choices made here.**
+- **Only names, languages, categories and review states are kept.** The agent answer also carries the number, function URLs
+  with the path secret and tokens; nothing else is copied or printed.
+- **Built-ins are found by function-name pattern** (`config/nod.json` `kipps.built_in`), because the dashboard names them
+  itself (`assign_to_human_agent`, one `tag_<…>` per tag).
+- **Submitting templates stays a dashboard step** (`kipps/APPLY.md` step 7): the developer API has no documented create call.
+
+**Undo.** Delete the script and the reading; `kipps/APPLY.md` screenshots remain the record.
