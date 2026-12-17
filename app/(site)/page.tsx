@@ -5,6 +5,7 @@ import { Evidence } from "@/components/home/evidence";
 import { Faq } from "@/components/home/faq";
 import { Flow } from "@/components/home/flow";
 import { JudgeSteps } from "@/components/home/judge-steps";
+import { MustShow } from "@/components/home/must-show";
 import { Problem } from "@/components/home/problem";
 import { RouteMap } from "@/components/home/route-map";
 import { Button } from "@/components/ui/button";
@@ -56,6 +57,12 @@ export default async function Home() {
 
       <section className={block}>
         <Flow />
+      </section>
+
+      <section className={block} id="must-show">
+        <h2 className="text-3xl font-bold tracking-display">{t("must.title")}</h2>
+        <p className="mt-3 mb-8 max-w-prose text-lg text-muted-foreground">{t("must.lead")}</p>
+        <MustShow />
       </section>
 
       <section className={block}>

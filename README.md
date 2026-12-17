@@ -14,6 +14,22 @@ All 44 offline guest scenarios pass in English, Hindi, Hinglish, Malay and Tamil
 
 Entry for the **Kipps.AI Developer Hackathon Season 2 (WhatsApp + Kipps)**, Track 02 · Support: WhatsApp Resolution + Escalation.
 Built during build week, 13–20 December 2026. The hotel, its guests and their bookings are fictional.
+The page scaffold (design tokens, `components/kit`, deploy script) is our own starter code written before build week; see
+[THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Every submission must show
+
+The five lines of the Kipps idea sheet, and where Nod stands on each today. "Live, measured" means done against the real Kipps
+account and recorded in the file named; "built, offline-tested" means the code exists and the tests in that file pass, but it has
+not run on WhatsApp yet.
+
+| Idea sheet line | What Nod does | State | Proof |
+|---|---|---|---|
+| A contact created or updated in Kipps, with tags or custom fields | Saves the guest as a Kipps contact with six custom fields and a tag on `lookup_booking`, then updates the same contact on every status change | Live, measured once with a fictional guest | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
+| At least 1 AI action: qualify, book, quote or collect | **Book:** a room move or new checkout time is written to the (fictional) booking system. **Quote:** an airport pickup inside the allowed hours returns its price from the hotel's rules | Built, offline-tested (44 of 44 scenarios) | [`evidence/suite/offline-202612171433.json`](evidence/suite/offline-202612171433.json) |
+| At least 2 automated follow-ups, time- or event-based | **Time:** a silent manager gets a reminder, then the backup is paged and the guest is updated, then the rule's fallback applies. **Event:** a closed request sends the guest a 1-to-5 rating question | Built, offline-tested; templates await WhatsApp approval | [`tests/unit/sla.test.ts`](tests/unit/sla.test.ts), [`tests/unit/csat.test.ts`](tests/unit/csat.test.ts) |
+| A stage change on the contact | The contact's `request_status` field follows the request: waiting for the manager, then approved, declined or closed | Live, measured once: written as `approved` on the second update | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
+| Bonus: voice fallback when there's no WhatsApp reply | An unanswered manager card can trigger a Kipps voice call to the manager | Built, offline-tested; switched off, no voice number bought | [`tests/unit/voice.test.ts`](tests/unit/voice.test.ts), [`evidence/spikes/S8.json`](evidence/spikes/S8.json) |
 
 ## Judges: quick start
 
@@ -51,9 +67,9 @@ decides. Every request goes through three steps:
 
 | Step | What happens | Kipps feature it uses | Code |
 |---|---|---|---|
-| **SAVE** | The guest gives a booking code; `lookup_booking` finds the stay, and the server saves the guest as a Kipps contact with six custom fields (`booking_code`, `room`, `guest_lang`, `last_request`, `request_status`, `csat`). Every later status change updates the same contact. | Contacts API, custom fields, Tag Contact | `src/kipps/contacts.ts`, `src/kipps/contacts-api.ts` |
-| **ACTION** | `request_action` runs the request through the policy engine. Inside the rules (check-out moved to 12:00 when the hotel is not full, an airport pickup inside the window, a small fee waived once per stay) Nod acts and says what it did. Outside them, the duty manager gets one WhatsApp card: who asks, what they want, what was tried, which rule applies, and a suggestion. One tap on a signed page approves or declines, the server carries it out, and the guest is told in their language. | API Functions, `send-template`, Assign to Human Agent | `src/policy/`, `src/escalation/`, `app/d/` |
-| **FOLLOW-UP** | Nobody waits in silence. If the manager does not answer, a ladder reminds them at 5 minutes, pages the backup and updates the guest at 10, and at 30 applies the fallback the rule names and tells the guest. After a request closes, the guest gets one question: how was it, 1 to 5. | `send-template`, API Functions (`record_csat`), n8n | `src/escalation/sla.ts`, `src/csat/`, `n8n/` |
+| `SAVE` | The guest gives a booking code; `lookup_booking` finds the stay, and the server saves the guest as a Kipps contact with six custom fields (`booking_code`, `room`, `guest_lang`, `last_request`, `request_status`, `csat`). Every later status change updates the same contact. | Contacts API, custom fields, Tag Contact | `src/kipps/contacts.ts`, `src/kipps/contacts-api.ts` |
+| `ACTION` | `request_action` runs the request through the policy engine. Inside the rules (check-out moved to 12:00 when the hotel is not full, an airport pickup inside the window, a small fee waived once per stay) Nod acts and says what it did. Outside them, the duty manager gets one WhatsApp card: who asks, what they want, what was tried, which rule applies, and a suggestion. One tap on a signed page approves or declines, the server carries it out, and the guest is told in their language. | API Functions, `send-template`, Assign to Human Agent | `src/policy/`, `src/escalation/`, `app/d/` |
+| `FOLLOW-UP` | Nobody waits in silence. If the manager does not answer, a ladder reminds them at 5 minutes, pages the backup and updates the guest at 10, and at 30 applies the fallback the rule names and tells the guest. After a request closes, the guest gets one question: how was it, 1 to 5. | `send-template`, API Functions (`record_csat`), n8n | `src/escalation/sla.ts`, `src/csat/`, `n8n/` |
 
 The ladder minutes, the rules, the prices and every sentence the server sends are data in `config/`, not code.
 
@@ -169,7 +185,7 @@ Measurements against the real Kipps API are in [docs/P0.md](docs/P0.md) and `evi
 | Voice call to the duty manager and its `voice_decision` function, tested against a fake Kipps | Switched off: no voice number bought, no call placed |
 | Website pages replay the server's states, and say so on screen | Not a live chat: the Kipps chat API serves web chatbots only (`evidence/spikes/S6-v2.json`) |
 
-The full list, with what lifts each limit, is [docs/LIMITS.md](docs/LIMITS.md).
+The full list, with what lifts each limit, is [`docs/LIMITS.md`](docs/LIMITS.md).
 
 ## Licence
 

@@ -46,6 +46,8 @@ export const demo = raw as {
   clock: { startsAt: string };
   board: { closedBefore: number; rows: BoardRow[] };
   build: StatusRow[];
+  /** The idea sheet's five "every submission must show" lines; words in must.<id>* of messages/*.json. */
+  mustShow: (StatusRow & { evidence: string[] })[];
   /** The night the pitch describes: one guest writing into silence. */
   night: { lang: string; messages: { at: string; text: string }[]; seenAt: string };
   /** The guest's Kipps contact after the hero request, one value per custom field in config/nod.json kipps.contacts.fields. */

@@ -149,6 +149,13 @@ test("home: the judge's links, the true state of every part, and questions that 
     // no chat link while the server has no number, no video link while the config has none
     await expect(page.getByTestId("judge-steps").getByRole("link")).toHaveCount(config.video ? 4 : 3);
     for (const row of demo.build) await expect(page.getByRole("row", { name: words.build[row.id] }).first()).toContainText(words.build[row.state]);
+    const must = page.getByTestId("must-show").getByRole("listitem");
+    await expect(must).toHaveCount(demo.mustShow.length);
+    for (const [i, row] of demo.mustShow.entries()) {
+      await expect(must.nth(i)).toContainText(words.must[row.id]);
+      await expect(must.nth(i)).toContainText(words.must.state[row.state]);
+      for (const file of row.evidence) await expect(must.nth(i)).toContainText(file);
+    }
     const answer = page.getByText(fill(words.faq.silentA));
     await expect(answer).toBeHidden();
     await page.getByText(words.faq.silent).click();

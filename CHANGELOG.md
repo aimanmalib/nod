@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- "Every submission must show": the five lines of the Kipps idea sheet, each with what Nod does, its honest state and the
+  file that proves it, in the README and on the home page (rows in `data/demo.json` `mustShow`, words in `messages/*.json`).
+
 ## [0.2.8] - 2026-12-17
 
 ### Added

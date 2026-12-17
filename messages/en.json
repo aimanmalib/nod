@@ -552,6 +552,26 @@
     "walkthrough": "The pages on this site",
     "walkthroughNote": "The guest message and three-screen pages replay the server's states. The live desk shows the server itself."
   },
+  "must": {
+    "title": "Every submission must show",
+    "lead": "The five lines from the Kipps idea sheet, each with what Nod does for it, how real it is today, and the file that proves it.",
+    "proof": "Proof:",
+    "state": {
+      "live": "Live, measured",
+      "tested": "Built, tested offline",
+      "off": "Built, switched off"
+    },
+    "contact": "A contact created or updated in Kipps, with tags or custom fields",
+    "contactHow": "When a guest gives a booking code, the server saves them as a Kipps contact with six custom fields and a tag, then updates the same contact on every status change. Done against Kipps once with a fictional guest: created, then updated with a second tag.",
+    "action": "At least 1 AI action: qualify, book, quote or collect",
+    "actionHow": "Book: a room move or a new checkout time is written to the hotel's booking system (fictional here). Quote: an airport pickup inside the allowed hours comes back with its price from the hotel's rules. Covered by the offline guest scenarios.",
+    "followups": "At least 2 automated follow-ups, time- or event-based",
+    "followupsHow": "Time-based: if the manager stays silent, a reminder goes out, then the backup manager is paged and the guest is told the request is still open, then the rule's fallback applies. Event-based: when a request closes, the guest is asked to rate it from 1 to 5.",
+    "stage": "A stage change on the contact",
+    "stageHow": "The contact's request_status field follows the request: waiting for the manager, then approved, declined or closed. Measured once against Kipps: the field was written as approved on the second update.",
+    "voice": "Bonus: voice fallback when there's no WhatsApp reply",
+    "voiceHow": "When the manager's card stays unanswered, the ladder can place a Kipps voice call to them. Built and tested against a fake Kipps; off until a voice number is bought."
+  },
   "tested": {
     "title": "{passed} of {total} guest conversations end the right way",
     "lead": "Each square is one scripted conversation in English, Hindi, Hinglish, Malay or Tamil, played against a fake Kipps and fictional bookings.",
