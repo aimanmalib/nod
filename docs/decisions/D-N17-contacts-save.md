@@ -7,7 +7,7 @@ Supersedes: D-N15 in part (the attribute update gated on an unknown endpoint, `k
 ## Context
 
 Spike S5 tried `/contacts/` and `/kipps/contacts/` and got 404, so D-N15 kept Contacts to the agent's Tag Contact function. A
-later read-only check with the same key (16 December) found the Contacts API: `GET /api/v1/contacts/contacts/` answers 200
+later read-only check with the same key (`evidence/spikes/S5.json` `recheck`) found the Contacts API: `GET /api/v1/contacts/contacts/` answers 200
 with a paginated list, and `GET /api/v1/contacts/custom-fields/` answers 200. The selection email asks for meaningful use of
 both Contacts and the WhatsApp agent, and for a workflow that saves, acts and follows up.
 

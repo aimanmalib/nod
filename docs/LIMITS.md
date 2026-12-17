@@ -7,7 +7,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **What works.** The server creates six custom fields and saves one contact per guest number (lookup, every request status,
   the final outcome as the tag `nod:<type>:<outcome>`), tested against a fake Kipps (D-N17). The agent can also tag with the
   built-in Tag Contact function, using the `contact_tag` that `check_status` returns (D-N15).
-- **What is not proven yet.** The Contacts list and custom field list answer 200 to our key (`docs/P0.md` S5), but no contact has
+- **What is not proven yet.** The Contacts list and custom field list answer 200 to our key (`docs/P0.md` S5, `evidence/spikes/S5.json` `recheck`), but no contact has
   been written live: the request bodies (`phone_number`, `tags`, `custom_fields`, `name`, `field_type`) are an informed guess.
   `config/nod.json` `kipps.contacts.enabled` stays `false` until the first live write.
 - **The number comes from the agent.** Without `phone` in the function call nothing is saved (`kipps.contact_skipped`
