@@ -165,4 +165,21 @@ export const migrations: Migration[] = [
       CREATE INDEX IF NOT EXISTS csat_surveys_due ON csat_surveys(sent_at, due_at);
     `,
   },
+  {
+    id: 7,
+    name: "function_calls",
+    // One row per API function call from the Kipps agent: which function, the HTTP status and the result word. No guest text and
+    // no phone number. The live run reader (src/live, docs/LIVE-RUN.md) compares these rows with the conversation in Kipps.
+    sql: `
+      CREATE TABLE IF NOT EXISTS function_calls (
+        id           INTEGER PRIMARY KEY AUTOINCREMENT,
+        at           TEXT NOT NULL,
+        fn           TEXT NOT NULL,
+        status       INTEGER NOT NULL,
+        result       TEXT,
+        booking_code TEXT
+      );
+      CREATE INDEX IF NOT EXISTS function_calls_at ON function_calls(at);
+    `,
+  },
 ];

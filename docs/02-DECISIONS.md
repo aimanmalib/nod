@@ -618,3 +618,24 @@ variables is the kind it most often sends back, and the planned «Is it working 
 
 **Undo.** Set `card.template` back to `nod_manager_card_en`; put `ms`/`ta` back in `template_langs` and empty the draft lists;
 delete `card.short`, `fix_check` and the `fix_check` texts; run `npm run kipps:kb`.
+
+## D31. The live run is planned as data and read back from a function call log (17 December 2026)
+
+**Context.** The offline suite proves the desk answers correctly when it is called. It cannot show whether the Kipps agent calls the
+right function on real WhatsApp messages; another entry reported its agent skipping calls. That rate decides whether a server-side
+fallback is needed, so it has to be measured early, before the two-phone owner session.
+
+**Decision.**
+- **The plan is `config/live-run.json`**: 20 guest lines taken word for word from suite scenarios (5 each in en, hi, hi-Latn, ms),
+  judge mode first, five that must reach the duty manager, a person requested last (the agent stops replying after it).
+  `docs/LIVE-RUN.md` lists them; a test keeps the page, the plan and the suite in step.
+- **Nod records every API function call** in a new `function_calls` table (migration 7, additive): function, status, result word,
+  booking code. No guest text or number, so the judge data purge has nothing to clear there. The board does not read it.
+- **The reader** (`npm run live:read`, `src/live/`) reads the conversation with `GET /integrations/whatsapp-conversation-by-number/`
+  (measured shape: `results[].messages[]` with `role`, `content` and zone-less UTC `created_at`; the phone filter was not applied,
+  so the conversation is picked by number on our side) and a copy of the server database. A call counts for a message when it falls
+  between that guest line and the next one, with `window_slack_s` for clock skew. Output: `evidence/live/<YYYYMMDD>.json`.
+- The result goes to evidence only after the run; until then no live rate is claimed anywhere.
+
+**Undo.** Delete `src/live/`, the script, the config and the page, and the `recordCall` line in `runFunction`. The table stays
+(migrations never drop tables) and is harmless.

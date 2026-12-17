@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- A planned live run: 20 guest messages from the suite in `config/live-run.json` and `docs/LIVE-RUN.md`, a
+  `function_calls` log of every API function call, and `npm run live:read`, which scores the run from the Kipps
+  conversation into `evidence/live/` (D31).
+
 ### Fixed
 
 - The `/board` browser test no longer fails when leaving the page cuts a poll in flight (WebKit reported it as an

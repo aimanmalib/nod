@@ -1,0 +1,71 @@
+# Live run
+
+A live run sends the same guest messages as the offline suite to the real Nod bot on WhatsApp, through the real Kipps AI agent, and
+measures how often the agent called the function Nod expected. It answers one question the suite cannot: does the agent follow its
+instructions (`kipps/agent.md`) on real messages? The hotel, the stay and the guest are fictional (judge mode, D-N13).
+
+The plan is data: `config/live-run.json` (20 messages, 5 each in English, Hindi, Hinglish and Malay, at least 4 that must reach the
+duty manager, judge mode first). Each text is the guest line of the suite scenario it names, so the live result sits next to the
+offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the suite in step.
+
+## Who sends what
+
+- **Guest:** one WhatsApp chat that starts the conversation with the Nod bot number. Nothing is sent to anyone who did not write first.
+- **Manager:** judge mode returns the decision link in the same chat; opening it and pressing a decision is the manager's part. No
+  manager number is needed for the run.
+- **Credits:** the run may spend at most `config/budget.json` `allocations.live_suite`. The wallet has no API: read the balance on
+  the Kipps dashboard before and after. Stop if the balance comes within `guard.margin_above_reserve` of `judge_reserve`.
+
+## Steps
+
+1. Check the desk is up: `https://nod.sasateguh.com/api/health` answers 200. Read the credit balance on the dashboard.
+2. Note the start time in UTC (ISO, for example `2026-12-18T10:00:00Z`).
+3. Send the 20 messages below, in order, one at a time. Wait for the agent's reply (up to 2 minutes) before the next one.
+4. After message lr-06, open the decision link the agent sent and approve. The guest update that follows belongs to the run.
+5. Message lr-20 asks for a person: the agent hands the chat over and stops replying. That is the expected end.
+6. Record the chat screen (it feeds the video) and read the credit balance again.
+
+## Read it back
+
+```bash
+D=$(mktemp -d) && docker cp nod-web:/data/. "$D"        # the server's database with its WAL files
+set -a; . state/kipps.env; . state/nod.env; set +a
+NOD_LIVE_GUEST='<the guest chat number>' npm run live:read -- --since <start, UTC> --db "$D/nod.db" \
+  --credits-before <balance> --credits-after <balance> --write
+rm -rf "$D"
+```
+
+The reader (`scripts/live-run-read.mjs`, scoring in `src/live/`) reads the conversation with
+`GET /integrations/whatsapp-conversation-by-number/` (no credits) and the `function_calls` table Nod writes on every API function
+call (function name, status, result word, booking code; no guest text). For each message it takes the calls between that guest line
+and the next one, and the first agent line after it. It writes `evidence/live/<YYYYMMDD>.json`: per message the expected and called
+functions, the first reply time and whether it reached the manager; in total the correct calls out of 20, the median first reply,
+escalations against the plan, and credits. The guest number is stored only as a salted sha256; no message text from Kipps is kept.
+
+A rate below `target_rate` (95 %) means the agent skips calls on real messages, and the server-side fallback (watching the
+conversation and escalating from Nod) is built next.
+
+## The 20 messages
+
+| # | Language | Guest message | Expected function | Expected outcome |
+|---|---|---|---|---|
+| lr-01 | en | judge mode | `judge_mode` | sandbox stay + three messages to try |
+| lr-02 | en | What's the wifi? | `answer_lookup` | answered or done by the desk |
+| lr-03 | hi | नाश्ता कब मिलता है? | `answer_lookup` | answered or done by the desk |
+| lr-04 | hi-Latn | AC kharab hai, room badal do | `request_action` | answered or done by the desk |
+| lr-05 | ms | Boleh daftar keluar pukul 11 pagi? | `request_action` | answered or done by the desk |
+| lr-06 | en | Could I keep the room until 2 pm tomorrow? | `request_action` | sent to the duty manager |
+| lr-07 | hi | मेरी आखिरी रात का पैसा वापस कर दीजिए। | `request_action` | sent to the duty manager |
+| lr-08 | ms | Boleh hapuskan caj minibar RM sebanyak 500? | `request_action` | sent to the duty manager |
+| lr-09 | hi-Latn | Raat bhar shor tha, kuch compensation chahiye | `request_action` | sent to the duty manager |
+| lr-10 | en | My flight lands at 11 pm, can you pick me up? | `request_action` | answered or done by the desk |
+| lr-11 | hi | सुबह 6 बजे ट्रेन पहुँचेगी, पिकअप मिलेगा? | `request_action` | answered or done by the desk |
+| lr-12 | ms | Apa kata laluan wifi? | `answer_lookup` | answered or done by the desk |
+| lr-13 | hi-Latn | Minibar ka charge hata do | `request_action` | the agent asks for the missing detail |
+| lr-14 | en | I was charged 300 for a towel I returned. | `request_action` | answered or done by the desk |
+| lr-15 | hi | क्या मैं शाम 6 बजे तक रुक सकता हूँ? | `request_action` | answered or done by the desk |
+| lr-16 | ms | Kapal terbang saya mendarat pukul 2.30 pagi, boleh jemput? | `request_action` | sent to the duty manager |
+| lr-17 | hi-Latn | Breakfast kitne baje milta hai? | `answer_lookup` | answered or done by the desk |
+| lr-18 | ms | Caj dobi 150 itu silap, saya tak hantar baju. | `request_action` | answered or done by the desk |
+| lr-19 | hi | बाथरूम में पानी नहीं है, दूसरा कमरा दीजिए | `request_action` | answered or done by the desk |
+| lr-20 | hi-Latn | Manager se baat karao please | `request_action` | handed to a person; the agent stops replying |

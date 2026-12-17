@@ -1,4 +1,5 @@
 import type { Ctx } from "../desk";
+import { recordCall } from "@/src/live/calls";
 import { answerLookup } from "./answer";
 import { recordCsat } from "./csat";
 import { checkStatus } from "./status";
@@ -33,9 +34,16 @@ export function unwrap(body: unknown): Input | null {
 
 /**
  * Run one function. Every call counts against functions_per_hour; request_action also counts per booking inside the engine.
- * A function that throws answers 500 with a handover, so the guest is never left without a person.
+ * A function that throws answers 500 with a handover, so the guest is never left without a person. Every call to a known
+ * function is recorded in function_calls (src/live/calls.ts) for the live run reader.
  */
 export async function runFunction(ctx: Ctx, name: string, body: unknown): Promise<FnResult> {
+  const r = await answer(ctx, name, body);
+  if (FUNCTIONS[name] || GATED[name]) recordCall(ctx.db, ctx.now(), name, r.status, r.body, unwrap(body));
+  return r;
+}
+
+async function answer(ctx: Ctx, name: string, body: unknown): Promise<FnResult> {
   const fn = FUNCTIONS[name] ?? GATED[name];
   if (!fn) return { status: 404, body: { ok: false, error: "unknown_function" } };
   const input = unwrap(body);

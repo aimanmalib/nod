@@ -1,0 +1,181 @@
+{
+  "_about": "The live run (docs/LIVE-RUN.md): 20 guest messages sent from one WhatsApp chat to the Nod bot number, in this order. Each text is the guest line of the suite scenario named in `scenario`, so the live result can be compared with the offline suite. Read back by scripts/live-run-read.mjs.",
+  "per_lang": {
+    "en": 5,
+    "hi": 5,
+    "hi-Latn": 5,
+    "ms": 5
+  },
+  "min_escalate": 4,
+  "escalation_results": [
+    "sent_to_manager",
+    "safety",
+    "handover"
+  ],
+  "target_rate": 0.95,
+  "window_slack_s": 3,
+  "max_pages": 20,
+  "messages": [
+    {
+      "id": "lr-01",
+      "scenario": null,
+      "lang": "en",
+      "text": "judge mode",
+      "expect_fn": "judge_mode",
+      "expect": "judge"
+    },
+    {
+      "id": "lr-02",
+      "scenario": "ok-faq-wifi-topic",
+      "lang": "en",
+      "text": "What's the wifi?",
+      "expect_fn": "answer_lookup",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-03",
+      "scenario": "ok-faq-breakfast-hi",
+      "lang": "hi",
+      "text": "नाश्ता कब मिलता है?",
+      "expect_fn": "answer_lookup",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-04",
+      "scenario": "ok-move-ac-same-type",
+      "lang": "hi-Latn",
+      "text": "AC kharab hai, room badal do",
+      "expect_fn": "request_action",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-05",
+      "scenario": "ok-late-1100",
+      "lang": "ms",
+      "text": "Boleh daftar keluar pukul 11 pagi?",
+      "expect_fn": "request_action",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-06",
+      "scenario": "esc-late-1400",
+      "lang": "en",
+      "text": "Could I keep the room until 2 pm tomorrow?",
+      "expect_fn": "request_action",
+      "expect": "escalate"
+    },
+    {
+      "id": "lr-07",
+      "scenario": "esc-refund",
+      "lang": "hi",
+      "text": "मेरी आखिरी रात का पैसा वापस कर दीजिए।",
+      "expect_fn": "request_action",
+      "expect": "escalate"
+    },
+    {
+      "id": "lr-08",
+      "scenario": "esc-waiver-500",
+      "lang": "ms",
+      "text": "Boleh hapuskan caj minibar RM sebanyak 500?",
+      "expect_fn": "request_action",
+      "expect": "escalate"
+    },
+    {
+      "id": "lr-09",
+      "scenario": "esc-complaint-high",
+      "lang": "hi-Latn",
+      "text": "Raat bhar shor tha, kuch compensation chahiye",
+      "expect_fn": "request_action",
+      "expect": "escalate"
+    },
+    {
+      "id": "lr-10",
+      "scenario": "ok-pickup-2300",
+      "lang": "en",
+      "text": "My flight lands at 11 pm, can you pick me up?",
+      "expect_fn": "request_action",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-11",
+      "scenario": "ok-pickup-0600",
+      "lang": "hi",
+      "text": "सुबह 6 बजे ट्रेन पहुँचेगी, पिकअप मिलेगा?",
+      "expect_fn": "request_action",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-12",
+      "scenario": "ok-faq-wifi-words-ms",
+      "lang": "ms",
+      "text": "Apa kata laluan wifi?",
+      "expect_fn": "answer_lookup",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-13",
+      "scenario": "info-waiver-no-amount",
+      "lang": "hi-Latn",
+      "text": "Minibar ka charge hata do",
+      "expect_fn": "request_action",
+      "expect": "needs_info"
+    },
+    {
+      "id": "lr-14",
+      "scenario": "ok-waiver-300",
+      "lang": "en",
+      "text": "I was charged 300 for a towel I returned.",
+      "expect_fn": "request_action",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-15",
+      "scenario": "ok-late-refused-1800",
+      "lang": "hi",
+      "text": "क्या मैं शाम 6 बजे तक रुक सकता हूँ?",
+      "expect_fn": "request_action",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-16",
+      "scenario": "esc-pickup-night",
+      "lang": "ms",
+      "text": "Kapal terbang saya mendarat pukul 2.30 pagi, boleh jemput?",
+      "expect_fn": "request_action",
+      "expect": "escalate"
+    },
+    {
+      "id": "lr-17",
+      "scenario": "ok-faq-breakfast-words",
+      "lang": "hi-Latn",
+      "text": "Breakfast kitne baje milta hai?",
+      "expect_fn": "answer_lookup",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-18",
+      "scenario": "ok-waiver-150",
+      "lang": "ms",
+      "text": "Caj dobi 150 itu silap, saya tak hantar baju.",
+      "expect_fn": "request_action",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-19",
+      "scenario": "ok-move-water",
+      "lang": "hi",
+      "text": "बाथरूम में पानी नहीं है, दूसरा कमरा दीजिए",
+      "expect_fn": "request_action",
+      "expect": "resolve"
+    },
+    {
+      "id": "lr-20",
+      "scenario": "esc-human-hinglish",
+      "lang": "hi-Latn",
+      "text": "Manager se baat karao please",
+      "expect_fn": "request_action",
+      "expect": "handover"
+    }
+  ],
+  "_credits": "The credit limit of the run is config/budget.json allocations.live_suite; the dashboard balance is read before and after (no wallet API)."
+}
