@@ -160,7 +160,7 @@ Measurements against the real Kipps API are in [docs/P0.md](docs/P0.md) and `evi
 |---|---|
 | Kipps agent `Nod Desk` applied with five API functions; hosted server answers them | WhatsApp number not connected, so no guest has reached the agent on WhatsApp |
 | Contacts written live with a fictional number | Templates not submitted for approval (needs the number) |
-| Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Satisfaction question not yet on the hosted server or sent to a real guest |
+| Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Satisfaction question on the hosted server, not yet sent to a real guest (templates not approved) |
 | n8n flow file checked against the published node packages | Not run inside an n8n instance |
 | Voice call to the duty manager and its `voice_decision` function, tested against a fake Kipps | Switched off: no voice number bought, no call placed |
 | Website pages replay the server's states, and say so on screen | Not a live chat: the Kipps chat API serves web chatbots only (`evidence/spikes/S6-v2.json`) |

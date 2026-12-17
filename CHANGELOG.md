@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-17
+
+Deployed to the hosted demo: the satisfaction question timer and the voice call (switched off) on the server, and the
+walkthrough label on `/try`.
+
 ### Added
 
 - The voice call to the duty manager (D-N19): the ladder's `voice_call` step calls the primary manager through the Kipps
