@@ -7,20 +7,24 @@ import { FILES, report, runScenario, type Category, type Outcome } from "./run";
 // The gate runs this with `npm run suite` (100 % must pass). `npm run suite:evidence` also writes
 // evidence/suite/offline-<YYYYMMDDHHMM>.json, the only source for suite numbers in the README, video and deck.
 
-const SIZE: Record<Category, number> = { escalate: 14, resolve: 18, needs_info: 4, teach: 4 };
+const SIZE: Record<Category, number> = { escalate: 16, resolve: 20, needs_info: 4, teach: 4 };
+const TOTAL = Object.values(SIZE).reduce((a, b) => a + b, 0);
 const LANGS = ["en", "hi", "hi-Latn", "ms"];
+// Tamil (ta, D27) is the second Indian language: two scenarios that reach a manager and two the desk settles alone.
+const EXTRA: Partial<Record<Category, string[]>> = { escalate: ["ta"], resolve: ["ta"] };
 const outcomes: Outcome[] = [];
 
 describe("scenario set", () => {
-  test("40 scenarios: 14 escalate · 18 resolve · 4 needs info · 4 teach once; unique ids; EN, HI, Hinglish and MS in each", () => {
+  test("44 scenarios: 16 escalate · 20 resolve · 4 needs info · 4 teach once; unique ids; EN, HI, Hinglish and MS in each, Tamil in escalate and resolve", () => {
     const all = FILES.flatMap((f) => f.scenarios.map((s) => ({ ...s, category: f.category as Category })));
-    expect(all).toHaveLength(40);
+    expect(all).toHaveLength(TOTAL);
+    expect(TOTAL).toBe(44);
     for (const c of Object.keys(SIZE) as Category[]) {
       const these = all.filter((s) => s.category === c);
       expect(these, c).toHaveLength(SIZE[c]);
-      expect(new Set(these.map((s) => s.lang)), c).toEqual(new Set(LANGS));
+      expect(new Set(these.map((s) => s.lang)), c).toEqual(new Set([...LANGS, ...(EXTRA[c] ?? [])]));
     }
-    expect(new Set(all.map((s) => s.id)).size).toBe(40);
+    expect(new Set(all.map((s) => s.id)).size).toBe(TOTAL);
   });
 });
 
@@ -36,7 +40,7 @@ for (const f of FILES)
 
 afterAll(() => {
   const dir = process.env.NOD_SUITE_EVIDENCE;
-  if (!dir || outcomes.length !== 40) return;
+  if (!dir || outcomes.length !== TOTAL) return;
   const at = new Date();
   let commit: string | null = null;
   try {

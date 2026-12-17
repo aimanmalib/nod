@@ -1,6 +1,6 @@
 {
   "question": "Does the Kipps dashboard hold the templates, functions and built-ins that kipps/ defines (kipps/APPLY.md steps 5-7)?",
-  "measured_at": "2026-12-17T14:04:46.153Z",
+  "measured_at": "2026-12-17T14:32:02.858Z",
   "credits_spent": 0,
   "reads": [
     {
@@ -35,6 +35,12 @@
       "status": "NOT_SUBMITTED"
     },
     {
+      "name": "nod_csat_ta",
+      "language": "ta",
+      "category": "UTILITY",
+      "status": "NOT_SUBMITTED"
+    },
+    {
       "name": "nod_guest_update_en",
       "language": "en",
       "category": "UTILITY",
@@ -49,6 +55,12 @@
     {
       "name": "nod_guest_update_ms",
       "language": "ms",
+      "category": "UTILITY",
+      "status": "NOT_SUBMITTED"
+    },
+    {
+      "name": "nod_guest_update_ta",
+      "language": "ta",
       "category": "UTILITY",
       "status": "NOT_SUBMITTED"
     },

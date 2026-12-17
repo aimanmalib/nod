@@ -52,6 +52,23 @@ describe("SLA effects", () => {
     expect(guest.every((c) => c.body.template_name === guestTemplate(ctx.nod.kipps, ctx.nod.kipps.template_lang_fallback))).toBe(true);
   });
 
+  test("a Tamil guest (ta) is told from config/lang/ta.json, on the Tamil template when ta has one", async () => {
+    const { calls, ctx, ladder } = await runLadder("ta");
+    expect(ctx.langs.ta).toBeDefined();
+    const guest = calls.filter((c) => c.body.to === GUEST);
+    expect(guest.length).toBeGreaterThan(0);
+    expect(guest.every((c) => c.body.template_name === guestTemplate(ctx.nod.kipps, "ta"))).toBe(true);
+    if (ladder.some((s) => s.action === "update_guest")) expect(guest[0].body.parameters.body[1]).toBe(ctx.langs.ta.update.waiting);
+  });
+
+  test("a Tamil guest's first answer comes from the Tamil file", async () => {
+    const d = deskCtx();
+    const r = await runFunction(d.ctx, "request_action", refund({ guest_lang: "ta", phone: GUEST }));
+    const head = d.ctx.langs.ta.hint.sent_to_manager.split("{")[0];
+    expect(String(r.body.message_hint).startsWith(head)).toBe(true);
+    expect(String(r.body.message_hint)).not.toContain("{");
+  });
+
   test("no guest number → the update is logged as skipped, nothing is sent to anyone else", async () => {
     const { calls, ctx } = await runLadder("en", { phone: "" });
     expect(calls.every((c) => c.body.to === PRIMARY.phone || c.body.to === BACKUP.phone)).toBe(true);

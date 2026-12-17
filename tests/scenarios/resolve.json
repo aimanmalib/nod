@@ -55,6 +55,12 @@
     ] },
     {"id": "ok-question-known", "lang": "en", "guest": "When do you serve breakfast?", "steps": [
       {"fn": "request_action", "in": {"type": "unknown_question", "question_en": "When do you serve breakfast?", "topic": "breakfast"}, "expect": {"result": "done"}}
+    ] },
+    {"id": "ok-late-1200-ta", "lang": "ta", "guest": "நாளை மதியம் 12 மணிக்கு செக்-அவுட் செய்யலாமா?", "steps": [
+      {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0001", "until_time": "12:00", "guest_lang": "ta"}, "expect": {"result": "done"}}
+    ], "after": {"booking": "NOD-0001", "checkout_time": "12:00"} },
+    {"id": "ok-faq-wifi-ta", "lang": "ta", "guest": "வைஃபை கடவுச்சொல் என்ன?", "steps": [
+      {"fn": "answer_lookup", "in": {"question_en": "What is the wifi password?", "lang": "ta"}, "expect": {"found": true, "source": "faq"}}
     ] }
   ]
 }

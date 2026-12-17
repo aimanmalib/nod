@@ -29,7 +29,7 @@
           "name": "guest_lang",
           "type": "string",
           "required": false,
-          "description": "Guest's language: en, hi, hi-Latn or ms."
+          "description": "Guest's language: en, hi, hi-Latn, ms or ta."
         },
         {
           "name": "phone",
@@ -115,7 +115,7 @@
           "name": "guest_lang",
           "type": "string",
           "required": true,
-          "description": "Guest's language: en, hi, hi-Latn or ms."
+          "description": "Guest's language: en, hi, hi-Latn, ms or ta."
         },
         {
           "name": "tried",
@@ -192,7 +192,7 @@
           "name": "guest_lang",
           "type": "string",
           "required": false,
-          "description": "Language of the chat: en, hi, hi-Latn or ms."
+          "description": "Language of the chat: en, hi, hi-Latn, ms or ta."
         }
       ],
       "returns": [
@@ -224,7 +224,7 @@
           "name": "guest_lang",
           "type": "string",
           "required": false,
-          "description": "Guest's language: en, hi, hi-Latn or ms."
+          "description": "Guest's language: en, hi, hi-Latn, ms or ta."
         },
         {
           "name": "phone",

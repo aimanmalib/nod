@@ -525,3 +525,20 @@ phone session for the video is `docs/OWNER-SESSION.md`.
   chat, so the flow can be recorded without the manager template.
 
 **Undo.** Delete `deck/` and `docs/deck.pdf`; the talk can run from `/stage` alone.
+
+## D27. Tamil is the second Indian language, from a file like the others (17 December 2026)
+
+**Decision.** Guests who write Tamil script get `guest_lang` `ta`. Every sentence the server gives them comes from
+`config/lang/ta.json` (same keys as `en.json`), and the follow-up and satisfaction templates `nod_guest_update_ta` and
+`nod_csat_ta` are generated from it by `npm run kipps:kb`. Both fictional properties list `ta` in `guest_languages`. The agent
+instructions name Tamil in the reply rule, the safety rule and the `guest_lang` values.
+
+**Choices made here.**
+- **Text written by hand and stored, not translated by the server** (D-N3, D-N10 stand).
+- **Four suite scenarios in Tamil**: two that must reach a manager (late checkout to 15:00, smoke) and two the desk settles
+  alone (checkout at noon, the wifi answer). The suite grows from 40 to 44; needs-info and teach-once keep their four.
+- **The Tamil templates follow the same approval path** as the others (`kipps/APPLY.md` step 7); none of the nine is
+  submitted yet (`evidence/templates.json`).
+
+**Undo.** Remove `ta` from `kipps.template_langs`, `csat.template_langs` and `guest_languages`, delete `config/lang/ta.json`,
+its two templates and the four scenarios.

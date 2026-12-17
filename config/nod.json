@@ -45,7 +45,7 @@
       { "name": "bearer", "headers": { "Authorization": "Bearer {key}", "X-Organization-ID": "{org}" } }
     ],
     "guest_template": "nod_guest_update_{lang}",
-    "template_langs": ["en", "hi", "ms"],
+    "template_langs": ["en", "hi", "ms", "ta"],
     "template_lang_fallback": "en",
     "template_category": "UTILITY",
     "template_sample_ref": "esc-sample",
@@ -100,6 +100,6 @@
     ]
   },
   "web_chat": { "turns_per_visitor_per_day": 20 },
-  "csat": { "delay_min": 10, "template": "nod_csat_{lang}", "template_langs": ["en", "hi"] },
+  "csat": { "delay_min": 10, "template": "nod_csat_{lang}", "template_langs": ["en", "hi", "ta"] },
   "judge_data_delete_on": "2026-12-30"
 }

@@ -10,7 +10,8 @@
   "guest_languages": [
     "en",
     "hi",
-    "hi-Latn"
+    "hi-Latn",
+    "ta"
   ],
   "times": {
     "checkin": "14:00",

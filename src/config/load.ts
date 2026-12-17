@@ -6,6 +6,7 @@ import budgetRaw from "@/config/budget.json";
 import enRaw from "@/config/lang/en.json";
 import hiRaw from "@/config/lang/hi.json";
 import msRaw from "@/config/lang/ms.json";
+import taRaw from "@/config/lang/ta.json";
 import type { z } from "zod";
 import { crossCheck, type ConfigSet } from "./checks";
 import { budgetSchema, escalationSchema, guestLangSchema, nodSchema, propertySchema } from "./schema";
@@ -35,7 +36,7 @@ export const rawConfig = (): RawConfig => ({
   properties: { udaipur: udaipurRaw, melaka: melakaRaw },
   escalation: escalationRaw,
   budget: budgetRaw,
-  lang: { en: enRaw, hi: hiRaw, ms: msRaw },
+  lang: { en: enRaw, hi: hiRaw, ms: msRaw, ta: taRaw },
 });
 
 export class ConfigError extends Error {

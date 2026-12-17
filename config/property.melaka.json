@@ -9,7 +9,8 @@
   "timezone": "Asia/Kuala_Lumpur",
   "guest_languages": [
     "ms",
-    "en"
+    "en",
+    "ta"
   ],
   "times": {
     "checkin": "14:00",

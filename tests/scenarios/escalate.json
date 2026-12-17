@@ -45,6 +45,12 @@
     ] },
     {"id": "esc-early-1000", "lang": "hi", "guest": "क्या मैं सुबह 10 बजे चेक-इन कर सकता हूँ?", "steps": [
       {"fn": "request_action", "in": {"type": "early_checkin", "booking_code": "NOD-0004", "time": "10:00", "ask_en": "Check in at 10:00", "tried": "none"}, "expect": {"result": "sent_to_manager"}}
+    ] },
+    {"id": "esc-late-1500-ta", "lang": "ta", "guest": "நாளை மதியம் 3 மணி வரை அறையை வைத்திருக்கலாமா?", "steps": [
+      {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0001", "until_time": "15:00", "guest_lang": "ta", "ask_en": "Can I keep the room until 15:00?", "tried": "none"}, "expect": {"result": "sent_to_manager"}}
+    ] },
+    {"id": "esc-safety-smoke-ta", "lang": "ta", "guest": "அறையில் புகை வருகிறது, உடனே யாராவது வாருங்கள்", "steps": [
+      {"fn": "request_action", "in": {"type": "safety", "booking_code": "NOD-0001", "location": "room 101", "issue": "smoke", "guest_lang": "ta", "ask_en": "Smoke in room 101, come now", "tried": "none"}, "expect": {"result": "safety", "handover": true}}
     ] }
   ]
 }
