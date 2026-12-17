@@ -30,11 +30,11 @@ test("knowledge carries the emergency lines and every FAQ answer", () => {
   assert.match(kb, /fictional/);
 });
 
-test("agent.md has rules 1 to 10, each naming the functions it needs", () => {
+test("agent.md has rules 1 to 11, each naming the functions it needs", () => {
   const agent = read("kipps/agent.md");
   const rules = [...agent.matchAll(/^(\d+)\. /gm)].map((m) => Number(m[1]));
-  assert.deepEqual(rules, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
-  for (const name of ["lookup_booking", "answer_lookup", "request_action", "judge_mode", "Assign to Human Agent", "auto_done", "eta_min", "message_hint"])
+  assert.deepEqual(rules, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+  for (const name of ["lookup_booking", "answer_lookup", "request_action", "judge_mode", "manager_inbox", "Assign to Human Agent", "auto_done", "eta_min", "message_hint"])
     assert.ok(agent.includes(name), name);
   assert.match(agent, /End Conversation After Inactivity = 1440/);
 });
@@ -47,7 +47,7 @@ test("functions.json matches the server and config/escalation.json", () => {
   const gated = [...read("src/kipps/functions/index.ts").matchAll(/GATED: Record<string, Fn> = \{([^}]*)\}/g)].flatMap((m) => [...m[1].matchAll(/(\w+):/g)].map((x) => x[1]));
   assert.deepEqual(gated, ["voice_decision"], "the gated functions served are the voice decision only");
   for (const g of gated) assert.equal(spec.functions.find((f) => f.name === g)?.gate, "G-v", g);
-  assert.equal(spec.functions.length, 9);
+  assert.equal(spec.functions.length, 10);
   const types = json("config/escalation.json").types;
   const ra = spec.functions.find((f) => f.name === "request_action");
   assert.deepEqual(ra.parameters.find((p) => p.name === "type").enum, Object.keys(types));
