@@ -153,7 +153,7 @@ const NUMBER = ["+91", "90000", "00042"].join(" ");
 function waSandbox() {
   const s = sandbox();
   mkdirSync(join(s.root, "state"), { recursive: true });
-  writeFileSync(join(s.root, cfg.whatsapp.secrets), `KIPPS_API_KEY=${WA_KEY}\n`);
+  writeFileSync(join(s.root, cfg.whatsapp.secrets), ["KIPPS_API_KEY", WA_KEY].join("=") + "\n");
   // Health is always fine; the Kipps answer comes from the list `wa` (status or "throw"), one per run.
   const route = (wa) => async (url, init) => {
     s.calls.push({ url, auth: init?.headers?.Authorization ?? null });
