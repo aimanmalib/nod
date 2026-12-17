@@ -23,7 +23,7 @@ What the Kipps idea sheet asks every entry to show. "Live" = done on the real Ki
 | The idea sheet asks for | What Nod does | State | Proof |
 |---|---|---|---|
 | A contact created or updated in Kipps, with tags or custom fields | Saves the guest with seven custom fields and a tag, updates it on every status change | Live, once, fictional guest | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
-| At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Offline, 46 of 46 | [`evidence/suite/offline-202612171836.json`](evidence/suite/offline-202612171836.json) |
+| At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Offline, 46 of 46 | [`evidence/suite/offline-202612171906.json`](evidence/suite/offline-202612171906.json) |
 | At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts) |
 | A stage change on the contact | Single-select `stage` follows the request (new, waiting_manager, decided, closed) | Live, once | [`evidence/contacts/live-20261217-stage.json`](evidence/contacts/live-20261217-stage.json) |
 | Bonus: voice fallback when there's no WhatsApp reply | A Kipps voice call to a silent manager | Offline; off, no voice number | [`voice.test.ts`](tests/unit/voice.test.ts) |
@@ -152,7 +152,7 @@ npm run e2e            # WebKit on iPhone 13 and Chromium at 1440 px (needs a bu
 ```
 
 The offline suite plays 46 guest conversations against a fake Kipps
-([evidence/suite/offline-202612171836.json](evidence/suite/offline-202612171836.json)):
+([evidence/suite/offline-202612171906.json](evidence/suite/offline-202612171906.json)):
 
 | Group | Passed |
 |---|---|
