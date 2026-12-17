@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-17
+
+Deployed to the hosted demo from commit `a267ccb`.
+
 ### Added
 
 - Community files: contributing guide, security policy, code of conduct, this changelog, issue and pull request templates.
