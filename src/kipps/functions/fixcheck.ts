@@ -5,7 +5,7 @@ import { textsFor } from "../texts";
 import { bad, ok, text, type Fn } from "./shape";
 
 // record_fix_check(escalation_id, answer, phone): the guest's Yes / No to «Is it working now?» (nod_fix_check_<lang>, JG8, D34).
-// Yes is kept. No reopens the request once at a higher priority with a second card to the manager that carries the first
+// Yes is kept. No reopens the request once, one step up in priority unless already P1/P0, with a second card to the manager that carries the first
 // attempt (src/followup/reopen.ts); in judge mode the new decision link comes back in this chat.
 
 type Key = "thanks" | "reopened" | "ask_again";

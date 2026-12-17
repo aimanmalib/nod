@@ -241,7 +241,7 @@
     {
       "name": "record_fix_check",
       "gate": null,
-      "description": "Save the guest's Yes or No to the fix check (template nod_fix_check: «Is it working now?»). Call when the guest taps Yes or No, or says it in words. No sends the request back to the duty manager at a higher priority (reopened: true).",
+      "description": "Save the guest's Yes or No to the fix check (template nod_fix_check: «Is it working now?»). Call when the guest taps Yes or No, or says it in words. No sends the request back to the duty manager, one step up in priority unless already P1 or P0 (reopened: true).",
       "parameters": [
         {
           "name": "escalation_id",

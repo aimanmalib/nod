@@ -6,7 +6,7 @@ import type { Escalation } from "@/src/escalation/store";
 
 // Reopening a closed request (JG8, D34). A guest who answers No to «Is it working now?», or rates the request at or below
 // reopen.csat_at_or_below, sends it back to a manager. The closed request stays closed (the state machine has no way back);
-// a NEW request opens with the same type and guest at the next priority up (reopen.priority), its card's «Tried» slot carries
+// a NEW request opens with the same type and guest one step up unless already P1/P0 (reopen.priority: P3→P2, P2→P1; P1 and P0 stay), its card's «Tried» slot carries
 // the first attempt and why it failed, and the guest's contact stage reads `reopened` while the manager is asked. One reopen
 // per request: the new one's dedupe key is reopen:<first id>, and a second No or a second low score finds it and stops.
 

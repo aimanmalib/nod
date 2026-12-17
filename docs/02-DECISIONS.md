@@ -710,3 +710,21 @@ MARKETING by Meta, which KJ11 answers with new UTILITY names (a separate slice).
 **Undo.** The schema refuses an empty `fix_check.on_offers` and a threshold below 1, so turning it off is a code change: drop the
 `scheduleFixCheck` call in `src/escalation/decide.ts` and the `reopen` call in `src/kipps/functions/csat.ts`, and
 `record_fix_check` from `FUNCTIONS`. The `fix_checks` table is harmless left in place.
+
+## D35. A reopened request is one step up unless it is already P1 or P0 (17 December 2026)
+
+Overrides: D34 (the «one step up» wording of the reopen priority).
+
+- **What changed.** `reopen.priority` maps P3→P2 and P2→P1; P1 and P0 stay where they are. A room move for AC, water or a
+  leak is already raised to P1 by `config/escalation.json`, so its reopen stays P1: what changes for the manager is the
+  «reopened» need and the first attempt in «Tried», not the priority. The public texts said «at a higher priority», which was
+  not true on that path; `messages/*.json followupsHow`, `kipps/functions.json record_fix_check` and the changelog now say
+  «one step up in priority unless it is already P1 or P0».
+- **Why not a shorter ladder for a reopened P1.** It would add a second timing rule for the same priority on the one path
+  the suite covers least; the card already says the request came back and why. Left for after the judging if a manager
+  asks for it.
+- **Tests.** `tests/unit/fixcheck.test.ts` «reopen boundaries»: a score equal to `reopen.csat_at_or_below` reopens and one
+  above it does not (both read from config), and a P2 room move (reason outside the raise list) comes back at
+  `reopen.priority[P2]`, which differs from the first. Pinning the reopened priority to the first one, or moving the
+  threshold in code, turns them red.
+- **Undo.** Revert the texts; the mapping itself is unchanged.

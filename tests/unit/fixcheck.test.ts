@@ -12,7 +12,7 @@ import { CONTACTS, deskCtx, ENV, GUEST, PRIMARY, settle } from "./kipps-fixture"
 
 // The event-based follow-up and the reopen (JG8, D34): a manager-approved room move or repair asks the guest «Is it working
 // now?» fix_check.delay_min later (once, also after a restart); No — or a rating at or below reopen.csat_at_or_below — opens
-// the request again at the next priority up, with a second card whose «Tried» slot carries the first attempt. Delays, offers,
+// the request again one step up in priority unless already P1/P0, with a second card whose «Tried» slot carries the first attempt. Delays, offers,
 // priorities and texts are read from config, never pinned. The full eight-slot card is frozen so the «Tried» slot is in it.
 
 type Desk = ReturnType<typeof deskCtx>;
@@ -90,6 +90,17 @@ describe("schedule and send", () => {
   });
 });
 
+/** A decided request whose satisfaction question went out, then rated. */
+async function rated(score: number, body: Record<string, unknown> = roomMove) {
+  const d = desk();
+  const id = await decided(d, body);
+  d.clock.t += d.ctx.nod.csat.delay_min * 60_000;
+  await tickCsat(d.ctx);
+  const r = await runFunction(d.ctx, "record_csat", { escalation_id: id, score });
+  await r.later?.();
+  return { d, id, r };
+}
+
 describe("record_fix_check", () => {
   test("Yes is kept with the thanks text; no second card", async () => {
     const d = desk();
@@ -102,7 +113,7 @@ describe("record_fix_check", () => {
     expect(d.ctx.store.openList()).toEqual([]);
   });
 
-  test("No reopens once at the next priority up; the second card carries the first attempt; a second No changes nothing", async () => {
+  test("No reopens once at reopen.priority[first]; the second card carries the first attempt; a second No changes nothing", async () => {
     const d = desk();
     const id = await asked(d);
     const first = d.ctx.store.get(id)!;
@@ -164,16 +175,6 @@ describe("record_fix_check", () => {
 });
 
 describe("a low rating reopens too", () => {
-  async function rated(score: number) {
-    const d = desk();
-    const id = await decided(d, roomMove);
-    d.clock.t += d.ctx.nod.csat.delay_min * 60_000;
-    await tickCsat(d.ctx);
-    const r = await runFunction(d.ctx, "record_csat", { escalation_id: id, score });
-    await r.later?.();
-    return { d, id, r };
-  }
-
   test("at or below reopen.csat_at_or_below: saved, reopened once with the score in «Tried»", async () => {
     const low = await rated(1);
     expect(low.d.ctx.nod.reopen.csat_at_or_below).toBeGreaterThanOrEqual(1);
@@ -188,6 +189,39 @@ describe("a low rating reopens too", () => {
     expect(high.d.ctx.nod.reopen.csat_at_or_below).toBeLessThan(5);
     expect(high.r.body).toMatchObject({ recorded: true, reopened: false, message_hint: high.d.ctx.langs.en.csat.thanks });
     expect(high.d.ctx.store.openList()).toEqual([]);
+  });
+});
+
+describe("reopen boundaries (read from config)", () => {
+  const threshold = (d: Desk) => d.ctx.nod.reopen.csat_at_or_below;
+
+  test("a score equal to reopen.csat_at_or_below reopens; one above it does not", async () => {
+    const at = threshold(desk());
+    expect(at).toBeGreaterThanOrEqual(1);
+    expect(at).toBeLessThan(5);
+    const edge = await rated(at);
+    expect(edge.r.body).toMatchObject({ recorded: true, score: at, reopened: true });
+    const above = await rated(at + 1);
+    expect(above.r.body).toMatchObject({ recorded: true, score: at + 1, reopened: false });
+    expect(above.d.ctx.store.openList()).toEqual([]);
+  });
+
+  test("a P2 request comes back one step up: the reopened priority differs from the first", async () => {
+    const d = desk();
+    const rule = d.ctx.policy.escalation.types.room_move;
+    // A reason outside the rule's raise list keeps the room move at its base priority.
+    const calm = { ...roomMove, reason: "noise" };
+    expect(rule.raise?.in).not.toContain(calm.reason);
+    const id = await decided(d, calm);
+    const first = d.ctx.store.get(id)!;
+    expect(first.priority).toBe(rule.priority);
+    d.clock.t += delayMs(d);
+    await tickFixChecks(d.ctx);
+    const r = await runFunction(d.ctx, "record_fix_check", { escalation_id: id, answer: "no" });
+    expect(r.body).toMatchObject({ reopened: true });
+    const again = d.ctx.store.get(String(r.body.escalation_id))!;
+    expect(again.priority).toBe(d.ctx.nod.reopen.priority[first.priority]);
+    expect(again.priority).not.toBe(first.priority);
   });
 });
 
