@@ -7,8 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-17
+
 ### Added
 
+- The guest's Kipps contact carries a single-select `stage` (new, in progress, waiting for the manager, decided, closed,
+  reopened) on every save and, while a manager is asked, an org member as assignee; measured live once with a fictional
+  contact in `evidence/contacts/live-20261217-stage.json`.
 - "Every submission must show": the five lines of the Kipps idea sheet, each with what Nod does, its honest state and the
   file that proves it, in the README and on the home page (rows in `data/demo.json` `mustShow`, words in `messages/*.json`).
 
