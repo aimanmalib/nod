@@ -7,8 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-17
+
 ### Added
 
+- Hourly host monitor `scripts/monitor.mjs` (`config/monitor.json`, D29): health and credit reading to
+  `state/monitor.jsonl` until the results, one warning after two failed checks in a row, then `POST /api/admin/purge` blanks
+  the text guests typed on 30 December and the cron line removes itself. The judge credit reserve stays locked to 3 January 2027.
 - `/board/learned`: the owner undoes an answer a manager taught once, with the admin token (PRD §5.6, D28); linked from
   `/board`, in English and Malay.
 
