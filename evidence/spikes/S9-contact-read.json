@@ -1,0 +1,74 @@
+{
+  "measured_at": "2026-12-17T22:25:29.493Z",
+  "what": "JG9: can the WhatsApp agent read what Nod saved on the guest's Kipps contact? Four read paths, one measured here",
+  "fictional_contacts": {
+    "saved": "+••••••••••42",
+    "never_saved": "+••••••••••43",
+    "note": "made-up numbers in our own org, never messaged"
+  },
+  "seed": {
+    "values": {
+      "booking_code": "NOD-J9-FICT",
+      "room": "204",
+      "guest_lang": "hi",
+      "stage": "new"
+    },
+    "result": {
+      "ok": true,
+      "how": "updated",
+      "new_fields": 0
+    }
+  },
+  "paths": {
+    "server_function_guest_context": {
+      "status": "works",
+      "how": "API function guest_context(phone) → GET /api/v1/contacts/contacts/?search=<number>; answers kipps.contacts.read.fields only",
+      "read_fields": [
+        "room",
+        "guest_lang",
+        "stage"
+      ],
+      "saved_guest": {
+        "ok": true,
+        "result": "returning",
+        "room": "204",
+        "guest_lang": "hi",
+        "stage": "new"
+      },
+      "unsaved_number": {
+        "ok": true,
+        "result": "new"
+      },
+      "booking_code_returned": false,
+      "round_trip_ms": 1549,
+      "events": [
+        {
+          "kind": "kipps.contact_read",
+          "data": {
+            "result": "returning",
+            "fields": "room,guest_lang,stage"
+          }
+        },
+        {
+          "kind": "kipps.contact_read",
+          "data": {
+            "result": "new",
+            "fields": ""
+          }
+        }
+      ]
+    },
+    "built_in_manage_contact_allowed_fields": {
+      "status": "not_measured",
+      "why": "a dashboard setting on the agent (Allowed Fields for AI: room, guest_lang, stage); measured only in a WhatsApp chat"
+    },
+    "instructions_reading_contact_fields": {
+      "status": "not_measured",
+      "why": "the Kipps docs we read name no way to put a contact field into the agent's instructions; guest_context does it instead"
+    },
+    "built_in_find_contact_by_field": {
+      "status": "not_turned_on",
+      "why": "it returns every field of the contact found by one value the guest gives; looked up by booking code it would skip the last-name check of lookup_booking"
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { answerLookup } from "./answer";
 import { recordCsat } from "./csat";
 import { recordFixCheck } from "./fixcheck";
 import { checkStatus } from "./status";
+import { guestContext } from "./context";
 import { judgeMode } from "./judge";
 import { managerInbox, senderClass } from "./inbox";
 import { lookupBooking } from "./lookup";
@@ -23,6 +24,7 @@ export const FUNCTIONS: Record<string, Fn> = {
   record_csat: recordCsat,
   record_fix_check: recordFixCheck,
   manager_inbox: managerInbox,
+  guest_context: guestContext,
 };
 
 /** Functions behind a gate in kipps/functions.json: served, but each answers gate_closed until its gate opens (G-v: sla.voice_enabled). */

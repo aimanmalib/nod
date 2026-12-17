@@ -89,7 +89,8 @@
         "reopened": "reopened"
       },
       "assignee": { "member": "", "on_stages": ["waiting_manager", "reopened"] },
-      "dashboard_url": "https://app.kipps.ai/"
+      "read": { "fields": ["room", "guest_lang", "stage"] },
+    "dashboard_url": "https://app.kipps.ai/"
     },
     "voice": {
       "path": "/speech/phone-call/",

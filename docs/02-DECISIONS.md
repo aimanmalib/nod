@@ -765,3 +765,25 @@ Overrides: D34 (the «one step up» wording of the reopen priority).
 - **Not done here.** Setting the WhatsApp two-step PIN and reading the rental end date are dashboard and phone steps, kept
   as a delegated task outside the repository.
 - **Undo.** Delete `whatsapp` from `config/monitor.json`; the monitor then skips the check.
+
+## D38. The agent reads the guest's Kipps contact through a function, not a broad built-in (17 December 2026)
+
+- **Context.** Until now Nod only wrote to Kipps Contacts (D-N17, D32). A returning guest was asked again for what the hotel
+  already knew. Kipps offers built-in ways for the agent to read contacts: Manage Contact with «Allowed Fields for AI», and
+  Find Contact by Field, which «looks up stored information about the customer using a value they give».
+- **Decision.** A new ungated API function `guest_context(phone)`, called once at the start of a chat (agent rule 12). The
+  server reads the contact for that number (`GET contacts?search=`, compared on digits) and answers only the fields in
+  `config/nod.json kipps.contacts.read.fields` (room, guest_lang, stage): `returning`, `new`, `unknown` (contacts off or
+  Kipps refusing) or `no_phone`. The schema refuses the booking code and the rating in that list, so anything private still
+  waits for `lookup_booking` (code and last name). The event `kipps.contact_read` holds the result and field names only.
+- **Why not Find Contact by Field.** One value the guest gives returns every field of the contact; looked up by booking code
+  it would skip the last-name check. It stays off; noted for the feedback to Kipps.
+- **Measured.** `npm run kipps:context-live` saves a made-up stay on the J6 fictional contact (never messaged) and reads it
+  back through `guestContext`: returning with room, language and stage, no booking code, about 1.5 s; a never-saved
+  fictional number reads as new (`evidence/spikes/S9-contact-read.json`). The built-in Manage Contact path and a WhatsApp
+  chat are not measured yet (dashboard step on the agent, kept outside the repository).
+- **Tests.** `tests/unit/guest-context.test.ts`: only the configured fields come back and never the booking code, a narrower
+  list answers less, unknown or empty contacts are new, no number / contacts off / a refusing Kipps give no guess, the
+  number is in no event, and the schema rejects `booking_code` and `csat` in the read list.
+- **Undo.** Remove `guest_context` from `FUNCTIONS`, `kipps/functions.json` and agent rule 12; nothing is stored by it.
+

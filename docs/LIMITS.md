@@ -15,6 +15,12 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **Stage and assignee are built, not yet live** (D32). A seventh field, `stage` (single select), follows the request
   (new → waiting_manager → decided → closed), and the contact gets an org member as assignee while a manager is asked; tested
   against a fake Kipps only. Until the live read-back (`evidence/contacts/live-*-stage.json`) the Kipps org has six fields.
+- **The agent reads the contact back** (D38). `guest_context(phone)` answers the saved room, language and stage, never the
+  booking code; measured live on a fictional contact, saved then read back, and an unsaved number read as new
+  (`evidence/spikes/S9-contact-read.json`). Not yet measured in a WhatsApp chat: the function is not yet on the live agent.
+  The built-in Manage Contact «Allowed Fields for AI» is a dashboard setting not yet tried; the docs we read show no way to
+  put a contact field into the agent's instructions; Find Contact by Field stays off, because one value the guest gives
+  returns every field of the contact.
 - **New contacts show the source `CSV`**, the API's default; Nod does not set a source.
 - **Credits.** The wallet path answers 404 to the API key, so the spend of these calls is read in the dashboard, not by API.
 

@@ -356,6 +356,25 @@
         "outcome",
         "message_hint"
       ]
+    },
+    {
+      "name": "guest_context",
+      "gate": null,
+      "description": "What the hotel already saved on this guest's Kipps contact: room, language and request stage. Call once at the start of a chat. Never returns the booking code; anything about the booking still needs lookup_booking.",
+      "parameters": [
+        {
+          "name": "phone",
+          "type": "string",
+          "required": true,
+          "description": "The sender's WhatsApp number in this chat, with country code."
+        }
+      ],
+      "returns": [
+        "result (returning, new, unknown, no_phone)",
+        "room",
+        "guest_lang",
+        "stage"
+      ]
     }
   ]
 }

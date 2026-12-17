@@ -1,6 +1,6 @@
 // kipps/ is what the Kipps dashboard is given (PRD §5.2, §5.4): it must match config/ and the functions the server answers.
 //  1. kipps/knowledge + kipps/templates are exactly what `npm run kipps:kb` builds from config/ (same bytes).
-//  2. agent.md carries the ten numbered rules; functions.json types match config/escalation.json; served functions exist.
+//  2. agent.md carries the twelve numbered rules; functions.json types match config/escalation.json; served functions exist.
 //  3. Templates follow the WhatsApp limits the card relies on.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -30,11 +30,11 @@ test("knowledge carries the emergency lines and every FAQ answer", () => {
   assert.match(kb, /fictional/);
 });
 
-test("agent.md has rules 1 to 11, each naming the functions it needs", () => {
+test("agent.md has rules 1 to 12, each naming the functions it needs", () => {
   const agent = read("kipps/agent.md");
   const rules = [...agent.matchAll(/^(\d+)\. /gm)].map((m) => Number(m[1]));
-  assert.deepEqual(rules, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
-  for (const name of ["lookup_booking", "answer_lookup", "request_action", "judge_mode", "manager_inbox", "Assign to Human Agent", "auto_done", "eta_min", "message_hint"])
+  assert.deepEqual(rules, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  for (const name of ["lookup_booking", "answer_lookup", "request_action", "judge_mode", "manager_inbox", "guest_context", "Assign to Human Agent", "auto_done", "eta_min", "message_hint"])
     assert.ok(agent.includes(name), name);
   assert.match(agent, /End Conversation After Inactivity = 1440/);
 });
@@ -47,7 +47,7 @@ test("functions.json matches the server and config/escalation.json", () => {
   const gated = [...read("src/kipps/functions/index.ts").matchAll(/GATED: Record<string, Fn> = \{([^}]*)\}/g)].flatMap((m) => [...m[1].matchAll(/(\w+):/g)].map((x) => x[1]));
   assert.deepEqual(gated, ["voice_decision"], "the gated functions served are the voice decision only");
   for (const g of gated) assert.equal(spec.functions.find((f) => f.name === g)?.gate, "G-v", g);
-  assert.equal(spec.functions.length, 10);
+  assert.equal(spec.functions.length, 11);
   const types = json("config/escalation.json").types;
   const ra = spec.functions.find((f) => f.name === "request_action");
   assert.deepEqual(ra.parameters.find((p) => p.name === "type").enum, Object.keys(types));

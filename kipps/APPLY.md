@@ -27,7 +27,7 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
    `udaipur`). Remove any older copy. Screenshot: `04-knowledge`.
 5. Open **Function Call** and add one **API Function** for each entry of `kipps/functions.json` whose `gate` is `null`
    (`lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`, `record_fix_check`,
-   `manager_inbox`):
+   `manager_inbox`, `guest_context`):
    1. Name and description: copied from the file.
    2. Method `POST`; URL = the file's `url` with `{NOD_FN_SECRET}` replaced by the secret, followed by the function name.
    3. Parameters: one per entry of `parameters`, with its name, type, description and required flag. For `type`, list the

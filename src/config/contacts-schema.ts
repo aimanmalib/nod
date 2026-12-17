@@ -43,6 +43,9 @@ export const contactsSchema = z
     /** While the stage is one of `on_stages` the contact's assignee is the org member named `member` (empty = the first one
      * Kipps lists). No member = the assignee is left alone and the save says so. */
     assignee: z.object({ member: z.string(), on_stages: z.array(word).min(1) }),
+    /** guest_context (D38): the saved fields the agent may read back by the sender's number. The booking code and the
+     * rating are never among them: the booking code is what lookup_booking asks for before anything private. */
+    read: z.object({ fields: z.array(z.enum(["room", "guest_lang", "stage", "last_request", "request_status"])).min(1) }),
     /** The Kipps dashboard page where contacts and their tags are seen; /board links to it. */
     dashboard_url: z.string().url(),
   })

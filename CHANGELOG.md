@@ -13,6 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   with a link signed for them (`manager_inbox`), so a decision needs no approved template.
 - Spike S1: each function call keeps whether the sender's number arrived (none, manager or other; never the number);
   `npm run s1:read` writes `evidence/spikes/S1.json`.
+- `guest_context`: at the start of a chat the agent reads the guest's saved Kipps contact (room, language, stage; never the
+  booking code), so a returning guest is greeted without being asked again. `npm run kipps:context-live` measures it on a
+  fictional contact (`evidence/spikes/S9-contact-read.json`).
 
 ## [0.2.10] - 2026-12-17
 

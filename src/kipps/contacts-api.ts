@@ -6,6 +6,7 @@ import { digits } from "./managers";
 // The Kipps Contacts API (D-N17): custom field definitions and one contact per guest number.
 //   ensureCustomFields  GET the field list, POST each configured field that is missing (a select field with its options).
 //                       Once per process when it succeeds.
+//   readContact         GET contacts?<phone_query>=<number>; the custom fields of the match by digits (guest_context, D38).
 //   upsertContact       GET contacts?<phone_query>=<number>; a match by digits is PATCHed at <id>/ with the old tags kept,
 //                       otherwise one contact is POSTed. Calls for one number run one after another, so two writes never
 //                       create two contacts. `top` adds keys outside the field map (the assignee, ./contacts-stage.ts).
@@ -82,6 +83,19 @@ function serial<T>(ctx: Ctx, phone: string, job: () => Promise<T>): Promise<T> {
   q.set(k, tail);
   void tail.then(() => q.get(k) === tail && q.delete(k));
   return run;
+}
+
+export type Read = { ok: true; found: false } | { ok: true; found: true; fields: Item } | { ok: false; reason: string; status?: number };
+
+/** The custom fields saved on the contact with this number (compared on digits), or found: false. Never throws. */
+export async function readContact(ctx: Ctx, phone: string, use: Use): Promise<Read> {
+  const cfg = ctx.nod.kipps.contacts;
+  const r = await ctx.client.request("GET", `${cfg.paths.contacts}?${cfg.phone_query}=${encodeURIComponent(phone)}`, use);
+  if (!r.ok) return { ok: false, reason: r.reason, ...(r.status ? { status: r.status } : {}) };
+  const contact = findContact(cfg, r.data, phone);
+  if (!contact) return { ok: true, found: false };
+  const had = contact[cfg.body.fields];
+  return { ok: true, found: true, fields: had && typeof had === "object" && !Array.isArray(had) ? (had as Item) : {} };
 }
 
 /** Save the guest's contact: fields first, then find by number and PATCH (old tags kept) or POST. */

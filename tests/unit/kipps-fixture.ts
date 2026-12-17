@@ -112,5 +112,6 @@ export const CONTACTS: ContactsConfig = {
     reopened: "reopened",
   },
   assignee: { member: "", on_stages: ["waiting_manager"] },
+  read: { fields: ["room", "guest_lang", "stage"] as ("room" | "guest_lang" | "stage" | "last_request" | "request_status")[] },
   dashboard_url: "https://contacts.invalid/",
 };
