@@ -56,7 +56,7 @@ language" and "the budget never spends the judge reserve". A broken file stops t
 
 **Consequences.** Unit tests run on vitest (`tests/unit/`), next to the static floor on `node --test`; `npm test` runs both. The
 tests break copies of the real config to prove each rule bites, and never pin a value the owner may change. The larger decisions
-of the product are in `docs/decisions/` (D-N01 to D-N15).
+of the product are in `docs/decisions/` (D-N01 to D-N17).
 
 **Undo.** Revert the files; nothing outside `config/`, `src/config/` and `/settings` reads them yet.
 
@@ -334,3 +334,27 @@ migration 5) and `src/followup/runner.ts` (`ladderEffect`, `dueSteps`); routes `
 - **Templates go through the HTTP Request node**: the official node 1.1.0 never reads its mapped template parameters.
 
 **Undo.** `sla.runner` = `"server"` (default).
+
+## D16. Kipps Contacts as the SAVE step (17 December 2026)
+
+Supersedes: D14 (the attribute update to `kipps.contacts.update_path`, off while no Contacts API was known).
+
+**Decision.** Builds D-N17 (`docs/decisions/D-N17-contacts-save.md`). `src/kipps/contacts-api.ts` (`ensureCustomFields`,
+`upsertContact`) and `src/kipps/contacts.ts` (`saveContact`, `syncContact`); called from `lookup_booking`, request opening,
+every ladder step (`src/kipps/effect.ts`) and decisions. `config/nod.json` `kipps.contacts`: `enabled` (`false` until the live
+write in J6), `paths`, `phone_query`, `body` key names and `fields` (name and type per field). `phone` added as an optional
+parameter of `lookup_booking` and `request_action` in `kipps/functions.json`, with a "How to fill" line in `kipps/agent.md`.
+
+**Choices made here.**
+- **Upsert by number, compared on digits.** A list answer that ignores the filter still finds the right contact; calls for one
+  number run one after another, so two writes at once never create two contacts.
+- **A PATCH sends back what it does not change**: the old tags plus any new one, and the old field map merged with the new
+  values, in case Kipps replaces lists and maps instead of merging them.
+- **Custom fields are created once per process**, only after a successful list; a failed list is retried on the next write.
+- **`request_status`** is the request's state while it is open (`sent`, `reminded`, `backup`) and its outcome once final
+  (`approved`, `declined`, `answered`, `expired`).
+- **Nothing is scheduled when contacts are off or the number is unknown**, so the function answers stay as fast as before.
+- **Events** `kipps.contact_saved` / `kipps.contact_failed` / `kipps.contact_skipped` carry the field names, the tag, the step
+  and the reason, never the number (D-N11).
+
+**Undo.** `kipps.contacts.enabled` = `false`.

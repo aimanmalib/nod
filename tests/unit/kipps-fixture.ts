@@ -1,3 +1,4 @@
+import type { ContactsConfig } from "@/src/kipps/contacts-api";
 import { settings } from "@/src/config/load";
 import { EscalationStore } from "@/src/escalation/store";
 import { Sla } from "@/src/escalation/sla";
@@ -65,8 +66,28 @@ export function deskCtx(o: { reply?: Parameters<typeof fakeKipps>[0]; managers?:
     managers: new Managers(o.managers ?? [PRIMARY, BACKUP]),
     policy: { ...w.cfg, property: { ...w.cfg.property, faq: FAQ } },
   });
+  // Contacts frozen off, so turning them on in config/nod.json adds no calls to tests that count Kipps calls.
+  ctx.nod = { ...ctx.nod, kipps: { ...ctx.nod.kipps, contacts: CONTACTS } };
   return { ctx, clock, calls: kipps.calls, w };
 }
 
 /** Let the SLA effects (run on a later microtask) finish. */
 export const settle = () => new Promise((r) => setTimeout(r, 0));
+
+/** Kipps Contacts config frozen for tests, so an owner's edit of paths or field names in config/nod.json turns nothing red. */
+export const CONTACTS: ContactsConfig = {
+  enabled: false,
+  tag: "nod:{type}:{outcome}",
+  paths: { contacts: "/c/contacts/", fields: "/c/fields/" },
+  phone_query: "phone_number",
+  body: { phone: "phone_number", tags: "tags", fields: "custom_fields", field_name: "name", field_type: "field_type" },
+  fields: {
+    booking_code: { name: "booking_code", type: "text" },
+    room: { name: "room", type: "text" },
+    guest_lang: { name: "guest_lang", type: "text" },
+    last_request: { name: "last_request", type: "text" },
+    request_status: { name: "request_status", type: "text" },
+    csat: { name: "csat", type: "number" },
+  },
+  dashboard_url: "https://contacts.invalid/",
+};

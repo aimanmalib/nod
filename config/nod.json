@@ -50,9 +50,19 @@
     "template_category": "UTILITY",
     "template_sample_ref": "esc-sample",
     "contacts": {
+      "enabled": false,
       "tag": "nod:{type}:{outcome}",
-      "update_path": null,
-      "attributes": { "lang": "guest_lang", "booking": "booking_code", "outcome": "last_outcome" },
+      "paths": { "contacts": "/api/v1/contacts/contacts/", "fields": "/api/v1/contacts/custom-fields/" },
+      "phone_query": "phone_number",
+      "body": { "phone": "phone_number", "tags": "tags", "fields": "custom_fields", "field_name": "name", "field_type": "field_type" },
+      "fields": {
+        "booking_code": { "name": "booking_code", "type": "text" },
+        "room": { "name": "room", "type": "text" },
+        "guest_lang": { "name": "guest_lang", "type": "text" },
+        "last_request": { "name": "last_request", "type": "text" },
+        "request_status": { "name": "request_status", "type": "text" },
+        "csat": { "name": "csat", "type": "number" }
+      },
       "dashboard_url": "https://app.kipps.ai/"
     }
   },

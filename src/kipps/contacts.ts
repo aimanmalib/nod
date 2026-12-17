@@ -1,17 +1,20 @@
 import { STAYS_OPEN } from "@/src/escalation/machine";
 import type { Escalation } from "@/src/escalation/store";
 import { creditUse } from "./cards";
+import { upsertContact, type ContactsConfig, type Values } from "./contacts-api";
 import type { Ctx } from "./desk";
 
-// Kipps Contacts (D-N15, PRD §5.5 step 8): when an escalation is final, the guest's contact in Kipps carries the result.
-//   1. The tag. The agent tags the contact with the built-in Tag Contact function; the server only names the tag, in
-//      check_status `contact_tag` (kipps/agent.md tells the agent to tag with it). No API call from here.
-//   2. Attributes (language, booking code, last outcome). Sent from the server only when config/nod.json
-//      kipps.contacts.update_path names an endpoint. Spike S5 found no Contacts API answering this key, so the path is null
-//      and every final request logs `kipps.contact_skipped` with `no_contacts_api` (docs/LIMITS.md).
-// The guest's number lives in memory only (D-N11); events never carry it.
+// Kipps Contacts as Nod's SAVE step (D-N15, D-N17, PRD §5.5 step 8). The guest's contact in Kipps carries their stay and
+// their request, written by the server through the Contacts API (./contacts-api.ts):
+//   lookup_booking found   → booking_code, room, guest_lang
+//   every request status   → booking_code, guest_lang, last_request (the type), request_status (state, or the outcome once
+//                            final); a final request also adds the tag nod:<type>:<outcome> (pattern in config)
+//   CSAT (later)           → csat
+// The agent can tag too, with the built-in Tag Contact function: check_status hands it the same `contact_tag`.
+// With kipps.contacts.enabled false nothing is called and `kipps.contact_skipped contacts_off` is logged.
+// The guest's number lives in memory only (D-N11); events carry the request ref, the field names and the tag, never the number.
 
-export type ContactsConfig = Ctx["nod"]["kipps"]["contacts"];
+export type { ContactsConfig };
 
 /** Closed, or expired with nothing left for a manager to decide. */
 export function isFinal(esc: Escalation): boolean {
@@ -36,15 +39,9 @@ export function contactTag(cfg: ContactsConfig, esc: Escalation): string | null 
   return cfg.tag.replace("{type}", slug(esc.type)).replace("{outcome}", slug(outcome));
 }
 
-/** The contact's custom fields, under the names config gives them in Kipps. Empty values are left out. */
-export function contactAttributes(cfg: ContactsConfig, esc: Escalation): Record<string, string> {
-  const values = { lang: esc.guest_lang, booking: esc.booking_code, outcome: outcomeLabel(esc) };
-  const out: Record<string, string> = {};
-  for (const [key, field] of Object.entries(cfg.attributes)) {
-    const v = values[key as keyof typeof values];
-    if (v) out[field] = v;
-  }
-  return out;
+/** What the guest's contact says about a request: the state while it is open, the outcome once it is final. */
+export function requestValues(esc: Escalation): Values {
+  return { booking_code: esc.booking_code ?? undefined, guest_lang: esc.guest_lang, last_request: esc.type, request_status: outcomeLabel(esc) ?? esc.state };
 }
 
 /** What /board shows for a request: the tag to look for and the Kipps contacts page to look in. */
@@ -53,23 +50,33 @@ export function contactLink(cfg: ContactsConfig, esc: Escalation): { tag: string
   return tag ? { tag, url: cfg.dashboard_url } : null;
 }
 
-/** After a request is final: update the guest's contact attributes in Kipps when an endpoint is configured. Never throws. */
-export async function syncContact(ctx: Ctx, esc: Escalation): Promise<void> {
-  const cfg = ctx.nod.kipps.contacts;
-  const tag = contactTag(cfg, esc);
-  if (!tag) return;
-  const base = { booking_code: esc.booking_code, ref: esc.id };
-  const skip = (reason: string) => {
-    ctx.log.append({ kind: "kipps.contact_skipped", ...base, data: { tag, reason } });
-  };
-  if (!cfg.update_path) return skip("no_contacts_api");
-  const phone = ctx.phones.get(esc.id);
+/** Is there anything to save for this number? Callers use it to skip scheduling work after the answer. */
+export const contactsOn = (ctx: Ctx, phone: string | undefined) => Boolean(ctx.nod.kipps.contacts.enabled && phone);
+
+type Base = { booking_code?: string | null; ref?: string };
+
+/** Save values (and tags) on the contact for this number. Never throws; one event says what happened. */
+export async function saveContact(ctx: Ctx, phone: string | undefined, values: Values, tags: string[], base: Base): Promise<void> {
+  const fields = Object.keys(values).filter((k) => values[k as keyof Values] !== undefined).join(",");
+  const tag: Record<string, string> = tags.length ? { tag: tags.join(",") } : {};
+  const skip = (reason: string) => void ctx.log.append({ kind: "kipps.contact_skipped", ...base, data: { ...tag, reason } });
+  if (!ctx.nod.kipps.contacts.enabled) return skip("contacts_off");
   if (!phone) return skip("no_contact");
-  const attributes = contactAttributes(cfg, esc);
-  const r = await ctx.client.updateContact(cfg.update_path, { phone, tag, attributes }, creditUse());
-  ctx.log.append({
-    kind: r.ok ? "kipps.contact_updated" : "kipps.contact_failed",
-    ...base,
-    data: { tag, fields: Object.keys(attributes).join(","), ...(r.ok ? { attempts: r.attempts } : { reason: r.reason }) },
-  });
+  try {
+    const r = await upsertContact(ctx, phone, values, tags, creditUse());
+    ctx.log.append(
+      r.ok
+        ? { kind: "kipps.contact_saved", ...base, data: { ...tag, fields, how: r.how, new_fields: r.new_fields } }
+        : { kind: "kipps.contact_failed", ...base, data: { ...tag, fields, step: r.step, reason: r.reason, ...(r.status ? { status: r.status } : {}) } },
+    );
+  } catch (e) {
+    ctx.log.append({ kind: "kipps.contact_failed", ...base, data: { ...tag, fields, step: "unexpected", reason: e instanceof Error ? e.message : String(e) } });
+  }
+}
+
+/** After any status change of a request: its state (or outcome) on the guest's contact, and the tag once it is final. */
+export function syncContact(ctx: Ctx, esc: Escalation): Promise<void> {
+  const now = ctx.store.get(esc.id) ?? esc;
+  const tag = contactTag(ctx.nod.kipps.contacts, now);
+  return saveContact(ctx, ctx.phones.get(now.id), requestValues(now), tag ? [tag] : [], { booking_code: now.booking_code, ref: now.id });
 }

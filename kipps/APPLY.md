@@ -50,9 +50,9 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
 9. Readings for the P0 measurements (read only; buy nothing). Screenshot each: the wallet balance (`09-wallet`), the plan card
    with its feature list, including Campaign Feature (`09-plan`), the agent's built-in function list showing whether Tag Contact
    is allowed (`09-tag-contact`), and the phone number purchase page showing "Buy For [X] credits / month" without pressing it
-   (`09-voice-price`). Write the balance and the price into `evidence/credits.json` and `evidence/spikes/S8.json`. If the dashboard shows an API for
-   contact fields, note its path in `evidence/spikes/S5.json`; `config/nod.json` `kipps.contacts.update_path` turns the server's
-   attribute update on (`docs/LIMITS.md`).
+   (`09-voice-price`). Write the balance and the price into `evidence/credits.json` and `evidence/spikes/S8.json`. The server writes contacts
+   and their custom fields through the Contacts API (D-N17); `config/nod.json` `kipps.contacts.enabled` switches it on
+   (`docs/LIMITS.md`).
 
 ## After applying
 

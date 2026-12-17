@@ -5,6 +5,7 @@ import { dedupeKey } from "@/src/policy/engine";
 import type { Decision, Request } from "@/src/policy/types";
 import { fill } from "../texts";
 import { CHAT, cardFor, deliverCard, FIRST, isJudge, type CardMemo } from "../cards";
+import { contactsOn, syncContact } from "../contacts";
 import type { Ctx } from "../desk";
 import { ok, text, type FnResult, type Input } from "./shape";
 
@@ -81,6 +82,11 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
     ...(judge ? { decision_link: link } : {}),
     reply: a.reply({ etaMin: guestStep?.at_min, escalationId: esc.id }),
   };
-  const later = primary ? async () => void (await deliverCard(ctx, sent, primary, FIRST)) : undefined;
+  // The card first, then the guest's contact carries the open request (D-N17).
+  const save = contactsOn(ctx, ctx.phones.get(esc.id));
+  const later = primary || save ? async () => {
+    if (primary) await deliverCard(ctx, sent, primary, FIRST);
+    if (save) await syncContact(ctx, sent);
+  } : undefined;
   return ok(body, later);
 }

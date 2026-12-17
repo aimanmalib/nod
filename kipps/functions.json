@@ -30,6 +30,12 @@
           "type": "string",
           "required": false,
           "description": "Guest's language: en, hi, hi-Latn or ms."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": false,
+          "description": "The guest's WhatsApp number in this chat, with country code. Saves the guest's Kipps contact."
         }
       ],
       "returns": [
@@ -128,6 +134,12 @@
           "type": "string",
           "required": false,
           "description": "The guest's own words, unchanged."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": false,
+          "description": "The guest's WhatsApp number in this chat, with country code. Saves the guest's Kipps contact."
         }
       ],
       "returns": [

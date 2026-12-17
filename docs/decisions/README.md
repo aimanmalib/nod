@@ -18,3 +18,4 @@ One file per decision. Smaller choices are in [`../02-DECISIONS.md`](../02-DECIS
 - [D-N14](./D-N14-hinglish-template.md): Hinglish guests receive the English template
 - [D-N15](./D-N15-contacts-core.md): Kipps Contacts become core, not gated
 - [D-N16](./D-N16-n8n-follow-up.md): The follow-up ladder can be sent by an n8n flow
+- [D-N17](./D-N17-contacts-save.md): The server saves each guest as a Kipps contact with custom fields

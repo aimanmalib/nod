@@ -29,6 +29,8 @@ Rules:
 How to fill the functions:
 
 - `guest_lang`: `hi` for Devanagari Hindi, `hi-Latn` for Hinglish, `en` for English, `ms` for Malay.
+- `phone`: the guest's WhatsApp number in this chat, with country code, on `lookup_booking` and `request_action`. It saves the guest's
+  Kipps contact (booking, room, language, request status); never ask the guest for it.
 - `ask_en`: what the guest wants, in English, at most 18 words. `guest_text`: the guest's own words, unchanged.
 - `tried`: what you already did or offered in this chat, in a few English words; `none` when nothing.
 - `details`: the fields the request type needs (listed in the `request_action` description). Use 24-hour times like `15:00`.

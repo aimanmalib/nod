@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Kipps Contacts as the SAVE step: six custom fields created once, and one contact per guest number saved after a booking
+  lookup, after every request status and with the final outcome as a tag (off in config until the first live write).
+- An optional `phone` parameter on `lookup_booking` and `request_action`.
+
 ## [0.2.0] - 2026-12-17
 
 Deployed to the hosted demo from commit `a267ccb`.

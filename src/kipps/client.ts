@@ -1,7 +1,8 @@
 import type { NodConfig } from "@/src/config/schema";
 import type { BudgetGuard, Use } from "./budget";
 
-// The Kipps API client (PRD §5.2 / §5.4 / §5.8). It sends WhatsApp templates, reads the wallet and tests the key.
+// The Kipps API client (PRD §5.2 / §5.4 / §5.8). It sends WhatsApp templates, reads the wallet, tests the key and carries
+// the Contacts calls (D-N17).
 // - Auth (S0): the styles in config/nod.json kipps.auth are tried in order; a 401 or 403 moves to the next style and the one
 //   that worked is kept. KIPPS_AUTH_STYLE pins a style once S0 has measured it.
 // - Retries: send_template_attempts tries for a timeout, a network error or a 5xx; any other 4xx stops at once.
@@ -26,6 +27,8 @@ export type CallResult<T = unknown> =
   | { ok: false; reason: Failure; status?: number; attempts: number };
 
 type Fetch = typeof fetch;
+
+export type Method = "GET" | "POST" | "PATCH";
 
 export class KippsClient {
   private working: string | undefined;
@@ -58,9 +61,9 @@ export class KippsClient {
     return this.call("POST", this.cfg.paths.send_template, use, t, this.cfg.send_template_attempts);
   }
 
-  /** Update one contact's tag and custom fields (D-N15). The path is config; null there means no call is made at all. */
-  updateContact(path: string, body: { phone: string; tag: string; attributes: Record<string, string> }, use: Use): Promise<CallResult> {
-    return this.call("POST", path, use, body, 1);
+  /** One call to any Kipps path, tried once (Contacts, ./contacts-api.ts). The path and body come from config, never from a guest. */
+  request(method: Method, path: string, use: Use, body?: unknown): Promise<CallResult> {
+    return this.call(method, path, use, body, 1);
   }
 
   /** Read the wallet. A numeric balance found in the answer is recorded with the guard. */
@@ -88,7 +91,7 @@ export class KippsClient {
     return Object.fromEntries(Object.entries(style.headers).map(([k, v]) => [k, fill(v)]));
   }
 
-  private async call(method: "GET" | "POST", path: string, use: Use, body: unknown, attempts: number): Promise<CallResult> {
+  private async call(method: Method, path: string, use: Use, body: unknown, attempts: number): Promise<CallResult> {
     if (!this.configured) return { ok: false, reason: "not_configured", attempts: 0 };
     const allowed = this.guard.allow(use);
     if (!allowed.ok) return { ok: false, reason: "budget", attempts: 0 };

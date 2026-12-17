@@ -10,8 +10,9 @@ import { fill, guestTemplate, textsFor } from "./texts";
 //   remind_primary → the card again to the primary manager, with a fresh link
 //   notify_backup  → the card to every backup manager
 //   update_guest   → nod_guest_update_<lang> to the guest: still open, being followed up
-//   expire         → nod_guest_update_<lang> with the type's on_expire text, then the contact update (./contacts.ts)
+//   expire         → nod_guest_update_<lang> with the type's on_expire text
 //   voice_call     → nothing yet: the call is gated (G-v) and the ladder logs the step as skipped
+// After every step the guest's Kipps contact gets the request's new state (./contacts.ts).
 // Messages go only to the guest who started the chat and to managers in the managers list (Kipps terms: no spam).
 
 /** The guest's update text for a fired step, in the guest's language file. */
@@ -41,6 +42,15 @@ export async function messageGuest(ctx: Ctx, esc: Escalation, text: string, why:
 }
 
 export function deskEffect(ctx: Ctx): SlaEffect {
+  const send = stepEffect(ctx);
+  // Each ladder step moves the request on, so after the step the guest's contact carries the new state (D-N17).
+  return async (esc, step) => {
+    await send(esc, step);
+    await syncContact(ctx, esc);
+  };
+}
+
+function stepEffect(ctx: Ctx): SlaEffect {
   return async (esc, step) => {
     const toManagers = step.action === "remind_primary" || step.action === "notify_backup";
     if (toManagers && isJudge(ctx, esc.booking_code)) {
@@ -61,8 +71,6 @@ export function deskEffect(ctx: Ctx): SlaEffect {
       case "expire": {
         const text = guestUpdateText(ctx, esc, step);
         if (text) await messageGuest(ctx, esc, text, step.action);
-        // An expiry nobody can decide any more is final: the guest's contact carries it too (D-N15).
-        if (step.action === "expire") await syncContact(ctx, esc);
         return;
       }
       case "voice_call":

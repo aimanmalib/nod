@@ -24,6 +24,8 @@ const ladder = z
   .refine((steps) => steps.every((s, i) => i === 0 || steps[i - 1].at_min <= s.at_min), "ladder steps must be in time order");
 
 const apiPath = z.string().regex(/^\/[a-z0-9/_-]*$/, "a path like /send-template/");
+const key = z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/, "a JSON key");
+const field = z.object({ name: z.string().min(1), type: z.string().min(1) });
 
 export const nodSchema = z.object({
   property: id,
@@ -78,14 +80,19 @@ export const nodSchema = z.object({
     template_category: z.enum(["UTILITY"]),
     /** The request reference used as {{1}} in template examples. */
     template_sample_ref: z.string().min(1),
-    /** Kipps Contacts (D-N15): the tag the agent puts on a guest when a request is final, and the server's attribute update. */
+    /** Kipps Contacts (D-N15, D-N17): the guest's contact is saved with custom fields, and tagged when a request is final. */
     contacts: z.object({
-      /** Tag pattern with {type} and {outcome}, for the built-in Tag Contact function. */
+      /** Server writes to the Contacts API. Off = no call; the agent's Tag Contact (contact_tag in check_status) still works. */
+      enabled: z.boolean(),
+      /** Tag pattern with {type} and {outcome}, for the built-in Tag Contact function and the server's tag on a final request. */
       tag: z.string().regex(/^[a-z0-9:_-]*\{type\}[a-z0-9:_-]*\{outcome\}[a-z0-9:_-]*$/, "a tag with {type} and {outcome}"),
-      /** Endpoint for contact attributes; null while no Contacts API answers (spike S5). */
-      update_path: apiPath.nullable(),
-      /** Custom field names in Kipps for the guest's language, booking code and last outcome. */
-      attributes: z.object({ lang: z.string().min(1), booking: z.string().min(1), outcome: z.string().min(1) }).partial(),
+      /** Contacts list (GET ?<phone_query>=, POST; PATCH <id>/) and custom field definitions (GET, POST). */
+      paths: z.object({ contacts: apiPath, fields: apiPath }),
+      phone_query: z.string().min(1),
+      /** Key names in Kipps request and answer bodies. */
+      body: z.object({ phone: key, tags: key, fields: key, field_name: key, field_type: key }),
+      /** Nod's values and the custom field (name and type) each is saved under in Kipps. */
+      fields: z.object({ booking_code: field, room: field, guest_lang: field, last_request: field, request_status: field, csat: field }),
       /** The Kipps dashboard page where contacts and their tags are seen; /board links to it. */
       dashboard_url: z.string().url(),
     }),
