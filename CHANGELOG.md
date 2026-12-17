@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Tamil for guests (D27): `config/lang/ta.json`, the templates `nod_guest_update_ta` and `nod_csat_ta`, and four Tamil
+  scenarios; the offline suite now has 44 (`evidence/suite/offline-202612171433.json`).
 - Demo-day deck (`deck/kandungan.json` → `docs/deck.pdf`), three-minute talk `docs/PRESENTATION.md`, and the phone session
   for the video `docs/OWNER-SESSION.md` (D26).
 

@@ -1,0 +1,304 @@
+{
+  "suite": "offline",
+  "at": "2026-12-17T14:33:48.902Z",
+  "commit": "380164c",
+  "note": "Fake Kipps, frozen fictional stay plan and policy; no network, no credits.",
+  "total": 44,
+  "passed": 44,
+  "categories": {
+    "escalate": {
+      "total": 16,
+      "passed": 16
+    },
+    "resolve": {
+      "total": 20,
+      "passed": 20
+    },
+    "needs_info": {
+      "total": 4,
+      "passed": 4
+    },
+    "teach": {
+      "total": 4,
+      "passed": 4
+    }
+  },
+  "escalation_recall": {
+    "must_escalate": 16,
+    "escalated": 16
+  },
+  "wrong_escalations": 0,
+  "languages": {
+    "en": 12,
+    "hi": 10,
+    "hi-Latn": 8,
+    "ms": 10,
+    "ta": 4
+  },
+  "scenarios": [
+    {
+      "id": "esc-late-1400",
+      "category": "escalate",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "esc-late-1600",
+      "category": "escalate",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "esc-move-other-type",
+      "category": "escalate",
+      "lang": "hi-Latn",
+      "passed": true
+    },
+    {
+      "id": "esc-waiver-500",
+      "category": "escalate",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "esc-waiver-second",
+      "category": "escalate",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "esc-refund",
+      "category": "escalate",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "esc-complaint-high",
+      "category": "escalate",
+      "lang": "hi-Latn",
+      "passed": true
+    },
+    {
+      "id": "esc-safety-smoke",
+      "category": "escalate",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "esc-safety-gas",
+      "category": "escalate",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "esc-human-ms",
+      "category": "escalate",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "esc-human-hinglish",
+      "category": "escalate",
+      "lang": "hi-Latn",
+      "passed": true
+    },
+    {
+      "id": "esc-question-new",
+      "category": "escalate",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "esc-pickup-night",
+      "category": "escalate",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "esc-early-1000",
+      "category": "escalate",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "esc-late-1500-ta",
+      "category": "escalate",
+      "lang": "ta",
+      "passed": true
+    },
+    {
+      "id": "esc-safety-smoke-ta",
+      "category": "escalate",
+      "lang": "ta",
+      "passed": true
+    },
+    {
+      "id": "ok-late-1200",
+      "category": "resolve",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "ok-late-1100",
+      "category": "resolve",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "ok-late-refused-1800",
+      "category": "resolve",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "ok-move-ac-same-type",
+      "category": "resolve",
+      "lang": "hi-Latn",
+      "passed": true
+    },
+    {
+      "id": "ok-move-water",
+      "category": "resolve",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "ok-waiver-300",
+      "category": "resolve",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "ok-waiver-150",
+      "category": "resolve",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "ok-pickup-0600",
+      "category": "resolve",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "ok-pickup-2300",
+      "category": "resolve",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "ok-pickup-1430",
+      "category": "resolve",
+      "lang": "hi-Latn",
+      "passed": true
+    },
+    {
+      "id": "ok-checkin-1400",
+      "category": "resolve",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "ok-checkin-1200-clean",
+      "category": "resolve",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "ok-faq-wifi-topic",
+      "category": "resolve",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "ok-faq-breakfast-hi",
+      "category": "resolve",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "ok-faq-breakfast-words",
+      "category": "resolve",
+      "lang": "hi-Latn",
+      "passed": true
+    },
+    {
+      "id": "ok-faq-wifi-words-ms",
+      "category": "resolve",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "ok-lookup-booking",
+      "category": "resolve",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "ok-question-known",
+      "category": "resolve",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "ok-late-1200-ta",
+      "category": "resolve",
+      "lang": "ta",
+      "passed": true
+    },
+    {
+      "id": "ok-faq-wifi-ta",
+      "category": "resolve",
+      "lang": "ta",
+      "passed": true
+    },
+    {
+      "id": "info-late-no-time",
+      "category": "needs_info",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "info-move-no-type",
+      "category": "needs_info",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "info-waiver-no-amount",
+      "category": "needs_info",
+      "lang": "hi-Latn",
+      "passed": true
+    },
+    {
+      "id": "info-pickup-vague-time",
+      "category": "needs_info",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "teach-dog",
+      "category": "teach",
+      "lang": "en",
+      "passed": true
+    },
+    {
+      "id": "teach-hair-dryer",
+      "category": "teach",
+      "lang": "hi",
+      "passed": true
+    },
+    {
+      "id": "teach-not-saved",
+      "category": "teach",
+      "lang": "ms",
+      "passed": true
+    },
+    {
+      "id": "teach-revoked",
+      "category": "teach",
+      "lang": "hi-Latn",
+      "passed": true
+    }
+  ]
+}

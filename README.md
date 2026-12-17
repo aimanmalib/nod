@@ -2,13 +2,13 @@
 
 <h1 align="center">Nod</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/track-02%20Support%3A%20resolution%20%2B%20escalation-181818" alt="Track 02 Support"> <img src="https://img.shields.io/badge/offline%20suite-40%20of%2040-ff2f00" alt="Offline suite 40 of 40"> <img src="https://img.shields.io/badge/licence-proprietary%2C%20judging%20grant-181818" alt="Licence: proprietary with a judging grant"></p>
+<p align="center"><img src="https://img.shields.io/badge/track-02%20Support%3A%20resolution%20%2B%20escalation-181818" alt="Track 02 Support"> <img src="https://img.shields.io/badge/offline%20suite-44%20of%2044-ff2f00" alt="Offline suite 40 of 40"> <img src="https://img.shields.io/badge/licence-proprietary%2C%20judging%20grant-181818" alt="Licence: proprietary with a judging grant"></p>
 
 <p align="center"><b>A WhatsApp front desk for small hotels that acts inside the house rules and asks the manager only for the one yes.</b><br>
 <a href="https://nod.sasateguh.com"><b>Live demo</b></a> · <a href="https://nod.sasateguh.com/stage">All three screens</a> · <a href="#judges-quick-start">Judges: quick start</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-All 40 offline guest scenarios pass in English, Hindi, Hinglish and Malay, and all 14 that must reach a manager do.
+All 44 offline guest scenarios pass in English, Hindi, Hinglish, Malay and Tamil, and all 16 that must reach a manager do.
 
 <p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Nod stage: the guest's WhatsApp, the manager's decision card with a YES stamp, and the front desk board"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Nod on iPhone: the manager's decision card with Approve and Decline"></p>
 
@@ -66,7 +66,7 @@ The ladder minutes, the rules, the prices and every sentence the server sends ar
 | WhatsApp agent | `Nod Desk`: ten rules (`kipps/agent.md`) and a hotel knowledge base generated from config (`kipps/knowledge/`). Replies in the guest's language; never claims an action that a function result did not confirm. | Applied in the Kipps dashboard, read back field by field ([record](evidence/kipps-apply/README.md)) |
 | API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat` (`kipps/functions.json`), served at `POST /api/kipps/<secret>/<function>`. | First five applied and answering on the hosted server; `record_csat` waits for the next apply |
 | Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | Assign applied; Tag Contact is in the instructions |
-| Message templates | Seven templates in `kipps/templates/`: the manager card, guest updates in English, Hindi and Malay, and the satisfaction question. | Files ready; not submitted for approval yet (`evidence/templates.json`) |
+| Message templates | Nine templates in `kipps/templates/`: the manager card and its buttons, guest updates in English, Hindi, Malay and Tamil, and the satisfaction question in English, Hindi and Tamil. | Files ready; not submitted for approval yet (`evidence/templates.json`) |
 | Contacts API | One contact per guest number, six custom fields, an outcome tag, updated on every status change. | Written live once with a fictional number ([evidence](evidence/contacts/live-20261217.json)) |
 | `send-template` | The server sends cards, reminders, guest updates and the satisfaction question through Kipps. | Tested against a fake Kipps |
 | n8n | `n8n/nod-follow-up.json` sends the follow-up ladder from n8n instead of the server's timer. | Checked by tests, not run inside n8n |
@@ -128,7 +128,7 @@ Every environment variable is listed, without values, in [.env.example](.env.exa
 | What | Where |
 |---|---|
 | Hotel rules, prices, ladder minutes, card text, credit budget, Kipps paths | `config/*.json` |
-| What the server says to guests, in English, Hindi and Malay | `config/lang/*.json` |
+| What the server says to guests, in English, Hindi, Malay and Tamil | `config/lang/*.json` |
 | The agent's instructions, functions and templates | `kipps/` (apply with `kipps/APPLY.md`) |
 | Every sentence of the website, English and Malay | `messages/en.json`, `messages/ms.json` |
 | Fonts, type scale, spacing, colours | `design/tokens.json`, then `npm run tokens` |
@@ -136,22 +136,22 @@ Every environment variable is listed, without values, in [.env.example](.env.exa
 ## Tests and evidence
 
 ```bash
-bash scripts/gate.sh   # unit tests, the 40 guest scenarios, type check, production build
+bash scripts/gate.sh   # unit tests, the 44 guest scenarios, type check, production build
 npm run suite          # the scenarios alone; suite:evidence also writes evidence/suite/
 npm run e2e            # WebKit on iPhone 13 and Chromium at 1440 px (needs a build)
 ```
 
-The offline suite plays 40 guest conversations against a fake Kipps and a frozen fictional stay plan
-([evidence/suite/offline-202612161005.json](evidence/suite/offline-202612161005.json)):
+The offline suite plays 44 guest conversations against a fake Kipps and a frozen fictional stay plan
+([evidence/suite/offline-202612171433.json](evidence/suite/offline-202612171433.json)):
 
 | Group | Passed |
 |---|---|
-| Must escalate to the manager | 14 of 14 |
-| Settled by the rules | 18 of 18 |
+| Must escalate to the manager | 16 of 16 |
+| Settled by the rules | 20 of 20 |
 | Needs more information first | 4 of 4 |
 | Teaches a new answer | 4 of 4 |
 | Wrong escalations | 0 |
-| Languages | English 12, Hindi 10, Hinglish 8, Malay 10 |
+| Languages | English 12, Hindi 10, Hinglish 8, Malay 10, Tamil 4 |
 
 Measurements against the real Kipps API are in [docs/P0.md](docs/P0.md) and `evidence/spikes/`; the live Contacts write is in
 `evidence/contacts/`. Problems we met on the platform, none of them security issues, are in

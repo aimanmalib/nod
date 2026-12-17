@@ -330,7 +330,8 @@
     "langNames": {
       "en": "English",
       "hi": "Hindi",
-      "ms": "Malay"
+      "ms": "Malay",
+      "ta": "Tamil"
     }
   },
   "decide": {
@@ -553,7 +554,7 @@
   },
   "tested": {
     "title": "{passed} of {total} guest conversations end the right way",
-    "lead": "Each square is one scripted conversation in English, Hindi, Hinglish or Malay, played against a fake Kipps and fictional bookings.",
+    "lead": "Each square is one scripted conversation in English, Hindi, Hinglish, Malay or Tamil, played against a fake Kipps and fictional bookings.",
     "grid": "{passed} of {total} conversations passed",
     "group": "{passed} of {total}",
     "escalate": "Must reach the manager, and do",

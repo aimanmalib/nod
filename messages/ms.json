@@ -330,7 +330,8 @@
     "langNames": {
       "en": "Inggeris",
       "hi": "Hindi",
-      "ms": "Melayu"
+      "ms": "Melayu",
+      "ta": "Tamil"
     }
   },
   "decide": {
@@ -553,7 +554,7 @@
   },
   "tested": {
     "title": "{passed} daripada {total} perbualan tetamu berakhir dengan betul",
-    "lead": "Setiap petak ialah satu perbualan berskrip dalam bahasa Inggeris, Hindi, Hinglish atau Melayu, dimainkan dengan Kipps tiruan dan tempahan rekaan.",
+    "lead": "Setiap petak ialah satu perbualan berskrip dalam bahasa Inggeris, Hindi, Hinglish, Melayu atau Tamil, dimainkan dengan Kipps tiruan dan tempahan rekaan.",
     "grid": "{passed} daripada {total} perbualan lulus",
     "group": "{passed} daripada {total}",
     "escalate": "Mesti sampai kepada pengurus, dan sampai",
