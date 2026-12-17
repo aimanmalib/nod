@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="t d">
+  <title id="t">Nod architecture</title>
+  <desc id="d">A guest writes on WhatsApp to the Kipps agent Nod Desk. The agent calls Nod's API functions. Nod's server decides with a rules engine, saves the guest as a Kipps contact, and sends the duty manager a decision card through Kipps. The manager decides on a signed page; Nod carries out the decision and follows up with reminders, guest updates and a satisfaction question, either from its own timer or from an n8n flow.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#181818"/>
+    </marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#ff2f00"/>
+    </marker>
+    <style>
+      .h{font:700 17px Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#181818}
+      .b{font:400 14px Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#181818}
+      .s{font:400 12.5px Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#4a4844}
+      .m{font:500 12.5px "Geist Mono",ui-monospace,Menlo,monospace;fill:#181818}
+      .l{font:600 12.5px Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#181818}
+      .tag{font:700 12px "Geist Mono",ui-monospace,Menlo,monospace;fill:#fffcf6;letter-spacing:.04em}
+      .box{fill:#ffffff;stroke:#e3e1db;stroke-width:1.5}
+      .pan{fill:#fffcf6;stroke:#181818;stroke-width:1.5}
+      .k{fill:#ffdfd4;stroke:#ff2f00;stroke-width:1.5}
+      .ln{fill:none;stroke:#181818;stroke-width:1.6}
+      .lr{fill:none;stroke:#ff2f00;stroke-width:2}
+      .dash{fill:none;stroke:#181818;stroke-width:1.5;stroke-dasharray:6 5}
+    </style>
+  </defs>
+
+  <rect width="1200" height="780" fill="#fffcf6"/>
+
+  <text x="40" y="52" style="font:800 28px Figtree,system-ui,sans-serif;fill:#181818">How a guest request moves through Nod</text>
+  <text x="40" y="80" class="s">Guests and managers only use WhatsApp. Kipps runs the conversation; Nod's server decides, records and follows up.</text>
+
+  <!-- People -->
+  <rect x="40" y="130" width="250" height="118" rx="14" class="box"/>
+  <text x="60" y="162" class="h">Guest</text>
+  <text x="60" y="186" class="b">WhatsApp, in English, Hindi,</text>
+  <text x="60" y="206" class="b">Hinglish or Malay</text>
+  <text x="60" y="230" class="s">no app, no form</text>
+
+  <rect x="40" y="470" width="250" height="150" rx="14" class="box"/>
+  <text x="60" y="502" class="h">Duty manager</text>
+  <text x="60" y="526" class="b">WhatsApp card with the</text>
+  <text x="60" y="546" class="b">facts and one question</text>
+  <text x="60" y="572" class="m">/d/&lt;signed token&gt;</text>
+  <text x="60" y="596" class="s">approve · decline · reply</text>
+
+  <!-- Kipps -->
+  <rect x="350" y="110" width="380" height="540" rx="18" class="k"/>
+  <text x="372" y="142" class="h">Kipps</text>
+  <text x="372" y="162" class="s">the hackathon sponsor's WhatsApp platform</text>
+
+  <rect x="372" y="180" width="336" height="112" rx="12" class="box"/>
+  <text x="390" y="208" class="l">WhatsApp agent «Nod Desk»</text>
+  <text x="390" y="230" class="s">10 rules in kipps/agent.md, hotel knowledge base,</text>
+  <text x="390" y="250" class="s">replies in the guest's language, calls a function</text>
+  <text x="390" y="270" class="s">before it promises anything</text>
+
+  <rect x="372" y="306" width="336" height="118" rx="12" class="box"/>
+  <text x="390" y="334" class="l">API Functions (kipps/functions.json)</text>
+  <text x="390" y="358" class="m">lookup_booking   answer_lookup</text>
+  <text x="390" y="378" class="m">request_action   check_status</text>
+  <text x="390" y="398" class="m">judge_mode       record_csat</text>
+  <text x="390" y="416" class="s">built-in: Assign to Human Agent, Tag Contact</text>
+
+  <rect x="372" y="438" width="336" height="190" rx="12" class="box"/>
+  <text x="390" y="466" class="l">Developer API, called by Nod</text>
+  <text x="390" y="492" class="m">send-template</text>
+  <text x="520" y="492" class="s">manager card, guest</text>
+  <text x="520" y="510" class="s">update, 1–5 question</text>
+  <text x="390" y="538" class="m">contacts</text>
+  <text x="520" y="538" class="s">one contact per guest,</text>
+  <text x="520" y="556" class="s">6 custom fields + tag</text>
+  <text x="390" y="584" class="m">phone-call</text>
+  <text x="520" y="584" class="s">voice call to manager</text>
+  <text x="520" y="602" class="s">(ladder step, off for now)</text>
+
+  <!-- Nod server -->
+  <rect x="800" y="110" width="360" height="540" rx="18" class="pan"/>
+  <text x="822" y="142" class="h">Nod server</text>
+  <text x="822" y="162" class="s">Next.js, one container, SQLite volume</text>
+
+  <rect x="822" y="180" width="316" height="62" rx="12" class="box"/>
+  <text x="840" y="206" class="l">Function routes</text>
+  <text x="840" y="228" class="m">POST /api/kipps/&lt;secret&gt;/&lt;fn&gt;</text>
+
+  <rect x="822" y="254" width="316" height="62" rx="12" class="box"/>
+  <text x="840" y="280" class="l">Policy engine</text>
+  <text x="840" y="302" class="s">hotel rules from config/, no language model</text>
+
+  <rect x="822" y="328" width="316" height="62" rx="12" class="box"/>
+  <text x="840" y="354" class="l">Booking system and payments</text>
+  <text x="840" y="376" class="s">fictional mock behind one interface</text>
+
+  <rect x="822" y="402" width="316" height="62" rx="12" class="box"/>
+  <text x="840" y="428" class="l">Escalation state machine</text>
+  <text x="840" y="450" class="s">deadlines in SQLite, survives a restart</text>
+
+  <rect x="822" y="476" width="316" height="62" rx="12" class="box"/>
+  <text x="840" y="502" class="l">Follow-up ladder</text>
+  <text x="840" y="524" class="s">remind · backup · update guest · close · CSAT</text>
+
+  <rect x="822" y="550" width="316" height="80" rx="12" class="box"/>
+  <text x="840" y="576" class="l">Event log and decision page</text>
+  <text x="840" y="598" class="m">/d/&lt;token&gt;  /api/followup/due</text>
+  <text x="840" y="618" class="s">numbers masked in every event</text>
+
+  <!-- n8n -->
+  <rect x="800" y="684" width="360" height="66" rx="14" class="dash"/>
+  <text x="822" y="712" class="l">n8n flow (optional, n8n/nod-follow-up.json)</text>
+  <text x="822" y="734" class="s">every minute: due steps → send through Kipps → ack</text>
+  <path d="M980 684 V 642" class="ln" marker-end="url(#a)"/>
+
+  <!-- Guest <-> agent -->
+  <path d="M290 189 H 366" class="ln" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="300" y="180" class="s">chat</text>
+
+  <!-- agent functions -> server -->
+  <path d="M708 360 C 760 360 760 211 816 211" class="ln" marker-end="url(#a)"/>
+  <text x="742" y="300" class="s" transform="rotate(-90 742 300)">JSON calls</text>
+
+  <!-- server -> developer API -->
+  <path d="M822 505 C 770 505 770 520 714 520" class="lr" marker-end="url(#r)"/>
+
+  <!-- Kipps -> manager -->
+  <path d="M372 495 C 330 495 330 520 296 520" class="lr" marker-end="url(#r)"/>
+  <text x="304" y="546" class="s">card</text>
+
+  <!-- manager -> decision page -->
+  <path d="M165 620 V 668 H 760 V 600 H 816" class="lr" marker-end="url(#r)"/>
+  <text x="300" y="690" class="s">one tap: the decision runs on the server, the guest is told</text>
+
+  <!-- Legend -->
+  <rect x="40" y="290" width="74" height="22" rx="11" fill="#181818"/>
+  <text x="52" y="306" class="tag">SAVE</text>
+  <text x="124" y="306" class="s">guest kept as a</text>
+  <text x="124" y="322" class="s">Kipps contact</text>
+  <rect x="40" y="340" width="74" height="22" rx="11" fill="#ff2f00"/>
+  <text x="49" y="356" class="tag">ACTION</text>
+  <text x="124" y="356" class="s">policy acts, or the</text>
+  <text x="124" y="372" class="s">manager decides once</text>
+  <rect x="40" y="390" width="94" height="22" rx="11" fill="#181818"/>
+  <text x="50" y="406" class="tag">FOLLOW-UP</text>
+  <text x="144" y="406" class="s">nobody waits</text>
+  <text x="144" y="422" class="s">in silence</text>
+</svg>

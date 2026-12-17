@@ -390,3 +390,22 @@ Kipps contact (`csat`).
 - **Answers that are not one whole number from 1 to 5 are refused** with the ask-again text from `config/lang`, so the agent
   never stores a guess.
 - **Failed sends are not retried**: one question, never a reminder.
+
+## D19. The judge-facing README, its pictures and the one-command run (17 December 2026)
+
+**Decision.** The README is written for judges: a quick start in its first screen, the SAVE / ACTION / FOLLOW-UP map, a table
+of every Kipps part Nod uses with its true state, numbers taken only from `evidence/`, and a works / not yet table. It links a
+judge guide (`docs/JUDGE-GUIDE.md`) that maps each official criterion to files.
+
+**Choices made here.**
+- **The logo is the product's own mark** (`docs/img/logo.svg` is `app/icon.svg`), not a generated monogram.
+- **Product pictures are captured from the hosted demo**: `/stage` after a full run (desktop) and `/try` on WebKit iPhone 13,
+  cropped below the event strip.
+- **The n8n canvas is drawn from the flow file** by `scripts/n8n-canvas.mjs`. The official preview component
+  (`@n8n_io/n8n-demo-component` 1.0.20) loads n8n's hosted editor in an iframe, which never signalled ready to our page in a
+  headless browser, so it rendered blank. Drawing from `n8n/nod-follow-up.json` keeps the picture true to the flow; the PNG is
+  a browser screenshot of that SVG.
+- **`demo/run.sh` needs Docker only**: random secrets per run, data in a tmpfs, container removed on exit, bash 3.2 syntax.
+  `NOD_DEMO_IMAGE` skips the build so an existing image can be checked without rebuilding.
+- **English only.** Tracked files are English; the site stays bilingual. The README carries the maker's name and no company
+  name.

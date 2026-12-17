@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The satisfaction question after a request closes (D-N18): one `nod_csat_<lang>` template `csat.delay_min` after the
   decision, sent once by the server timer (also after a restart), and the new agent function `record_csat` that keeps a
   1–5 answer on the guest's Kipps contact (`csat`).
+- A README for judges with an architecture diagram and the SAVE / ACTION / FOLLOW-UP map, `docs/JUDGE-GUIDE.md`, the n8n
+  canvas (`scripts/n8n-canvas.mjs`), and `demo/run.sh` to run the server with Docker alone (D19).
 
 ## [0.2.1] - 2026-12-17
 

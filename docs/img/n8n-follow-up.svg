@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2030 631" width="2030" height="631" role="img" aria-labelledby="t">
+<title id="t">Nod: SLA follow-up ladder: the follow-up ladder as an n8n flow</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#181818"/></marker>
+<style>.h{font:600 14px Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#181818}.s{font:400 12.5px Figtree,system-ui,sans-serif;fill:#4a4844}.m{font:500 11.5px "Geist Mono",ui-monospace,Menlo,monospace;fill:#4a4844}</style></defs>
+<rect width="2030" height="631" fill="#fffcf6"/>
+<text x="60" y="48" style="font:800 24px Figtree,system-ui,sans-serif;fill:#181818">n8n/nod-follow-up.json</text>
+<text x="60" y="74" class="s">Every minute: read the ladder steps that are due from Nod, send each through Kipps, report back. Kipps calls are tinted.</text>
+<path d="M260 328 C 322 328 322 328 384 328" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M590 328 C 652 328 652 328 714 328" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M920 328 C 982 328 982 328 1044 328" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1250 328 C 1327 328 1327 142 1404 142" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1250 328 C 1327 328 1327 241.2 1404 241.2" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1250 328 C 1327 328 1327 340.4 1404 340.4" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1250 328 C 1327 328 1327 439.6 1404 439.6" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1250 328 C 1327 328 1327 538.8 1404 538.8" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1610 142 C 1687 142 1687 340.4 1764 340.4" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1610 241.2 C 1687 241.2 1687 340.4 1764 340.4" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1610 340.4 C 1687 340.4 1687 340.4 1764 340.4" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1610 439.6 C 1687 439.6 1687 340.4 1764 340.4" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M1610 538.8 C 1687 538.8 1687 340.4 1764 340.4" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="1394" y="135" text-anchor="end" class="m" paint-order="stroke" stroke="#fffcf6" stroke-width="5" stroke-linejoin="round">remind_primary</text>
+<text x="1394" y="234.2" text-anchor="end" class="m" paint-order="stroke" stroke="#fffcf6" stroke-width="5" stroke-linejoin="round">notify_backup</text>
+<text x="1394" y="333.4" text-anchor="end" class="m" paint-order="stroke" stroke="#fffcf6" stroke-width="5" stroke-linejoin="round">update_guest</text>
+<text x="1394" y="432.6" text-anchor="end" class="m" paint-order="stroke" stroke="#fffcf6" stroke-width="5" stroke-linejoin="round">voice_call</text>
+<text x="1394" y="531.8" text-anchor="end" class="m" paint-order="stroke" stroke="#fffcf6" stroke-width="5" stroke-linejoin="round">expire</text>
+<g><rect x="60" y="296" width="200" height="64" rx="12" fill="#ffffff" stroke="#e3e1db" stroke-width="1.5"/>
+<text x="76" y="323" class="h">Every minute</text>
+<text x="76" y="344" class="s">Schedule</text></g>
+<g><rect x="390" y="296" width="200" height="64" rx="12" fill="#ffffff" stroke="#e3e1db" stroke-width="1.5"/>
+<text x="406" y="323" class="h">Read due steps</text>
+<text x="406" y="344" class="s">HTTP Request</text></g>
+<g><rect x="720" y="296" width="200" height="64" rx="12" fill="#ffffff" stroke="#e3e1db" stroke-width="1.5"/>
+<text x="736" y="323" class="h">Split due steps</text>
+<text x="736" y="344" class="s">Split Out</text></g>
+<g><rect x="1050" y="296" width="200" height="64" rx="12" fill="#ffffff" stroke="#e3e1db" stroke-width="1.5"/>
+<text x="1066" y="323" class="h">Which step</text>
+<text x="1066" y="344" class="s">Switch</text></g>
+<g><rect x="1410" y="110" width="200" height="64" rx="12" fill="#ffdfd4" stroke="#ff2f00" stroke-width="1.5"/>
+<text x="1426" y="137" class="h">Remind duty manager</text>
+<text x="1426" y="158" class="s">HTTP Request · Kipps API</text></g>
+<g><rect x="1410" y="209.2" width="200" height="64" rx="12" fill="#ffdfd4" stroke="#ff2f00" stroke-width="1.5"/>
+<text x="1426" y="236.2" class="h">Page backup manager</text>
+<text x="1426" y="257.2" class="s">HTTP Request · Kipps API</text></g>
+<g><rect x="1410" y="308.4" width="200" height="64" rx="12" fill="#ffdfd4" stroke="#ff2f00" stroke-width="1.5"/>
+<text x="1426" y="335.4" class="h">Update guest</text>
+<text x="1426" y="356.4" class="s">HTTP Request · Kipps API</text></g>
+<g><rect x="1410" y="407.6" width="200" height="64" rx="12" fill="#ffdfd4" stroke="#ff2f00" stroke-width="1.5"/>
+<text x="1426" y="434.6" class="h">Call duty manager</text>
+<text x="1426" y="455.6" class="s">Kipps node</text></g>
+<g><rect x="1410" y="506.8" width="200" height="64" rx="12" fill="#ffdfd4" stroke="#ff2f00" stroke-width="1.5"/>
+<text x="1426" y="533.8" class="h">Close and tell guest</text>
+<text x="1426" y="554.8" class="s">HTTP Request · Kipps API</text></g>
+<g><rect x="1770" y="308.4" width="200" height="64" rx="12" fill="#ffffff" stroke="#e3e1db" stroke-width="1.5"/>
+<text x="1786" y="335.4" class="h">Report back to Nod</text>
+<text x="1786" y="356.4" class="s">HTTP Request</text></g>
+</svg>
