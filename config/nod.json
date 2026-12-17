@@ -65,17 +65,30 @@
     "contacts": {
       "enabled": true,
       "tag": "nod:{type}:{outcome}",
-      "paths": { "contacts": "/api/v1/contacts/contacts/", "fields": "/api/v1/contacts/custom-fields/" },
+      "paths": { "contacts": "/api/v1/contacts/contacts/", "fields": "/api/v1/contacts/custom-fields/", "assignees": "/api/v1/contacts/contacts/assignees/" },
       "phone_query": "search",
-      "body": { "phone": "phone_number", "tags": "tags", "fields": "custom_fields", "field_name": "name", "field_type": "type" },
+      "body": { "phone": "phone_number", "tags": "tags", "fields": "custom_fields", "field_name": "name", "field_type": "type", "field_options": "options", "assignee": "assignee" },
       "fields": {
         "booking_code": { "name": "booking_code", "type": "text" },
         "room": { "name": "room", "type": "text" },
         "guest_lang": { "name": "guest_lang", "type": "text" },
         "last_request": { "name": "last_request", "type": "text" },
         "request_status": { "name": "request_status", "type": "text" },
-        "csat": { "name": "csat", "type": "number" }
+        "csat": { "name": "csat", "type": "number" },
+        "stage": { "name": "stage", "type": "single_select", "options": ["new", "in_progress", "waiting_manager", "decided", "closed", "reopened"] }
       },
+      "stage": {
+        "lookup": "new",
+        "by_state": {
+          "draft": "in_progress", "incomplete": "in_progress",
+          "sent": "waiting_manager", "reminded": "waiting_manager", "backup": "waiting_manager", "voice": "waiting_manager",
+          "decided": "decided", "executed": "decided",
+          "closed": "closed", "expired": "closed"
+        },
+        "stays_open": "in_progress",
+        "reopened": "reopened"
+      },
+      "assignee": { "member": "", "on_stages": ["waiting_manager"] },
       "dashboard_url": "https://app.kipps.ai/"
     },
     "voice": {

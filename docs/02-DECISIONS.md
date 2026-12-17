@@ -639,3 +639,28 @@ fallback is needed, so it has to be measured early, before the two-phone owner s
 
 **Undo.** Delete `src/live/`, the script, the config and the page, and the `recordCall` line in `runFunction`. The table stays
 (migrations never drop tables) and is harmless.
+
+## D32. The guest's contact carries a stage and, while a manager is asked, an assignee (17 December 2026)
+
+Menindih (in part): D-N17 «the six custom fields» — a seventh field, `stage`, is added; `request_status` stays as it was.
+
+**Context.** The idea sheet asks for «a stage change on the contact». A free-text `request_status` cannot be filtered or sorted
+in the Kipps contacts list; a `single_select` field can (the published schema lists `single_select` with an `options` array, and
+its contact filter offers `equals` / `not_equals` on it). The schema also has `GET /api/v1/contacts/contacts/assignees/` and an
+`assignee` key on a contact, so the contact can name who is on it while the hotel decides.
+
+**Decision.**
+- **`stage` (single_select)** with the options `new, in_progress, waiting_manager, decided, closed, reopened`, created with
+  the other fields by `ensureCustomFields` (options sent under `body.field_options`). Written on every save: `new` when
+  `lookup_booking` finds a stay, then one stage per request state from `kipps.contacts.stage.by_state`; an expiry that leaves
+  the request with a person is `stays_open`. `reopened` is reserved for a request opened again (follow-ups, JG8).
+  The schema refuses a stage that is not an option and a state without a stage.
+- **Assignee** while the stage is in `assignee.on_stages` (`waiting_manager`): the org member named `assignee.member`, or the
+  first one Kipps lists when it is empty. The list is read once per process; a refused list is asked again next time. No member
+  = the contact is saved without one and `kipps.contact_saved` says `assignee: no_member` or `unavailable`.
+- Code: `src/config/contacts-schema.ts`, `src/kipps/contacts-stage.ts`; tests `tests/unit/contacts-stage.test.ts`.
+- Not measured yet: the member list gives integer ids while a contact's `assignee` is a UUID in the schema. The live run
+  (JG6b) records what Kipps accepts; until then no page claims an assignee.
+
+**Undo.** Remove `stage` from `kipps.contacts.fields` and the `stage` / `assignee` config blocks, and the two calls in
+`saveContact` / `requestValues`. The field already made in Kipps stays and is harmless.

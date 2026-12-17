@@ -75,9 +75,9 @@ describe("contact tag", () => {
 
   test("request values: the state while open, the outcome once final; the board link carries the tag", () => {
     const closed = esc({ state: "closed", outcome: "approved" });
-    expect(requestValues(closed)).toEqual({ booking_code: "NOD-0001", guest_lang: "hi", last_request: "refund", request_status: "approved" });
-    expect(requestValues(esc({ state: "reminded", booking_code: null }))).toMatchObject({ booking_code: undefined, request_status: "reminded" });
-    expect(requestValues(esc({ state: "expired", outcome: "decline" })).request_status).toBe("expired");
+    expect(requestValues(FROZEN, closed)).toEqual({ booking_code: "NOD-0001", guest_lang: "hi", last_request: "refund", request_status: "approved", stage: "closed" });
+    expect(requestValues(FROZEN, esc({ state: "reminded", booking_code: null }))).toMatchObject({ booking_code: undefined, request_status: "reminded", stage: "waiting_manager" });
+    expect(requestValues(FROZEN, esc({ state: "expired", outcome: "decline" })).request_status).toBe("expired");
     expect(contactLink(FROZEN, closed)).toEqual({ tag: "nod:refund:approved", url: FROZEN.dashboard_url });
     expect(contactLink(FROZEN, esc({}))).toBeNull();
   });

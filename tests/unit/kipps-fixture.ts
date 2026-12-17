@@ -82,9 +82,9 @@ export const settle = () => new Promise((r) => setTimeout(r, 0));
 export const CONTACTS: ContactsConfig = {
   enabled: false,
   tag: "nod:{type}:{outcome}",
-  paths: { contacts: "/c/contacts/", fields: "/c/fields/" },
+  paths: { contacts: "/c/contacts/", fields: "/c/fields/", assignees: "/c/assignees/" },
   phone_query: "search",
-  body: { phone: "phone_number", tags: "tags", fields: "custom_fields", field_name: "name", field_type: "type" },
+  body: { phone: "phone_number", tags: "tags", fields: "custom_fields", field_name: "name", field_type: "type", field_options: "options", assignee: "assignee" },
   fields: {
     booking_code: { name: "booking_code", type: "text" },
     room: { name: "room", type: "text" },
@@ -92,6 +92,25 @@ export const CONTACTS: ContactsConfig = {
     last_request: { name: "last_request", type: "text" },
     request_status: { name: "request_status", type: "text" },
     csat: { name: "csat", type: "number" },
+    stage: { name: "stage", type: "single_select", options: ["new", "in_progress", "waiting_manager", "decided", "closed", "reopened"] },
   },
+  stage: {
+    lookup: "new",
+    by_state: {
+      draft: "in_progress",
+      incomplete: "in_progress",
+      sent: "waiting_manager",
+      reminded: "waiting_manager",
+      backup: "waiting_manager",
+      voice: "waiting_manager",
+      decided: "decided",
+      executed: "decided",
+      closed: "closed",
+      expired: "closed",
+    },
+    stays_open: "in_progress",
+    reopened: "reopened",
+  },
+  assignee: { member: "", on_stages: ["waiting_manager"] },
   dashboard_url: "https://contacts.invalid/",
 };

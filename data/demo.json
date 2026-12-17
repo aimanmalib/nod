@@ -82,6 +82,7 @@
     "last_request": "room_move",
     "request_status": "approved",
     "csat": "5",
+    "stage": "closed",
     "tag": "nod:room_move:approved"
   },
   "route": [

@@ -4,52 +4,16 @@ import { signLink } from "@/src/escalation/links";
 import { ensureCustomFields, findContact, rows, upsertContact } from "@/src/kipps/contacts-api";
 import { saveContact } from "@/src/kipps/contacts";
 import { runFunction } from "@/src/kipps/functions";
-import { CONTACTS, deskCtx, ENV, GUEST, phone, PRIMARY, settle, type Call } from "./kipps-fixture";
+import { kipps } from "./contacts-fake";
+import { CONTACTS, ENV, GUEST, phone, PRIMARY, settle } from "./kipps-fixture";
 
-// The Contacts API (D-N17) against a fake Kipps that keeps contacts and custom fields like the real list answers
-// (`{ count, next, previous, results }`, measured 16 Dec). Paths and keys come from the frozen CONTACTS config.
-
-type Contact = { id: number; phone_number: string; tags: unknown[]; custom_fields: Record<string, unknown> };
-
-function kipps(o: { fail?: (c: Call) => number | null } = {}) {
-  const fields: { id: number; name: string; type: string }[] = [];
-  const contacts: Contact[] = [];
-  const page = <T,>(results: T[]) => Response.json({ count: results.length, next: null, previous: null, results });
-  const reply = (c: Call) => {
-    const code = o.fail?.(c);
-    if (code) return new Response("{}", { status: code });
-    const u = new URL(c.url);
-    const path = u.pathname.replace(/^\/api/, "");
-    if (path === CONTACTS.paths.fields) {
-      if (c.method === "GET") return page(fields);
-      fields.push({ id: fields.length + 1, ...c.body });
-      return Response.json(fields.at(-1), { status: 201 });
-    }
-    if (path === CONTACTS.paths.contacts) {
-      if (c.method === "GET") return page(contacts.filter((x) => x.phone_number === u.searchParams.get(CONTACTS.phone_query)));
-      contacts.push({ id: contacts.length + 7, tags: [], custom_fields: {}, ...c.body });
-      return Response.json(contacts.at(-1), { status: 201 });
-    }
-    const m = path.match(/^\/c\/contacts\/(\d+)\/$/);
-    const one = m && contacts.find((x) => x.id === Number(m[1]));
-    if (one && c.method === "PATCH") {
-      Object.assign(one, c.body);
-      return Response.json(one);
-    }
-    return Response.json({ ok: true });
-  };
-  const d = deskCtx({ reply });
-  d.ctx.nod = { ...d.ctx.nod, kipps: { ...d.ctx.nod.kipps, contacts: { ...CONTACTS, enabled: true } } };
-  const api = () => d.calls.filter((c) => c.url.includes("/c/")).map((c) => `${c.method} ${new URL(c.url).pathname.replace(/^\/api/, "")}`);
-  const events = (kind: string) => d.ctx.log.list().filter((e) => e.kind === kind);
-  return { ...d, fields, contacts, api, events };
-}
+// The Contacts API (D-N17) against the fake Kipps in ./contacts-fake.ts. Paths and keys come from the frozen CONTACTS config.
 
 describe("custom fields", () => {
-  test("the six configured fields are created once, with name and type; a field Kipps already has is not created again", async () => {
+  test("the seven configured fields are created once, with name and type (and the stage options); a field Kipps already has is not created again", async () => {
     const k = kipps();
     k.fields.push({ id: 99, name: "Room", type: "text" });
-    expect(await ensureCustomFields(k.ctx, "t")).toEqual({ ok: true, created: 5 });
+    expect(await ensureCustomFields(k.ctx, "t")).toEqual({ ok: true, created: 6 });
     expect(k.fields.map((f) => [f.name, f.type])).toEqual([
       ["Room", "text"],
       ["booking_code", "text"],
@@ -57,7 +21,11 @@ describe("custom fields", () => {
       ["last_request", "text"],
       ["request_status", "text"],
       ["csat", "number"],
+      ["stage", "single_select"],
     ]);
+    const posts = k.calls.filter((c) => c.method === "POST" && c.url.includes("/c/fields/")).map((c) => c.body as Record<string, unknown>);
+    expect(posts.find((b) => b.name === "stage")?.options).toEqual(CONTACTS.fields.stage.options);
+    expect(posts.filter((b) => "options" in b)).toHaveLength(1);
     expect(await ensureCustomFields(k.ctx, "t")).toEqual({ ok: true, created: 0 });
     expect(k.api().filter((x) => x.startsWith("GET /c/fields/"))).toHaveLength(1);
   });
@@ -67,7 +35,7 @@ describe("custom fields", () => {
     const k = kipps({ fail: (c) => (refuse && c.url.includes("/c/fields/") ? 500 : null) });
     expect(await ensureCustomFields(k.ctx, "t")).toMatchObject({ ok: false, step: "fields", reason: "unavailable" });
     refuse = false;
-    expect(await ensureCustomFields(k.ctx, "t")).toEqual({ ok: true, created: 6 });
+    expect(await ensureCustomFields(k.ctx, "t")).toEqual({ ok: true, created: 7 });
   });
 });
 
@@ -83,7 +51,7 @@ describe("upsert by phone number", () => {
     expect(k.contacts[0].tags).toEqual(["vip", "returning", "nod:refund:approved"]);
     expect(k.contacts[0].custom_fields).toEqual({ booking_code: "NOD-0001", room: "204", csat: 5, request_status: "approved" });
     expect(k.api()).toEqual([
-      "GET /c/fields/", ...Array(6).fill("POST /c/fields/"),
+      "GET /c/fields/", ...Array(7).fill("POST /c/fields/"),
       "GET /c/contacts/", "POST /c/contacts/",
       "GET /c/contacts/", "PATCH /c/contacts/7/",
     ]);
@@ -134,8 +102,8 @@ describe("where Nod saves", () => {
     expect(r.body.found).toBe(true);
     expect(k.contacts).toHaveLength(0);
     await r.later?.();
-    expect(k.contacts[0].custom_fields).toEqual({ booking_code: "NOD-0001", room: "101", guest_lang: "hi" });
-    expect(k.events("kipps.contact_saved").map((e) => e.data)).toEqual([expect.objectContaining({ how: "created", fields: "booking_code,room,guest_lang", new_fields: 6 })]);
+    expect(k.contacts[0].custom_fields).toEqual({ booking_code: "NOD-0001", room: "101", guest_lang: "hi", stage: "new" });
+    expect(k.events("kipps.contact_saved").map((e) => e.data)).toEqual([expect.objectContaining({ how: "created", fields: "booking_code,room,guest_lang,stage", new_fields: 7 })]);
   });
 
   test("a request: open → sent on the contact; decided → outcome and tag, one contact throughout", async () => {

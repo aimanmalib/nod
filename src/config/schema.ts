@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { apiPath, key } from "./atoms";
+import { contactsSchema } from "./contacts-schema";
 
 // Shapes of the files in config/. The loader (./load.ts) parses every file with these and then runs the
 // cross-file checks in ./checks.ts, so a broken value stops the build instead of reaching a guest.
@@ -23,9 +25,6 @@ const ladder = z
   .min(1)
   .refine((steps) => steps.every((s, i) => i === 0 || steps[i - 1].at_min <= s.at_min), "ladder steps must be in time order");
 
-const apiPath = z.string().regex(/^\/[a-z0-9/_-]*$/, "a path like /send-template/");
-const key = z.string().regex(/^[A-Za-z_][A-Za-z0-9_]*$/, "a JSON key");
-const field = z.object({ name: z.string().min(1), type: z.string().min(1) });
 
 export const nodSchema = z.object({
   property: id,
@@ -102,22 +101,8 @@ export const nodSchema = z.object({
     template_sample_ref: z.string().min(1),
     /** Built-in agent functions the dashboard must hold (kipps/APPLY.md step 6), found by function-name pattern (npm run kipps:status). */
     built_in: z.array(z.object({ label: z.string().min(1), pattern: z.string().min(1) })).min(1),
-    /** Kipps Contacts (D-N15, D-N17): the guest's contact is saved with custom fields, and tagged when a request is final. */
-    contacts: z.object({
-      /** Server writes to the Contacts API. Off = no call; the agent's Tag Contact (contact_tag in check_status) still works. */
-      enabled: z.boolean(),
-      /** Tag pattern with {type} and {outcome}, for the built-in Tag Contact function and the server's tag on a final request. */
-      tag: z.string().regex(/^[a-z0-9:_-]*\{type\}[a-z0-9:_-]*\{outcome\}[a-z0-9:_-]*$/, "a tag with {type} and {outcome}"),
-      /** Contacts list (GET ?<phone_query>=, POST; PATCH <id>/) and custom field definitions (GET, POST). */
-      paths: z.object({ contacts: apiPath, fields: apiPath }),
-      phone_query: z.string().min(1),
-      /** Key names in Kipps request and answer bodies. */
-      body: z.object({ phone: key, tags: key, fields: key, field_name: key, field_type: key }),
-      /** Nod's values and the custom field (name and type) each is saved under in Kipps. */
-      fields: z.object({ booking_code: field, room: field, guest_lang: field, last_request: field, request_status: field, csat: field }),
-      /** The Kipps dashboard page where contacts and their tags are seen; /board links to it. */
-      dashboard_url: z.string().url(),
-    }),
+    /** Kipps Contacts (D-N15, D-N17, D32): ./contacts-schema.ts. */
+    contacts: contactsSchema,
     /** Kipps Voice Agent call to the duty manager on the ladder's voice_call step (G-v, J9). Body keys from n8n-nodes-kipps 1.1.0. */
     voice: z.object({
       path: apiPath,

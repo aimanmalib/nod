@@ -4,10 +4,11 @@ import type { Ctx } from "./desk";
 import { digits } from "./managers";
 
 // The Kipps Contacts API (D-N17): custom field definitions and one contact per guest number.
-//   ensureCustomFields  GET the field list, POST each configured field that is missing. Once per process when it succeeds.
+//   ensureCustomFields  GET the field list, POST each configured field that is missing (a select field with its options).
+//                       Once per process when it succeeds.
 //   upsertContact       GET contacts?<phone_query>=<number>; a match by digits is PATCHed at <id>/ with the old tags kept,
 //                       otherwise one contact is POSTed. Calls for one number run one after another, so two writes never
-//                       create two contacts.
+//                       create two contacts. `top` adds keys outside the field map (the assignee, ./contacts-stage.ts).
 // Paths, query and body key names are config (config/nod.json kipps.contacts); the server only fills them in. Nothing here
 // throws or logs: the caller (./contacts.ts) turns the result into an event without the number (D-N11).
 
@@ -44,7 +45,8 @@ export async function ensureCustomFields(ctx: Ctx, use: Use): Promise<{ ok: true
   let created = 0;
   for (const f of Object.values(cfg.fields)) {
     if (have.has(f.name.toLowerCase())) continue;
-    const r = await ctx.client.request("POST", cfg.paths.fields, use, { [cfg.body.field_name]: f.name, [cfg.body.field_type]: f.type });
+    const options = "options" in f ? { [cfg.body.field_options]: f.options } : {};
+    const r = await ctx.client.request("POST", cfg.paths.fields, use, { [cfg.body.field_name]: f.name, [cfg.body.field_type]: f.type, ...options });
     if (!r.ok) return fail("fields", r) as Extract<Saved, { ok: false }>;
     created++;
   }
@@ -83,7 +85,7 @@ function serial<T>(ctx: Ctx, phone: string, job: () => Promise<T>): Promise<T> {
 }
 
 /** Save the guest's contact: fields first, then find by number and PATCH (old tags kept) or POST. */
-export function upsertContact(ctx: Ctx, phone: string, values: Values, tags: string[], use: Use): Promise<Saved> {
+export function upsertContact(ctx: Ctx, phone: string, values: Values, tags: string[], use: Use, top: Item = {}): Promise<Saved> {
   return serial(ctx, phone, async () => {
     const cfg = ctx.nod.kipps.contacts;
     const fields = await ensureCustomFields(ctx, use);
@@ -92,7 +94,7 @@ export function upsertContact(ctx: Ctx, phone: string, values: Values, tags: str
     const found = await ctx.client.request("GET", `${cfg.paths.contacts}?${cfg.phone_query}=${encodeURIComponent(phone)}`, use);
     if (!found.ok) return fail("find", found);
     const contact = findContact(cfg, found.data, phone);
-    const body: Item = { [cfg.body.fields]: fieldBody(cfg, values) };
+    const body: Item = { ...top, [cfg.body.fields]: fieldBody(cfg, values) };
     if (!contact) {
       const r = await ctx.client.request("POST", cfg.paths.contacts, use, { [cfg.body.phone]: phone, ...body, [cfg.body.tags]: tags });
       return r.ok ? { ok: true, how: "created", new_fields } : fail("create", r);

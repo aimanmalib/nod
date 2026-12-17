@@ -2,13 +2,15 @@ import { STAYS_OPEN } from "@/src/escalation/machine";
 import type { Escalation } from "@/src/escalation/store";
 import { creditUse } from "./cards";
 import { upsertContact, type ContactsConfig, type Values } from "./contacts-api";
+import { assigneeFor, stageOf, wantsAssignee } from "./contacts-stage";
 import type { Ctx } from "./desk";
 
 // Kipps Contacts as Nod's SAVE step (D-N15, D-N17, PRD §5.5 step 8). The guest's contact in Kipps carries their stay and
 // their request, written by the server through the Contacts API (./contacts-api.ts):
-//   lookup_booking found   → booking_code, room, guest_lang
+//   lookup_booking found   → booking_code, room, guest_lang, stage new
 //   every request status   → booking_code, guest_lang, last_request (the type), request_status (state, or the outcome once
-//                            final); a final request also adds the tag nod:<type>:<outcome> (pattern in config)
+//                            final), stage (./contacts-stage.ts, D32) and, while a manager is asked, the assignee; a final
+//                            request also adds the tag nod:<type>:<outcome> (pattern in config)
 //   CSAT (later)           → csat
 // The agent can tag too, with the built-in Tag Contact function: check_status hands it the same `contact_tag`.
 // With kipps.contacts.enabled false nothing is called and `kipps.contact_skipped contacts_off` is logged.
@@ -39,9 +41,15 @@ export function contactTag(cfg: ContactsConfig, esc: Escalation): string | null 
   return cfg.tag.replace("{type}", slug(esc.type)).replace("{outcome}", slug(outcome));
 }
 
-/** What the guest's contact says about a request: the state while it is open, the outcome once it is final. */
-export function requestValues(esc: Escalation): Values {
-  return { booking_code: esc.booking_code ?? undefined, guest_lang: esc.guest_lang, last_request: esc.type, request_status: outcomeLabel(esc) ?? esc.state };
+/** What the guest's contact says about a request: the state while it is open, the outcome once it is final, and its stage. */
+export function requestValues(cfg: ContactsConfig, esc: Escalation): Values {
+  return {
+    booking_code: esc.booking_code ?? undefined,
+    guest_lang: esc.guest_lang,
+    last_request: esc.type,
+    request_status: outcomeLabel(esc) ?? esc.state,
+    stage: stageOf(cfg, esc),
+  };
 }
 
 /** What /board shows for a request: the tag to look for and the Kipps contacts page to look in. */
@@ -60,14 +68,20 @@ export async function saveContact(ctx: Ctx, phone: string | undefined, values: V
   const fields = Object.keys(values).filter((k) => values[k as keyof Values] !== undefined).join(",");
   const tag: Record<string, string> = tags.length ? { tag: tags.join(",") } : {};
   const skip = (reason: string) => void ctx.log.append({ kind: "kipps.contact_skipped", ...base, data: { ...tag, reason } });
-  if (!ctx.nod.kipps.contacts.enabled) return skip("contacts_off");
+  const cfg = ctx.nod.kipps.contacts;
+  if (!cfg.enabled) return skip("contacts_off");
   if (!phone) return skip("no_contact");
   try {
-    const r = await upsertContact(ctx, phone, values, tags, creditUse());
+    const use = creditUse();
+    // The assignee while a manager is asked; the save goes ahead without one and the event says why (D32).
+    const who = typeof values.stage === "string" && wantsAssignee(cfg, values.stage) ? await assigneeFor(ctx, use) : null;
+    const top = who?.ok ? { [cfg.body.assignee]: who.id } : {};
+    const assignee: Record<string, string> = who ? { assignee: who.ok ? "set" : who.reason } : {};
+    const r = await upsertContact(ctx, phone, values, tags, use, top);
     ctx.log.append(
       r.ok
-        ? { kind: "kipps.contact_saved", ...base, data: { ...tag, fields, how: r.how, new_fields: r.new_fields } }
-        : { kind: "kipps.contact_failed", ...base, data: { ...tag, fields, step: r.step, reason: r.reason, ...(r.status ? { status: r.status } : {}) } },
+        ? { kind: "kipps.contact_saved", ...base, data: { ...tag, fields, how: r.how, new_fields: r.new_fields, ...assignee } }
+        : { kind: "kipps.contact_failed", ...base, data: { ...tag, fields, step: r.step, reason: r.reason, ...(r.status ? { status: r.status } : {}), ...assignee } },
     );
   } catch (e) {
     ctx.log.append({ kind: "kipps.contact_failed", ...base, data: { ...tag, fields, step: "unexpected", reason: e instanceof Error ? e.message : String(e) } });
@@ -78,5 +92,5 @@ export async function saveContact(ctx: Ctx, phone: string | undefined, values: V
 export function syncContact(ctx: Ctx, esc: Escalation): Promise<void> {
   const now = ctx.store.get(esc.id) ?? esc;
   const tag = contactTag(ctx.nod.kipps.contacts, now);
-  return saveContact(ctx, ctx.phones.get(now.id), requestValues(now), tag ? [tag] : [], { booking_code: now.booking_code, ref: now.id });
+  return saveContact(ctx, ctx.phones.get(now.id), requestValues(ctx.nod.kipps.contacts, now), tag ? [tag] : [], { booking_code: now.booking_code, ref: now.id });
 }
