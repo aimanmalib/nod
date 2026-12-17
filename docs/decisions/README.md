@@ -20,3 +20,4 @@ One file per decision. Smaller choices are in [`../02-DECISIONS.md`](../02-DECIS
 - [D-N16](./D-N16-n8n-follow-up.md): The follow-up ladder can be sent by an n8n flow
 - [D-N17](./D-N17-contacts-save.md): The server saves each guest as a Kipps contact with custom fields
 - [D-N18](./D-N18-csat-after-close.md): One satisfaction question after a request closes
+- [D-N19](./D-N19-voice-call.md): The Kipps Voice Agent call to the duty manager

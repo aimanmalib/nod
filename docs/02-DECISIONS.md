@@ -409,3 +409,18 @@ judge guide (`docs/JUDGE-GUIDE.md`) that maps each official criterion to files.
   `NOD_DEMO_IMAGE` skips the build so an existing image can be checked without rebuilding.
 - **English only.** Tracked files are English; the site stays bilingual. The README carries the maker's name and no company
   name.
+
+## D20. The voice call to the duty manager (17 December 2026)
+
+**Decision.** D-N19: the ladder's `voice_call` step phones the primary manager through the Kipps Voice Agent
+(`POST /speech/phone-call/`, body keys from `n8n-nodes-kipps` 1.1.0), and the new gated function `voice_decision` records
+what the manager said through the same transaction as the decision page. Off in config until a voice number exists.
+
+**Choices made here.**
+- **`decideAs` split out of `decideByLink`**: the link check stays where it was; the voice decision reuses the rest, so a
+  decision by voice and by page cannot drift apart.
+- **Gated functions are served but closed** (`GATED` in `src/kipps/functions/index.ts`): `voice_decision` answers
+  `gate_closed` until `sla.voice_enabled` is on, instead of 404, so the voice agent can be set up before the switch.
+- **The script is not sent yet**: no measured body key carries call context, so `kipps.voice.body.script` is `null` rather
+  than a guessed key.
+- **A new credit use `voice_call`** in `guard.stops`, so a call stops above the judge reserve like the live suite.

@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- The voice call to the duty manager (D-N19): the ladder's `voice_call` step calls the primary manager through the Kipps
+  Voice Agent, and the gated agent function `voice_decision` records approve, decline or take over; off until a voice
+  number exists (`sla.voice_enabled`).
 - The satisfaction question after a request closes (D-N18): one `nod_csat_<lang>` template `csat.delay_min` after the
   decision, sent once by the server timer (also after a restart), and the new agent function `record_csat` that keeps a
   1–5 answer on the guest's Kipps contact (`csat`).

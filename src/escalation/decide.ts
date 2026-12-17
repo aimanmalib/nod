@@ -87,18 +87,27 @@ export function decideByLink(ctx: Ctx, token: string, choice: Choice): Decided {
   const now = ctx.now();
   const check = verifyLink(token, { secret: ctx.secret, now });
   if (!check.ok) return { ok: false, error: check.reason };
-  const esc = ctx.store.get(check.claims.e);
+  return decideAs(ctx, check.claims.e, choice, who(check.claims), () => {
+    const used = consumeLink(ctx.db, token, { secret: ctx.secret, now });
+    if (!used.ok) throw new Refused(used.reason);
+  });
+}
+
+/**
+ * Decide one request as `by` (a manager id, "chat", or "voice:<manager id>" from the voice call). `claim` runs first inside the
+ * transaction (the link is used up there); a refusal rolls everything back.
+ */
+export function decideAs(ctx: Ctx, id: string, choice: Choice, by: string, claim: () => void = () => {}): Decided {
+  const esc = ctx.store.get(id);
   if (!esc) return { ok: false, error: "not_found" };
   if (!isDecidable(esc.state, esc.outcome)) return { ok: false, error: "already_decided" };
   if (!allowed(optionsFor(ctx, esc), choice)) return { ok: false, error: "bad_choice" };
   if (choice.outcome === "answered" && !choice.answer_en.trim()) return { ok: false, error: "empty_answer" };
-  const by = who(check.claims);
 
   let later: (() => Promise<void>) | undefined;
   try {
     tx(ctx.db, () => {
-      const used = consumeLink(ctx.db, token, { secret: ctx.secret, now });
-      if (!used.ok) throw new Refused(used.reason);
+      claim();
       later = record(ctx, esc, choice, by);
       // Every decision closes the request; the satisfaction question is scheduled with the close, or rolled back with it.
       scheduleCsat(ctx, ctx.store.get(esc.id)!);

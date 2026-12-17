@@ -34,3 +34,15 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **Kipps node.** `n8n-nodes-kipps` 1.1.0 sends template parameters empty, so the flow sends templates with the HTTP Request
   node and the Kipps credential (`evidence/n8n/node-types.json`).
 - **Lifting it.** Import the flow into an n8n instance, set `sla.runner` to `"n8n"`, and record one ladder run.
+
+## Voice call to the manager: built and tested, switched off
+
+- **What works.** On the ladder's `voice_call` step the server calls the duty manager through the Kipps Voice Agent
+  (`POST /speech/phone-call/`, the official n8n node's body) and the function `voice_decision` records the manager's
+  approve, decline or take over through the same transaction as the decision page (D-N19). Tested against a fake Kipps:
+  one call, none when switched off, a failed call leaves the ladder running, no call below the credit reserve.
+- **Switched off.** `sla.voice_enabled` is `false` and `kipps.voice.voicebot_id` is empty: no voice number has been bought
+  (S8: the price is shown only in the dashboard) and no call has been placed. Lifting it needs a voice number, a voice
+  agent with `voice_decision`, then the switch.
+- **The script is not sent to Kipps yet.** The call body has no measured field for call context; the voice agent's own
+  prompt must ask for the request until one is measured.

@@ -44,6 +44,9 @@ test("functions.json matches the server and config/escalation.json", () => {
   const served = [...read("src/kipps/functions/index.ts").matchAll(/^\s+(\w+): \w+,$/gm)].map((m) => m[1]);
   const ungated = spec.functions.filter((f) => f.gate === null).map((f) => f.name);
   assert.deepEqual(ungated.sort(), [...served].sort(), "every ungated function is served, and only those");
+  const gated = [...read("src/kipps/functions/index.ts").matchAll(/GATED: Record<string, Fn> = \{([^}]*)\}/g)].flatMap((m) => [...m[1].matchAll(/(\w+):/g)].map((x) => x[1]));
+  assert.deepEqual(gated, ["voice_decision"], "the gated functions served are the voice decision only");
+  for (const g of gated) assert.equal(spec.functions.find((f) => f.name === g)?.gate, "G-v", g);
   assert.equal(spec.functions.length, 8);
   const types = json("config/escalation.json").types;
   const ra = spec.functions.find((f) => f.name === "request_action");

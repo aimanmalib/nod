@@ -265,7 +265,7 @@
     {
       "name": "voice_decision",
       "gate": "G-v",
-      "description": "The decision a duty manager gave on the Kipps voice call. Voice agent only; added only when gate G-v opens.",
+      "description": "The decision a duty manager gave on the Kipps voice call (the call's room name is nod-<escalation_id>). Voice agent only; answers gate_closed until gate G-v opens.",
       "parameters": [
         {
           "name": "escalation_id",
@@ -277,7 +277,13 @@
           "name": "decision",
           "type": "string",
           "required": true,
-          "description": "approve, change, decline or take_over."
+          "description": "What the manager said: approve, decline or take_over."
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "required": false,
+          "description": "For decline: the reason id the manager named; otherwise the request type's first decline reason."
         },
         {
           "name": "note",
@@ -288,6 +294,8 @@
       ],
       "returns": [
         "ok",
+        "recorded",
+        "outcome",
         "message_hint"
       ]
     }

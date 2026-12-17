@@ -5,6 +5,7 @@ import { checkStatus } from "./status";
 import { judgeMode } from "./judge";
 import { lookupBooking } from "./lookup";
 import { requestAction } from "./request";
+import { voiceDecision } from "./voice";
 import { withPrdNames } from "./prd";
 import { bad, type Fn, type FnResult, type Input } from "./shape";
 
@@ -19,6 +20,9 @@ export const FUNCTIONS: Record<string, Fn> = {
   record_csat: recordCsat,
 };
 
+/** Functions behind a gate in kipps/functions.json: served, but each answers gate_closed until its gate opens (G-v: sla.voice_enabled). */
+export const GATED: Record<string, Fn> = { voice_decision: voiceDecision };
+
 /** Parameters as the agent sent them: a flat object, or wrapped in `parameters` / `arguments` (both accepted until S1 measures it). */
 export function unwrap(body: unknown): Input | null {
   if (!body || typeof body !== "object" || Array.isArray(body)) return null;
@@ -32,7 +36,7 @@ export function unwrap(body: unknown): Input | null {
  * A function that throws answers 500 with a handover, so the guest is never left without a person.
  */
 export async function runFunction(ctx: Ctx, name: string, body: unknown): Promise<FnResult> {
-  const fn = FUNCTIONS[name];
+  const fn = FUNCTIONS[name] ?? GATED[name];
   if (!fn) return { status: 404, body: { ok: false, error: "unknown_function" } };
   const input = unwrap(body);
   if (!input) return bad("bad_json", "the body must be a JSON object");

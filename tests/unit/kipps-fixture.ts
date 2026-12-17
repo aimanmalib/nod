@@ -1,4 +1,5 @@
 import type { ContactsConfig } from "@/src/kipps/contacts-api";
+import type { NodConfig } from "@/src/config/schema";
 import { settings } from "@/src/config/load";
 import { EscalationStore } from "@/src/escalation/store";
 import { Sla } from "@/src/escalation/sla";
@@ -47,12 +48,15 @@ export function fakeKipps(reply: (c: Call, n: number) => Response | Promise<Resp
   return { fetcher, calls };
 }
 
-export function deskCtx(o: { reply?: Parameters<typeof fakeKipps>[0]; managers?: Manager[]; env?: NodeJS.ProcessEnv } = {}) {
+export function deskCtx(
+  o: { reply?: Parameters<typeof fakeKipps>[0]; managers?: Manager[]; env?: NodeJS.ProcessEnv; nod?: (n: NodConfig) => NodConfig } = {},
+) {
+  const nod = o.nod ? o.nod(settings.nod) : settings.nod;
   const clock = { t: NOW.getTime() };
   const now = () => new Date(clock.t);
   const w = world(":memory:", now);
   const store = new EscalationStore(w.db, w.log, now);
-  const sla = new Sla(store, settings.nod, settings.escalation);
+  const sla = new Sla(store, nod, settings.escalation);
   const kipps = fakeKipps(o.reply);
   const ctx = createContext({
     db: w.db,
@@ -67,7 +71,7 @@ export function deskCtx(o: { reply?: Parameters<typeof fakeKipps>[0]; managers?:
     policy: { ...w.cfg, property: { ...w.cfg.property, faq: FAQ } },
   });
   // Contacts frozen off, so turning them on in config/nod.json adds no calls to tests that count Kipps calls.
-  ctx.nod = { ...ctx.nod, kipps: { ...ctx.nod.kipps, contacts: CONTACTS } };
+  ctx.nod = { ...nod, kipps: { ...nod.kipps, contacts: CONTACTS } };
   return { ctx, clock, calls: kipps.calls, w };
 }
 

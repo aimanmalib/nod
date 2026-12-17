@@ -64,6 +64,17 @@
         "csat": { "name": "csat", "type": "number" }
       },
       "dashboard_url": "https://app.kipps.ai/"
+    },
+    "voice": {
+      "path": "/speech/phone-call/",
+      "voicebot_id": "",
+      "credit_use": "voice_call",
+      "body": { "voicebot": "voicebot", "to": "to_phone_number", "room": "room_name", "script": null },
+      "fixed": { "call_origin": "outbound", "call_end_status": "started" },
+      "room": "nod-{id}",
+      "script": "Hello {manager}, this is Nod at the front desk. A guest request needs your decision. Need: {need}. Guest: {guest}, room {room}. They ask: {ask}. Already tried: {tried}. Policy: {policy}. Suggested: {suggested}. Please say approve, decline or take over.",
+      "decisions": { "approve": "approved", "decline": "declined", "take_over": "taken_over" },
+      "replies": { "recorded": "Thank you. Recorded: {decision}. Nod tells the guest now.", "ask_again": "Sorry, please say approve, decline or take over.", "closed": "This request is already closed. Nothing was changed." }
     }
   },
   "learn": {

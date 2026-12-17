@@ -34,7 +34,7 @@ export function ladderEffect(ctx: Ctx): SlaEffect {
   const server = deskEffect(ctx);
   return async (esc, step) => {
     if (ctx.nod.sla.runner !== "n8n") return server(esc, step);
-    // The voice step places a call only when voice is on (G-v); the server has no call of its own yet, so n8n gets it here.
+    // The voice step places a call only when voice is on (G-v); with the n8n runner the call is n8n's (Call duty manager node).
     if (step.action === "voice_call") {
       const m = ctx.managers.primary;
       if (ctx.nod.sla.voice_enabled && m) ctx.outbox.queue({ escalation_id: esc.id, action: step.action, kind: "call", recipient: { kind: "manager", id: m.id } });

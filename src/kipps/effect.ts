@@ -5,13 +5,14 @@ import { creditUse, deliverCard, isJudge } from "./cards";
 import { syncContact } from "./contacts";
 import type { Ctx } from "./desk";
 import { fill, guestTemplate, textsFor } from "./texts";
+import { placeCall } from "./voice";
 
 // What each SLA ladder step does on WhatsApp (PRD §5.5 step 5, wired here in P7):
 //   remind_primary → the card again to the primary manager, with a fresh link
 //   notify_backup  → the card to every backup manager
 //   update_guest   → nod_guest_update_<lang> to the guest: still open, being followed up
 //   expire         → nod_guest_update_<lang> with the type's on_expire text
-//   voice_call     → nothing yet: the call is gated (G-v) and the ladder logs the step as skipped
+//   voice_call     → a Kipps Voice Agent call to the primary manager (./voice.ts); off until gate G-v opens (sla.voice_enabled)
 // After every step the guest's Kipps contact gets the request's new state (./contacts.ts).
 // Messages go only to the guest who started the chat and to managers in the managers list (Kipps terms: no spam).
 
@@ -74,6 +75,7 @@ function stepEffect(ctx: Ctx): SlaEffect {
         return;
       }
       case "voice_call":
+        await placeCall(ctx, esc);
         return;
     }
   };
