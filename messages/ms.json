@@ -112,6 +112,7 @@
   "try": {
     "title": "Hantar mesej sebagai tetamu",
     "lead": "Pilih satu. Kalau ia perlukan pengurus, anda juga jadi pengurusnya.",
+    "replayNote": "Ini lakonan semula keadaan yang dilalui pelayan Nod, bukan sembang langsung. Ia tidak sampai kepada ejen Kipps: API sembang Kipps hanya melayan chatbot web, dan ejen Nod ialah ejen WhatsApp.",
     "pick": "Apa yang tetamu tulis?",
     "optionManager": "Perlukan pengurus. Anda putuskan.",
     "optionAuto": "Dalam peraturan hotel.",

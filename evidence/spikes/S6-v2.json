@@ -1,0 +1,46 @@
+{
+  "spike": "S6-v2",
+  "measured_at": "2026-12-17T11:58Z",
+  "question": "Does the Kipps conversation API (POST /v2/kipps/conversation/ then /v2/kipps/reply/, the official n8n node's chatbot path) answer for the Nod Desk agent, so /try can talk to the real agent?",
+  "passed": false,
+  "credits_spent": 0,
+  "calls": [
+    {
+      "method": "GET",
+      "path": "/kipps/agents/",
+      "status": 200,
+      "found": "one agent, Nod Desk, agent_type \"whatsapp\""
+    },
+    {
+      "method": "POST",
+      "path": "/v2/kipps/conversation/",
+      "body": {
+        "chatbot_id": "<Nod Desk agent id>"
+      },
+      "status": 400,
+      "answer": {
+        "chatbot_id": [
+          "Invalid pk \"<Nod Desk agent id>\" - object does not exist."
+        ]
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/kipps/chatbot/",
+      "status": 200,
+      "found": "0 web chatbots in the organisation"
+    },
+    {
+      "method": "GET",
+      "path": "/api/schema/",
+      "status": 200,
+      "found": "64 published paths; no /v2/kipps/ path; chat sessions exist only under /kipps/chatbot/{chatbot_id}/session/"
+    }
+  ],
+  "reading": "The conversation API takes a web chatbot id. The official node lists only agents with agent_type \"chatbot\" for this operation, and Nod Desk is a WhatsApp agent, so the API has no conversation to open for it. /v2/kipps/reply/ was not called (no conversation id).",
+  "result": "/try stays a labelled walkthrough of the server's states, not a live chat (docs/LIMITS.md).",
+  "sources": [
+    "n8n-nodes-kipps 1.1.0 dist/nodes/KippsAi/KippsAi.node.js (chatbot operation)",
+    "https://docs.kipps.ai/developer-api"
+  ]
+}

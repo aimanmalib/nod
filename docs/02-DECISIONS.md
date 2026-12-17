@@ -424,3 +424,16 @@ what the manager said through the same transaction as the decision page. Off in 
 - **The script is not sent yet**: no measured body key carries call context, so `kipps.voice.body.script` is `null` rather
   than a guessed key.
 - **A new credit use `voice_call`** in `guard.stops`, so a call stops above the judge reserve like the live suite.
+
+## D21. /try stays a walkthrough after the conversation API spike (17 December 2026)
+
+**Decision.** PRD §3.1 lets `/try` become a live web chat only if S6 passes. The `/v2` spike failed: the Kipps conversation
+API takes a web chatbot id, and Nod Desk is a WhatsApp agent (400 "object does not exist", 0 credits,
+`evidence/spikes/S6-v2.json`). `/try` stays the scripted walkthrough and now says on screen that it is not a live chat and why
+(`try.replayNote` in `messages/*.json`).
+
+**Choices made here.**
+- **No web chatbot copy of Nod Desk.** It would be a second agent with its own prompt and functions to keep in step, judged as
+  a different product from the WhatsApp agent; the limit is written down instead (`docs/LIMITS.md`).
+- **The label sits under the lead, before the choices**, so it is read before the visitor sends anything; it disappears once
+  the run starts, when the steps themselves show what happens.

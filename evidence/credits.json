@@ -26,6 +26,12 @@
       "use": "measurements",
       "credits": null,
       "what": "J6 Contacts: 6 custom fields created, one fictional contact created then updated (no message, call or AI reply); spend not measurable by API"
+    },
+    {
+      "at": "2026-12-17T11:58Z",
+      "use": "measurements",
+      "credits": 0,
+      "what": "S6-v2: GET agents, chatbots, schema; one POST /v2/kipps/conversation/ answered 400 (no conversation opened, no AI reply)"
     }
   ]
 }

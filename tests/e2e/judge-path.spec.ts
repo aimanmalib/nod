@@ -36,6 +36,8 @@ test("judge path: the guest asks, the visitor plays the manager, the guest is to
   await page.locator("main").getByRole("link", { name: en.hero.primary }).click();
   await expect(page).toHaveURL(/\/try$/);
   await expect(heading(page)).toHaveText(en.try.title);
+  // not a live chat, and the page says so before anything is sent (D21)
+  await expect(page.getByTestId("replay-note")).toHaveText(en.try.replayNote);
 
   for (const [button, decision] of [[en.manager.approve, "approved"], [en.manager.decline, "declined"]] as const) {
     await page.getByRole("radio", { name: story("manager").ask }).check();
@@ -43,6 +45,7 @@ test("judge path: the guest asks, the visitor plays the manager, the guest is to
     // the run stops here until a person decides
     await expect(page.locator("[data-phase=decide]")).toBeVisible();
     await expect(heading(page)).toHaveText(en.try.decide);
+    await expect(page.getByTestId("replay-note")).toHaveCount(0);
     await expect(heading(page)).toBeFocused();
     await page.waitForTimeout(demo.steps.decided.ms + 500);
     await expect(page.locator("[data-phase=decide]")).toBeVisible();

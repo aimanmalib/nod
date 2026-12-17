@@ -18,6 +18,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - A README for judges with an architecture diagram and the SAVE / ACTION / FOLLOW-UP map, `docs/JUDGE-GUIDE.md`, the n8n
   canvas (`scripts/n8n-canvas.mjs`), and `demo/run.sh` to run the server with Docker alone (D19).
 
+### Changed
+
+- `/try` says on screen that it is a walkthrough, not a live chat: the Kipps conversation API serves web chatbots only and
+  answered 400 for the Nod Desk WhatsApp agent (`evidence/spikes/S6-v2.json`, D21).
+
 ## [0.2.1] - 2026-12-17
 
 Deployed to the hosted demo with Kipps Contacts switched on.

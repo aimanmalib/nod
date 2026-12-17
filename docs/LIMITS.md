@@ -46,3 +46,13 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   agent with `voice_decision`, then the switch.
 - **The script is not sent to Kipps yet.** The call body has no measured field for call context; the voice agent's own
   prompt must ask for the request until one is measured.
+
+## The /try page: a walkthrough, not a live chat
+
+- **What it is.** `/try` and `/stage` play the states Nod's server goes through for three guest messages; the visitor plays
+  the manager. Each page says so on screen.
+- **Why not live.** The Kipps conversation API (`/v2/kipps/conversation/`, the official n8n node's chat path) opens
+  conversations for web chatbots only. Called with the Nod Desk WhatsApp agent it answers 400 "object does not exist", and
+  the organisation has no web chatbot (`evidence/spikes/S6-v2.json`, 0 credits).
+- **Lifting it.** A web chatbot in the same organisation with the same functions, or a WhatsApp chat once the number is
+  connected (judge mode).

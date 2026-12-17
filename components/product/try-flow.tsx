@@ -57,6 +57,11 @@ export function TryFlow() {
           <p className="mt-3 text-lg text-muted-foreground">
             {view === "idle" ? t("try.lead") : t(`try.${view}Lead`, { time })}
           </p>
+          {view === "idle" && (
+            <p data-testid="replay-note" className="mt-4 max-w-prose border-l-2 border-border pl-3 text-sm text-muted-foreground">
+              {t("try.replayNote")}
+            </p>
+          )}
           {reply && (
             <blockquote lang={result === "open" ? scenario.lang : "en"} data-testid="reply" className="mt-4 max-w-prose rounded-xl rounded-bl-sm bg-secondary px-4 py-3 text-lg">
               {reply}
