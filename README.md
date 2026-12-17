@@ -22,10 +22,10 @@ What the Kipps idea sheet asks every entry to show. "Live" = done on the real Ki
 
 | The idea sheet asks for | What Nod does | State | Proof |
 |---|---|---|---|
-| A contact created or updated in Kipps, with tags or custom fields | Saves the guest with six custom fields and a tag, updates it on every status change | Live, once, fictional guest | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
+| A contact created or updated in Kipps, with tags or custom fields | Saves the guest with seven custom fields and a tag, updates it on every status change | Live, once, fictional guest | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
 | At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Offline, 44 of 44 | [`evidence/suite/offline-202612171433.json`](evidence/suite/offline-202612171433.json) |
 | At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** 1-to-5 rating when a request closes | Offline | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts) |
-| A stage change on the contact | `request_status` follows the request (waiting, approved, declined, closed) | Live, once | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
+| A stage change on the contact | Single-select `stage` follows the request (new, waiting_manager, decided, closed) | Live, once | [`evidence/contacts/live-20261217-stage.json`](evidence/contacts/live-20261217-stage.json) |
 | Bonus: voice fallback when there's no WhatsApp reply | A Kipps voice call to a silent manager | Offline; off, no voice number | [`voice.test.ts`](tests/unit/voice.test.ts) |
 
 ## Judges: quick start
@@ -62,7 +62,7 @@ decides. Every request goes through three steps:
 
 | Step | What happens | Kipps feature it uses | Code |
 |---|---|---|---|
-| `SAVE` | The guest gives a booking code; `lookup_booking` finds the stay, and the server saves the guest as a Kipps contact with six custom fields (`booking_code`, `room`, `guest_lang`, `last_request`, `request_status`, `csat`). Every later status change updates the same contact. | Contacts API, custom fields, Tag Contact | `src/kipps/contacts.ts`, `src/kipps/contacts-api.ts` |
+| `SAVE` | The guest gives a booking code; `lookup_booking` finds the stay, and the server saves the guest as a Kipps contact with seven custom fields (`booking_code`, `room`, `guest_lang`, `last_request`, `request_status`, `csat`, `stage`). Every later status change updates the same contact. | Contacts API, custom fields, Tag Contact | `src/kipps/contacts.ts`, `src/kipps/contacts-api.ts` |
 | `ACTION` | `request_action` runs the request through the policy engine. Inside the rules (check-out moved to 12:00 when the hotel is not full, an airport pickup inside the window, a small fee waived once per stay) Nod acts and says what it did. Outside them, the duty manager gets one WhatsApp card: who asks, what they want, what was tried, which rule applies, and a suggestion. One tap on a signed page approves or declines, the server carries it out, and the guest is told in their language. | API Functions, `send-template`, Assign to Human Agent | `src/policy/`, `src/escalation/`, `app/d/` |
 | `FOLLOW-UP` | Nobody waits in silence. If the manager does not answer, a ladder reminds them at 5 minutes, pages the backup and updates the guest at 10, and at 30 applies the fallback the rule names and tells the guest. After a request closes, the guest gets one question: how was it, 1 to 5. | `send-template`, API Functions (`record_csat`), n8n | `src/escalation/sla.ts`, `src/csat/`, `n8n/` |
 
@@ -78,7 +78,7 @@ The ladder minutes, the rules, the prices and every sentence the server sends ar
 | API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat` (`kipps/functions.json`), served at `POST /api/kipps/<secret>/<function>`. | First five applied and answering on the hosted server; `record_csat` waits for the next apply |
 | Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | Assign applied; Tag Contact is in the instructions |
 | Message templates | Nine templates in `kipps/templates/`: the manager card and its buttons, guest updates in English, Hindi, Malay and Tamil, and the satisfaction question in English, Hindi and Tamil. | Files ready; not submitted for approval yet (`evidence/templates.json`) |
-| Contacts API | One contact per guest number, six custom fields, an outcome tag, updated on every status change. | Written live once with a fictional number ([evidence](evidence/contacts/live-20261217.json)) |
+| Contacts API | One contact per guest number, seven custom fields, an outcome tag, updated on every status change. | Written live once with a fictional number ([evidence](evidence/contacts/live-20261217.json)) |
 | `send-template` | The server sends cards, reminders, guest updates and the satisfaction question through Kipps. | Tested against a fake Kipps |
 | n8n | `n8n/nod-follow-up.json` sends the follow-up ladder from n8n instead of the server's timer. | Checked by tests, not run inside n8n |
 

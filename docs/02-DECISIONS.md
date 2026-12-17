@@ -664,3 +664,18 @@ its contact filter offers `equals` / `not_equals` on it). The schema also has `G
 
 **Undo.** Remove `stage` from `kipps.contacts.fields` and the `stage` / `assignee` config blocks, and the two calls in
 `saveContact` / `requestValues`. The field already made in Kipps stays and is harmless.
+
+## D33. The contact stage is measured live; the assignee id Kipps lists is the one it accepts (17 December 2026)
+
+Closes the open point in D32 («Not measured yet»); D32 is not edited.
+
+**Measured** (`evidence/contacts/live-20261217-stage.json`, `tests/live/contacts-stage.live.test.ts`, the J6 fictional
+contact, never messaged): `ensureCustomFields` created `stage` as `single_select` with its six options; the assignee list
+answered 200 with one member whose `id` is a string; a PATCH carrying that id with `stage: waiting_manager` was accepted, and
+the contact read back as `waiting_manager` with an assignee, then as `decided` after the next save. So no id conversion is
+needed and the code stays as D32 wrote it. The live test still retries the write without an assignee if it is ever refused,
+so a change on the Kipps side would show in the evidence as a second write.
+
+**Pages.** README, `/` and the must-show row now cite the stage evidence and say «seven custom fields».
+
+**Undo.** As D32.

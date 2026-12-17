@@ -492,7 +492,7 @@
   "flow": {
     "title": "Apa yang {name} buat dengan satu mesej",
     "saveTitle": "Simpan",
-    "saveBody": "Tetamu memberi kod tempahan. {name} mencari penginapannya dan menyimpan tetamu sebagai kenalan Kipps dengan enam medan. Setiap perubahan status mengemas kini kenalan yang sama, jadi sesiapa yang membukanya tahu keadaan permintaan itu.",
+    "saveBody": "Tetamu memberi kod tempahan. {name} mencari penginapannya dan menyimpan tetamu sebagai kenalan Kipps dengan tujuh medan. Setiap perubahan status mengemas kini kenalan yang sama, jadi sesiapa yang membukanya tahu keadaan permintaan itu.",
     "saveLabel": "Kenalan Kipps tetamu",
     "tag": "Tag",
     "actionTitle": "Tindakan",
@@ -540,7 +540,7 @@
     "functions": "API Functions",
     "functionsNote": "Lima fungsi dipasang pada ejen dan dijawab oleh pelayan ini. Setiap jawapan menyatakan apa yang benar-benar dibuat, jadi ejen tidak boleh berjanji lebih.",
     "contacts": "Contacts",
-    "contactsNote": "Enam medan tersuai bagi setiap tetamu. Pernah ditulis ke Kipps sebenar sekali, dengan kenalan rekaan.",
+    "contactsNote": "Tujuh medan tersuai bagi setiap tetamu, satu daripadanya peringkat. Pernah ditulis ke Kipps sebenar sekali, dengan kenalan rekaan.",
     "templates": "Templat mesej",
     "templatesNote": "Kad pengurus, kemas kini tetamu dan soalan penilaian sudah ditulis dan diuji dengan Kipps tiruan. Masih perlukan kelulusan WhatsApp.",
     "voice": "Voice Agent",
@@ -562,13 +562,13 @@
       "off": "Dibina, dimatikan"
     },
     "contact": "Kenalan dicipta atau dikemas kini dalam Kipps, dengan tag atau medan tersuai",
-    "contactHow": "Bila tetamu memberi kod tempahan, pelayan menyimpannya sebagai kenalan Kipps dengan enam medan tersuai dan satu tag, kemudian mengemas kini kenalan yang sama pada setiap perubahan status. Dibuat dengan Kipps sekali menggunakan tetamu fiksyen: dicipta, kemudian dikemas kini dengan tag kedua.",
+    "contactHow": "Bila tetamu memberi kod tempahan, pelayan menyimpannya sebagai kenalan Kipps dengan tujuh medan tersuai dan satu tag, kemudian mengemas kini kenalan yang sama pada setiap perubahan status. Dibuat dengan Kipps sekali menggunakan tetamu fiksyen: dicipta, kemudian dikemas kini dengan tag kedua.",
     "action": "Sekurang-kurangnya satu tindakan: menilai, menempah, memberi harga atau mengumpul",
     "actionHow": "Menempah: pindah bilik atau masa daftar keluar baharu ditulis ke sistem tempahan hotel (fiksyen di sini). Memberi harga: jemputan lapangan terbang dalam waktu yang dibenarkan dijawab dengan harganya dari peraturan hotel. Diliputi senario tetamu luar talian.",
     "followups": "Sekurang-kurangnya 2 susulan automatik, ikut masa atau peristiwa",
     "followupsHow": "Ikut masa: jika pengurus diam, peringatan dihantar, kemudian pengurus sandaran dipanggil dan tetamu diberitahu permintaannya masih terbuka, kemudian sandaran peraturan dikenakan. Ikut peristiwa: bila permintaan ditutup, tetamu diminta menilainya dari 1 hingga 5.",
     "stage": "Perubahan peringkat pada kenalan",
-    "stageHow": "Medan request_status kenalan mengikut permintaan: menunggu pengurus, kemudian diluluskan, ditolak atau ditutup. Diukur sekali dengan Kipps: medan itu ditulis sebagai approved pada kemas kini kedua.",
+    "stageHow": "Medan stage kenalan, pilihan tunggal dalam Kipps, mengikut permintaan: baharu, sedang diurus, menunggu pengurus, diputuskan, ditutup atau dibuka semula. Semasa pengurus ditanya, kenalan juga diserahkan kepada ahli org. Diukur sekali dengan Kipps: kenalan fiksyen yang sama dibaca semula sebagai waiting_manager, kemudian decided.",
     "voice": "Bonus: sandaran suara bila tiada balasan WhatsApp",
     "voiceHow": "Bila kad pengurus tidak dijawab, tangga susulan boleh membuat panggilan suara Kipps kepadanya. Dibina dan diuji dengan Kipps palsu; dimatikan sehingga nombor suara dibeli."
   },

@@ -1,0 +1,62 @@
+{
+  "measured_at": "2026-12-17T18:18:37.163Z",
+  "what": "JG6b: the contact stage (single_select) written by src/kipps/contacts-api.ts upsertContact against the real org",
+  "fictional_contact": "the J6 made-up test number, never messaged; shown masked",
+  "stage_field": {
+    "before": null,
+    "after": {
+      "name": "stage",
+      "type": "single_select",
+      "options": [
+        "new",
+        "in_progress",
+        "waiting_manager",
+        "decided",
+        "closed",
+        "reopened"
+      ]
+    }
+  },
+  "assignees": {
+    "status": 200,
+    "members": 1,
+    "id_type": "string",
+    "picked": "first or configured member"
+  },
+  "writes": [
+    {
+      "call": "stage waiting_manager + assignee",
+      "result": {
+        "ok": true,
+        "how": "updated",
+        "new_fields": 1
+      }
+    },
+    {
+      "call": "stage decided",
+      "result": {
+        "ok": true,
+        "how": "updated",
+        "new_fields": 0
+      }
+    }
+  ],
+  "readings": [
+    {
+      "phone_number": "+••••••••••42",
+      "stage": "waiting_manager",
+      "request_status": "waiting",
+      "assignee_set": true,
+      "assignee_type": "string",
+      "updated_at": "2026-12-17T18:18:29.257073"
+    },
+    {
+      "phone_number": "+••••••••••42",
+      "stage": "decided",
+      "request_status": "approved",
+      "assignee_set": true,
+      "assignee_type": "string",
+      "updated_at": "2026-12-17T18:18:33.928145"
+    }
+  ]
+}

@@ -105,10 +105,10 @@
     { "id": "walkthrough", "state": "scripted" }
   ],
   "mustShow": [
-    { "id": "contact", "state": "live", "evidence": ["evidence/contacts/live-20261217.json"] },
+    { "id": "contact", "state": "live", "evidence": ["evidence/contacts/live-20261217.json", "evidence/contacts/live-20261217-stage.json"] },
     { "id": "action", "state": "tested", "evidence": ["evidence/suite/offline-202612171433.json"] },
     { "id": "followups", "state": "tested", "evidence": ["tests/unit/sla.test.ts", "tests/unit/csat.test.ts"] },
-    { "id": "stage", "state": "live", "evidence": ["evidence/contacts/live-20261217.json"] },
+    { "id": "stage", "state": "live", "evidence": ["evidence/contacts/live-20261217-stage.json"] },
     { "id": "voice", "state": "off", "evidence": ["tests/unit/voice.test.ts", "evidence/spikes/S8.json"] }
   ]
 }
