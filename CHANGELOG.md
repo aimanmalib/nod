@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-17
+
 ### Added
 
 - Tamil for guests (D27): `config/lang/ta.json`, the templates `nod_guest_update_ta` and `nod_csat_ta`, and four Tamil
