@@ -437,3 +437,19 @@ API takes a web chatbot id, and Nod Desk is a WhatsApp agent (400 "object does n
   a different product from the WhatsApp agent; the limit is written down instead (`docs/LIMITS.md`).
 - **The label sits under the lead, before the choices**, so it is read before the visitor sends anything; it disappears once
   the run starts, when the steps themselves show what happens.
+
+## D22. The submission form answers live in the repo; personal fields do not (17 December 2026)
+
+**Decision.** `docs/submission/FORM.md` holds the two long answers of the submission form (Problem, How you used Kipps)
+between markers, so they are reviewed, checked and versioned like any other text. Email, college and semester are personal
+details of the entrant; they stay in the entry record outside the repository, and the form table only says where they come
+from.
+
+**Choices made here.**
+- **Only sentences with a file behind them.** The table "Where each claim is backed" names the file for every claim. Lines that
+  depend on the connected WhatsApp number (approved templates, Tag Contact, the card reaching a phone) are left out, and the
+  answer ends with one sentence saying what has only run against a fake Kipps.
+- **No unit test count.** No file in `evidence/` records it yet; the offline suite numbers come from
+  `evidence/suite/offline-202612161005.json`. The count can return once the final run writes it to `evidence/`.
+- **Plain step names in the form** ("Save", "Action", "Follow-up"): the form is read as prose, and the house style rejects
+  upper-case words there; the README keeps its SAVE / ACTION / FOLLOW-UP table.

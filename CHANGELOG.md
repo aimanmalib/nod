@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The submission form draft, `docs/submission/FORM.md` (D22): the Problem and How you used Kipps answers, each claim
+  mapped to the file that backs it.
+
 ## [0.2.2] - 2026-12-17
 
 Deployed to the hosted demo: the satisfaction question timer and the voice call (switched off) on the server, and the
