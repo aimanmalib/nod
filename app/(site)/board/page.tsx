@@ -5,6 +5,7 @@ import { readBoard, type Board } from "@/src/board/read";
 import { nodContext } from "@/src/kipps/desk";
 import { settings } from "@/src/config/load";
 import { LiveBoard } from "@/components/product/live-board";
+import { JudgeChat } from "@/components/product/judge-chat";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +33,7 @@ export default async function BoardPage() {
             {t("learned.boardLink")}
           </a>
         </p>
+        <JudgeChat />
       </header>
       <LiveBoard initial={initial} pollMs={settings.nod.board.poll_ms} serverNow={Date.now()} timeZone={settings.nod.sla.office_hours.timezone} />
     </div>

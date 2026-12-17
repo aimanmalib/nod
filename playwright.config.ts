@@ -15,6 +15,13 @@ export const E2E_ENV = {
   NOD_MANAGERS: "[]",
 };
 
+/** A second server with the chat address set, for the judge chat link and QR (fictional 555-01xx number, built so no
+ *  phone-shaped literal sits in git; D-N11). The first server keeps the default: no number, no chat link. */
+export const CHAT_PORT = PORT + 1;
+export const CHAT_BASE = `http://127.0.0.1:${CHAT_PORT}`;
+export const CHAT_NUMBER = ["1", "555", "0100", "000"].join("");
+const CHAT_ENV = { ...E2E_ENV, NOD_DATA_DIR: "test-results/e2e-data-chat", NOD_PUBLIC_URL: CHAT_BASE, NOD_WA_NUMBER: CHAT_NUMBER };
+
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 90_000,
@@ -26,12 +33,21 @@ export default defineConfig({
     { name: "webkit-iphone13", use: { ...devices["iPhone 13"] } },
     { name: "chromium-1440", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
   ],
-  webServer: {
-    // A fresh data folder each run: judge stays from an earlier run would fill the upgrade rooms.
-    command: `rm -rf ${E2E_ENV.NOD_DATA_DIR} && npm run start -- -p ${PORT} -H 127.0.0.1`,
-    url: BASE,
-    reuseExistingServer: false,
-    env: E2E_ENV,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      // A fresh data folder each run: judge stays from an earlier run would fill the upgrade rooms.
+      command: `rm -rf ${E2E_ENV.NOD_DATA_DIR} && npm run start -- -p ${PORT} -H 127.0.0.1`,
+      url: BASE,
+      reuseExistingServer: false,
+      env: E2E_ENV,
+      timeout: 120_000,
+    },
+    {
+      command: `rm -rf ${CHAT_ENV.NOD_DATA_DIR} && npm run start -- -p ${CHAT_PORT} -H 127.0.0.1`,
+      url: CHAT_BASE,
+      reuseExistingServer: false,
+      env: CHAT_ENV,
+      timeout: 120_000,
+    },
+  ],
 });

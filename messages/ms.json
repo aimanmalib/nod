@@ -597,7 +597,10 @@
     "whatsappBody": "Hantar “judge mode”. Anda mendapat tempahan rekaan dan jam pantas, dan menjadi tetamu serta pengurus.",
     "whatsappText": "judge mode",
     "video": "Tonton video demo",
-    "videoBody": "Bawah lima minit, dari mesej pertama tetamu hingga penilaian."
+    "videoBody": "Bawah lima minit, dari mesej pertama tetamu hingga penilaian.",
+    "qrLabel": "Kod QR: membuka sembang WhatsApp dengan ejen, dengan “judge mode” sudah ditaip",
+    "boardChat": "Letakkan permintaan di meja ini sendiri",
+    "boardChatBody": "Hantar “judge mode” dari telefon anda, kemudian minta ejen tukar bilik. Permintaan itu muncul di bawah, dan anda memutuskannya sebagai pengurus."
   },
   "faq": {
     "title": "Soalan",

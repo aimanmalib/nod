@@ -78,4 +78,4 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   conversations for web chatbots only. Called with the Nod Desk WhatsApp agent it answers 400 "object does not exist", and
   the organisation has no web chatbot (`evidence/spikes/S6-v2.json`, 0 credits).
 - **Lifting it.** A web chatbot in the same organisation with the same functions, or a measured WhatsApp chat on the
-  connected number (judge mode); `NOD_WA_NUMBER` then puts the chat link on `/`.
+  connected number (judge mode); `NOD_WA_NUMBER` then puts the chat link and its QR code on `/` and `/board`.

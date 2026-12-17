@@ -787,3 +787,20 @@ Overrides: D34 (the «one step up» wording of the reopen priority).
   number is in no event, and the schema rejects `booking_code` and `csat` in the read list.
 - **Undo.** Remove `guest_context` from `FUNCTIONS`, `kipps/functions.json` and agent rule 12; nothing is stored by it.
 
+
+## D39. The judge chat is one link and one QR code, on the home page and the live desk (17 December 2026)
+
+**Decision.** `lib/qr.ts` turns the `wa.me` link (from `NOD_WA_NUMBER`, D-N11) into one SVG path with `uqr` (MIT, no
+dependencies), drawn on the server in the page's own ink and paper colours, with a four-module quiet zone. `/` shows it inside
+the WhatsApp row of the judge list; `/board` shows a short block above the desk: send «judge mode», ask for a room change, decide
+it as the manager. Nothing appears while the number is unset.
+
+**Choices made here.**
+- **The QR shows from 768 px up only.** A judge on a laptop scans it with the phone they will chat from; on a phone the link
+  itself opens WhatsApp, and a code on the screen you would scan with is useless.
+- **On `/` the code is hidden from screen readers**: it sits inside the link it repeats. On `/board` it stands alone and
+  carries a label.
+- **The e2e suite starts a second server** with a fictional 555-01xx number (built from parts, so no phone-shaped literal is in
+  git). The first server keeps the default, so both states are tested: no number = no link, no code; a number = link and code.
+- **The number stays unset on the live site** until a real chat has been measured (D24); setting it is one line in
+  `state/nod.env` and a restart, no build.

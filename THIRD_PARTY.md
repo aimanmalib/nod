@@ -23,6 +23,7 @@ Code and assets in this repository that we did not write.
 | cn | 0.5.2 | MIT |
 | class-variance-authority | 0.7.1 | Apache-2.0 |
 | lucide-react | 1.83.0 | ISC |
+| uqr (QR codes for the judge chat link) | 0.1.3 | MIT |
 | sonner | 2.0.8 | MIT |
 | zod | 4.6.7 | MIT |
 | @playwright/test (tests only) | 1.65.1 | Apache-2.0 |

@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Judge chat in one minute: once `NOD_WA_NUMBER` is set, `/` and `/board` show the WhatsApp chat link with «judge mode»
+  typed in, and on a wide screen the same link as a QR code drawn on the server (`uqr`, MIT). Unset, neither appears.
 - Manager inbox: a manager on the hotel's list who writes «cards» to the bot gets the waiting decision cards in the chat, each
   with a link signed for them (`manager_inbox`), so a decision needs no approved template.
 - Spike S1: each function call keeps whether the sender's number arrived (none, manager or other; never the number);

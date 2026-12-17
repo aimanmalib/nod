@@ -597,7 +597,10 @@
     "whatsappBody": "Send “judge mode”. You get a fictional booking and a fast clock, and you play both guest and manager.",
     "whatsappText": "judge mode",
     "video": "Watch the demo video",
-    "videoBody": "Under five minutes, from the guest's first message to the rating."
+    "videoBody": "Under five minutes, from the guest's first message to the rating.",
+    "qrLabel": "QR code: opens the WhatsApp chat with the agent, with “judge mode” typed in",
+    "boardChat": "Put a request on this desk yourself",
+    "boardChatBody": "Send “judge mode” from your phone, then ask the agent for a room change. The request appears below, and you decide it as the manager."
   },
   "faq": {
     "title": "Questions",
