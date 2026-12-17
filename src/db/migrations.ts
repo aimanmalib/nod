@@ -121,4 +121,27 @@ export const migrations: Migration[] = [
       CREATE INDEX IF NOT EXISTS learned_answers_active ON learned_answers(revoked_at);
     `,
   },
+  {
+    id: 5,
+    name: "followup_outbox",
+    // What a fired ladder step asks n8n to send (D-N16). No phone number: the recipient is a manager id or the escalation whose
+    // guest it is, and the number is looked up when n8n reads the step (D-N11).
+    sql: `
+      CREATE TABLE IF NOT EXISTS followup_outbox (
+        id             TEXT PRIMARY KEY,
+        escalation_id  TEXT NOT NULL REFERENCES escalations(id),
+        action         TEXT NOT NULL,
+        kind           TEXT NOT NULL CHECK (kind IN ('template', 'call')),
+        recipient_kind TEXT NOT NULL CHECK (recipient_kind IN ('manager', 'guest')),
+        recipient_id   TEXT NOT NULL,
+        template_name  TEXT,
+        params         TEXT NOT NULL DEFAULT '[]',
+        created_at     TEXT NOT NULL,
+        acked_at       TEXT,
+        ack_status     TEXT CHECK (ack_status IN ('sent', 'failed')),
+        ack_detail     TEXT
+      );
+      CREATE INDEX IF NOT EXISTS followup_outbox_open ON followup_outbox(acked_at, created_at);
+    `,
+  },
 ];

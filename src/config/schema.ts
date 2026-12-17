@@ -35,7 +35,11 @@ export const nodSchema = z.object({
     tick_ms: z.number().int().min(100).max(30_000),
     /** The voice-call step (G-v) runs only when this is on; otherwise it is logged as skipped. */
     voice_enabled: z.boolean(),
+    /** Who sends what a fired ladder step says (D-N16): this server, or an n8n flow that reads /api/followup/due. */
+    runner: z.enum(["server", "n8n"]),
   }),
+  /** The n8n hand-off (D-N16): how many due steps one /api/followup/due read returns. */
+  followup: z.object({ due_limit: z.number().int().min(1).max(500) }),
   links: z.object({ ttl_min: minutes, path: z.string().regex(/^\/[a-z]+\/$/, "a path like /d/") }),
   card: z.object({
     template: id,

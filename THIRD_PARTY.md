@@ -31,6 +31,13 @@ Code and assets in this repository that we did not write.
 
 Licences were read from each package's `package.json` in `node_modules` at install time.
 
+## Referenced by the n8n flow (not installed here)
+
+| Package | Version | Licence | Used for |
+|---|---|---|---|
+| n8n-nodes-kipps | 1.1.0 | MIT | node type `n8n-nodes-kipps.kippsAi` and credential `kippsAiApi` named in `n8n/nod-follow-up.json` |
+| n8n-nodes-base | 3.6.4 | n8n Sustainable Use License | core node types named in `n8n/nod-follow-up.json`; the user's own n8n provides them |
+
 ## Our own earlier code
 
 The page scaffold is our own starter code, written before build week and copied in on 16 December 2026: design tokens,

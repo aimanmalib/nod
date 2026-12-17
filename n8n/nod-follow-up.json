@@ -1,0 +1,488 @@
+{
+  "name": "Nod: SLA follow-up ladder",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "42a036a6-2c08-5871-8ee7-876f717d11a3",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://nod.sasateguh.com/api/followup/due",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "202833db-cdbc-57e3-95c8-87a74e040bb3",
+      "name": "Read due steps",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Nod admin token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      },
+      "id": "3ceda6e9-69b9-5416-9cb6-7d748473ce48",
+      "name": "Split due steps",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "d09e3423-c403-5253-b073-53cf4c508c58",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "remind_primary",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "remind_primary"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "106f4716-47ef-5a19-b53f-00e3c35a8e55",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "notify_backup",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "notify_backup"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "bc58ff6f-5611-5b79-9c86-3a2edd6eaf54",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "update_guest",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "update_guest"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "0971e542-dbcc-564a-a96f-41e25cde2da3",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "voice_call",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "voice_call"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "6ba4a11f-dc6a-50b3-be72-828809d8121a",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "expire",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "expire"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c9d241fd-ecc8-564c-bd6b-bb9914fe879b",
+      "name": "Which step",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.kipps.ai/integrations/whatsapp-agent/send-template/",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "kippsAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $json.to, template_name: $json.template_name, parameters: $json.parameters }) }}",
+        "options": {}
+      },
+      "id": "a4f5b049-ecd8-5b11-b482-df77ca9294c1",
+      "name": "Remind duty manager",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        0
+      ],
+      "credentials": {
+        "kippsAiApi": {
+          "id": "",
+          "name": "Kipps.AI account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.kipps.ai/integrations/whatsapp-agent/send-template/",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "kippsAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $json.to, template_name: $json.template_name, parameters: $json.parameters }) }}",
+        "options": {}
+      },
+      "id": "ad8d1049-5a1a-5223-b7a3-372a27caedf7",
+      "name": "Page backup manager",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        160
+      ],
+      "credentials": {
+        "kippsAiApi": {
+          "id": "",
+          "name": "Kipps.AI account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.kipps.ai/integrations/whatsapp-agent/send-template/",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "kippsAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $json.to, template_name: $json.template_name, parameters: $json.parameters }) }}",
+        "options": {}
+      },
+      "id": "bc5835ab-82d0-5fad-aa2e-8897db561505",
+      "name": "Update guest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        320
+      ],
+      "credentials": {
+        "kippsAiApi": {
+          "id": "",
+          "name": "Kipps.AI account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "agentType": "voiceAgent",
+        "voicebotId": "",
+        "phoneNumber": "={{ $json.to }}",
+        "roomName": "={{ 'nod-' + $json.escalation_id }}"
+      },
+      "id": "cf9ad272-f42d-53ee-a29f-327428b5b0f0",
+      "name": "Call duty manager",
+      "type": "n8n-nodes-kipps.kippsAi",
+      "typeVersion": 1,
+      "position": [
+        900,
+        480
+      ],
+      "credentials": {
+        "kippsAiApi": {
+          "id": "",
+          "name": "Kipps.AI account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://backend.kipps.ai/integrations/whatsapp-agent/send-template/",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "kippsAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ to: $json.to, template_name: $json.template_name, parameters: $json.parameters }) }}",
+        "options": {}
+      },
+      "id": "8682a24d-6bed-573b-8149-f7471f3e612d",
+      "name": "Close and tell guest",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        640
+      ],
+      "credentials": {
+        "kippsAiApi": {
+          "id": "",
+          "name": "Kipps.AI account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://nod.sasateguh.com/api/followup/ack",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $('Split due steps').item.json.id, ok: !$json.error, detail: $json.error ? String($json.error.message || $json.error).slice(0, 200) : undefined }) }}",
+        "options": {}
+      },
+      "id": "59ff3c0d-6ad0-5b43-927f-1b2d9e69044a",
+      "name": "Report back to Nod",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1140,
+        320
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Nod admin token"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Read due steps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read due steps": {
+      "main": [
+        [
+          {
+            "node": "Split due steps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split due steps": {
+      "main": [
+        [
+          {
+            "node": "Which step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Which step": {
+      "main": [
+        [
+          {
+            "node": "Remind duty manager",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Page backup manager",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Update guest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call duty manager",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Close and tell guest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remind duty manager": {
+      "main": [
+        [
+          {
+            "node": "Report back to Nod",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Page backup manager": {
+      "main": [
+        [
+          {
+            "node": "Report back to Nod",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update guest": {
+      "main": [
+        [
+          {
+            "node": "Report back to Nod",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call duty manager": {
+      "main": [
+        [
+          {
+            "node": "Report back to Nod",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Close and tell guest": {
+      "main": [
+        [
+          {
+            "node": "Report back to Nod",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

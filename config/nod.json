@@ -16,8 +16,10 @@
     ],
     "office_hours": { "from": "09:00", "to": "21:00", "timezone": "Asia/Kolkata" },
     "tick_ms": 1000,
-    "voice_enabled": false
+    "voice_enabled": false,
+    "runner": "server"
   },
+  "followup": { "due_limit": 50 },
   "links": { "ttl_min": 120, "path": "/d/" },
   "card": {
     "template": "nod_manager_card_en",

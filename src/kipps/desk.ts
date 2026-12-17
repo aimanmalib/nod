@@ -7,6 +7,8 @@ import { startDesk } from "@/src/escalation/runtime";
 import type { Sla } from "@/src/escalation/sla";
 import type { EscalationStore } from "@/src/escalation/store";
 import type { EventLog } from "@/src/events/log";
+import { FollowupOutbox } from "@/src/followup/outbox";
+import { ladderEffect } from "@/src/followup/runner";
 import { LearnStore } from "@/src/learn/store";
 import { policyConfig } from "@/src/policy/engine";
 import { HourWindow } from "@/src/policy/rate";
@@ -14,7 +16,6 @@ import type { PolicyConfig } from "@/src/policy/types";
 import { SqlitePms } from "@/src/pms/sqlite";
 import { BudgetGuard } from "./budget";
 import { KippsClient, kippsEnv } from "./client";
-import { deskEffect } from "./effect";
 import { loadManagers, Managers } from "./managers";
 import type { Langs } from "./texts";
 
@@ -34,6 +35,8 @@ export type Ctx = {
   nod: NodConfig;
   langs: Langs;
   rate: HourWindow;
+  /** Ladder messages waiting for n8n when sla.runner is "n8n" (src/followup, D-N16). */
+  outbox: FollowupOutbox;
   /** Answers a manager taught once (src/learn/store.ts). */
   learn: LearnStore;
   /** Guest numbers by escalation id, in memory only (D-N11): enough to send the guest an update while the request is open. */
@@ -69,12 +72,13 @@ export function createContext(p: Parts): Ctx {
     langs: settings.lang,
     rate: new HourWindow(),
     learn: new LearnStore(p.db, p.log, settings.nod.learn, now),
+    outbox: new FollowupOutbox(p.db, p.log, now),
     phones: new Map(),
     origin: env.NOD_PUBLIC_URL || kit.url,
     secret: linkSecret(env.NOD_LINK_SECRET),
     now,
   };
-  p.sla.setEffect(deskEffect(ctx));
+  p.sla.setEffect(ladderEffect(ctx));
   return ctx;
 }
 
@@ -86,7 +90,7 @@ export function nodContext(): Ctx {
   // The desk's first tick (steps that came due while the server was down) runs inside startDesk, before the context exists.
   // Effects run on a later microtask, by which time `ctx` is set, so those steps still reach Kipps.
   let ctx: Ctx | undefined;
-  const desk = startDesk((esc, step) => (ctx ? deskEffect(ctx)(esc, step) : undefined));
+  const desk = startDesk((esc, step) => (ctx ? ladderEffect(ctx)(esc, step) : undefined));
   ctx = createContext(desk);
   slot.__nodCtx = ctx;
   return ctx;

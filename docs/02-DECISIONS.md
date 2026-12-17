@@ -315,3 +315,22 @@ final request logs `kipps.contact_skipped` (`no_contacts_api`) and tags alone ar
 
 **Undo.** Remove the Tag Contact line from `kipps/agent.md` and `contact_tag` from `check_status`; with `update_path` null the
 server makes no Contacts call.
+
+## D15. The follow-up ladder as an n8n flow (17 December 2026)
+
+**Decision.** Builds D-N16 (`docs/decisions/D-N16-n8n-follow-up.md`). `src/followup/outbox.ts` (table `followup_outbox`,
+migration 5) and `src/followup/runner.ts` (`ladderEffect`, `dueSteps`); routes `app/api/followup/due` and
+`app/api/followup/ack`; flow `n8n/nod-follow-up.json` with `n8n/README.md`; `config/nod.json` `sla.runner` (`"server"`) and
+`followup.due_limit`.
+
+**Choices made here.**
+- **One effect, two transports.** In n8n mode `src/kipps/effect.ts` runs unchanged with a client whose `sendTemplate` queues;
+  nothing about recipients or templates is written twice. Contact updates and every other Kipps call keep the real client.
+- **The voice step** queues a call to the primary manager only when `sla.voice_enabled` is on; the server's own call is J9.
+- **Ack is first-wins.** A second report for the same step returns `already: true` and logs nothing, so n8n retries are safe.
+- **Admin token, 404 without it**, like `/api/learn`; answers are `no-store` because they carry numbers.
+- **Node types are measured, not remembered**: `evidence/n8n/node-types.json` was read from the `n8n-nodes-kipps` 1.1.0 and
+  `n8n-nodes-base` 3.6.4 packages, and the test checks the flow against it.
+- **Templates go through the HTTP Request node**: the official node 1.1.0 never reads its mapped template parameters.
+
+**Undo.** `sla.runner` = `"server"` (default).

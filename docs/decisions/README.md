@@ -17,3 +17,4 @@ One file per decision. Smaller choices are in [`../02-DECISIONS.md`](../02-DECIS
 - [D-N13](./D-N13-judge-mode.md): Judge mode: a sandbox booking, a fast clock, and the decision link in the same chat
 - [D-N14](./D-N14-hinglish-template.md): Hinglish guests receive the English template
 - [D-N15](./D-N15-contacts-core.md): Kipps Contacts become core, not gated
+- [D-N16](./D-N16-n8n-follow-up.md): The follow-up ladder can be sent by an n8n flow

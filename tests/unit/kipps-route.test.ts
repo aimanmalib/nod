@@ -75,5 +75,6 @@ describe("route", () => {
     }
     // One line in the CI log, read by the P7 evidence.
     console.log(`kipps functions p95 (n=${RUNS} each, limit ${settings.nod.functions.p95_ms} ms): ${report.join(" ")}`);
-  });
+    // 5 × RUNS calls in a row: the limit under test is the p95 above, not vitest's 5 s default for the whole loop.
+  }, 60_000);
 });

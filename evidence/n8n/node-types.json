@@ -1,0 +1,38 @@
+{
+  "measured_at": "2026-12-17T09:43:15Z",
+  "how": "npm pack n8n-nodes-kipps@1.1.0 and npm view n8n-nodes-base@3.6.4 n8n.nodes; node and credential names read from the package files",
+  "kipps_package": {
+    "name": "n8n-nodes-kipps",
+    "version": "1.1.0",
+    "license": "MIT",
+    "tarball_sha256": "4c0baaaa9ac7cf534cbc6bb741883026e98ce263c25af68486be4c7da7672918",
+    "node_type": "n8n-nodes-kipps.kippsAi",
+    "node_name_in_source": "kippsAi",
+    "credential": "kippsAiApi",
+    "credential_header": "Authorization: Api-Key {apiKey}",
+    "agent_types": [
+      "chatbot",
+      "voiceAgent",
+      "whatsapp"
+    ],
+    "voice_parameters": [
+      "voicebotId",
+      "phoneNumber",
+      "roomName"
+    ],
+    "voice_url_path": "/speech/phone-call/",
+    "send_template_url_path": "/integrations/whatsapp-agent/send-template/",
+    "send_template_reads_mapped_parameters": false,
+    "send_template_note": "In 1.1.0 the WhatsApp branch builds the template values from an empty object and never reads mappedParameters, so template parameters are sent empty. Nod's flow therefore sends templates with the HTTP Request node and the kippsAiApi credential, and uses the Kipps node for the voice call."
+  },
+  "core_package": {
+    "name": "n8n-nodes-base",
+    "version": "3.6.4",
+    "node_types": {
+      "n8n-nodes-base.scheduleTrigger": "dist/nodes/Schedule/ScheduleTrigger.node.js",
+      "n8n-nodes-base.httpRequest": "dist/nodes/HttpRequest/HttpRequest.node.js",
+      "n8n-nodes-base.splitOut": "dist/nodes/Transform/SplitOut/SplitOut.node.js",
+      "n8n-nodes-base.switch": "dist/nodes/Switch/Switch.node.js"
+    }
+  }
+}
