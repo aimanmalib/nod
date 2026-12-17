@@ -559,3 +559,29 @@ Menindih: D23 "Choices made here" bullet that placed the undo control off the bo
 
 **Undo.** Delete `app/(site)/board/learned/`, `components/product/learned-answers.tsx`, the `learned` block in `messages/*.json`
 and the link on `/board`; the API keeps working with a Bearer header.
+
+## D29. One hourly host cron watches the demo until the results, purges judge text once, then removes itself (17 December 2026)
+
+**Decision.** PRD M2 asks for an hourly check of the live URL until Wednesday 23 December, and §5.11 for the judges'
+transcripts to be deleted on Wednesday 30 December. `scripts/monitor.mjs` does both from one crontab line marked
+`# NOD-MONITOR # ENTRI:2026-kipps-ai-developer-hackathon-season-2-whatsapp-k TAMAT:2026-12-31`. Until `watch_until` it reads
+`/api/health` and appends one line to `state/monitor.jsonl` (HTTP code, ok, version, the credit balance the budget guard last
+read, waiting requests); after `alert_after_failures` failures in a row it sends one warning through the host's notify
+command, and one note when the site answers again. From `purge_at` it calls the new `POST /api/admin/purge` (admin token from
+`state/nod.env`), which blanks the text guests typed (`guest_text`, `ask_en`, `tried`) and revokes taught answers whose
+question it wipes, then deletes its own crontab line. Every date, path and alert text is in `config/monitor.json`.
+
+**Choices made here.**
+- **Plain node, no dependencies**: cron runs the host's `/usr/bin/node` (v18), so the script is `.mjs` with global `fetch` and
+  is tested under node:test on both versions (`tests/monitor.test.mjs`).
+- **The purge is a route on the server, not a database edit from the host**: the container owns the database (read-only image,
+  `nod-data` volume); the route uses the same transaction helper as every other write and logs `retention.purged` with counts.
+- **No numbers to purge**: guest numbers are never stored (D-N11); the shape of each request (type, priority, state, times)
+  stays so the board's counts still add up.
+- **The credit balance comes from `/api/health`**: Kipps has no wallet API (the dashboard shows it), so the line holds the guard's
+  last reading, or null.
+- **The judge credit reserve stays locked until 3 January 2027** (`config/budget.json`), past the purge, so a late judge test
+  never meets a spent wallet.
+
+**Undo.** `crontab -l | grep -v '# NOD-MONITOR' | crontab -`; delete `scripts/monitor.mjs`, `config/monitor.json`,
+`app/api/admin/purge/`, `src/retention/`.
