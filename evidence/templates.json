@@ -1,6 +1,6 @@
 {
   "question": "Does the Kipps dashboard hold the templates, functions and built-ins that kipps/ defines (kipps/APPLY.md steps 5-7)?",
-  "measured_at": "2026-12-17T21:43:55.095Z",
+  "measured_at": "2026-12-17T22:28:01.980Z",
   "credits_spent": 0,
   "reads": [
     {
@@ -112,7 +112,8 @@
   ],
   "functions_missing": [
     "record_fix_check",
-    "manager_inbox"
+    "manager_inbox",
+    "guest_context"
   ],
   "built_in": [
     {
