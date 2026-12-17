@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.10] - 2026-12-17
+
 ### Added
 
 - Fix check: after a manager approves a room move or a repair, the guest is asked «Is it working now?» (template
