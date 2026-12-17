@@ -1,5 +1,6 @@
 import type { Ctx } from "../desk";
 import { answerLookup } from "./answer";
+import { recordCsat } from "./csat";
 import { checkStatus } from "./status";
 import { judgeMode } from "./judge";
 import { lookupBooking } from "./lookup";
@@ -15,6 +16,7 @@ export const FUNCTIONS: Record<string, Fn> = {
   request_action: requestAction,
   check_status: checkStatus,
   judge_mode: judgeMode,
+  record_csat: recordCsat,
 };
 
 /** Parameters as the agent sent them: a flat object, or wrapped in `parameters` / `arguments` (both accepted until S1 measures it). */

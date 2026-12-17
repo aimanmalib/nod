@@ -73,5 +73,6 @@
   "answer": { "none": "I do not know this yet, so I will ask the manager." },
   "judge": {
     "intro": "Judge mode is on. Your sandbox booking is {code}, last name {last_name}, room {room}, and its air conditioning is broken. Try one of these:"
-  }
+  },
+  "csat": { "thanks": "Thank you, your rating has been saved.", "ask_again": "Please reply with one number from 1 (poor) to 5 (great)." }
 }

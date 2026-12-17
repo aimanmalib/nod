@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The satisfaction question after a request closes (D-N18): one `nod_csat_<lang>` template `csat.delay_min` after the
+  decision, sent once by the server timer (also after a restart), and the new agent function `record_csat` that keeps a
+  1–5 answer on the guest's Kipps contact (`csat`).
+
 ## [0.2.1] - 2026-12-17
 
 Deployed to the hosted demo with Kipps Contacts switched on.

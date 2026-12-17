@@ -1,3 +1,4 @@
+import { scheduleCsat } from "@/src/csat/runner";
 import { tx } from "@/src/db/open";
 import type { Ctx } from "@/src/kipps/desk";
 import { syncContact } from "@/src/kipps/contacts";
@@ -99,6 +100,8 @@ export function decideByLink(ctx: Ctx, token: string, choice: Choice): Decided {
       const used = consumeLink(ctx.db, token, { secret: ctx.secret, now });
       if (!used.ok) throw new Refused(used.reason);
       later = record(ctx, esc, choice, by);
+      // Every decision closes the request; the satisfaction question is scheduled with the close, or rolled back with it.
+      scheduleCsat(ctx, ctx.store.get(esc.id)!);
     });
   } catch (e) {
     if (e instanceof Refused) return { ok: false, error: e.reason };

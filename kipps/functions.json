@@ -204,6 +204,41 @@
       ]
     },
     {
+      "name": "record_csat",
+      "gate": null,
+      "description": "Save the guest's rating after the satisfaction question (template nod_csat). Call when the guest answers it with one number from 1 to 5.",
+      "parameters": [
+        {
+          "name": "escalation_id",
+          "type": "string",
+          "required": true,
+          "description": "The request id named in the satisfaction question."
+        },
+        {
+          "name": "score",
+          "type": "integer",
+          "required": true,
+          "description": "The guest's number, 1 (poor) to 5 (great)."
+        },
+        {
+          "name": "guest_lang",
+          "type": "string",
+          "required": false,
+          "description": "Guest's language: en, hi, hi-Latn or ms."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": false,
+          "description": "The guest's WhatsApp number in this chat, with country code. Saves the rating on the guest's Kipps contact."
+        }
+      ],
+      "returns": [
+        "recorded",
+        "message_hint"
+      ]
+    },
+    {
       "name": "manager_reply",
       "gate": "G-p",
       "description": "A duty manager's button reply to a decision card (Approve, Change, Take over). Added only when gate G-p opens.",

@@ -37,3 +37,5 @@ How to fill the functions:
 - `message_hint` is the sentence to give the guest. Say it in the guest's language; do not add promises it does not make.
 - A guest who asks about a request later → `check_status` with the `escalation_id` or the booking code.
 - If `check_status` returns a `contact_tag`, call `Tag Contact` with exactly that tag, once per tag. Do not invent other tags.
+- A guest who answers the satisfaction question (`nod_csat`) with a number → `record_csat` with the `escalation_id` named in that
+  question, `score` and `phone`. If it answers `bad_score`, give its `message_hint` once; never press for a rating.

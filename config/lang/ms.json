@@ -73,5 +73,6 @@
   "answer": { "none": "Saya belum tahu jawapannya, jadi saya akan bertanya kepada pengurus." },
   "judge": {
     "intro": "Mod juri dihidupkan. Tempahan kotak pasir anda ialah {code}, nama akhir {last_name}, bilik {room}, dan penyaman udaranya rosak. Cuba salah satu daripada ini:"
-  }
+  },
+  "csat": { "thanks": "Terima kasih, penilaian anda telah disimpan.", "ask_again": "Sila balas dengan satu nombor dari 1 (lemah) hingga 5 (sangat baik)." }
 }

@@ -144,4 +144,25 @@ export const migrations: Migration[] = [
       CREATE INDEX IF NOT EXISTS followup_outbox_open ON followup_outbox(acked_at, created_at);
     `,
   },
+  {
+    id: 6,
+    name: "csat_surveys",
+    // One satisfaction question per closed request (PRD §3.2 G-c, src/csat). sent_at is set before the template goes out, so a
+    // restart in the middle never asks twice. No phone number: the guest's number is looked up in memory at send time (D-N11).
+    sql: `
+      CREATE TABLE IF NOT EXISTS csat_surveys (
+        escalation_id TEXT PRIMARY KEY REFERENCES escalations(id),
+        booking_code  TEXT,
+        guest_lang    TEXT NOT NULL,
+        due_at        TEXT NOT NULL,
+        sent_at       TEXT,
+        send_status   TEXT CHECK (send_status IN ('sent', 'failed', 'skipped')),
+        send_detail   TEXT,
+        score         INTEGER CHECK (score BETWEEN 1 AND 5),
+        scored_at     TEXT,
+        created_at    TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS csat_surveys_due ON csat_surveys(sent_at, due_at);
+    `,
+  },
 ];

@@ -217,6 +217,8 @@ export const guestLangSchema = z.object({
   lookup: z.object({ found: text, not_found: text }),
   answer: z.object({ none: text }),
   judge: z.object({ intro: text }),
+  /** record_csat: thanks for the 1–5 answer, or ask again when it was not one number from 1 to 5. */
+  csat: z.object({ thanks: text, ask_again: text }),
 });
 
 export type NodConfig = z.infer<typeof nodSchema>;

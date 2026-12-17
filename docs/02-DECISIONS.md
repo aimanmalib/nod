@@ -376,3 +376,17 @@ messaged: six fields created, contact created, then updated with the first tag a
 
 **Undo.** `kipps.contacts.enabled` = `false`.
 
+
+## D18. The satisfaction question after close (17 December 2026)
+
+**Decision.** D-N18: one 1–5 question per closed request, scheduled in the transaction that closes it, sent once by a server
+timer through `nod_csat_<lang>` after `csat.delay_min`, answered through the new function `record_csat`, saved on the guest's
+Kipps contact (`csat`).
+
+**Choices made here.**
+- **A table of its own** (`csat_surveys`, migration 6) instead of new columns on `escalations`: the escalation store stays as
+  it was, and the row holds no phone number.
+- **A later answer replaces the earlier one** (a guest who corrects a typo is believed); every answer is an event.
+- **Answers that are not one whole number from 1 to 5 are refused** with the ask-again text from `config/lang`, so the agent
+  never stores a guess.
+- **Failed sends are not retried**: one question, never a reminder.
