@@ -50,11 +50,11 @@
     "template_category": "UTILITY",
     "template_sample_ref": "esc-sample",
     "contacts": {
-      "enabled": false,
+      "enabled": true,
       "tag": "nod:{type}:{outcome}",
       "paths": { "contacts": "/api/v1/contacts/contacts/", "fields": "/api/v1/contacts/custom-fields/" },
-      "phone_query": "phone_number",
-      "body": { "phone": "phone_number", "tags": "tags", "fields": "custom_fields", "field_name": "name", "field_type": "field_type" },
+      "phone_query": "search",
+      "body": { "phone": "phone_number", "tags": "tags", "fields": "custom_fields", "field_name": "name", "field_type": "type" },
       "fields": {
         "booking_code": { "name": "booking_code", "type": "text" },
         "room": { "name": "room", "type": "text" },

@@ -358,3 +358,21 @@ parameter of `lookup_booking` and `request_action` in `kipps/functions.json`, wi
   and the reason, never the number (D-N11).
 
 **Undo.** `kipps.contacts.enabled` = `false`.
+
+## D17. Kipps Contacts switched on after the first live write (17 December 2026)
+
+**Decision.** `config/nod.json` `kipps.contacts.enabled` = `true`. Two config keys were corrected from the measured API
+(OpenAPI document at `/api/schema/` and `OPTIONS` on both paths, read with our key): a custom field's type is sent as `type`
+(not `field_type`), and a contact is looked up with `search` (the list documents only `search`, `page` and `page_size`). `tags` (a list of names) and
+`custom_fields` (a map of field name to value) were right. The live run (`npm run kipps:contacts-live`,
+`tests/live/contacts.live.test.ts`) calls the same `upsertContact` the server uses with one fictional number that is never
+messaged: six fields created, contact created, then updated with the first tag and the first fields kept
+(`evidence/contacts/live-20261217.json`, number masked). Nothing was deleted.
+
+**Choices made here.**
+- **The live check is a vitest file outside the normal include** (`NOD_LIVE=1`), so `npm test` and CI never call Kipps.
+- **Tests keep their frozen config** (`tests/unit/kipps-fixture.ts`) but now use the measured key names.
+- **No source is set** on new contacts; Kipps shows `CSV`. Adding one is a config change if it matters.
+
+**Undo.** `kipps.contacts.enabled` = `false`.
+

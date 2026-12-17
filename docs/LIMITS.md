@@ -2,18 +2,18 @@
 
 What Nod does not do yet, why, and what lifts each limit. Measured facts are in `evidence/`; decisions in `docs/02-DECISIONS.md`.
 
-## Kipps Contacts: written by the server, not yet switched on live
+## Kipps Contacts: switched on, the agent must pass the number
 
 - **What works.** The server creates six custom fields and saves one contact per guest number (lookup, every request status,
-  the final outcome as the tag `nod:<type>:<outcome>`), tested against a fake Kipps (D-N17). The agent can also tag with the
-  built-in Tag Contact function, using the `contact_tag` that `check_status` returns (D-N15).
-- **What is not proven yet.** The Contacts list and custom field list answer 200 to our key (`docs/P0.md` S5, `evidence/spikes/S5.json` `recheck`), but no contact has
-  been written live: the request bodies (`phone_number`, `tags`, `custom_fields`, `name`, `field_type`) are an informed guess.
-  `config/nod.json` `kipps.contacts.enabled` stays `false` until the first live write.
+  the final outcome as the tag `nod:<type>:<outcome>`), tested against a fake Kipps (D-N17) and written once live: six fields
+  created, one fictional contact created and then updated with its first tag and fields kept
+  (`evidence/contacts/live-20261217.json`). `config/nod.json` `kipps.contacts.enabled` is `true`. The agent can also tag with
+  the built-in Tag Contact function, using the `contact_tag` that `check_status` returns (D-N15).
 - **The number comes from the agent.** Without `phone` in the function call nothing is saved (`kipps.contact_skipped`
-  `no_contact`); after a restart the server no longer knows open requests' numbers (D-N11).
-- **Lifting it.** Write one fictional contact live, read it back, correct `kipps.contacts.body` if Kipps names a key
-  differently, then set `enabled` to `true`.
+  `no_contact`); after a restart the server no longer knows open requests' numbers (D-N11). No real guest chat has passed a
+  number yet: that needs the WhatsApp number connected to the agent.
+- **New contacts show the source `CSV`**, the API's default; Nod does not set a source.
+- **Credits.** The wallet path answers 404 to the API key, so the spend of these calls is read in the dashboard, not by API.
 
 ## n8n follow-up flow: checked, not run in n8n
 

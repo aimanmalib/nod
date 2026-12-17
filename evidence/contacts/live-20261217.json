@@ -1,0 +1,96 @@
+{
+  "measured_at": "2026-12-17T10:39:22.488Z",
+  "what": "J6: Kipps Contacts as the SAVE step, written by src/kipps/contacts-api.ts upsertContact against the real org",
+  "fictional_contact": "a made-up test number, never messaged; shown masked",
+  "config": {
+    "paths": {
+      "contacts": "/api/v1/contacts/contacts/",
+      "fields": "/api/v1/contacts/custom-fields/"
+    },
+    "phone_query": "search",
+    "body": {
+      "phone": "phone_number",
+      "tags": "tags",
+      "fields": "custom_fields",
+      "field_name": "name",
+      "field_type": "type"
+    }
+  },
+  "custom_fields": {
+    "before": [],
+    "after": [
+      {
+        "name": "booking_code",
+        "type": "text"
+      },
+      {
+        "name": "csat",
+        "type": "number"
+      },
+      {
+        "name": "guest_lang",
+        "type": "text"
+      },
+      {
+        "name": "last_request",
+        "type": "text"
+      },
+      {
+        "name": "request_status",
+        "type": "text"
+      },
+      {
+        "name": "room",
+        "type": "text"
+      }
+    ]
+  },
+  "writes": [
+    {
+      "call": "upsert 1: booking_code, room, guest_lang + tag nod:test-guest",
+      "result": {
+        "ok": true,
+        "how": "created",
+        "new_fields": 6
+      }
+    },
+    {
+      "call": "upsert 2: last_request, request_status + tag nod:late_checkout:approved",
+      "result": {
+        "ok": true,
+        "how": "updated",
+        "new_fields": 0
+      }
+    }
+  ],
+  "read_back": {
+    "phone_number": "+••••••••••42",
+    "tags": [
+      "nod:late_checkout:approved",
+      "nod:test-guest"
+    ],
+    "custom_fields": {
+      "room": "204",
+      "guest_lang": "hi",
+      "booking_code": "NOD-FIC-0001",
+      "last_request": "late_checkout",
+      "request_status": "approved"
+    },
+    "source": "CSV",
+    "created_at": "2026-12-17T10:39:15.786528",
+    "updated_at": "2026-12-17T10:39:19.033981"
+  },
+  "wallet": {
+    "before": {
+      "ok": false,
+      "reason": "rejected",
+      "status": 404
+    },
+    "after": {
+      "ok": false,
+      "reason": "rejected",
+      "status": 404
+    }
+  },
+  "credits_spent_note": "The wallet path answers 404 to the API key (as since S0), so the spend is not measured here; the dashboard reading is the check."
+}

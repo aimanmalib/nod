@@ -79,8 +79,8 @@ export const CONTACTS: ContactsConfig = {
   enabled: false,
   tag: "nod:{type}:{outcome}",
   paths: { contacts: "/c/contacts/", fields: "/c/fields/" },
-  phone_query: "phone_number",
-  body: { phone: "phone_number", tags: "tags", fields: "custom_fields", field_name: "name", field_type: "field_type" },
+  phone_query: "search",
+  body: { phone: "phone_number", tags: "tags", fields: "custom_fields", field_name: "name", field_type: "type" },
   fields: {
     booking_code: { name: "booking_code", type: "text" },
     room: { name: "room", type: "text" },

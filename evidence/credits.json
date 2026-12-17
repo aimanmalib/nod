@@ -6,9 +6,26 @@
       "balance": null,
       "source": "api",
       "note": "No wallet endpoint answers with the working key (S0, S4); a balance reading needs the dashboard (kipps/APPLY.md step 9)."
+    },
+    {
+      "at": "2026-12-17T10:39Z",
+      "balance": null,
+      "source": "api",
+      "note": "J6 before and after the Contacts writes: GET /wallet/ answered 404 both times (evidence/contacts/live-20261217.json)."
     }
   ],
   "spent": [
-    { "at": "2026-12-16T09:40Z", "use": "measurements", "credits": 0, "what": "S0 key and read probes (GET only; the credential test is documented as free)" }
+    {
+      "at": "2026-12-16T09:40Z",
+      "use": "measurements",
+      "credits": 0,
+      "what": "S0 key and read probes (GET only; the credential test is documented as free)"
+    },
+    {
+      "at": "2026-12-17T10:39Z",
+      "use": "measurements",
+      "credits": null,
+      "what": "J6 Contacts: 6 custom fields created, one fictional contact created then updated (no message, call or AI reply); spend not measurable by API"
+    }
   ]
 }

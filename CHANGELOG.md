@@ -10,7 +10,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - Kipps Contacts as the SAVE step: six custom fields created once, and one contact per guest number saved after a booking
-  lookup, after every request status and with the final outcome as a tag (off in config until the first live write).
+  lookup, after every request status and with the final outcome as a tag; switched on after one live write with a
+  fictional contact (`evidence/contacts/live-20261217.json`).
+- `npm run kipps:contacts-live`: the live Contacts check (`tests/live/`), outside `npm test`.
+
+### Fixed
+
+- Contacts config uses the key names Kipps measures: `type` for a custom field's type, `search` to look a number up.
 - An optional `phone` parameter on `lookup_booking` and `request_action`.
 
 ## [0.2.0] - 2026-12-17
