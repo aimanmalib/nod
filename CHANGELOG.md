@@ -7,7 +7,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-17
+
+### Changed
+
+- The home page for judges (D24): the work-in-progress strip and the old state table are gone. New sections: the night
+  without Nod, save / action / follow-up, where to try it, how each Kipps part is used and how live it is, who talks to
+  whom, the suite drawn from its evidence file, and questions. English and Malay.
+- `/stage` says on screen that it is a replay.
+- README, limits and the form draft say that the WhatsApp number is connected (`evidence/whatsapp.json`).
+
 ### Added
+
+- `NOD_WA_NUMBER` (optional, runtime only): puts a link to the agent's WhatsApp chat on `/`.
 
 - The live desk `/board` and `GET /api/board` (D23): requests waiting for a manager with the follow-up ladder and a
   countdown to its next step, decided requests with the person's seconds and the Kipps contact tag, requests the rules

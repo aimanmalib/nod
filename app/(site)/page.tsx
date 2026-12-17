@@ -1,11 +1,17 @@
 import Link from "next/link";
-import { demo, scenarioById } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import { BuildStatus } from "@/components/kit/build-status";
+import { Evidence } from "@/components/home/evidence";
+import { Faq } from "@/components/home/faq";
+import { Flow } from "@/components/home/flow";
+import { JudgeSteps } from "@/components/home/judge-steps";
+import { Problem } from "@/components/home/problem";
+import { RouteMap } from "@/components/home/route-map";
 import { Button } from "@/components/ui/button";
 import { HeroCard, HeroPhone, HeroRail, HeroRun } from "@/components/product/hero-run";
 
 const section = "mx-auto max-w-content px-5 sm:px-8";
+const block = `${section} mt-section pt-section`;
 // A long translation wraps inside the button instead of pushing the page wider than a small phone.
 const cta = "h-auto min-h-13 max-w-full py-2 text-center whitespace-normal max-sm:w-full";
 
@@ -46,43 +52,37 @@ export default async function Home() {
         </section>
       </HeroRun>
 
-      <section className={`${section} mt-section pt-section`}>
-        <h2 className="text-3xl font-bold tracking-display">{t("how.title")}</h2>
-        <p className="mt-3 text-lg text-muted-foreground">{t("how.lead")}</p>
-        <ol className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
-          {scenarioById(demo.hero.scenario).steps.map((id) => (
-            <li key={id} className="border-t border-foreground pt-4">
-              <h3 className="font-semibold">{t(`steps.${id}.label`)}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{t(`steps.${id}.detail`)}</p>
-            </li>
-          ))}
-        </ol>
+      <Problem />
+
+      <section className={block}>
+        <Flow />
       </section>
 
-      <section className={`${section} mt-section pt-section`}>
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
-          <div>
-            <h2 className="text-3xl font-bold tracking-display">{t("endings.title")}</h2>
-            <p className="mt-3 text-lg text-muted-foreground">{t("endings.lead")}</p>
-            <Button asChild variant="outline" className="mt-6">
-              <Link href="/stage" prefetch={false}>{t("endings.cta")}</Link>
-            </Button>
-          </div>
-          <dl className="flex flex-col">
-            {(["auto", "silent"] as const).map((id) => (
-              <div key={id} className="border-t border-foreground py-5">
-                <dt className="text-xl font-semibold">{t(`endings.${id}Title`)}</dt>
-                <dd className="mt-2 max-w-prose text-muted-foreground">{t(`endings.${id}Body`)}</dd>
-              </div>
-            ))}
-          </dl>
+      <section className={block}>
+        <h2 className="text-3xl font-bold tracking-display">{t("judge.title")}</h2>
+        <div className="mt-8">
+          <JudgeSteps />
         </div>
       </section>
 
-      <section className={`${section} mt-section pt-section`}>
+      <section className={block}>
         <h2 className="text-3xl font-bold tracking-display">{t("build.title")}</h2>
         <p className="mt-3 mb-8 text-lg text-muted-foreground">{t("build.lead")}</p>
         <BuildStatus />
+      </section>
+
+      <section className={block}>
+        <h2 className="text-3xl font-bold tracking-display">{t("route.title")}</h2>
+        <p className="mt-3 mb-8 max-w-prose text-lg text-muted-foreground">{t("route.lead")}</p>
+        <RouteMap />
+      </section>
+
+      <section className={block}>
+        <Evidence />
+      </section>
+
+      <section className={block}>
+        <Faq />
       </section>
     </>
   );

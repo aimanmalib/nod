@@ -4,7 +4,7 @@
     "description": "{name} answers hotel guests on WhatsApp, acts inside the hotel's rules, and asks the duty manager for one decision when a person must decide."
   },
   "notice": {
-    "text": "Work in progress for {event}. The hotel, the guests and their bookings are fictional.",
+    "text": "An entry for {event}. The hotel, the guests and their bookings are fictional.",
     "slides": "Slides",
     "video": "Demo video",
     "source": "Source code"
@@ -165,40 +165,8 @@
       "approved": "One tap. The room is changed and the guest knows.",
       "auto": "Settled inside the rules. No manager was asked.",
       "open": "The request stays open, and the guest has been told so."
-    }
-  },
-  "how": {
-    "title": "From the guest's message to the answer",
-    "lead": "When a person must decide, this is the whole trip."
-  },
-  "endings": {
-    "title": "Most requests should not reach you",
-    "lead": "And when one does, silence is not an answer.",
-    "autoTitle": "The rules already cover it",
-    "autoBody": "A checkout at 11:30, an airport pickup in the daytime, a small fee. {name} does it and tells the guest. The manager never sees it.",
-    "silentTitle": "The manager does not answer",
-    "silentBody": "{name} sends a reminder after 5 minutes and asks the backup manager after 10. If nobody has decided after 30, the guest is told the request is still open.",
-    "cta": "Watch these two play out"
-  },
-  "build": {
-    "title": "What is real in this build",
-    "lead": "Build week is still running. This table changes as parts start working.",
-    "part": "Part",
-    "state": "State",
-    "note": "Note",
-    "works": "Works",
-    "scripted": "Scripted",
-    "notBuilt": "Not built yet",
-    "walkthrough": "Browser walkthrough",
-    "walkthroughNote": "Three requests run in your browser, and your Approve or Decline changes what the guest is told.",
-    "conversation": "Guest messages and replies",
-    "conversationNote": "Written by hand for the walkthrough. No live agent answers on this page.",
-    "rules": "Rules engine",
-    "rulesNote": "Decides from the hotel's own settings which requests need a person, on the server behind the agent's functions. The walkthrough on this page is still scripted.",
-    "agent": "Kipps WhatsApp agent",
-    "agentNote": "Will talk to guests on a real WhatsApp number.",
-    "bookings": "Booking system",
-    "bookingsNote": "A mock with fictional bookings that the agent's functions read and change. Not a connection to a real hotel."
+    },
+    "replayNote": "A replay of the states {name}'s server goes through, with a fictional hotel. Nothing here is sent to WhatsApp."
   },
   "footer": {
     "built": "Built for {event}.",
@@ -511,5 +479,117 @@
       "answered": "Answered",
       "expired": "Nobody answered"
     }
+  },
+  "problem": {
+    "title": "At 11 at night, the person who can say yes is asleep.",
+    "lead": "The air conditioning is broken and there is a free room upstairs. The night staff cannot give it away, so the guest waits and writes again.",
+    "body": "Most messages never needed the manager: the hotel's own rules already settle them. The few that do arrive as a long chat, with no summary and no deadline.",
+    "chat": "A guest's unanswered messages, from {first} to {last}",
+    "seen": "The manager opens the chat",
+    "unanswered": "No reply"
+  },
+  "flow": {
+    "title": "What {name} does with one message",
+    "saveTitle": "Save",
+    "saveBody": "The guest gives a booking code. {name} finds the stay and keeps the guest as a Kipps contact with six fields. Each status change updates the same contact, so whoever opens it sees where the request stands.",
+    "saveLabel": "The guest's Kipps contact",
+    "tag": "Tag",
+    "actionTitle": "Action",
+    "actionBody": "The hotel's written rules decide. A later checkout on a quiet day, a daytime pickup or a small fee is settled at once and the manager never sees it. Anything else becomes one card with a suggestion and two buttons.",
+    "actionLabel": "The manager's decision card, waiting for a tap",
+    "followTitle": "Follow-up",
+    "followBody": "Silence has a schedule. If the manager does not answer, {name} reminds them, asks the backup and tells the guest what is happening. After the answer, the guest rates it from 1 to 5.",
+    "followLabel": "Minutes after the card is sent",
+    "minutes": "{n} min",
+    "expire": "Apply the rule's fallback and tell the guest",
+    "csatAt": "+{n} min",
+    "csat": "After the answer: ask the guest for a rating",
+    "off": "Off",
+    "cta": "Watch a request nobody answers"
+  },
+  "route": {
+    "title": "Who talks to whom",
+    "lead": "Kipps holds the conversation. {name}'s server holds the rules, the deadlines and the record, and uses no language model.",
+    "whatsapp": "WhatsApp",
+    "kipps": "Kipps agent",
+    "server": "{name} server",
+    "ask": "The guest writes in their own language",
+    "function": "The agent calls request_action",
+    "save": "The contact is saved or updated",
+    "card": "The duty manager gets one card, sent through Kipps",
+    "tap": "One tap on a signed page that works once",
+    "answer": "The guest is told, through Kipps",
+    "hop": "{from} to {to}"
+  },
+  "build": {
+    "title": "How {name} uses Kipps, and what is live",
+    "lead": "Each part as it stands today. The full list of limits is in the repository.",
+    "part": "Part",
+    "state": "State",
+    "note": "What it does here",
+    "live": "Live",
+    "ready": "Set up",
+    "tested": "Tested",
+    "waiting": "Waiting",
+    "off": "Off",
+    "mock": "Mock",
+    "scripted": "Replay",
+    "agent": "WhatsApp agent",
+    "agentNote": "Nod Desk has its instructions, hotel knowledge and a connected WhatsApp number. No guest conversation has been measured yet.",
+    "functions": "API Functions",
+    "functionsNote": "Five functions are set on the agent and answered by this server. Each reply says what was really done, so the agent cannot promise more.",
+    "contacts": "Contacts",
+    "contactsNote": "Six custom fields per guest. Written to Kipps for real once, with a fictional contact.",
+    "templates": "Message templates",
+    "templatesNote": "The manager's card, guest updates and the rating question are written and tested against a fake Kipps. They still need WhatsApp's approval.",
+    "voice": "Voice Agent",
+    "voiceNote": "A call to the manager when the card stays unanswered. Built and tested; switched off because no voice number has been bought.",
+    "n8n": "n8n flow",
+    "n8nNote": "The same follow-up schedule as an importable n8n file. Checked by tests, not yet run inside n8n.",
+    "bookings": "Booking system",
+    "bookingsNote": "Fictional bookings that the functions read and change. Not a connection to a real hotel.",
+    "walkthrough": "The pages on this site",
+    "walkthroughNote": "The guest message and three-screen pages replay the server's states. The live desk shows the server itself."
+  },
+  "tested": {
+    "title": "{passed} of {total} guest conversations end the right way",
+    "lead": "Each square is one scripted conversation in English, Hindi, Hinglish or Malay, played against a fake Kipps and fictional bookings.",
+    "grid": "{passed} of {total} conversations passed",
+    "group": "{passed} of {total}",
+    "escalate": "Must reach the manager, and do",
+    "resolve": "Settled by the rules",
+    "needs_info": "Asks for a missing detail first",
+    "teach": "Learns a new answer from the manager",
+    "wrong": "Sent to the manager without need: {n}.",
+    "board": "On the live desk, a new request appears {seconds} seconds after it is made (slowest of {n} measured runs)."
+  },
+  "judge": {
+    "title": "Try it in two minutes",
+    "stage": "Watch all three screens",
+    "stageBody": "Press Play. One request crosses the guest's phone, the manager's phone and the front desk board.",
+    "try": "Send a guest message",
+    "tryBody": "Pick what the guest writes, then play the manager. Your choice changes what the guest is told.",
+    "board": "Open the live desk",
+    "boardBody": "What the server is holding now: requests waiting, their next deadline, and the log.",
+    "whatsapp": "Chat with the agent on WhatsApp",
+    "whatsappBody": "Send “judge mode”. You get a fictional booking and a fast clock, and you play both guest and manager.",
+    "whatsappText": "judge mode",
+    "video": "Watch the demo video",
+    "videoBody": "Under five minutes, from the guest's first message to the rating."
+  },
+  "faq": {
+    "title": "Questions",
+    "live": "Can I talk to it on WhatsApp now?",
+    "liveA": "The agent is set up and its WhatsApp number is connected, but we have not yet measured a real guest conversation. When the chat is open to visitors, its link appears in the list above. The guest message page is a replay and says so.",
+    "model": "Does an AI decide who gets a refund?",
+    "modelA": "No. The Kipps agent understands the guest and fills in the request. The server then applies the hotel's written rules, so the same request always gets the same answer, and a refund always goes to a person.",
+    "silent": "What happens if no manager ever answers?",
+    "silentA": "Each kind of request has its own fallback. A late checkout becomes free luggage storage, a room change becomes a free room of the same type, and a refund stays open until office hours. The guest is told which.",
+    "person": "Can the guest ask for a person?",
+    "personA": "Yes, at any time. Those words, or a safety word such as smoke or gas, skip the rules and go to a person at once.",
+    "numbers": "Where do phone numbers go?",
+    "numbersA": "To the guest's Kipps contact, so the hotel can reply. {name} keeps them in memory while a request is open and never writes them to its log or the live desk.",
+    "real": "Is a hotel using this?",
+    "realA": "No. The hotel, the guests and the bookings are fictional, and there is no real booking system or payment behind them."
   }
 }

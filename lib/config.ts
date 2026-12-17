@@ -34,7 +34,8 @@ export type Scenario = Path & {
   card?: Card;
 };
 export type BoardRow = { code: string; guest: string; room: string; status: Outcome };
-export type StatusRow = { id: string; state: "works" | "scripted" | "notBuilt" };
+export type StatusRow = { id: string; state: "live" | "ready" | "tested" | "waiting" | "off" | "mock" | "scripted" };
+export type Lane = "whatsapp" | "kipps" | "server";
 
 // Everything the demo plays (steps, timings, conversations, seed rows) lives in data/demo.json. All of it is fictional.
 export const demo = raw as {
@@ -45,6 +46,14 @@ export const demo = raw as {
   clock: { startsAt: string };
   board: { closedBefore: number; rows: BoardRow[] };
   build: StatusRow[];
+  /** The night the pitch describes: one guest writing into silence. */
+  night: { lang: string; messages: { at: string; text: string }[]; seenAt: string };
+  /** The guest's Kipps contact after the hero request, one value per custom field in config/nod.json kipps.contacts.fields. */
+  contact: Record<string, string>;
+  /** Who talks to whom for one escalated request, in order. */
+  route: { id: string; from: Lane; to: Lane }[];
+  /** Question ids; the words are faq.<id> and faq.<id>A in messages/*.json. */
+  faq: string[];
 };
 
 export const scenarioById = (id: string) => demo.scenarios.find((s) => s.id === id) ?? demo.scenarios[0];

@@ -18,7 +18,9 @@ A stranger decides in the first screen whether to keep looking. It carries five 
    anyone asks. Then one line on what trying it costs them (`hero.proofTry`). Write to the user, not to the judge.
 
 Above it sits the event strip: what this build is, what is fictional, and links to slides, demo video and source (`kit.config.json`).
-Below it: the steps, the two other endings, and "What is real in this build" (honest limits, low on the page, written by us).
+Below it, `components/home/`: the night without Nod (the one ink band), save / action / follow-up each beside the thing it
+leaves behind, where to try it, how each Kipps part is used and how live it is, who talks to whom (lanes whose bars touch, no
+connector lines), the suite as one square per conversation, and questions. Numbers are read from `evidence/`, minutes from `config/`.
 
 **At least one real image on the first screen.** The logo is an `<img>` of the generated `app/icon.svg`, a chat bubble with one
 yes in it. The same yes is the stamp that lands on the card.

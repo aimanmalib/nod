@@ -2,7 +2,7 @@
 
 The answers for the Kipps.AI Developer Hackathon Season 2 submission form (Google Form), ready to paste. Every claim below has a
 file behind it in this repository; a sentence that could not be backed was left out rather than softened. Update this file when
-the evidence changes (for example after the WhatsApp number is connected), not the form directly.
+the evidence changes (for example after the templates are approved), not the form directly.
 
 | Form field | Answer |
 |---|---|
@@ -41,7 +41,7 @@ The guest only talks to one Kipps WhatsApp agent, "Nod Desk". My server sits beh
 
 The rules, prices, minutes and every sentence the server sends live in config/, so a hotel can change Nod without touching code. Offline, against a fake Kipps, 40 of 40 guest conversations pass: all 14 that need a manager are escalated and none of the other 26 are.
 
-Not live yet: the WhatsApp number isn't connected, so the templates aren't approved and the card, the reminders and the rating have only run against a fake Kipps.
+The agent's WhatsApp number is connected. Not live yet: the message templates aren't approved, so the card, the reminders and the rating have only run against a fake Kipps, and I haven't measured a guest conversation on WhatsApp yet.
 <!-- kipps end -->
 
 ## Where each claim is backed
@@ -54,4 +54,5 @@ Not live yet: the WhatsApp number isn't connected, so the templates aren't appro
 | Manager card, signed link, follow-up ladder, rating | `src/escalation/`, `src/csat/`, `app/d/`, tests in `tests/` |
 | n8n flow | `n8n/nod-follow-up.json`, `n8n/README.md` |
 | 40 of 40, 14 escalated, 0 wrong | `evidence/suite/offline-202612161005.json` |
+| WhatsApp number connected, no template submitted | `evidence/whatsapp.json` |
 | What is not live | `docs/LIMITS.md` |

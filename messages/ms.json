@@ -4,7 +4,7 @@
     "description": "{name} menjawab tetamu hotel di WhatsApp, bertindak dalam peraturan hotel, dan meminta satu keputusan daripada pengurus bertugas bila manusia mesti memutuskan."
   },
   "notice": {
-    "text": "Masih dibina untuk {event}. Hotel, tetamu dan tempahan di sini adalah rekaan.",
+    "text": "Penyertaan untuk {event}. Hotel, tetamu dan tempahan di sini adalah rekaan.",
     "slides": "Slaid",
     "video": "Video demo",
     "source": "Kod sumber"
@@ -165,40 +165,8 @@
       "approved": "Satu ketik. Bilik sudah ditukar dan tetamu sudah tahu.",
       "auto": "Selesai dalam peraturan. Tiada pengurus ditanya.",
       "open": "Permintaan kekal terbuka, dan tetamu sudah diberitahu."
-    }
-  },
-  "how": {
-    "title": "Dari mesej tetamu hingga jawapannya",
-    "lead": "Bila manusia mesti memutuskan, inilah seluruh perjalanannya."
-  },
-  "endings": {
-    "title": "Kebanyakan permintaan tidak patut sampai kepada anda",
-    "lead": "Dan bila satu sampai, diam bukan jawapan.",
-    "autoTitle": "Peraturan sudah meliputinya",
-    "autoBody": "Daftar keluar pada 11:30, jemputan lapangan terbang waktu siang, caj kecil. {name} melakukannya dan memberitahu tetamu. Pengurus tidak perlu melihatnya.",
-    "silentTitle": "Pengurus tidak menjawab",
-    "silentBody": "{name} menghantar peringatan selepas 5 minit dan bertanya kepada pengurus sandaran selepas 10. Jika belum ada keputusan selepas 30, tetamu diberitahu bahawa permintaannya masih terbuka.",
-    "cta": "Lihat kedua-duanya berjalan"
-  },
-  "build": {
-    "title": "Apa yang benar dalam binaan ini",
-    "lead": "Minggu bina masih berjalan. Jadual ini berubah apabila bahagiannya mula berfungsi.",
-    "part": "Bahagian",
-    "state": "Keadaan",
-    "note": "Nota",
-    "works": "Berfungsi",
-    "scripted": "Berskrip",
-    "notBuilt": "Belum dibina",
-    "walkthrough": "Demo dalam pelayar",
-    "walkthroughNote": "Tiga permintaan berjalan dalam pelayar anda, dan pilihan Luluskan atau Tolak mengubah apa yang tetamu diberitahu.",
-    "conversation": "Mesej dan jawapan tetamu",
-    "conversationNote": "Ditulis tangan untuk demo ini. Tiada ejen langsung menjawab pada halaman ini.",
-    "rules": "Enjin peraturan",
-    "rulesNote": "Memutuskan daripada tetapan hotel sendiri permintaan mana yang perlukan manusia, di pelayan di belakang fungsi ejen. Demo pada halaman ini masih berskrip.",
-    "agent": "Ejen WhatsApp Kipps",
-    "agentNote": "Akan berbual dengan tetamu pada nombor WhatsApp sebenar.",
-    "bookings": "Sistem tempahan",
-    "bookingsNote": "Sistem olok dengan tempahan rekaan yang dibaca dan diubah oleh fungsi ejen. Bukan sambungan ke hotel sebenar."
+    },
+    "replayNote": "Ulang tayang keadaan yang dilalui pelayan {name}, dengan hotel rekaan. Tiada apa di sini dihantar ke WhatsApp."
   },
   "footer": {
     "built": "Dibina untuk {event}.",
@@ -511,5 +479,117 @@
       "answered": "Dijawab",
       "expired": "Tiada jawapan"
     }
+  },
+  "problem": {
+    "title": "Pukul 11 malam, orang yang boleh berkata “ya” sedang tidur.",
+    "lead": "Penghawa dingin rosak dan ada bilik kosong di tingkat atas. Petugas malam tidak boleh memberikannya, jadi tetamu menunggu dan menulis lagi.",
+    "body": "Kebanyakan mesej tidak memerlukan pengurus: peraturan hotel sendiri sudah menyelesaikannya. Yang sedikit itu pula sampai sebagai sembang panjang, tanpa ringkasan dan tanpa tarikh akhir.",
+    "chat": "Mesej tetamu yang tidak dijawab, dari {first} hingga {last}",
+    "seen": "Pengurus membuka sembang",
+    "unanswered": "Tiada balasan"
+  },
+  "flow": {
+    "title": "Apa yang {name} buat dengan satu mesej",
+    "saveTitle": "Simpan",
+    "saveBody": "Tetamu memberi kod tempahan. {name} mencari penginapannya dan menyimpan tetamu sebagai kenalan Kipps dengan enam medan. Setiap perubahan status mengemas kini kenalan yang sama, jadi sesiapa yang membukanya tahu keadaan permintaan itu.",
+    "saveLabel": "Kenalan Kipps tetamu",
+    "tag": "Tag",
+    "actionTitle": "Tindakan",
+    "actionBody": "Peraturan bertulis hotel yang memutuskan. Daftar keluar lewat pada hari lengang, jemputan waktu siang atau caj kecil selesai serta-merta tanpa pengurus. Yang lain menjadi satu kad dengan cadangan dan dua butang.",
+    "actionLabel": "Kad keputusan pengurus, menunggu satu ketik",
+    "followTitle": "Susulan",
+    "followBody": "Diam pun ada jadualnya. Jika pengurus tidak menjawab, {name} mengingatkannya, bertanya kepada sandaran dan memberitahu tetamu apa yang berlaku. Selepas jawapan diberi, tetamu menilainya dari 1 hingga 5.",
+    "followLabel": "Minit selepas kad dihantar",
+    "minutes": "{n} min",
+    "expire": "Guna jalan sandaran dalam peraturan dan beritahu tetamu",
+    "csatAt": "+{n} min",
+    "csat": "Selepas jawapan: minta penilaian tetamu",
+    "off": "Dimatikan",
+    "cta": "Lihat permintaan yang tiada siapa jawab"
+  },
+  "route": {
+    "title": "Siapa bercakap dengan siapa",
+    "lead": "Kipps mengendalikan perbualan. Pelayan {name} memegang peraturan, tarikh akhir dan rekod, tanpa model bahasa.",
+    "whatsapp": "WhatsApp",
+    "kipps": "Ejen Kipps",
+    "server": "Pelayan {name}",
+    "ask": "Tetamu menulis dalam bahasanya sendiri",
+    "function": "Ejen memanggil request_action",
+    "save": "Kenalan disimpan atau dikemas kini",
+    "card": "Pengurus bertugas menerima satu kad, dihantar melalui Kipps",
+    "tap": "Satu ketik pada halaman bertandatangan yang berfungsi sekali",
+    "answer": "Tetamu dimaklumkan, melalui Kipps",
+    "hop": "{from} ke {to}"
+  },
+  "build": {
+    "title": "Cara {name} menggunakan Kipps, dan apa yang hidup",
+    "lead": "Setiap bahagian seperti keadaannya hari ini. Senarai penuh had ada dalam repositori.",
+    "part": "Bahagian",
+    "state": "Keadaan",
+    "note": "Tugasnya di sini",
+    "live": "Hidup",
+    "ready": "Dipasang",
+    "tested": "Diuji",
+    "waiting": "Menunggu",
+    "off": "Dimatikan",
+    "mock": "Olok",
+    "scripted": "Ulang tayang",
+    "agent": "Ejen WhatsApp",
+    "agentNote": "Nod Desk sudah ada arahan, pengetahuan hotel dan nombor WhatsApp yang disambung. Belum ada perbualan tetamu yang diukur.",
+    "functions": "API Functions",
+    "functionsNote": "Lima fungsi dipasang pada ejen dan dijawab oleh pelayan ini. Setiap jawapan menyatakan apa yang benar-benar dibuat, jadi ejen tidak boleh berjanji lebih.",
+    "contacts": "Contacts",
+    "contactsNote": "Enam medan tersuai bagi setiap tetamu. Pernah ditulis ke Kipps sebenar sekali, dengan kenalan rekaan.",
+    "templates": "Templat mesej",
+    "templatesNote": "Kad pengurus, kemas kini tetamu dan soalan penilaian sudah ditulis dan diuji dengan Kipps tiruan. Masih perlukan kelulusan WhatsApp.",
+    "voice": "Voice Agent",
+    "voiceNote": "Panggilan kepada pengurus bila kad tidak dijawab. Sudah dibina dan diuji; dimatikan kerana nombor suara belum dibeli.",
+    "n8n": "Aliran n8n",
+    "n8nNote": "Jadual susulan yang sama sebagai fail n8n yang boleh diimport. Disemak oleh ujian, belum dijalankan dalam n8n.",
+    "bookings": "Sistem tempahan",
+    "bookingsNote": "Tempahan rekaan yang dibaca dan diubah oleh fungsi. Bukan sambungan ke hotel sebenar.",
+    "walkthrough": "Halaman di laman ini",
+    "walkthroughNote": "Halaman mesej tetamu dan tiga skrin mengulang tayang keadaan pelayan. Meja langsung memaparkan pelayan itu sendiri."
+  },
+  "tested": {
+    "title": "{passed} daripada {total} perbualan tetamu berakhir dengan betul",
+    "lead": "Setiap petak ialah satu perbualan berskrip dalam bahasa Inggeris, Hindi, Hinglish atau Melayu, dimainkan dengan Kipps tiruan dan tempahan rekaan.",
+    "grid": "{passed} daripada {total} perbualan lulus",
+    "group": "{passed} daripada {total}",
+    "escalate": "Mesti sampai kepada pengurus, dan sampai",
+    "resolve": "Diselesaikan oleh peraturan",
+    "needs_info": "Bertanya butiran yang kurang dahulu",
+    "teach": "Belajar jawapan baharu daripada pengurus",
+    "wrong": "Dihantar kepada pengurus tanpa perlu: {n}.",
+    "board": "Di meja langsung, permintaan baharu muncul {seconds} saat selepas dibuat (paling lambat daripada {n} larian yang diukur)."
+  },
+  "judge": {
+    "title": "Cuba dalam dua minit",
+    "stage": "Lihat ketiga-tiga skrin",
+    "stageBody": "Tekan Main. Satu permintaan bergerak dari telefon tetamu ke telefon pengurus dan papan meja depan.",
+    "try": "Hantar mesej tetamu",
+    "tryBody": "Pilih apa yang tetamu tulis, kemudian jadi pengurus. Pilihan anda mengubah apa yang tetamu diberitahu.",
+    "board": "Buka meja langsung",
+    "boardBody": "Apa yang pelayan pegang sekarang: permintaan yang menunggu, tarikh akhir seterusnya dan lognya.",
+    "whatsapp": "Sembang dengan ejen di WhatsApp",
+    "whatsappBody": "Hantar “judge mode”. Anda mendapat tempahan rekaan dan jam pantas, dan menjadi tetamu serta pengurus.",
+    "whatsappText": "judge mode",
+    "video": "Tonton video demo",
+    "videoBody": "Bawah lima minit, dari mesej pertama tetamu hingga penilaian."
+  },
+  "faq": {
+    "title": "Soalan",
+    "live": "Boleh saya bersembang dengannya di WhatsApp sekarang?",
+    "liveA": "Ejen sudah dipasang dan nombor WhatsApp sudah disambung, tetapi kami belum mengukur perbualan tetamu sebenar. Bila sembang dibuka kepada pelawat, pautannya muncul dalam senarai di atas. Halaman mesej tetamu ialah ulang tayang dan menyatakannya.",
+    "model": "Adakah AI memutuskan siapa mendapat bayaran balik?",
+    "modelA": "Tidak. Ejen Kipps memahami tetamu dan mengisi permintaan. Pelayan kemudian menggunakan peraturan bertulis hotel, jadi permintaan yang sama sentiasa mendapat jawapan yang sama, dan bayaran balik sentiasa diputuskan oleh manusia.",
+    "silent": "Apa berlaku jika tiada pengurus menjawab?",
+    "silentA": "Setiap jenis permintaan ada jalan sandarannya. Daftar keluar lewat menjadi simpanan bagasi percuma, tukar bilik menjadi bilik kosong jenis yang sama, dan bayaran balik kekal terbuka hingga waktu pejabat. Tetamu diberitahu yang mana satu.",
+    "person": "Boleh tetamu minta bercakap dengan orang?",
+    "personA": "Boleh, bila-bila masa. Permintaan itu, atau perkataan keselamatan seperti asap atau gas, melangkau peraturan dan terus sampai kepada orang.",
+    "numbers": "Ke mana nombor telefon pergi?",
+    "numbersA": "Ke kenalan Kipps tetamu, supaya hotel boleh membalas. {name} menyimpannya dalam ingatan semasa permintaan terbuka dan tidak pernah menulisnya ke log atau meja langsung.",
+    "real": "Ada hotel yang menggunakannya?",
+    "realA": "Tidak. Hotel, tetamu dan tempahan adalah rekaan, dan tiada sistem tempahan atau bayaran sebenar di belakangnya."
   }
 }

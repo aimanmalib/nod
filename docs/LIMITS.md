@@ -11,7 +11,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   the built-in Tag Contact function, using the `contact_tag` that `check_status` returns (D-N15).
 - **The number comes from the agent.** Without `phone` in the function call nothing is saved (`kipps.contact_skipped`
   `no_contact`); after a restart the server no longer knows open requests' numbers (D-N11). No real guest chat has passed a
-  number yet: that needs the WhatsApp number connected to the agent.
+  number yet: the WhatsApp number is connected (`evidence/whatsapp.json`), but no chat on it has been measured.
 - **New contacts show the source `CSV`**, the API's default; Nod does not set a source.
 - **Credits.** The wallet path answers 404 to the API key, so the spend of these calls is read in the dashboard, not by API.
 
@@ -54,5 +54,5 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **Why not live.** The Kipps conversation API (`/v2/kipps/conversation/`, the official n8n node's chat path) opens
   conversations for web chatbots only. Called with the Nod Desk WhatsApp agent it answers 400 "object does not exist", and
   the organisation has no web chatbot (`evidence/spikes/S6-v2.json`, 0 credits).
-- **Lifting it.** A web chatbot in the same organisation with the same functions, or a WhatsApp chat once the number is
-  connected (judge mode).
+- **Lifting it.** A web chatbot in the same organisation with the same functions, or a measured WhatsApp chat on the
+  connected number (judge mode); `NOD_WA_NUMBER` then puts the chat link on `/`.

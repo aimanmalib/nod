@@ -30,7 +30,8 @@ Two minutes, nothing to install:
 To run the whole server on your machine: `bash demo/run.sh` (Docker only; see [Run it](#run-it)).
 
 What is live today and what is not is stated plainly under [Limits](#limits): the Kipps agent is set up and the server writes
-real Kipps contacts, but the WhatsApp number is not connected yet, so no guest has reached the agent on WhatsApp.
+real Kipps contacts. The WhatsApp number is connected to the agent since 17 December ([reading](evidence/whatsapp.json)), but no guest
+conversation on it has been measured yet.
 
 ## The problem
 
@@ -65,7 +66,7 @@ The ladder minutes, the rules, the prices and every sentence the server sends ar
 | WhatsApp agent | `Nod Desk`: ten rules (`kipps/agent.md`) and a hotel knowledge base generated from config (`kipps/knowledge/`). Replies in the guest's language; never claims an action that a function result did not confirm. | Applied in the Kipps dashboard, read back field by field ([record](evidence/kipps-apply/README.md)) |
 | API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat` (`kipps/functions.json`), served at `POST /api/kipps/<secret>/<function>`. | First five applied and answering on the hosted server; `record_csat` waits for the next apply |
 | Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | Assign applied; Tag Contact is in the instructions |
-| Message templates | Seven templates in `kipps/templates/`: the manager card, guest updates in English, Hindi and Malay, and the satisfaction question. | Files ready; submission needs the connected number |
+| Message templates | Seven templates in `kipps/templates/`: the manager card, guest updates in English, Hindi and Malay, and the satisfaction question. | Files ready; not submitted for approval yet |
 | Contacts API | One contact per guest number, six custom fields, an outcome tag, updated on every status change. | Written live once with a fictional number ([evidence](evidence/contacts/live-20261217.json)) |
 | `send-template` | The server sends cards, reminders, guest updates and the satisfaction question through Kipps. | Tested against a fake Kipps |
 | n8n | `n8n/nod-follow-up.json` sends the follow-up ladder from n8n instead of the server's timer. | Checked by tests, not run inside n8n |
@@ -110,7 +111,7 @@ npm run start        # http://localhost:3000
 
 | Page | What it shows |
 |---|---|
-| `/` | The problem, the product, and what is real in this build |
+| `/` | The problem, save / action / follow-up, who talks to whom, the suite results, and the true state of every Kipps part |
 | `/try` | Send a guest message, then play the manager |
 | `/stage` | Guest, manager and front desk board on one screen |
 | `/board` | The live desk: requests waiting for a manager with their follow-up countdown, decisions, requests the rules settled, and the event log; refreshes every 2 s |
@@ -160,8 +161,9 @@ Measurements against the real Kipps API are in [docs/P0.md](docs/P0.md) and `evi
 
 | Works today | Not yet |
 |---|---|
-| Kipps agent `Nod Desk` applied with five API functions; hosted server answers them | WhatsApp number not connected, so no guest has reached the agent on WhatsApp |
-| Contacts written live with a fictional number | Templates not submitted for approval (needs the number) |
+| Kipps agent `Nod Desk` applied with five API functions; hosted server answers them | No guest conversation on WhatsApp measured yet |
+| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Templates not submitted for approval, so cards and updates cannot reach a phone |
+| Contacts written live with a fictional number | Contacts not yet written from a guest's chat |
 | Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Satisfaction question on the hosted server, not yet sent to a real guest (templates not approved) |
 | n8n flow file checked against the published node packages | Not run inside an n8n instance |
 | Voice call to the duty manager and its `voice_decision` function, tested against a fake Kipps | Switched off: no voice number bought, no call placed |

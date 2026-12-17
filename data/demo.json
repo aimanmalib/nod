@@ -66,11 +66,41 @@
       { "code": "NOD-1006", "guest": "Imran K.", "room": "106", "status": "auto" }
     ]
   },
+  "night": {
+    "lang": "hi-Latn",
+    "messages": [
+      { "at": "23:04", "text": "AC kharab hai, room badal do" },
+      { "at": "23:31", "text": "Hello? Koi hai?" },
+      { "at": "00:20", "text": "Bahut garmi hai. Kal review mein likhenge." }
+    ],
+    "seenAt": "07:42"
+  },
+  "contact": {
+    "booking_code": "NOD-1004",
+    "room": "104",
+    "guest_lang": "hi-Latn",
+    "last_request": "room_move",
+    "request_status": "approved",
+    "csat": "5",
+    "tag": "nod:room_move:approved"
+  },
+  "route": [
+    { "id": "ask", "from": "whatsapp", "to": "kipps" },
+    { "id": "function", "from": "kipps", "to": "server" },
+    { "id": "save", "from": "server", "to": "kipps" },
+    { "id": "card", "from": "server", "to": "whatsapp" },
+    { "id": "tap", "from": "whatsapp", "to": "server" },
+    { "id": "answer", "from": "server", "to": "whatsapp" }
+  ],
+  "faq": ["live", "model", "silent", "person", "numbers", "real"],
   "build": [
-    { "id": "walkthrough", "state": "works" },
-    { "id": "conversation", "state": "scripted" },
-    { "id": "rules", "state": "works" },
-    { "id": "agent", "state": "notBuilt" },
-    { "id": "bookings", "state": "works" }
+    { "id": "agent", "state": "ready" },
+    { "id": "functions", "state": "live" },
+    { "id": "contacts", "state": "live" },
+    { "id": "templates", "state": "waiting" },
+    { "id": "voice", "state": "off" },
+    { "id": "n8n", "state": "tested" },
+    { "id": "bookings", "state": "mock" },
+    { "id": "walkthrough", "state": "scripted" }
   ]
 }

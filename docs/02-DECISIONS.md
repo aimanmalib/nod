@@ -473,3 +473,18 @@ into `evidence/board.json`.
 - **The admin «undo a taught answer» control is not on this page**: it needs the admin token and belongs on a page that
   asks for it; `/api/learn` already does this.
 - Lane and log lengths, scan size and ask length are in `config/nod.json board`.
+
+## D24. The home page states how live each Kipps part is, and draws its numbers from evidence/ (17 December 2026)
+
+**Decision.** `/` drops the work-in-progress strip and the five-step recap. It now shows the problem, save / action / follow-up,
+the judge's links, one table of Kipps parts with their state (`data/demo.json` `build`), the route of one request, the suite
+results and questions.
+
+**Choices made here.**
+- **Two reds in the table mean different things in words.** "Live" is for parts that answered for real (functions, contacts);
+  the agent is "Set up": its number is connected, but no guest conversation has been measured (`evidence/whatsapp.json`).
+- **The suite figures and the board delay are computed** from `evidence/suite/` and `evidence/board.json` at build time; the
+  ladder minutes come from `config/nod.json`. A test ties the page to the suite file the live desk uses.
+- **The WhatsApp chat link is a runtime value** (`NOD_WA_NUMBER`), so the number stays out of git (D-N11). It stays unset until
+  a live chat has been measured: a link to a chat nobody has tested would be worse than none.
+- **The architecture is drawn in HTML**, not the English SVG, so it reads at 320 px and in Malay.

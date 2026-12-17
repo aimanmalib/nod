@@ -57,4 +57,15 @@ test("demo.json: every story is complete", () => {
     if (s.steps.includes("sent")) for (const field of ["asks", "tried", "policy", "suggested"]) assert.ok(s.card?.[field], `${s.id}: card.${field}`);
   }
   for (const row of demo.build) assert.ok(en.build[row.id] && en.build[`${row.id}Note`] && en.build[row.state], `build row ${row.id}`);
+  for (const id of demo.faq) assert.ok(en.faq[id] && en.faq[`${id}A`], `faq ${id}`);
+  for (const hop of demo.route) assert.ok(en.route[hop.id] && en.route[hop.from] && en.route[hop.to] && hop.from !== hop.to, `route ${hop.id}`);
+  const fields = Object.keys(json("config/nod.json").kipps.contacts.fields);
+  assert.deepEqual(Object.keys(demo.contact).filter((k) => k !== "tag"), fields, "the drawn contact has the fields the server writes");
+});
+
+test("no page calls the product unfinished", () => {
+  for (const file of ["en", "ms"]) {
+    const text = readFileSync(new URL(`../messages/${file}.json`, import.meta.url), "utf8");
+    assert.doesNotMatch(text, /work in progress|not built yet|masih dibina|belum dibina|build week/i, file);
+  }
 });

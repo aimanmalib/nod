@@ -44,6 +44,7 @@ export function Stage() {
         <div>
           <h1 className="text-3xl font-bold tracking-display">{t("stage.title")}</h1>
           <p className="mt-3 text-muted-foreground">{t("stage.lead")}</p>
+          <p className="mt-2 text-sm text-muted-foreground" data-testid="replay-note">{t("stage.replayNote")}</p>
         </div>
         <Segmented
           legend={t("stage.ending")}

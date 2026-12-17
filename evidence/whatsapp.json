@@ -1,0 +1,23 @@
+{
+  "question": "Is a WhatsApp Business number connected to the Kipps account, and how many templates does it have?",
+  "measured_at": "2026-12-17T12:51:54Z",
+  "credits_spent": 0,
+  "reads": [
+    {
+      "method": "GET",
+      "path": "/integrations/whatsapp-user/",
+      "status": 200,
+      "connected_numbers": 1
+    },
+    {
+      "method": "GET",
+      "path": "/integrations/get-whatsapp-templates/",
+      "status": 200,
+      "templates": 0
+    }
+  ],
+  "number_connected": true,
+  "templates_submitted": 0,
+  "guest_conversations_measured": 0,
+  "note": "Only counts are recorded: the response itself carries the number and access tokens, which never enter this repository. The number was connected on 17 December 2026 and set on the Nod Desk agent in the dashboard. No guest conversation on WhatsApp has been measured yet."
+}

@@ -10,7 +10,7 @@ test("first screen: one sentence names the problem, one primary action, the prod
   const log = watch(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.hero.title);
-  const primary = page.locator("main").getByRole("link", { name: en.hero.primary });
+  const primary = page.locator("main").getByRole("link", { name: en.hero.primary, exact: true });
   await expect(primary).toBeVisible();
   const box = await primary.boundingBox();
   expect(box!.y + box!.height, "primary action sits on the first screen").toBeLessThanOrEqual(page.viewportSize()!.height);
@@ -33,7 +33,7 @@ test("first screen: one sentence names the problem, one primary action, the prod
 test("judge path: the guest asks, the visitor plays the manager, the guest is told", async ({ page }) => {
   const log = watch(page);
   await page.goto("/");
-  await page.locator("main").getByRole("link", { name: en.hero.primary }).click();
+  await page.locator("main").getByRole("link", { name: en.hero.primary, exact: true }).click();
   await expect(page).toHaveURL(/\/try$/);
   await expect(heading(page)).toHaveText(en.try.title);
   // not a live chat, and the page says so before anything is sent (D21)
@@ -116,7 +116,7 @@ test("language: the toggle switches every screen and the choice survives a reloa
   await page.getByRole("button", { name: "BM" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.hero.title);
   await expect(page.locator("html")).toHaveAttribute("lang", "ms");
-  const primary = await page.locator("main").getByRole("link", { name: ms.hero.primary }).boundingBox();
+  const primary = await page.locator("main").getByRole("link", { name: ms.hero.primary, exact: true }).boundingBox();
   expect(primary!.y + primary!.height, "primary action sits on the first screen in Malay too").toBeLessThanOrEqual(page.viewportSize()!.height);
   await page.goto("/try");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.try.title);
@@ -137,4 +137,26 @@ test("full motion: the hero plays the run (autoplay is on)", async ({ page }) =>
   await page.goto("/");
   await expect(page.locator("main [data-autoplay=on]:visible").first()).toBeVisible();
   await expect(page.locator("main [data-autoplay=off]")).toHaveCount(0);
+});
+
+test("home: the judge's links, the true state of every part, and questions that open, in both languages", async ({ page }) => {
+  const log = watch(page);
+  await page.goto("/");
+  for (const [lang, words] of [["EN", en], ["BM", ms]] as const) {
+    await page.getByRole("button", { name: lang }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", lang === "EN" ? "en" : "ms");
+    await expect(page.getByRole("heading", { name: words.problem.title })).toBeVisible();
+    // no chat link while the server has no number, no video link while the config has none
+    await expect(page.getByTestId("judge-steps").getByRole("link")).toHaveCount(config.video ? 4 : 3);
+    for (const row of demo.build) await expect(page.getByRole("row", { name: words.build[row.id] }).first()).toContainText(words.build[row.state]);
+    const answer = page.getByText(fill(words.faq.silentA));
+    await expect(answer).toBeHidden();
+    await page.getByText(words.faq.silent).click();
+    await expect(answer).toBeVisible();
+    await page.getByText(words.faq.silent).click();
+  }
+  await page.getByRole("button", { name: "EN" }).click();
+  await page.getByTestId("judge-steps").getByRole("link", { name: en.judge.board }).click();
+  await expect(page).toHaveURL(/\/board$/);
+  log.expectClean();
 });
