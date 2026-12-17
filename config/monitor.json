@@ -1,5 +1,5 @@
 {
-  "_about": "Host monitor (scripts/monitor.mjs, one hourly cron line): health and credit reading until watch_until, then one purge of guest text on purge_at, then the cron line removes itself. The site origin is kit.config.json url.",
+  "_about": "Host monitor (scripts/monitor.mjs, one hourly cron line): health and credit reading until watch_until, then one purge of guest text on purge_at, then the cron line removes itself. The site origin is kit.config.json url. While watching it also asks Kipps whether the WhatsApp number is still connected (the rented number can be taken back).",
   "health_path": "/api/health",
   "purge_path": "/api/admin/purge",
   "watch_until": "2026-12-23T23:59:00+05:30",
@@ -10,10 +10,21 @@
   "state": "state/monitor-state.json",
   "secrets": "state/nod.env",
   "cron_marker": "# NOD-MONITOR",
+  "whatsapp": {
+    "_about": "Read-only, no credits: the template list answers 404 «WhatsApp integration not found for the organization.» once the number is gone. Only the HTTP code and the template count are kept; the key comes from secrets, the host and auth header from config/nod.json kipps. Other codes (401, 5xx, timeout) are logged as unknown and change nothing.",
+    "path": "/integrations/get-whatsapp-templates/",
+    "secrets": "state/kipps.env",
+    "lost_status": [
+      404
+    ],
+    "alert_after_failures": 1
+  },
   "alerts": {
     "down": "Nod demo is down: {url}{path} failed {fails} checks in a row (last: {why}). Judges may be testing it until {until}. Roll back: bash deploy/deploy.sh --rollback in the nod folder.",
     "up": "Nod demo is back: {url}{path} answers again after {fails} failed checks.",
     "purge_failed": "Nod judge data purge failed ({why}); it is retried every hour while the cron line stays.",
-    "purged": "Nod judge data purged ({escalations} requests, {followups} follow-ups, {learned} taught answers) and the monitor cron line removed itself."
+    "purged": "Nod judge data purged ({escalations} requests, {followups} follow-ups, {learned} taught answers) and the monitor cron line removed itself.",
+    "wa_lost": "Nod's WhatsApp number is no longer connected to Kipps: {path} answered HTTP {http} (integration not found). Guests and judges who message the bot get no reply; the site and {url}/try still work. Reconnect the number in the Kipps dashboard (Integrations, WhatsApp) and check the rental.",
+    "wa_back": "Nod's WhatsApp number is connected to Kipps again ({templates} templates listed)."
   }
 }

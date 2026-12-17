@@ -3,7 +3,8 @@
 // path and text. It must run on the host's plain node (v18): no TypeScript, no dependencies, global fetch only.
 //   until watch_until: GET <url>/api/health, append one line to state/monitor.jsonl (HTTP code, ok, version, credit balance,
 //                      waiting requests; no secrets, no numbers); alert once when it fails alert_after_failures times in a row
-//                      and once when it answers again.
+//                      and once when it answers again. Then GET the Kipps template list with the key from state/kipps.env:
+//                      404 means the rented WhatsApp number is no longer connected; alert once, and once when it is back.
 //   from purge_at:     POST <url>/api/admin/purge with NOD_ADMIN_TOKEN from state/nod.env (wipes guest and judge text), then
 //                      remove its own cron line (the line carrying cron_marker). A failed purge alerts and is retried next hour.
 //   in between:        nothing.
@@ -22,14 +23,43 @@ export function phase(now, cfg, state) {
   return state.purged_at ? "done" : "purge";
 }
 
-/** Fold one health result into the stored state; `alert` is "down", "up" or null. */
-export function nextState(state, ok, cfg) {
-  const before = state.fails ?? 0;
+/** Fold one result into the stored state under `<prefix>fails` / `<prefix>down`; `alert` is "down", "up" or null. */
+export function nextState(state, ok, cfg, prefix = "") {
+  const [fk, dk] = [`${prefix}fails`, `${prefix}down`];
+  const before = state[fk] ?? 0;
   const fails = ok ? 0 : before + 1;
-  const wasDown = Boolean(state.down);
+  const wasDown = Boolean(state[dk]);
   const down = ok ? false : wasDown || fails >= cfg.alert_after_failures;
   const alert = !wasDown && down ? "down" : wasDown && !down ? "up" : null;
-  return { state: { ...state, fails, down }, alert, failsBefore: before };
+  return { state: { ...state, [fk]: fails, [dk]: down }, alert, failsBefore: before };
+}
+
+/** Is the WhatsApp number still connected? Only the HTTP code and the template count leave this function (the
+ * integration answers can carry the number and tokens). `ok` is true, false (a lost_status code) or null (unknown). */
+export async function probeWhatsApp(base, path, headers, wa, timeoutS, fetcher = fetch) {
+  try {
+    const r = await fetcher(base + path, { headers, signal: AbortSignal.timeout(timeoutS * 1000) });
+    let templates = null;
+    if (r.status === 200) {
+      const body = await r.json().catch(() => null);
+      const list = Array.isArray(body) ? body : Array.isArray(body?.results) ? body.results : Array.isArray(body?.data) ? body.data : null;
+      templates = list ? list.length : null;
+    }
+    return { http: r.status, ok: r.status === 200 ? true : wa.lost_status.includes(r.status) ? false : null, templates };
+  } catch (e) {
+    return { http: null, ok: null, templates: null, why: e?.name === "TimeoutError" ? "timeout" : "no answer" };
+  }
+}
+
+/** The Kipps host and headers for the monitor, or null when no key is on this host. */
+function kippsAccess(root, wa) {
+  const p = join(root, wa.secrets);
+  const key = existsSync(p) ? parseEnv(readFileSync(p, "utf8")).KIPPS_API_KEY : null;
+  if (!key) return null;
+  const k = readJson(join(root, "config/nod.json")).kipps;
+  const sub = (v) => v.replace("{key}", key).replace("{org}", process.env.KIPPS_ORG_ID ?? "");
+  const headers = Object.fromEntries(Object.entries(k.auth[0].headers).map(([h, v]) => [h, sub(v)]));
+  return { base: (process.env.KIPPS_BASE_URL || k.base_url).replace(/\/$/, ""), headers };
 }
 
 /** Fill {name} slots; unknown slots stay as written. */
@@ -107,6 +137,19 @@ export async function run({ root, now, fetcher = fetch, notify, crontab }) {
     const vars = { url: origin, path: cfg.health_path, fails: r.ok ? n.failsBefore : n.state.fails, why, until: cfg.watch_until };
     if (n.alert === "down") notify(fill(cfg.alerts.down, vars), "warn");
     if (n.alert === "up") notify(fill(cfg.alerts.up, vars), "info");
+    const access = cfg.whatsapp ? kippsAccess(root, cfg.whatsapp) : null;
+    if (access) {
+      const w = await probeWhatsApp(access.base, cfg.whatsapp.path, access.headers, cfg.whatsapp, cfg.timeout_s, fetcher);
+      line.wa = w;
+      logLine({ kind: "whatsapp", ...w });
+      if (w.ok !== null) {
+        const m = nextState(n.state, w.ok, cfg.whatsapp, "wa_");
+        saveState(m.state);
+        const wv = { url: origin, path: cfg.whatsapp.path, http: w.http, templates: w.templates ?? 0 };
+        if (m.alert === "down") notify(fill(cfg.alerts.wa_lost, wv), "warn");
+        if (m.alert === "up") notify(fill(cfg.alerts.wa_back, wv), "info");
+      }
+    }
     return line;
   }
   if (what !== "purge") return null;

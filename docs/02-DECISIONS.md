@@ -746,3 +746,22 @@ Overrides: D34 (the «one step up» wording of the reopen priority).
 - **Tests.** `tests/unit/manager-inbox.test.ts`: a listed manager gets the link, a guest and a call without a number get
   nothing, the cap and the count of the rest, and the sender class per call without the number.
 - **Undo.** Remove `manager_inbox` from `FUNCTIONS` and `kipps/functions.json`; the `sender` column can stay (nullable).
+
+## D37. The hourly monitor also checks that the rented WhatsApp number is still connected (17 December 2026)
+
+- **Context.** The bot's WhatsApp number is rented: the SIM is not ours, and the number can drop off the Kipps organisation
+  without warning. The site health check (D29) would stay green while every guest and judge message went unanswered.
+- **Decision.** While it watches, `scripts/monitor.mjs` also sends one read-only GET (no credits) to the Kipps template list,
+  `config/monitor.json whatsapp.path`, with the key from `state/kipps.env`. That endpoint answers 404 «WhatsApp integration
+  not found for the organization.» once the number is gone. 404 (`whatsapp.lost_status`) warns once through `notify.sh`; a
+  later 200 tells once that it is back. 401, 5xx and timeouts are logged as unknown and neither alert nor clear the state,
+  so a bad key or a Kipps outage does not raise a false «number lost». No key on the host = no request.
+- **Why this endpoint.** The integration endpoint (`/integrations/whatsapp-user/`) returns the number and the Meta access
+  tokens to an API key; the template list returns neither, and only the HTTP code and the template count are kept.
+- **Tests.** `tests/monitor.test.mjs`: 200 → 404 → 404 → 200 gives one warn and one info, the log rows hold only
+  `http`, `ok`, `templates`, and the key, a token and a number in the fake answer never reach the log; 401, 500 and no
+  answer do not alert and do not clear a lost number; without a key nothing is asked. The two alert tests are red on the
+  previous monitor.
+- **Not done here.** Setting the WhatsApp two-step PIN and reading the rental end date are dashboard and phone steps, kept
+  as a delegated task outside the repository.
+- **Undo.** Delete `whatsapp` from `config/monitor.json`; the monitor then skips the check.
