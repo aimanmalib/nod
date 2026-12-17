@@ -1,0 +1,52 @@
+# Public CI for Nod. No secrets: every job runs offline with fictional data. The jobs only run once the repository is public.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  NO_COLOR: "1"
+jobs:
+  gate:
+    name: Tests, scenarios, type check, build (Ubuntu)
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run suite
+      - run: npm run typecheck
+      - run: npm run build
+
+  gate-bash32:
+    # The README tells judges to run scripts/gate.sh. macOS still ships bash 3.2 as /bin/bash, where `set -u` and empty
+    # arrays behave differently, so the whole gate runs under that shell too.
+    name: scripts/gate.sh under macOS bash 3.2
+    if: ${{ !github.event.repository.private }}
+    runs-on: macos-14
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Confirm the shell is bash 3.2
+        run: |
+          /bin/bash --version
+          /bin/bash -c '[ "${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}" = "3.2" ]'
+      - run: /bin/bash -n scripts/gate.sh
+      - run: npm ci
+      - run: /bin/bash scripts/gate.sh

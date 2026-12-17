@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Community files: contributing guide, security policy, code of conduct, this changelog, issue and pull request templates.
+- Continuous integration for the public repository: the gate on Ubuntu and the gate under the macOS system bash 3.2.
+- Every hotel rule, minute, price and guest text in `config/`, checked by schema before the server starts, and shown
+  read-only on `/settings`.
+- A deterministic policy engine that decides each guest request.
+- A fictional hotel system (rooms, stays, payments) and an event log in one SQLite file.
+- An escalation state machine with an SLA ladder that survives restarts, and a word-limited manager card.
+- The Kipps agent's five API functions (`lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`)
+  behind a secret path, and a guarded Kipps client for manager cards and guest updates.
+- The Kipps agent kept as code in `kipps/`: rules, function schemas, templates and knowledge.
+- Teach once: a manager's answer to a new question is saved and reused for the next guest, and can be revoked.
+- 40 offline guest scenarios with a recorded run.
+- The signed one-time decision page `/d/<token>`: Approve, Change, Decline or Take over.
+- A tag on the guest's Kipps contact for each final request.
+- Fifteen product decisions, one file each, in `docs/decisions/`.
+
+## [0.1.1] - 2026-12-15
+
+### Added
+
+- Page scaffold, design tokens and kit components.
+- A scripted guest request played end to end on `/`, `/try` and `/stage`: guest, manager card and front desk board.
+- Tests for the request machine, the judge path and the visual floor.
+- Hosted demo: named service, data volume, runtime secrets, resource limits and a container health check.
+

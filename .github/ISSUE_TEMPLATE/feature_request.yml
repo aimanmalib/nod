@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a change to how Nod handles guests or managers.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who is affected (guest, duty manager, owner) and what gets in their way today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you suggest
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Could it be a setting?
+      description: Nod keeps values in config/, messages/ and data/. Say which value would change, if any.
