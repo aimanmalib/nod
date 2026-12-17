@@ -4,6 +4,7 @@
 // Run with the key in the environment:  set -a; . state/kipps.env; set +a; npm run kipps:status -- --write
 // --write saves evidence/templates.json. The answers carry the WhatsApp number, ids, function URLs with the path
 // secret and access tokens: only counts, names, languages, categories and review states are kept; nothing else is printed.
+// Each template row carries the language code and category Meta holds (live_language, live_category).
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { applyStatus } from "../src/kipps/apply-status.ts";
 
@@ -29,11 +30,13 @@ async function get(path) {
   return { read: { method: "GET", path, status: res.status, count: list.length }, list };
 }
 
+// Draft templates (`submittable: false`, languages the Kipps form does not offer) are kept in kipps/ but never submitted.
 const expected = {
   templates: readdirSync(at("kipps/templates/"))
     .filter((f) => f.endsWith(".json"))
     .sort()
     .map((f) => json(`kipps/templates/${f}`))
+    .filter((t) => t.submittable !== false)
     .map((t) => ({ name: t.name, language: t.language, category: t.category })),
   functions: json("kipps/functions.json").functions.filter((f) => f.gate === null).map((f) => f.name),
   builtIn: cfg.built_in,

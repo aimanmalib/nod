@@ -1,5 +1,5 @@
 {
-  "template": { "guest_update": "Kemas kini permintaan anda {{1}}: {{2}}. Balas di sini jika anda perlukan apa-apa lagi.", "csat": "Bagaimana layanan kami untuk permintaan anda {{1}}? Balas dengan satu nombor dari 1 (lemah) hingga 5 (sangat baik)." },
+  "template": { "guest_update": "Kemas kini permintaan anda {{1}}: {{2}}. Balas di sini jika anda perlukan apa-apa lagi.", "csat": "Bagaimana layanan kami untuk permintaan anda {{1}}? Balas dengan satu nombor dari 1 (lemah) hingga 5 (sangat baik).", "fix_check": "Kerja untuk permintaan anda {{1}} sudah siap. Adakah ia berfungsi sekarang? Tekan Ya atau Tidak.", "fix_check_buttons": ["Ya", "Tidak"] },
   "hint": {
     "auto_done": "Selesai: {detail}.",
     "needs_info": "Saya perlukan satu butiran lagi dahulu: {field}.",

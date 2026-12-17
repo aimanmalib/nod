@@ -595,3 +595,26 @@ answer (revoking it), then deletes its own crontab line. Every date, path and al
 
 **Undo.** `crontab -l | grep -v '# NOD-MONITOR' | crontab -`; delete `scripts/monitor.mjs`, `config/monitor.json`,
 `app/api/admin/purge/`, `src/retention/`, `config/retention.json`.
+
+## D30. Templates follow the Kipps form: English and Hindi, three manager cards, a fix check (17 December 2026)
+
+**Context.** The Create Template form in the Kipps dashboard offers English (US) and Hindi only, so the Malay and Tamil guest
+templates could never be submitted. Meta reviews each template once and keeps its name for good; a long card with eight
+variables is the kind it most often sends back, and the planned «Is it working now?» follow-up had no template at all.
+
+**Decision.**
+- **Guest and satisfaction templates in English and Hindi** (`kipps.template_langs`, `csat.template_langs`). Malay and Tamil
+  guests get the English template; the agent still replies in their language. Their files stay in `kipps/templates/` with
+  `"submittable": false` (`kipps.draft_langs`, `csat.draft_langs`), and `npm run kipps:status` leaves them out.
+- **Three manager cards go to review at once**: the eight-slot card (link in the text), the same card with quick replies, and
+  `nod_manager_card_short_en` with five slots and the link token as a dynamic URL button (`card.short`). `card.template`
+  names the one the server sends; `card.full_template` names the eight-slot card. Whichever card Meta approves first is
+  chosen by editing `card.template`, no code change. The short card's button parameter goes in `template_components`, which
+  the send-template schema lists without a shape; the first live card is the test.
+- **Fix check templates** `nod_fix_check_en` / `_hi`, with Yes / No quick replies from `config/lang/<lang>.json`
+  (`fix_check`). Every language file carries the text so the files keep the same keys; the timer that sends it comes later.
+- **`kipps:status` records the language code and category Meta holds** (`live_language`, `live_category`) and lists any
+  template Meta moved to another category in `templates_recategorised`: that one is rewritten as Utility under a new name.
+
+**Undo.** Set `card.template` back to `nod_manager_card_en`; put `ms`/`ta` back in `template_langs` and empty the draft lists;
+delete `card.short`, `fix_check` and the `fix_check` texts; run `npm run kipps:kb`.

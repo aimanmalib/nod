@@ -44,7 +44,10 @@ export const nodSchema = z.object({
   followup: z.object({ due_limit: z.number().int().min(1).max(500) }),
   links: z.object({ ttl_min: minutes, path: z.string().regex(/^\/[a-z]+\/$/, "a path like /d/") }),
   card: z.object({
+    /** The template the server sends: full_template or short.template, whichever Meta approved first (KJ11). */
     template: id,
+    /** The eight-slot card ({{8}} = the link in the body). */
+    full_template: id,
     body: z.string().min(1),
     max_words: z.number().int().positive(),
     no_suggestion: z.string().min(1),
@@ -55,6 +58,13 @@ export const nodSchema = z.object({
     buttons: z.array(z.string().min(1).max(20)).min(1).max(3),
     /** Example values Meta asks for when a template is submitted ({{1}}…{{8}}); fiction, no phone numbers. */
     sample: z.array(z.string().min(1)).length(8),
+    /** The short card: at most five body slots, the link token in a dynamic URL button (KJ11). */
+    short: z.object({
+      template: id,
+      body: z.string().min(1),
+      slots: z.array(z.enum(["need", "guest", "room", "ask", "tried", "policy", "suggested"])).min(1).max(5),
+      button: z.object({ text: z.string().min(1).max(20), url: z.string().regex(/^https:\/\/[^{}\s]+\{\{1\}\}$/, "an https URL ending in {{1}}"), sample: z.string().min(1) }),
+    }),
   }),
   board: z.object({
     poll_ms: z.number().int().min(500),
@@ -84,6 +94,8 @@ export const nodSchema = z.object({
     /** Template name for guest updates; {lang} is one of template_langs, else the fallback (D-N04, D-N14). */
     guest_template: z.string().regex(/^[a-z0-9_]*\{lang\}[a-z0-9_]*$/, "a template name with {lang}"),
     template_langs: z.array(z.string().min(2)).min(1),
+    /** Languages whose template files are kept in kipps/templates but not submitted (the Kipps form offers English + Hindi). */
+    draft_langs: z.array(z.string().min(2)),
     template_lang_fallback: z.string().min(2),
     template_category: z.enum(["UTILITY"]),
     /** The request reference used as {{1}} in template examples. */
@@ -140,6 +152,12 @@ export const nodSchema = z.object({
   /** G-c: one 1–5 question after closed; template {lang} only for the languages listed (else the fallback). */
   csat: z.object({
     delay_min: minutes,
+    template: z.string().regex(/^[a-z0-9_]*\{lang\}[a-z0-9_]*$/, "a template name with {lang}"),
+    template_langs: z.array(z.string().min(2)).min(1),
+    draft_langs: z.array(z.string().min(2)),
+  }),
+  /** Event follow-up after an approved fix: «Is it working now?» with Yes / No quick replies (JG8). */
+  fix_check: z.object({
     template: z.string().regex(/^[a-z0-9_]*\{lang\}[a-z0-9_]*$/, "a template name with {lang}"),
     template_langs: z.array(z.string().min(2)).min(1),
   }),
@@ -234,7 +252,12 @@ export const budgetSchema = z.object({
 const text = z.string().min(1);
 export const guestLangSchema = z.object({
   /** Bodies of the WhatsApp templates in this language (kipps/templates/ is built from them for the template languages). */
-  template: z.object({ guest_update: text, csat: text }),
+  template: z.object({
+    guest_update: text,
+    csat: text,
+    fix_check: text,
+    fix_check_buttons: z.array(z.string().min(1).max(20)).length(2),
+  }),
   hint: z.record(z.enum(["auto_done", "needs_info", "sent_to_manager", "refused", "duplicate", "busy", "handover", "safety"]), text),
   update: z.object({ waiting: text, learned_intro: text }),
   outcome: z.record(z.enum(["approved", "changed", "declined", "taken_over"]), text),

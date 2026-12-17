@@ -28,7 +28,7 @@ export const SLOTS: readonly (keyof CardInput)[] = ["need", "guest", "room", "as
 const SHORTENABLE: readonly (keyof CardInput)[] = ["ask", "tried", "policy", "suggested"];
 
 export type Card =
-  | { ok: true; template: string; params: string[]; body: string; words: number }
+  | { ok: true; template: string; params: string[]; body: string; words: number; /** URL button parameter (short card). */ button?: string }
   | { ok: false; missing: (keyof CardInput)[] };
 
 /** One line: whitespace runs (line breaks, tabs, repeated spaces) become one space. */
@@ -46,21 +46,34 @@ function shorten(text: string, words: number): string {
   return all.length <= words ? text : `${all.slice(0, Math.max(1, words)).join(" ")}…`;
 }
 
+/** The last path segment of the decision link: what the short card's URL button appends to its fixed address. */
+export const linkToken = (link: string) => link.slice(link.lastIndexOf("/") + 1);
+
+/**
+ * The card config/nod.json card.template names: the eight-slot card (link in the body) or the short card (card.short: at
+ * most five slots, the link token in a URL button, KJ11). Every slot the chosen card uses, and the link, must be filled.
+ */
 export function buildCard(input: CardInput, card: NodConfig["card"]): Card {
+  const isShort = card.template === card.short.template;
+  const slots: readonly (keyof CardInput)[] = isShort ? card.short.slots : SLOTS;
+  const template = isShort ? card.short.body : card.body;
   const p = Object.fromEntries(SLOTS.map((k) => [k, oneLine(input[k])])) as CardInput;
-  const missing = SLOTS.filter((k) => !p[k]);
+  const missing = SLOTS.filter((k) => !p[k] && (k === "link" || slots.includes(k)));
   if (missing.length) return { ok: false, missing };
 
-  let body = render(card.body, SLOTS.map((k) => p[k]));
+  const shortenable = SHORTENABLE.filter((k) => slots.includes(k));
+  const draw = () => render(template, slots.map((k) => p[k]));
+  let body = draw();
   while (wordCount(body) > card.max_words) {
     const over = wordCount(body) - card.max_words;
-    const longest = [...SHORTENABLE].sort((a, b) => wordCount(p[b]) - wordCount(p[a]))[0];
-    const have = wordCount(p[longest]);
+    const longest = [...shortenable].sort((a, b) => wordCount(p[b]) - wordCount(p[a]))[0];
+    const have = longest ? wordCount(p[longest]) : 0;
     if (have <= 1) throw new Error(`card body is ${wordCount(body)} words even with every free-text slot at one word`);
     // At most halve one slot per pass, so the cut is shared between long slots instead of erasing the first one.
     p[longest] = shorten(p[longest], Math.max(Math.ceil(have / 2), have - over));
-    body = render(card.body, SLOTS.map((k) => p[k]));
+    body = draw();
   }
-  const params = SLOTS.map((k) => p[k]);
-  return { ok: true, template: card.template, params, body, words: wordCount(body) };
+  const params = slots.map((k) => p[k]);
+  const out = { ok: true as const, template: card.template, params, body, words: wordCount(body) };
+  return isShort ? { ...out, button: linkToken(p.link) } : out;
 }

@@ -1,0 +1,24 @@
+{
+  "name": "nod_manager_card_short_en",
+  "category": "UTILITY",
+  "language": "en",
+  "body": "Nod needs a duty manager decision ({{1}}). The guest in room {{2}} asks: {{3}}. Policy: {{4}}. Suggested answer: {{5}}. Tap Decide to approve or change it; the link is valid 2 hours.",
+  "parameter_count": 5,
+  "example": [
+    "room_move",
+    "204",
+    "move from room 204, the AC is broken",
+    "An upgrade needs the duty manager",
+    "free upgrade to Deluxe"
+  ],
+  "buttons": [
+    {
+      "type": "URL",
+      "text": "Decide",
+      "url": "https://nod.sasateguh.com/d/{{1}}",
+      "example": [
+        "https://nod.sasateguh.com/d/sample"
+      ]
+    }
+  ]
+}

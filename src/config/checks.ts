@@ -27,9 +27,17 @@ export function crossCheck(c: ConfigSet): string[] {
   const card = c.nod.card.body;
   const slots = [...card.matchAll(/\{\{(\d+)\}\}/g)].map((m) => Number(m[1]));
   if (slots.join() !== "1,2,3,4,5,6,7,8") say("config/nod.json", "card.body must use the eight slots {{1}} to {{8}} once each, in order");
-  const valid = card.match(/valid (\d+) hours?/);
-  if (valid && Number(valid[1]) * 60 !== c.nod.links.ttl_min)
-    say("config/nod.json", `card.body says the link is valid ${valid[1]} hours but links.ttl_min is ${c.nod.links.ttl_min}`);
+  const short = c.nod.card.short;
+  const shortSlots = [...short.body.matchAll(/\{\{(\d+)\}\}/g)].map((m) => Number(m[1]));
+  if (shortSlots.join() !== short.slots.map((_, i) => i + 1).join())
+    say("config/nod.json", `card.short.body must use {{1}} to {{${short.slots.length}}} once each, in order (one per card.short.slots)`);
+  if (![c.nod.card.full_template, short.template].includes(c.nod.card.template))
+    say("config/nod.json", `card.template "${c.nod.card.template}" is neither card.full_template nor card.short.template`);
+  for (const [key, body] of [["card.body", card], ["card.short.body", short.body]]) {
+    const valid = body.match(/valid (\d+) hours?/);
+    if (valid && Number(valid[1]) * 60 !== c.nod.links.ttl_min)
+      say("config/nod.json", `${key} says the link is valid ${valid[1]} hours but links.ttl_min is ${c.nod.links.ttl_min}`);
+  }
 
   for (const [pid, p] of Object.entries(c.properties)) {
     const file = `config/property.${pid}.json`;
@@ -56,6 +64,9 @@ export function crossCheck(c: ConfigSet): string[] {
   if (!k.template_langs.includes(k.template_lang_fallback)) say("config/nod.json", `kipps.template_lang_fallback "${k.template_lang_fallback}" is not in template_langs`);
   if (!c.nod.csat.template_langs.includes(k.template_lang_fallback)) say("config/nod.json", `csat.template_langs has no template for the fallback "${k.template_lang_fallback}"`);
   for (const l of c.nod.csat.template_langs) if (!k.template_langs.includes(l)) say("config/nod.json", `csat.template_langs "${l}" is not in kipps.template_langs`);
+  for (const l of c.nod.fix_check.template_langs) if (!k.template_langs.includes(l)) say("config/nod.json", `fix_check.template_langs "${l}" is not in kipps.template_langs`);
+  if (!c.nod.fix_check.template_langs.includes(k.template_lang_fallback)) say("config/nod.json", `fix_check.template_langs has no template for the fallback "${k.template_lang_fallback}"`);
+  for (const l of k.draft_langs) if (k.template_langs.includes(l)) say("config/nod.json", `kipps.draft_langs "${l}" is also in template_langs`);
 
   const b = c.budget;
   const planned = Object.values(b.allocations).reduce((a, n) => a + n, 0) + b.judge_reserve;

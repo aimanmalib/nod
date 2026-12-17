@@ -1,0 +1,20 @@
+{
+  "name": "nod_fix_check_hi",
+  "category": "UTILITY",
+  "language": "hi",
+  "body": "आपके अनुरोध {{1}} पर काम पूरा हो गया है. क्या अब सब ठीक चल रहा है? हाँ या नहीं दबाएँ.",
+  "parameter_count": 1,
+  "example": [
+    "esc-sample"
+  ],
+  "buttons": [
+    {
+      "type": "QUICK_REPLY",
+      "text": "हाँ"
+    },
+    {
+      "type": "QUICK_REPLY",
+      "text": "नहीं"
+    }
+  ]
+}

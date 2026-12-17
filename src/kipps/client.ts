@@ -18,7 +18,8 @@ export const kippsEnv = (env: NodeJS.ProcessEnv = process.env): KippsEnv => ({
   authStyle: env.KIPPS_AUTH_STYLE,
 });
 
-export type Template = { to: string; template_name: string; parameters: { body: string[] } };
+/** template_components: Meta components beyond the body, e.g. the short card's URL button parameter (send-template schema). */
+export type Template = { to: string; template_name: string; parameters: { body: string[] }; template_components?: unknown[] };
 
 export type Failure = "not_configured" | "budget" | "insufficient_credits" | "unauthorized" | "rejected" | "unavailable";
 

@@ -1,0 +1,20 @@
+{
+  "name": "nod_fix_check_en",
+  "category": "UTILITY",
+  "language": "en",
+  "body": "We have finished the work on your request {{1}}. Is it working now? Tap Yes or No.",
+  "parameter_count": 1,
+  "example": [
+    "esc-sample"
+  ],
+  "buttons": [
+    {
+      "type": "QUICK_REPLY",
+      "text": "Yes"
+    },
+    {
+      "type": "QUICK_REPLY",
+      "text": "No"
+    }
+  ]
+}

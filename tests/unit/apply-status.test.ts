@@ -30,7 +30,20 @@ test("only names, languages, categories and states leave the comparison", () => 
   const secret = ["tok", "en-", "abc"].join("");
   const { rows } = compareTemplates(want, [{ name: "nod_csat_en", language: "en", status: "APPROVED", access_token: secret, id: 7 }]);
   expect(JSON.stringify(rows)).not.toContain(secret);
-  expect(Object.keys(rows[0]).sort()).toEqual(["category", "language", "name", "status"]);
+  expect(Object.keys(rows[0]).sort()).toEqual(["category", "language", "live_category", "live_language", "name", "status"]);
+});
+
+test("each row records the language code and category Meta holds; a category Meta changed is listed (KJ11)", () => {
+  const live = [
+    { name: "nod_csat_en", language: "en_US", category: "marketing", status: "APPROVED" },
+    { name: "nod_csat_hi", language: "hi", category: "UTILITY", status: "PENDING" },
+  ];
+  const s = applyStatus({ templates: want, functions: [], builtIn: [] }, { templates: live, functionNames: [] });
+  expect(s.templates.map((r) => [r.live_language, r.live_category])).toEqual([["en_us", "MARKETING"], ["hi", "UTILITY"]]);
+  expect(s.templates_recategorised).toEqual(["nod_csat_en"]);
+  const none = applyStatus({ templates: want, functions: [], builtIn: [] }, { templates: [], functionNames: [] });
+  expect(none.templates.every((r) => r.live_language === null && r.live_category === null)).toBe(true);
+  expect(none.templates_recategorised).toEqual([]);
 });
 
 test("functions: missing ones are named; built-ins are found by pattern", () => {
@@ -54,7 +67,11 @@ test("ready for the live test only when every template is approved and every fun
 
 test("the committed reading covers every template file and every ungated function", () => {
   const reading = JSON.parse(readFileSync("evidence/templates.json", "utf8"));
-  const files = readdirSync("kipps/templates").filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, "")).sort();
+  // Drafts (`submittable: false`) are kept in kipps/ but never submitted, so the reading leaves them out (KJ11).
+  const files = readdirSync("kipps/templates")
+    .filter((f) => f.endsWith(".json") && JSON.parse(readFileSync(`kipps/templates/${f}`, "utf8")).submittable !== false)
+    .map((f) => f.replace(/\.json$/, ""))
+    .sort();
   expect(reading.templates.map((t: { name: string }) => t.name).sort()).toEqual(files);
   const fns = JSON.parse(readFileSync("kipps/functions.json", "utf8")).functions.filter((f: { gate: unknown }) => f.gate === null);
   expect([...reading.functions_present, ...reading.functions_missing].sort()).toEqual(fns.map((f: { name: string }) => f.name).sort());

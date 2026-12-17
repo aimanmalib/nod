@@ -1,7 +1,7 @@
 import { buildCard, needLabel, type Card, type CardInput } from "@/src/escalation/card";
 import { linkUrl, signLink } from "@/src/escalation/links";
 import type { Escalation } from "@/src/escalation/store";
-import type { CallResult } from "./client";
+import type { CallResult, Template } from "./client";
 import type { Ctx } from "./desk";
 import type { Manager } from "./managers";
 import { fill, textsFor, type Vars } from "./texts";
@@ -50,6 +50,12 @@ export function cardFor(ctx: Ctx, esc: Escalation, managerId: string): { card: C
   return { card: buildCard(cardInput(ctx, esc, link), ctx.nod.card), link };
 }
 
+/** The short card's link token rides in its URL button (Meta component `button` / `url`, index 0). */
+export function withButton(t: Template, token: string | undefined): Template {
+  if (!token) return t;
+  return { ...t, template_components: [{ type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: token }] }] };
+}
+
 /** Which credit use a live send counts against (config/budget.json guard): judge WhatsApp unless the env says otherwise. */
 export const creditUse = (env: NodeJS.ProcessEnv = process.env) => env.NOD_CREDIT_USE || "judge_whatsapp";
 
@@ -63,7 +69,7 @@ export async function deliverCard(ctx: Ctx, esc: Escalation, m: Manager, step: s
     ctx.log.append({ kind: step === FIRST ? "kipps.handover" : "kipps.send_failed", booking_code: esc.booking_code, ref: esc.id, data: { reason: "card_incomplete", step } });
     return { ok: false, reason: "rejected", attempts: 0 };
   }
-  const r = await ctx.client.sendTemplate({ to: m.phone, template_name: card.template, parameters: { body: card.params } }, creditUse());
+  const r = await ctx.client.sendTemplate(withButton({ to: m.phone, template_name: card.template, parameters: { body: card.params } }, card.button), creditUse());
   ctx.log.append(
     r.ok
       ? { kind: "kipps.card_sent", booking_code: esc.booking_code, ref: esc.id, data: { manager: m.id, step, attempts: r.attempts, words: card.words } }

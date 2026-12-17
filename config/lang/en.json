@@ -1,5 +1,5 @@
 {
-  "template": { "guest_update": "Update on your request {{1}}: {{2}}. Reply here if you need anything else.", "csat": "How did we do with your request {{1}}? Reply with one number from 1 (poor) to 5 (great)." },
+  "template": { "guest_update": "Update on your request {{1}}: {{2}}. Reply here if you need anything else.", "csat": "How did we do with your request {{1}}? Reply with one number from 1 (poor) to 5 (great).", "fix_check": "We have finished the work on your request {{1}}. Is it working now? Tap Yes or No.", "fix_check_buttons": ["Yes", "No"] },
   "hint": {
     "auto_done": "Done: {detail}.",
     "needs_info": "I need one more detail first: {field}.",

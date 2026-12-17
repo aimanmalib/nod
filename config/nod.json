@@ -23,13 +23,20 @@
   "links": { "ttl_min": 120, "path": "/d/" },
   "card": {
     "template": "nod_manager_card_en",
+    "full_template": "nod_manager_card_en",
     "body": "Nod: decision needed ({{1}}). Guest {{2}}, room {{3}}, asks: {{4}}. Tried: {{5}}. Policy: {{6}}. Suggested: {{7}}. Decide here: {{8}} (link valid 2 hours).",
     "max_words": 60,
     "no_suggestion": "none, choose on the page",
     "unknown_guest": "not identified yet",
     "button_template": "nod_manager_card_btn_en",
     "buttons": ["Approve", "Change", "Take over"],
-    "sample": ["room_move", "Judge", "204", "move from room 204, the AC is broken", "same-type room: none clean", "An upgrade needs the duty manager", "free upgrade to Deluxe", "https://nod.sasateguh.com/d/sample"]
+    "sample": ["room_move", "Judge", "204", "move from room 204, the AC is broken", "same-type room: none clean", "An upgrade needs the duty manager", "free upgrade to Deluxe", "https://nod.sasateguh.com/d/sample"],
+    "short": {
+      "template": "nod_manager_card_short_en",
+      "body": "Nod needs a duty manager decision ({{1}}). The guest in room {{2}} asks: {{3}}. Policy: {{4}}. Suggested answer: {{5}}. Tap Decide to approve or change it; the link is valid 2 hours.",
+      "slots": ["need", "room", "ask", "policy", "suggested"],
+      "button": { "text": "Decide", "url": "https://nod.sasateguh.com/d/{{1}}", "sample": "sample" }
+    }
   },
   "board": { "poll_ms": 2000, "scan_max": 200, "lane_max": 12, "events_max": 14, "ask_chars": 120 },
   "fast_clock": { "real_ms_per_minute": 6000 },
@@ -45,7 +52,8 @@
       { "name": "bearer", "headers": { "Authorization": "Bearer {key}", "X-Organization-ID": "{org}" } }
     ],
     "guest_template": "nod_guest_update_{lang}",
-    "template_langs": ["en", "hi", "ms", "ta"],
+    "template_langs": ["en", "hi"],
+    "draft_langs": ["ms", "ta"],
     "template_lang_fallback": "en",
     "template_category": "UTILITY",
     "template_sample_ref": "esc-sample",
@@ -100,6 +108,7 @@
     ]
   },
   "web_chat": { "turns_per_visitor_per_day": 20 },
-  "csat": { "delay_min": 10, "template": "nod_csat_{lang}", "template_langs": ["en", "hi", "ta"] },
+  "csat": { "delay_min": 10, "template": "nod_csat_{lang}", "template_langs": ["en", "hi"], "draft_langs": ["ta"] },
+  "fix_check": { "template": "nod_fix_check_{lang}", "template_langs": ["en", "hi"] },
   "judge_data_delete_on": "2026-12-30"
 }

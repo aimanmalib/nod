@@ -7,12 +7,15 @@ export type ExpectedTemplate = { name: string; language: string; category: strin
 export type LiveTemplate = Record<string, unknown>;
 export type BuiltInRule = { label: string; pattern: string };
 
-export type TemplateRow = { name: string; language: string; category: string; status: string };
+/** live_language / live_category: what Meta holds (null until submitted); a category Meta changed shows up in `recategorised`. */
+export type TemplateRow = { name: string; language: string; category: string; status: string; live_language: string | null; live_category: string | null };
 export type ApplyStatus = {
   templates: TemplateRow[];
   templates_submitted: number;
   templates_approved: number;
   templates_unknown: string[];
+  /** Templates Meta filed under another category (MARKETING): resubmit as UTILITY under a new name the same day (KJ11). */
+  templates_recategorised: string[];
   functions_present: string[];
   functions_missing: string[];
   built_in: { label: string; present: boolean; names: string[] }[];
@@ -30,6 +33,11 @@ function liveStatus(t: LiveTemplate): string {
   return s ? s.toUpperCase() : "UNKNOWN";
 }
 
+function liveCategory(t: LiveTemplate): string | null {
+  const c = text(t.category) || text(t.template_category);
+  return c ? c.toUpperCase() : null;
+}
+
 function liveLanguage(t: LiveTemplate): string {
   const l = text(t.language) || text(t.language_code);
   return l.toLowerCase();
@@ -45,7 +53,8 @@ function matches(t: LiveTemplate, want: ExpectedTemplate): boolean {
 export function compareTemplates(expected: ExpectedTemplate[], live: LiveTemplate[]) {
   const rows: TemplateRow[] = expected.map((want) => {
     const hit = live.find((t) => matches(t, want));
-    return { ...want, status: hit ? liveStatus(hit) : NOT_SUBMITTED };
+    if (!hit) return { ...want, status: NOT_SUBMITTED, live_language: null, live_category: null };
+    return { ...want, status: liveStatus(hit), live_language: liveLanguage(hit) || null, live_category: liveCategory(hit) };
   });
   const known = new Set(expected.map((t) => t.name));
   const unknown = [...new Set(live.map((t) => text(t.name)).filter((n) => n && !known.has(n)))].sort();
@@ -77,6 +86,7 @@ export function applyStatus(
     templates_submitted: t.rows.filter((r) => r.status !== NOT_SUBMITTED).length,
     templates_approved: approved,
     templates_unknown: t.unknown,
+    templates_recategorised: t.rows.filter((r) => r.live_category !== null && r.live_category !== r.category).map((r) => r.name),
     functions_present: f.present,
     functions_missing: f.missing,
     built_in: f.built_in,

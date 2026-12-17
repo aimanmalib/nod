@@ -63,7 +63,7 @@ describe("request_action", () => {
   });
 
   test("manager → escalation sent, answer first, then the eight-slot card to the primary manager with a valid link", async () => {
-    const { ctx, calls } = deskCtx();
+    const { ctx, calls } = deskCtx({ nod: (n) => ({ ...n, card: { ...n.card, template: n.card.full_template } }) });
     const r = await run(ctx, "request_action", {
       type: "late_checkout",
       booking_code: "NOD-0001",

@@ -56,31 +56,51 @@ export function knowledge(p) {
 
 const params = (body) => new Set(body.match(/\{\{\d+\}\}/g) ?? []).size;
 
-function template(category, name, language, body, example, buttons) {
+const CARD_SLOTS = ["need", "guest", "room", "ask", "tried", "policy", "suggested", "link"];
+const quick = (texts) => texts.map((text) => ({ type: "QUICK_REPLY", text }));
+
+// `draft` files stay in the repo for a later language but are not submitted (kipps/APPLY.md step 7, KJ11).
+function template(category, name, language, body, example, buttons, draft = false) {
   const t = { name, category, language, body, parameter_count: params(body), example };
-  if (buttons) t.buttons = buttons.map((text) => ({ type: "QUICK_REPLY", text }));
+  if (buttons) t.buttons = buttons;
+  if (draft) t.submittable = false;
   return JSON.stringify(t, null, 2) + "\n";
 }
 
 export function templates(nod, langs) {
   const make = (...a) => template(nod.kipps.template_category, ...a);
   const card = nod.card;
+  const short = card.short;
+  const sample = Object.fromEntries(CARD_SLOTS.map((k, i) => [k, card.sample[i]]));
+  const urlButton = { type: "URL", text: short.button.text, url: short.button.url, example: [short.button.url.replace("{{1}}", short.button.sample)] };
   const out = {
-    [card.template]: make(card.template, "en", card.body, card.sample),
-    [card.button_template]: make(card.button_template, "en", card.body, card.sample, card.buttons),
+    [card.full_template]: make(card.full_template, "en", card.body, card.sample),
+    [card.button_template]: make(card.button_template, "en", card.body, card.sample, quick(card.buttons)),
+    [short.template]: make(short.template, "en", short.body, short.slots.map((k) => sample[k]), [urlButton]),
   };
   const ref = nod.kipps.template_sample_ref;
-  for (const lang of nod.kipps.template_langs) {
+  const each = (live, drafts, fn) => [...live.map((l) => [l, false]), ...drafts.map((l) => [l, true])].forEach(([l, d]) => fn(l, d));
+  each(nod.kipps.template_langs, nod.kipps.draft_langs, (lang, draft) => {
     const l = langs[lang];
     const name = nod.kipps.guest_template.replace("{lang}", lang);
-    out[name] = make(name, lang, l.template.guest_update, [ref, l.outcome.approved.replace(/\{detail\}/, "").replace(/[\s.।]+$/, "")]);
-  }
-  for (const lang of nod.csat.template_langs) {
+    out[name] = make(name, lang, l.template.guest_update, [ref, l.outcome.approved.replace(/\{detail\}/, "").replace(/[\s.।]+$/, "")], undefined, draft);
+  });
+  each(nod.csat.template_langs, nod.csat.draft_langs, (lang, draft) => {
     const name = nod.csat.template.replace("{lang}", lang);
-    out[name] = make(name, lang, langs[lang].template.csat, [ref]);
+    out[name] = make(name, lang, langs[lang].template.csat, [ref], undefined, draft);
+  });
+  for (const lang of nod.fix_check.template_langs) {
+    const name = nod.fix_check.template.replace("{lang}", lang);
+    out[name] = make(name, lang, langs[lang].template.fix_check, [ref], quick(langs[lang].template.fix_check_buttons));
   }
   return out;
 }
+
+/** Names of the templates to submit to Meta (kipps/APPLY.md step 7): every built template except the drafts. */
+export const submittable = (nod, langs) =>
+  Object.entries(templates(nod, langs))
+    .filter(([, text]) => JSON.parse(text).submittable !== false)
+    .map(([name]) => name);
 
 /** Every generated file, path relative to the repo → content. */
 export function build() {
@@ -90,7 +110,7 @@ export function build() {
     if (p.enabled) files[`kipps/knowledge/${p.id}.md`] = knowledge(p);
   }
   const nod = read("config/nod.json");
-  const langs = Object.fromEntries(nod.kipps.template_langs.map((l) => [l, read(`config/lang/${l}.json`)]));
+  const langs = Object.fromEntries([...nod.kipps.template_langs, ...nod.kipps.draft_langs].map((l) => [l, read(`config/lang/${l}.json`)]));
   for (const [name, text] of Object.entries(templates(nod, langs))) files[`kipps/templates/${name}.json`] = text;
   return files;
 }
