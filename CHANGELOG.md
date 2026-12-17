@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `/board/learned`: the owner undoes an answer a manager taught once, with the admin token (PRD §5.6, D28); linked from
+  `/board`, in English and Malay.
+
 ## [0.2.5] - 2026-12-17
 
 ### Added

@@ -27,6 +27,11 @@ export default async function BoardPage() {
       <header className="pb-8">
         <h1 className="text-3xl font-bold tracking-display text-balance">{t("live.title")}</h1>
         <p className="mt-3 max-w-prose text-lg text-muted-foreground">{t("live.lead")}</p>
+        <p className="mt-3">
+          <a href="/board/learned" className="inline-flex min-h-touch items-center font-semibold underline underline-offset-4">
+            {t("learned.boardLink")}
+          </a>
+        </p>
       </header>
       <LiveBoard initial={initial} pollMs={settings.nod.board.poll_ms} serverNow={Date.now()} timeZone={settings.nod.sla.office_hours.timezone} />
     </div>

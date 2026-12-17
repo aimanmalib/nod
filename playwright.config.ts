@@ -9,6 +9,7 @@ const BASE = `http://127.0.0.1:${PORT}`;
 export const E2E_ENV = {
   NOD_FN_SECRET: "fn-secret-for-e2e-only-abcdefghijklmnopq",
   NOD_LINK_SECRET: "link-secret-for-e2e-only-abcdefghijklmnop",
+  NOD_ADMIN_TOKEN: "admin-token-for-e2e-only-abcdefghijklmn",
   NOD_DATA_DIR: "test-results/e2e-data",
   NOD_PUBLIC_URL: BASE,
   NOD_MANAGERS: "[]",

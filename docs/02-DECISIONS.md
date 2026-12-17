@@ -542,3 +542,20 @@ instructions name Tamil in the reply rule, the safety rule and the `guest_lang` 
 
 **Undo.** Remove `ta` from `kipps.template_langs`, `csat.template_langs` and `guest_languages`, delete `config/lang/ta.json`,
 its two templates and the four scenarios.
+
+## D28. Taught answers are undone on their own page, /board/learned, behind the admin token (17 December 2026)
+
+**Decision.** PRD §5.6 lets the owner undo an answer a manager taught once. `/board` links to `/board/learned`, which asks for
+the admin token (`NOD_ADMIN_TOKEN`), lists every taught answer from `GET /api/learn` (question, answer, who taught it and when,
+in use or undone) and gives each answer in use an undo button that calls `DELETE /api/learn/<id>`. An undone answer stays
+listed, struck through, and the next guest with that question goes to a manager again (`tests/e2e/learned.spec.ts`).
+Menindih: D23 "Choices made here" bullet that placed the undo control off the board without naming a page.
+
+**Choices made here.**
+- **The token lives in the tab (sessionStorage) and only in an `Authorization` header**, never a URL or cookie; «Forget the
+  token» clears it. A wrong token gets the same 404 as an unknown path, and the page says it was not accepted.
+- **The page holds no data until a token is accepted**, is `noindex`, and sends no referrer.
+- **No new API**: the routes from P11 already did the work; this is only the screen for them.
+
+**Undo.** Delete `app/(site)/board/learned/`, `components/product/learned-answers.tsx`, the `learned` block in `messages/*.json`
+and the link on `/board`; the API keeps working with a Bearer header.

@@ -592,5 +592,29 @@
     "numbersA": "To the guest's Kipps contact, so the hotel can reply. {name} keeps them in memory while a request is open and never writes them to its log or the live desk.",
     "real": "Is a hotel using this?",
     "realA": "No. The hotel, the guests and the bookings are fictional, and there is no real booking system or payment behind them."
+  },
+  "learned": {
+    "metaTitle": "Taught answers",
+    "boardLink": "Undo an answer a manager taught",
+    "title": "Taught answers",
+    "lead": "When a manager answers a new question and keeps «save for future guests» ticked, the agent reuses that answer. Undo one here and the next guest who asks goes to a manager again. The answer stays listed so the record of what was taught is kept.",
+    "tokenLabel": "Admin token",
+    "tokenHint": "The NOD_ADMIN_TOKEN value set on this server. It stays in this tab and is sent only to this server.",
+    "open": "Show taught answers",
+    "loading": "Reading…",
+    "denied": "That token was not accepted. Check it and try again; a server without a token set accepts none.",
+    "failed": "Could not reach the server. Check the connection and try again.",
+    "empty": "No manager has taught an answer yet. One appears here after a manager answers a new question on a decision page.",
+    "count": "{active} in use, {revoked} undone",
+    "question": "Guest asked",
+    "answer": "Manager answered",
+    "taught": "Taught {time} by {by}",
+    "active": "In use",
+    "revoked": "Undone {time}",
+    "revoke": "Undo this answer",
+    "revoking": "Undoing…",
+    "revokeFailed": "This answer could not be undone. It may already be undone; the list is read again.",
+    "done": "Undone. The next guest who asks this goes to a manager.",
+    "lock": "Forget the token"
   }
 }

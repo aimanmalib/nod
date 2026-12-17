@@ -592,5 +592,29 @@
     "numbersA": "Ke kenalan Kipps tetamu, supaya hotel boleh membalas. {name} menyimpannya dalam ingatan semasa permintaan terbuka dan tidak pernah menulisnya ke log atau meja langsung.",
     "real": "Ada hotel yang menggunakannya?",
     "realA": "Tidak. Hotel, tetamu dan tempahan adalah rekaan, dan tiada sistem tempahan atau bayaran sebenar di belakangnya."
+  },
+  "learned": {
+    "metaTitle": "Jawapan yang diajar",
+    "boardLink": "Batalkan jawapan yang diajar pengurus",
+    "title": "Jawapan yang diajar",
+    "lead": "Apabila pengurus menjawab soalan baharu dan membiarkan «simpan untuk tetamu akan datang» bertanda, ejen memakai semula jawapan itu. Batalkan di sini dan tetamu seterusnya yang bertanya akan dirujuk kepada pengurus semula. Jawapan kekal disenaraikan supaya rekod apa yang diajar tersimpan.",
+    "tokenLabel": "Token pentadbir",
+    "tokenHint": "Nilai NOD_ADMIN_TOKEN yang ditetapkan pada pelayan ini. Ia kekal dalam tab ini dan hanya dihantar kepada pelayan ini.",
+    "open": "Tunjukkan jawapan yang diajar",
+    "loading": "Membaca…",
+    "denied": "Token itu tidak diterima. Semak dan cuba lagi; pelayan tanpa token tidak menerima sebarang token.",
+    "failed": "Pelayan tidak dapat dihubungi. Semak sambungan dan cuba lagi.",
+    "empty": "Belum ada pengurus yang mengajar jawapan. Jawapan muncul di sini selepas pengurus menjawab soalan baharu di halaman keputusan.",
+    "count": "{active} dipakai, {revoked} dibatalkan",
+    "question": "Tetamu bertanya",
+    "answer": "Pengurus menjawab",
+    "taught": "Diajar {time} oleh {by}",
+    "active": "Dipakai",
+    "revoked": "Dibatalkan {time}",
+    "revoke": "Batalkan jawapan ini",
+    "revoking": "Membatalkan…",
+    "revokeFailed": "Jawapan ini tidak dapat dibatalkan. Mungkin ia sudah dibatalkan; senarai dibaca semula.",
+    "done": "Dibatalkan. Tetamu seterusnya yang bertanya soalan ini dirujuk kepada pengurus.",
+    "lock": "Lupakan token"
   }
 }
