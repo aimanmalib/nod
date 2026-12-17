@@ -2,7 +2,7 @@
 // Two read-only GETs that spend no credits: the WhatsApp template list and the agent list. Compared with kipps/templates/*.json,
 // the ungated functions of kipps/functions.json and config/nod.json kipps.built_in (src/kipps/apply-status.ts).
 // Run with the key in the environment:  set -a; . state/kipps.env; set +a; npm run kipps:status -- --write
-// --write saves evidence/kipps-apply/templates.json. The answers carry the WhatsApp number, ids, function URLs with the path
+// --write saves evidence/templates.json. The answers carry the WhatsApp number, ids, function URLs with the path
 // secret and access tokens: only counts, names, languages, categories and review states are kept; nothing else is printed.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { applyStatus } from "../src/kipps/apply-status.ts";
@@ -57,4 +57,4 @@ const result = {
   note: "Only names, languages, categories and review states are recorded. The answers also carry the number, ids, function URLs with the path secret and access tokens; none of it is kept.",
 };
 console.log(JSON.stringify(result, null, 2));
-if (process.argv.includes("--write")) writeFileSync(at("evidence/kipps-apply/templates.json"), JSON.stringify(result, null, 2) + "\n");
+if (process.argv.includes("--write")) writeFileSync(at("evidence/templates.json"), JSON.stringify(result, null, 2) + "\n");

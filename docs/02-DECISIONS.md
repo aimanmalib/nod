@@ -492,7 +492,7 @@ results and questions.
 ## D25. What the Kipps dashboard holds is read back by the API, not from screenshots (17 December 2026)
 
 **Decision.** `npm run kipps:status` reads the WhatsApp template list and the agent list (two GETs, no credits) and compares
-them with `kipps/` in `src/kipps/apply-status.ts`. The result is `evidence/kipps-apply/templates.json`; a unit test keeps it
+them with `kipps/` in `src/kipps/apply-status.ts`. The result is `evidence/templates.json`; a unit test keeps it
 in step with the template files and functions. The live WhatsApp test waits for `ready_for_live_test`.
 
 **Choices made here.**
@@ -500,6 +500,8 @@ in step with the template files and functions. The live WhatsApp test waits for 
   with the path secret and tokens; nothing else is copied or printed.
 - **Built-ins are found by function-name pattern** (`config/nod.json` `kipps.built_in`), because the dashboard names them
   itself (`assign_to_human_agent`, one `tag_<…>` per tag).
+- **The reading sits next to `evidence/whatsapp.json`**, not in `evidence/kipps-apply/`: that folder holds dashboard
+  screenshots, which can show the number, and only its README is tracked.
 - **Submitting templates stays a dashboard step** (`kipps/APPLY.md` step 7): the developer API has no documented create call.
 
 **Undo.** Delete the script and the reading; `kipps/APPLY.md` screenshots remain the record.

@@ -28,6 +28,6 @@ Labels that differ from `APPLY.md`:
 | Step | State | Record |
 |---|---|---|
 | 3 Instructions | Applied again from `kipps/agent.md` after the CSAT rule was added. | `2026-12-17-03-instructions.png` |
-| 5 API functions | `record_csat` (added to `kipps/functions.json` with the satisfaction question) is not on the agent yet. | `templates.json` `functions_missing` |
-| 6 Built-in | **Tag Contact** added as `tag_room_move_approved` (one Tag Contact function per tag; the dashboard asks for a fixed tag list). **Send WhatsApp Notification** not added: it needs the approved `nod_manager_card_en`. | `2026-12-17-06-tag-contact.png`, `templates.json` `built_in` |
-| 7 Templates | The number is connected and active on Nod Desk (`evidence/whatsapp.json`); none of the seven templates is submitted yet. | `templates.json` (`npm run kipps:status`) |
+| 5 API functions | `record_csat` (added to `kipps/functions.json` with the satisfaction question) is not on the agent yet. | `evidence/templates.json` `functions_missing` |
+| 6 Built-in | **Tag Contact** added as `tag_room_move_approved` (one Tag Contact function per tag; the dashboard asks for a fixed tag list). **Send WhatsApp Notification** not added: it needs the approved `nod_manager_card_en`. | `2026-12-17-06-tag-contact.png`, `evidence/templates.json` `built_in` |
+| 7 Templates | The number is connected and active on Nod Desk (`evidence/whatsapp.json`); none of the seven templates is submitted yet. | `evidence/templates.json` (`npm run kipps:status`) |

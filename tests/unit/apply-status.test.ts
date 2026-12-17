@@ -53,7 +53,7 @@ test("ready for the live test only when every template is approved and every fun
 });
 
 test("the committed reading covers every template file and every ungated function", () => {
-  const reading = JSON.parse(readFileSync("evidence/kipps-apply/templates.json", "utf8"));
+  const reading = JSON.parse(readFileSync("evidence/templates.json", "utf8"));
   const files = readdirSync("kipps/templates").filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, "")).sort();
   expect(reading.templates.map((t: { name: string }) => t.name).sort()).toEqual(files);
   const fns = JSON.parse(readFileSync("kipps/functions.json", "utf8")).functions.filter((f: { gate: unknown }) => f.gate === null);

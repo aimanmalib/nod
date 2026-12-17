@@ -58,7 +58,7 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
 
 - Record in `evidence/kipps-apply/README.md` the date, which steps were done, and any label that differed from this file.
 - Read back what the dashboard holds: `npm run kipps:status -- --write` (two free GETs, key in the environment) compares the
-  live template list and the agent's functions with this folder and writes `evidence/kipps-apply/templates.json`: each
+  live template list and the agent's functions with this folder and writes `evidence/templates.json`: each
   template's review state, the functions still missing, the built-ins found, and `ready_for_live_test` (step 8 can start).
 - If the Kipps API shows it can write an agent's instructions and functions (spike S0), `npm run kipps:apply` prints the same
   plan from these files and is the place to automate these steps; until then it prints the plan only.
