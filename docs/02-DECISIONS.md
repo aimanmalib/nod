@@ -728,3 +728,21 @@ Overrides: D34 (the «one step up» wording of the reopen priority).
   `reopen.priority[P2]`, which differs from the first. Pinning the reopened priority to the first one, or moving the
   threshold in code, turns them red.
 - **Undo.** Revert the texts; the mapping itself is unchanged.
+
+## D36. A manager pulls the waiting cards from the bot; S1 is measured on every call (17 December 2026)
+
+- **Context.** A pushed card (`send-template` or the built-in Send WhatsApp Notification) needs an approved card template;
+  none of the three is approved yet (`evidence/templates.json`). A manager must be able to decide without one.
+- **Decision.** A new ungated API function `manager_inbox(phone)`: when `phone` matches the manager list (D-N11) on digits, it
+  answers with every request `isDecidable` lists, oldest first, at most `config/nod.json manager_inbox.max_cards`, each with
+  a decision link signed for that manager (the same `/d/` page and signature as the card). Any other number gets
+  `not_manager`, a call without one `no_phone`, and nothing about other guests. The manager starts the chat, so no message
+  goes to anyone who did not write first. The texts are in `config/nod.json`, in English like the card.
+- **S1.** Whether the agent can pass the sender's number is spike S1 (PRD §6). Migration 9 adds `function_calls.sender`:
+  `none`, `manager` or `other`, never the number. `npm run s1:read` writes `evidence/spikes/S1.json` from a copy of the
+  database. S1 failing leaves the decision link in judge mode and `/board` as the paths, as before.
+- **Why not trust a typed name.** A money decision must not rest on text anyone can type (D-N2); the number the agent passes
+  is compared with the list, and the link it returns is the same signed, single-use link as on the card.
+- **Tests.** `tests/unit/manager-inbox.test.ts`: a listed manager gets the link, a guest and a call without a number get
+  nothing, the cap and the count of the rest, and the sender class per call without the number.
+- **Undo.** Remove `manager_inbox` from `FUNCTIONS` and `kipps/functions.json`; the `sender` column can stay (nullable).

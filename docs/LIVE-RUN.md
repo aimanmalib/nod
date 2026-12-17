@@ -32,6 +32,7 @@ D=$(mktemp -d) && docker cp nod-web:/data/. "$D"        # the server's database 
 set -a; . state/kipps.env; . state/nod.env; set +a
 NOD_LIVE_GUEST='<the guest chat number>' npm run live:read -- --since <start, UTC> --db "$D/nod.db" \
   --credits-before <balance> --credits-after <balance> --write
+npm run s1:read -- --db "$D/nod.db" --since <start, UTC> --write   # spike S1: did the sender's number reach the functions?
 rm -rf "$D"
 ```
 

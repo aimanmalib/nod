@@ -18,6 +18,20 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **New contacts show the source `CSV`**, the API's default; Nod does not set a source.
 - **Credits.** The wallet path answers 404 to the API key, so the spend of these calls is read in the dashboard, not by API.
 
+## Manager cards: the pull path is built, no card has reached a phone yet
+
+- **What works.** A manager on the list (`NOD_MANAGERS` or `state/managers.json`, D-N11) who writes «cards» (or «pending», «inbox») to the bot gets every request
+  waiting for a decision in the same chat, each with a decision link signed for them: the function `manager_inbox` (D36).
+  It needs no approved template and no message the manager did not start. Anyone else gets `not_manager` and nothing about
+  other guests. Tested against a fake Kipps (`tests/unit/manager-inbox.test.ts`).
+- **What is not measured.** It works only if the agent can pass the sender's number to a function (spike S1). Each call now
+  keeps whether a number arrived (none, manager or other; never the number); `evidence/spikes/S1.json` is `pending` until
+  the first WhatsApp chat. The host has no manager list yet (`/api/health` `managers: 0`), and `manager_inbox` is not yet
+  added to the live agent (`evidence/templates.json`).
+- **The pushed card.** `send-template` to a manager and the built-in Send WhatsApp Notification both need an approved card
+  template; none of the three card templates is approved yet, so neither has been measured. Until then the pull path and the
+  link in judge mode are how a decision is taken.
+
 ## Satisfaction question: built and tested, not yet sent to a real guest
 
 - **What works.** A closed request schedules one 1–5 question (`nod_csat_<lang>`) `csat.delay_min` later; the server timer

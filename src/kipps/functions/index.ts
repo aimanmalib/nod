@@ -5,6 +5,7 @@ import { recordCsat } from "./csat";
 import { recordFixCheck } from "./fixcheck";
 import { checkStatus } from "./status";
 import { judgeMode } from "./judge";
+import { managerInbox, senderClass } from "./inbox";
 import { lookupBooking } from "./lookup";
 import { requestAction } from "./request";
 import { voiceDecision } from "./voice";
@@ -21,6 +22,7 @@ export const FUNCTIONS: Record<string, Fn> = {
   judge_mode: judgeMode,
   record_csat: recordCsat,
   record_fix_check: recordFixCheck,
+  manager_inbox: managerInbox,
 };
 
 /** Functions behind a gate in kipps/functions.json: served, but each answers gate_closed until its gate opens (G-v: sla.voice_enabled). */
@@ -41,7 +43,7 @@ export function unwrap(body: unknown): Input | null {
  */
 export async function runFunction(ctx: Ctx, name: string, body: unknown): Promise<FnResult> {
   const r = await answer(ctx, name, body);
-  if (FUNCTIONS[name] || GATED[name]) recordCall(ctx.db, ctx.now(), name, r.status, r.body, unwrap(body));
+  if (FUNCTIONS[name] || GATED[name]) recordCall(ctx.db, ctx.now(), name, r.status, r.body, unwrap(body), senderClass(ctx, unwrap(body)));
   return r;
 }
 

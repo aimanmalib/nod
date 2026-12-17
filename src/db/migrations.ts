@@ -204,4 +204,11 @@ export const migrations: Migration[] = [
       CREATE INDEX IF NOT EXISTS fix_checks_due ON fix_checks(sent_at, due_at);
     `,
   },
+  {
+    id: 9,
+    name: "function_calls_sender",
+    // Spike S1 (JG4, D36): did the sender's WhatsApp number reach the function? Only a class is kept: 'none' (no phone
+    // parameter), 'manager' (it matched state/managers.json) or 'other'. Never the number.
+    sql: `ALTER TABLE function_calls ADD COLUMN sender TEXT CHECK (sender IN ('none', 'manager', 'other'));`,
+  },
 ];

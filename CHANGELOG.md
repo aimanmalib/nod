@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Manager inbox: a manager on the hotel's list who writes «cards» to the bot gets the waiting decision cards in the chat, each
+  with a link signed for them (`manager_inbox`), so a decision needs no approved template.
+- Spike S1: each function call keeps whether the sender's number arrived (none, manager or other; never the number);
+  `npm run s1:read` writes `evidence/spikes/S1.json`.
+
 ## [0.2.10] - 2026-12-17
 
 ### Added

@@ -135,5 +135,12 @@
     "tried": "Guest says {why} after: {first}",
     "why": { "fix_check": "it is still not fixed", "csat": "rated it {score} of 5" }
   },
+  "manager_inbox": {
+    "max_cards": 5,
+    "none": "No guest requests are waiting for your decision.",
+    "head": "{count} of {total} guest requests waiting for your decision. Open a link to approve, change or take over:",
+    "line": "• {need} · {guest} · room {room}: {ask} {link}",
+    "more": "{more} more are waiting; ask again after deciding these."
+  },
   "judge_data_delete_on": "2026-12-30"
 }

@@ -160,6 +160,17 @@ export const nodSchema = z.object({
     tried: z.string().min(1),
     why: z.object({ fix_check: z.string().min(1), csat: z.string().min(1) }),
   }),
+  /** manager_inbox: a listed manager who writes to the bot gets the waiting cards in the chat, no template needed (JG4, D36). */
+  manager_inbox: z.object({
+    max_cards: z.number().int().min(1).max(10),
+    none: z.string().min(1),
+    /** {count} = cards listed, {total} = all waiting. */
+    head: z.string().includes("{count}"),
+    /** One line per card: {need} {guest} {room} {ask} {link}. */
+    line: z.string().includes("{link}"),
+    /** Added when more are waiting than max_cards: {more}. */
+    more: z.string().includes("{more}"),
+  }),
   judge_data_delete_on: z.iso.date(),
 });
 

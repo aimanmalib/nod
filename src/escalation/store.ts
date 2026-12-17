@@ -108,6 +108,13 @@ export class EscalationStore {
     return rows;
   }
 
+  /** Requests waiting for a manager's decision (isDecidable), oldest first: what a manager who asks the bot is shown (D36). */
+  decidable(): Escalation[] {
+    const states = [...WAITING, "expired"];
+    const rows = this.db.prepare(`SELECT * FROM escalations WHERE state IN (${states.map(() => "?").join(", ")}) ORDER BY created_at, rowid`).all(...states) as Row[];
+    return rows.map(parse).filter((e) => isDecidable(e.state, e.outcome));
+  }
+
   /** The newest escalation for a booking, for check_status when the agent has no escalation id. */
   latestFor(bookingCode: string): Escalation | null {
     const r = this.db

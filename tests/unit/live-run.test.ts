@@ -107,7 +107,7 @@ describe("scoreRun", () => {
     { from: "guest", text: "Can I stay until 2 pm?", at: iso(120) },
     { from: "agent", text: "asked", at: iso(128) },
   ];
-  const call = (s: number, fn: string, result: string | null = null): FunctionCall => ({ at: iso(s), fn, status: 200, result, booking_code: null });
+  const call = (s: number, fn: string, result: string | null = null): FunctionCall => ({ at: iso(s), fn, status: 200, result, booking_code: null, sender: null });
 
   test("matches messages in order, counts the expected function in each window, the first reply and escalations", () => {
     // b's answer_lookup arrives after c was sent: it belongs to c's window, so b is wrong (regression: windows end at the next guest line).
