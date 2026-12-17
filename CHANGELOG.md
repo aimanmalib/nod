@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
+Deployed to the hosted demo with Kipps Contacts switched on.
+
 ### Added
 
 - Kipps Contacts as the SAVE step: six custom fields created once, and one contact per guest number saved after a booking
