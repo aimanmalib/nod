@@ -1,0 +1,93 @@
+{
+  "read_at": "2026-12-17T23:33:47.161Z",
+  "source": "Kipps workflow builder API with the org's own API key: campaigns, workflow/check, campaign PATCH and GET",
+  "flow_file": "kipps/flows/nod-manager-no-answer.json",
+  "campaign": {
+    "name": "nod-manager-no-answer",
+    "created_now": false,
+    "status": "Not Started",
+    "audience_source": "WORKFLOW_WEBHOOK",
+    "timezone": "Asia/Kolkata"
+  },
+  "check": {
+    "can_save": true,
+    "can_start": false,
+    "issues": [
+      {
+        "step": "nod_call",
+        "severity": "incomplete",
+        "message": "Choose a voice agent in the \"Voice call to the manager\" step."
+      }
+    ]
+  },
+  "saved": {
+    "matches_flow_file": true,
+    "nodes": [
+      {
+        "id": "nod_trigger",
+        "type": "apiTriggerNode",
+        "name": "Manager has not answered",
+        "settings": {},
+        "ids_set": {
+          "campaignUuid": true,
+          "webhookSecret": true
+        }
+      },
+      {
+        "id": "nod_reminder",
+        "type": "whatsappNode",
+        "name": "Reminder to the manager",
+        "settings": {
+          "templateName": "nod_manager_card_short_en"
+        },
+        "ids_set": {
+          "agentId": true,
+          "numberId": true,
+          "campaignUuid": true,
+          "webhookSecret": true
+        }
+      },
+      {
+        "id": "nod_call",
+        "type": "callNode",
+        "name": "Voice call to the manager",
+        "settings": {
+          "delayType": "static",
+          "delayMinutes": 5
+        },
+        "ids_set": {
+          "agentId": false,
+          "campaignUuid": true,
+          "webhookSecret": true
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "nod_trigger",
+        "to": "nod_reminder",
+        "on": null
+      },
+      {
+        "from": "nod_reminder",
+        "to": "nod_call",
+        "on": "delivered"
+      },
+      {
+        "from": "nod_reminder",
+        "to": "nod_call",
+        "on": "failed"
+      }
+    ]
+  },
+  "ladder_link": {
+    "route": "flow_webhook",
+    "campaign_id_in_config": true,
+    "route_chosen": "phone_call"
+  },
+  "credits_spent": 0,
+  "run": {
+    "measured": false,
+    "why": "The campaign was not started and its webhook was not called. A run needs a voice agent in the call step (can_start) and an approved reminder template."
+  }
+}

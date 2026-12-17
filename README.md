@@ -26,15 +26,15 @@ What the Kipps idea sheet asks every entry to show. "Live" = done on the real Ki
 | At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Offline, 46 of 46 | [`evidence/suite/offline-202612171906.json`](evidence/suite/offline-202612171906.json) |
 | At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts) |
 | A stage change on the contact | Single-select `stage` follows the request (new, waiting_manager, decided, closed) | Live, once | [`evidence/contacts/live-20261217-stage.json`](evidence/contacts/live-20261217-stage.json) |
-| Bonus: voice fallback when there's no WhatsApp reply | A Kipps voice call to a silent manager | Offline; off, no voice number | [`voice.test.ts`](tests/unit/voice.test.ts) |
+| Bonus: voice fallback when there's no WhatsApp reply | A Kipps voice call to a silent manager | Offline; off, no voice number | [`voice.test.ts`](tests/unit/voice.test.ts), [flow](evidence/flow/nod-manager-no-answer.json) |
 
 ## Judges: quick start
 
 Two minutes, nothing to install:
 
 1. Open **[nod.sasateguh.com/stage](https://nod.sasateguh.com/stage)** and press **Play**. One request moves across three screens:
-   the guest's WhatsApp, the duty manager's decision card, and the front desk board. The stage replays the states the server
-   goes through; it is a labelled walkthrough, not a live chat.
+   the guest's WhatsApp, the duty manager's decision card, and the front desk board: a labelled replay of the server's
+   states, not a live chat.
 2. Open **[/try](https://nod.sasateguh.com/try)**. Pick a guest message, send it, then play the manager: approve or decline,
    and see what the guest is told. Try "Can we check out at 11:30 tomorrow?" to see a request the rules settle with no one asked.
 3. Read **[docs/JUDGE-GUIDE.md](docs/JUDGE-GUIDE.md)**: where each judging criterion is answered, and how to call the
@@ -47,9 +47,9 @@ The WhatsApp number is connected to the agent ([reading](evidence/whatsapp.json)
 ## The problem
 
 A guest at a small hotel writes on WhatsApp at 11 at night: the air conditioning is broken, can they change rooms. The person
-holding the phone cannot give a free upgrade; the manager who can is off shift. So the guest waits, writes again, and leaves a
-review about the wait rather than the room. Small properties lose most of their goodwill in exactly these gaps: questions with
-written answers that nobody looks up, and requests that need one yes from one person who is not there.
+holding the phone cannot give a free upgrade; the manager who can is off shift. So the guest waits, writes again, and reviews
+the wait rather than the room. Goodwill is lost in these gaps: questions with written answers nobody looks up, and requests
+that need one yes from one person who is not there.
 
 A chatbot alone makes this worse. It either refuses everything it is unsure about, or it promises things the hotel never
 agreed to. What the hotel needs is a front desk that knows its rules, acts inside them, and when a person must decide, puts one
@@ -81,23 +81,25 @@ The ladder minutes, the rules, the prices and every sentence the server sends ar
 | Contacts API | One contact per guest number, seven custom fields, an outcome tag, updated on every status change. | Written live once with a fictional number ([evidence](evidence/contacts/live-20261217.json)) |
 | `send-template` | The server sends cards, reminders, guest updates and the satisfaction question through Kipps. | Tested against a fake Kipps |
 | n8n | `n8n/nod-follow-up.json` sends the follow-up ladder from n8n instead of the server's timer. | Checked by tests, not run inside n8n |
+| Workflow builder | Flow `nod-manager-no-answer`: webhook trigger, reminder template, voice call ([file](kipps/flows/nod-manager-no-answer.json)). | Saved in Kipps; not started: no voice agent ([check](evidence/flow/nod-manager-no-answer.json)) |
 
 The follow-up ladder as an n8n flow, drawn from the flow file by `scripts/n8n-canvas.mjs`:
 
 <p align="center"><img src="docs/img/n8n-follow-up.png" width="820" alt="n8n flow: every minute, read due steps from Nod, switch by step, send through Kipps, report back"></p>
 
+<p align="center"><img src="docs/img/kipps-flow.png" width="820" alt="Kipps workflow builder flow: webhook trigger from Nod, WhatsApp reminder to the manager, voice call after five minutes"></p>
+
 ## Why it is built this way
 
 - **No language model on the server.** The Kipps agent understands the guest; the server applies written rules, so every
   decision traces to a rule ([D-N03](docs/decisions/D-N03-deterministic-server.md)).
-- **One decision, one tap.** The card carries everything needed; the signed link works once and expires
+- **One decision, one tap.** The signed link works once and expires
   ([D-N02](docs/decisions/D-N02-signed-decision-page.md)).
 - **Deadlines live in the database.** A restart does not lose a reminder or send one twice
   ([D-N09](docs/decisions/D-N09-in-process-timers.md)).
 - **No phone numbers in git or logs.** Numbers stay in memory; events carry a masked one
   ([D-N11](docs/decisions/D-N11-no-phone-numbers.md)).
-- **Judge mode.** "judge mode" gives a sandbox booking, a fast clock and the decision link in one chat, so one
-  person plays guest and manager ([D-N13](docs/decisions/D-N13-judge-mode.md)).
+- **Judge mode.** A sandbox booking, a fast clock and the decision link in one chat: one person plays guest and manager ([D-N13](docs/decisions/D-N13-judge-mode.md)).
 
 Decision records: [docs/decisions/](docs/decisions/) and [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
 
@@ -109,8 +111,8 @@ With Docker, from a clean clone:
 bash demo/run.sh            # builds the image, serves http://localhost:3000
 ```
 
-The script makes random secrets for the run, keeps data in memory, prints a ready `curl` for an agent function, and removes the
-container when you press Ctrl-C. It works with the bash 3.2 that ships with macOS. No account, key or phone number is needed.
+Random secrets, data in memory, a ready `curl` for an agent function; Ctrl-C removes the container. Works with macOS bash 3.2.
+No account, key or phone number is needed.
 
 With Node 22 or newer:
 

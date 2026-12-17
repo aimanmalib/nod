@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 346" width="1220" height="346" role="img" aria-labelledby="t">
+<title id="t">nod-manager-no-answer: the Kipps workflow builder flow Nod's ladder triggers when a manager has not answered</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#181818"/></marker>
+<style>.h{font:600 15px Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#181818}.k{font:600 11.5px "Geist Mono",ui-monospace,Menlo,monospace;fill:#ff2f00}.s{font:400 13px Figtree,system-ui,sans-serif;fill:#4a4844}.m{font:500 12px "Geist Mono",ui-monospace,Menlo,monospace;fill:#4a4844}</style></defs>
+<rect width="1220" height="346" fill="#fffcf6"/>
+<text x="60" y="50" style="font:800 24px Figtree,system-ui,sans-serif;fill:#181818">Kipps flow · nod-manager-no-answer</text>
+<text x="60" y="78" class="s">Drawn from the graph saved in the Kipps workflow builder (kipps/flows/nod-manager-no-answer.json). A dashed step still needs a setting.</text>
+<path d="M320 184 C 391 184 391 184 462 184" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M728 184 C 811 184 811 184 894 184" fill="none" stroke="#181818" stroke-width="1.6" marker-end="url(#a)"/><text x="811" y="172" text-anchor="middle" class="m">delivered · failed</text>
+<g><rect x="60" y="142" width="260" height="84" rx="12" fill="#ffdfd4" stroke="#ff2f00" stroke-width="1.5"/>
+<text x="76" y="168" class="k">API / Webhook trigger</text>
+<text x="76" y="192" class="h">Manager has not answered</text>
+<text x="76" y="212" class="m">POST from Nod's ladder</text></g>
+<g><rect x="468" y="142" width="260" height="84" rx="12" fill="#ffdfd4" stroke="#ff2f00" stroke-width="1.5"/>
+<text x="484" y="168" class="k">WhatsApp template</text>
+<text x="484" y="192" class="h">Reminder to the manager</text>
+<text x="484" y="212" class="m">nod_manager_card_short_en</text></g>
+<g><rect x="900" y="142" width="260" height="84" rx="12" fill="#ffffff" stroke="#181818" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="916" y="168" class="k">Voice agent call</text>
+<text x="916" y="192" class="h">Voice call to the manager</text>
+<text x="916" y="212" class="m">after 5 min</text></g>
+<text x="60" y="288" class="h">Kipps workflow check (2026-12-17): can save yes · can start no</text>
+<text x="60" y="312" class="m">incomplete: Choose a voice agent in the "Voice call to the manager" step.</text>
+</svg>

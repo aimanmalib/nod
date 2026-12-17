@@ -112,7 +112,7 @@
         }
       },
       "voicebot_id": "",
-      "campaign_id": "",
+      "campaign_id": "6d484912-7a46-4340-a21a-8c07221a7e1f",
       "credit_use": "voice_call",
       "room": "nod-{id}",
       "script": "Hello {manager}, this is Nod at the front desk. A guest request needs your decision. Need: {need}. Guest: {guest}, room {room}. They ask: {ask}. Already tried: {tried}. Policy: {policy}. Suggested: {suggested}. Please say approve, decline or take over.",

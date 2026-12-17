@@ -75,6 +75,23 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **The script reaches Kipps only on the workflow route** (as a contact custom field); on the speech routes the body has no
   measured field for call context, so the voice agent's own prompt must ask for the request until one is measured.
 
+## Kipps workflow builder flow: saved, not started
+
+- **What works.** `npm run kipps:flow` puts `kipps/flows/nod-manager-no-answer.json` into the Kipps workflow builder: an
+  API / Webhook trigger, a WhatsApp reminder template to the manager, then a voice agent call after a delay. Kipps' own
+  check (`workflow/check`) says it can be saved, and the graph read back matches the file
+  (`evidence/flow/nod-manager-no-answer.json`). The ladder's `flow_webhook` voice route points at this flow.
+- **What does not, yet.** The check says it cannot start: the call step has no voice agent (no voice number, above). The
+  campaign is not started and its webhook has not been called, so no message was sent and no credit spent by it.
+- **No "no reply" ending.** A WhatsApp step ends as sent, delivered, replied or failed; the call follows delivered or failed
+  after the delay, so a manager who answers within it may still be called. Nod's own ladder only triggers the flow once the
+  manager has been silent through the earlier steps.
+- **Template parameters.** The reminder template's variables are not mapped inside the flow; how the builder fills them from
+  the posted contact is not measured. The template is not approved yet either.
+- **Kipps answers HTTP 500, not 400,** to a campaign goal over 50 characters (measured 17 Dec); the flow file keeps the limit.
+- **Lifting it.** A voice agent in the call step, an approved reminder template, then one run through the webhook with
+  credits read before and after.
+
 ## The /try page: a walkthrough, not a live chat
 
 - **What it is.** `/try` and `/stage` play the states Nod's server goes through for three guest messages; the visitor plays

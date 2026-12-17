@@ -1,0 +1,59 @@
+{
+  "name": "nod-manager-no-answer",
+  "purpose": "Kipps workflow builder flow for the manager who has not answered a card. Nod's ladder calls its API / Webhook trigger at the voice_call step (config/nod.json kipps.voice.routes.flow_webhook); the flow sends a WhatsApp reminder template to the manager, then a Kipps voice agent phones them. Only manager numbers from the server's manager list are ever posted; there is no contact list or import (one flow, KJ14).",
+  "campaign": {
+    "audience_source": "WORKFLOW_WEBHOOK",
+    "campaign_goal": "Remind the duty manager, then phone them.",
+    "timezone": "Asia/Kolkata"
+  },
+  "campaign_goal_max": 50,
+  "paths": {
+    "campaigns": "/campaign/campaigns/",
+    "campaign": "/campaign/campaigns/{campaign}/",
+    "check": "/campaign/campaigns/{campaign}/workflow/check/"
+  },
+  "workflow": {
+    "nodes": [
+      {
+        "id": "nod_trigger",
+        "type": "apiTriggerNode",
+        "position": { "x": 0, "y": 80 },
+        "data": { "label": "apiTriggerNode node", "customName": "Manager has not answered", "campaignUuid": "{campaign}", "webhookSecret": "{secret}" }
+      },
+      {
+        "id": "nod_reminder",
+        "type": "whatsappNode",
+        "position": { "x": 340, "y": 80 },
+        "data": {
+          "label": "whatsappNode node",
+          "customName": "Reminder to the manager",
+          "agentId": "{agent}",
+          "numberId": "{number}",
+          "templateName": "nod_manager_card_short_en",
+          "campaignUuid": "{campaign}",
+          "webhookSecret": "{secret}"
+        }
+      },
+      {
+        "id": "nod_call",
+        "type": "callNode",
+        "position": { "x": 700, "y": 80 },
+        "data": {
+          "label": "callNode node",
+          "customName": "Voice call to the manager",
+          "agentId": "{voicebot}",
+          "delayType": "static",
+          "delayMinutes": 5,
+          "campaignUuid": "{campaign}",
+          "webhookSecret": "{secret}"
+        }
+      }
+    ],
+    "edges": [
+      { "id": "nod_e1", "source": "nod_trigger", "target": "nod_reminder", "type": "smoothstep", "animated": true, "markerEnd": { "type": "arrowclosed" }, "style": { "strokeWidth": 2 } },
+      { "id": "nod_e2", "source": "nod_reminder", "target": "nod_call", "sourceHandle": "delivered", "type": "smoothstep", "animated": true, "markerEnd": { "type": "arrowclosed" }, "style": { "strokeWidth": 2 } },
+      { "id": "nod_e3", "source": "nod_reminder", "target": "nod_call", "sourceHandle": "failed", "type": "smoothstep", "animated": true, "markerEnd": { "type": "arrowclosed" }, "style": { "strokeWidth": 2 } }
+    ],
+    "viewport": { "x": 0, "y": 0, "zoom": 1 }
+  }
+}

@@ -830,3 +830,32 @@ the ladder's `voice_call` step uses. The body template may hold `{voicebot}` `{c
 
 **Undo.** Set `route` back to `phone_call` (the J9 body is byte for byte the same); removing a route is one config edit.
 
+
+## D41. The manager-no-answer flow lives in the Kipps workflow builder, kept as code (18 December 2026)
+
+**Decision.** One Kipps workflow builder campaign, `nod-manager-no-answer` (KJ14: the only flow; webhook trigger only, no
+contact list or import, recipients are the server's manager list). Its graph is kept as code in
+`kipps/flows/nod-manager-no-answer.json` with `{campaign}` `{secret}` `{agent}` `{number}` `{voicebot}` slots;
+`npm run kipps:flow` finds or creates the campaign, patches its settings, fills the slots from the org, asks
+`workflow/check`, saves the graph when it can be saved, reads it back and writes `evidence/flow/nod-manager-no-answer.json`
+(kinds, names, settings, connections; ids only as set / unset). It never starts the campaign or calls its webhook.
+`scripts/kipps-flow-canvas.mjs` draws `docs/img/kipps-flow.svg` from the file and the evidence (a drawing, not a dashboard
+screenshot: the builder needs a dashboard login).
+
+**Measured (17 Dec 23:1xZ, own org, 0 credits).** The step kinds are not published; `workflow/check` named them: an unknown
+kind is «not a known kind of step»; `apiTriggerNode` (API / Webhook) and `contactTriggerNode` are triggers; `whatsappNode`
+takes `templateName` and ends as sent, delivered, replied or failed; `callNode` takes a voice agent and a static delay
+(the global workflow templates show `delayType` / `delayMinutes`). Check after saving: can save, cannot start, one issue
+(no voice agent in the call step). A POST or PATCH with `campaign_goal` over 50 characters answers HTTP 500 (50 → 200,
+51 → 500), not a 400; the flow file keeps `campaign_goal_max` and the script refuses before calling. The webhook without
+credentials answers 401.
+
+**Choices made here.**
+- **The campaign id is in `config/nod.json` (`kipps.voice.campaign_id`).** It is not a credential: the inbound webhook
+  answers 401 without one. The webhook secret is read from Kipps at run time and never written.
+- **Reminder template `nod_manager_card_short_en`** (≤ 5 variables, KJ11); parameter mapping inside the flow is not measured.
+- **The call follows delivered or failed**, not replied; the builder has no «no reply» ending (LIMITS says what that means).
+- **`route` stays `phone_call`** (D40); J19 picks the route from one live call each, and only then can this flow start.
+
+**Undo.** Set `kipps.voice.campaign_id` to `""` (the `flow_webhook` route then reports not configured). The campaign stays in
+Kipps unstarted (nothing is deleted from Kipps — house rule).
