@@ -14,22 +14,19 @@ All 44 offline guest scenarios pass in English, Hindi, Hinglish, Malay and Tamil
 
 Entry for the **Kipps.AI Developer Hackathon Season 2 (WhatsApp + Kipps)**, Track 02 · Support: WhatsApp Resolution + Escalation.
 Built during build week, 13–20 December 2026. The hotel, its guests and their bookings are fictional.
-The page scaffold (design tokens, `components/kit`, deploy script) is our own starter code written before build week; see
-[THIRD_PARTY.md](THIRD_PARTY.md).
+The page scaffold is our own starter code from before build week ([THIRD_PARTY.md](THIRD_PARTY.md)).
 
 ## Every submission must show
 
-The five lines of the Kipps idea sheet, and where Nod stands on each today. "Live, measured" means done against the real Kipps
-account and recorded in the file named; "built, offline-tested" means the code exists and the tests in that file pass, but it has
-not run on WhatsApp yet.
+The Kipps idea sheet's five lines. "Live" = done on the real Kipps account; "offline" = code and tests, not yet on WhatsApp.
 
 | Idea sheet line | What Nod does | State | Proof |
 |---|---|---|---|
-| A contact created or updated in Kipps, with tags or custom fields | Saves the guest as a Kipps contact with six custom fields and a tag on `lookup_booking`, then updates the same contact on every status change | Live, measured once with a fictional guest | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
-| At least 1 AI action: qualify, book, quote or collect | **Book:** a room move or new checkout time is written to the (fictional) booking system. **Quote:** an airport pickup inside the allowed hours returns its price from the hotel's rules | Built, offline-tested (44 of 44 scenarios) | [`evidence/suite/offline-202612171433.json`](evidence/suite/offline-202612171433.json) |
-| At least 2 automated follow-ups, time- or event-based | **Time:** a silent manager gets a reminder, then the backup is paged and the guest is updated, then the rule's fallback applies. **Event:** a closed request sends the guest a 1-to-5 rating question | Built, offline-tested; templates await WhatsApp approval | [`tests/unit/sla.test.ts`](tests/unit/sla.test.ts), [`tests/unit/csat.test.ts`](tests/unit/csat.test.ts) |
-| A stage change on the contact | The contact's `request_status` field follows the request: waiting for the manager, then approved, declined or closed | Live, measured once: written as `approved` on the second update | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
-| Bonus: voice fallback when there's no WhatsApp reply | An unanswered manager card can trigger a Kipps voice call to the manager | Built, offline-tested; switched off, no voice number bought | [`tests/unit/voice.test.ts`](tests/unit/voice.test.ts), [`evidence/spikes/S8.json`](evidence/spikes/S8.json) |
+| A contact created or updated in Kipps, with tags or custom fields | Saves the guest with six custom fields and a tag, updates it on every status change | Live, once, fictional guest | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
+| At least 1 AI action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Offline, 44 of 44 | [`evidence/suite/offline-202612171433.json`](evidence/suite/offline-202612171433.json) |
+| At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** 1-to-5 rating when a request closes | Offline | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts) |
+| A stage change on the contact | `request_status` follows the request (waiting, approved, declined, closed) | Live, once | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
+| Bonus: voice fallback when there's no WhatsApp reply | A Kipps voice call to a silent manager | Offline; off, no voice number | [`voice.test.ts`](tests/unit/voice.test.ts) |
 
 ## Judges: quick start
 
@@ -45,9 +42,7 @@ Two minutes, nothing to install:
 
 To run the whole server on your machine: `bash demo/run.sh` (Docker only; see [Run it](#run-it)).
 
-What is live today and what is not is stated plainly under [Limits](#limits): the Kipps agent is set up and the server writes
-real Kipps contacts. The WhatsApp number is connected to the agent since 17 December ([reading](evidence/whatsapp.json)), but no guest
-conversation on it has been measured yet.
+The WhatsApp number is connected to the agent ([reading](evidence/whatsapp.json)); no guest conversation on it is measured yet. See [Limits](#limits).
 
 ## The problem
 
@@ -93,18 +88,18 @@ The follow-up ladder as an n8n flow, drawn from the flow file by `scripts/n8n-ca
 
 ## Why it is built this way
 
-- **No language model on the server.** The Kipps agent understands the guest; the server only applies written rules, so the same
-  request always gets the same answer and every decision can be traced to a rule ([D-N03](docs/decisions/D-N03-deterministic-server.md)).
-- **One decision, one tap.** The manager card carries everything needed to decide. The signed link works once and expires
+- **No language model on the server.** The Kipps agent understands the guest; the server applies written rules, so every
+  decision traces to a rule ([D-N03](docs/decisions/D-N03-deterministic-server.md)).
+- **One decision, one tap.** The card carries everything needed; the signed link works once and expires
   ([D-N02](docs/decisions/D-N02-signed-decision-page.md)).
 - **Deadlines live in the database.** A restart does not lose a reminder or send one twice
   ([D-N09](docs/decisions/D-N09-in-process-timers.md)).
-- **No phone numbers in git or logs.** Events carry a masked number; numbers stay in memory only
+- **No phone numbers in git or logs.** Numbers stay in memory; events carry a masked one
   ([D-N11](docs/decisions/D-N11-no-phone-numbers.md)).
-- **Judge mode.** Typing "judge mode" to the agent gives a sandbox booking, a fast clock, and the decision link in the same chat,
-  so one person can play guest and manager ([D-N13](docs/decisions/D-N13-judge-mode.md)).
+- **Judge mode.** "judge mode" gives a sandbox booking, a fast clock and the decision link in one chat, so one
+  person plays guest and manager ([D-N13](docs/decisions/D-N13-judge-mode.md)).
 
-Every decision has a record in [docs/decisions/](docs/decisions/) and [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
+Decision records: [docs/decisions/](docs/decisions/) and [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
 
 ## Run it
 
@@ -147,7 +142,6 @@ Every environment variable is listed, without values, in [.env.example](.env.exa
 | What the server says to guests, in English, Hindi, Malay and Tamil | `config/lang/*.json` |
 | The agent's instructions, functions and templates | `kipps/` (apply with `kipps/APPLY.md`) |
 | Every sentence of the website, English and Malay | `messages/en.json`, `messages/ms.json` |
-| Fonts, type scale, spacing, colours | `design/tokens.json`, then `npm run tokens` |
 
 ## Tests and evidence
 
@@ -157,7 +151,7 @@ npm run suite          # the scenarios alone; suite:evidence also writes evidenc
 npm run e2e            # WebKit on iPhone 13 and Chromium at 1440 px (needs a build)
 ```
 
-The offline suite plays 44 guest conversations against a fake Kipps and a frozen fictional stay plan
+The offline suite plays 44 guest conversations against a fake Kipps
 ([evidence/suite/offline-202612171433.json](evidence/suite/offline-202612171433.json)):
 
 | Group | Passed |
@@ -169,8 +163,7 @@ The offline suite plays 44 guest conversations against a fake Kipps and a frozen
 | Wrong escalations | 0 |
 | Languages | English 12, Hindi 10, Hinglish 8, Malay 10, Tamil 4 |
 
-Measurements against the real Kipps API are in [docs/P0.md](docs/P0.md) and `evidence/spikes/`; the live Contacts write is in
-`evidence/contacts/`. Problems we met on the platform, none of them security issues, are in
+Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platform problems we met:
 [docs/KIPPS-FEEDBACK.md](docs/KIPPS-FEEDBACK.md).
 
 ## Limits
