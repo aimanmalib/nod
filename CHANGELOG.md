@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-17
+
+### Fixed
+
+- The judge data purge (D29) also blanks the typed text kept in each request's `fields` (question, issue, reason, ask,
+  location; only the structural keys in `config/retention.json` stay), the template slots of every follow-up (a follow-up
+  still waiting is closed, not sent empty) and the answer of each taught answer, so `/board` shows no judge text afterwards.
+
 ## [0.2.6] - 2026-12-17
 
 ### Added

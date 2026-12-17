@@ -1,0 +1,5 @@
+{
+  "_about": "Judge data purge (PRD §5.11, D29; src/retention/purge.ts). Every key of an escalation's fields that is not listed in keep_fields is blanked: keys hold either structure (codes, amounts, times, picked options) or text a guest or judge typed, and an unknown key is treated as typed text.",
+  "keep_fields": ["booking_code", "amount", "currency", "fee", "severity", "topic", "desired_room_type", "until_time", "time", "arrival_mode", "arrival_time", "room"],
+  "pending_followup_detail": "purged"
+}

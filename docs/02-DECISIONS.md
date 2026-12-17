@@ -568,14 +568,24 @@ transcripts to be deleted on Wednesday 30 December. `scripts/monitor.mjs` does b
 `/api/health` and appends one line to `state/monitor.jsonl` (HTTP code, ok, version, the credit balance the budget guard last
 read, waiting requests); after `alert_after_failures` failures in a row it sends one warning through the host's notify
 command, and one note when the site answers again. From `purge_at` it calls the new `POST /api/admin/purge` (admin token from
-`state/nod.env`), which blanks the text guests typed (`guest_text`, `ask_en`, `tried`) and revokes taught answers whose
-question it wipes, then deletes its own crontab line. Every date, path and alert text is in `config/monitor.json`.
+`state/nod.env`), which blanks the text guests typed (`guest_text`, `ask_en`, `tried`, and every key of `fields` not listed
+in `config/retention.json` `keep_fields`), the template slots of every follow-up, and the question and answer of every taught
+answer (revoking it), then deletes its own crontab line. Every date, path and alert text is in `config/monitor.json`.
 
 **Choices made here.**
 - **Plain node, no dependencies**: cron runs the host's `/usr/bin/node` (v18), so the script is `.mjs` with global `fetch` and
   is tested under node:test on both versions (`tests/monitor.test.mjs`).
 - **The purge is a route on the server, not a database edit from the host**: the container owns the database (read-only image,
   `nod-data` volume); the route uses the same transaction helper as every other write and logs `retention.purged` with counts.
+- **`fields` is purged by allow-list, not by deny-list**: the required fields in `config/escalation.json` mix structure
+  (`booking_code`, `amount`, `currency`, `severity`, `topic`, times, picked options) with what the guest typed (`question_en`,
+  `issue`, `reason`, `ask`, `location`). The board falls back to `question_en`/`issue`/`reason` when `ask_en` is empty, so a
+  deny-list that missed one key would leave judge text on the board. Only `keep_fields` survive; a key added later is wiped
+  until someone lists it.
+- **Follow-up slots are wiped and a still-waiting follow-up is closed** (`ack_status` failed, detail `purged`): its slots copy
+  the ask, and sending it empty would be worse than not sending it.
+- **Taught answers lose their answer too**: the answer was typed by whoever acted as duty manager, during judging that is a
+  judge, so it is the same kind of text as the question.
 - **No numbers to purge**: guest numbers are never stored (D-N11); the shape of each request (type, priority, state, times)
   stays so the board's counts still add up.
 - **The credit balance comes from `/api/health`**: Kipps has no wallet API (the dashboard shows it), so the line holds the guard's
@@ -584,4 +594,4 @@ question it wipes, then deletes its own crontab line. Every date, path and alert
   never meets a spent wallet.
 
 **Undo.** `crontab -l | grep -v '# NOD-MONITOR' | crontab -`; delete `scripts/monitor.mjs`, `config/monitor.json`,
-`app/api/admin/purge/`, `src/retention/`.
+`app/api/admin/purge/`, `src/retention/`, `config/retention.json`.

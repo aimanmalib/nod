@@ -14,6 +14,6 @@
     "down": "Nod demo is down: {url}{path} failed {fails} checks in a row (last: {why}). Judges may be testing it until {until}. Roll back: bash deploy/deploy.sh --rollback in the nod folder.",
     "up": "Nod demo is back: {url}{path} answers again after {fails} failed checks.",
     "purge_failed": "Nod judge data purge failed ({why}); it is retried every hour while the cron line stays.",
-    "purged": "Nod judge data purged ({escalations} requests, {learned} taught answers) and the monitor cron line removed itself."
+    "purged": "Nod judge data purged ({escalations} requests, {followups} follow-ups, {learned} taught answers) and the monitor cron line removed itself."
   }
 }

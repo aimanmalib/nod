@@ -116,12 +116,12 @@ test("purge: posts with the admin token, then removes only its own cron line, on
   try {
     mkdirSync(join(s.root, "state"), { recursive: true });
     writeFileSync(join(s.root, "state/nod.env"), "NOD_FN_SECRET=a\nNOD_ADMIN_TOKEN=tok-for-tests\n");
-    const line = await s.go(after(cfg.purge_at, 5), s.reply(200, { ok: true, escalations: 3, learned: 1 }));
+    const line = await s.go(after(cfg.purge_at, 5), s.reply(200, { ok: true, escalations: 3, followups: 2, learned: 1 }));
     assert.equal(line.ok, true);
     assert.deepEqual(s.calls[0], { url: "https://nod.sasateguh.com/api/admin/purge", method: "POST", auth: "Bearer tok-for-tests" });
     assert.equal(s.tab(), "0 1 * * * other job\n");
     assert.equal(s.lines().at(-1).kind, "cron_removed");
-    assert.match(s.sent.at(-1)[1], /3 requests, 1 taught/);
+    assert.match(s.sent.at(-1)[1], /3 requests, 2 follow-ups, 1 taught/);
     assert.equal(await s.go(after(cfg.purge_at, 65), s.reply(200, { ok: true })), null, "done: never again");
     assert.equal(s.calls.length, 1);
     assert.ok(!readFileSync(join(s.root, cfg.log), "utf8").includes("tok-for-tests"));

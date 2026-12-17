@@ -123,7 +123,7 @@ export async function run({ root, now, fetcher = fetch, notify, crontab }) {
       });
       const body = await r.json().catch(() => ({}));
       const ok = r.status === 200 && body.ok === true;
-      line = { kind: "purge", ok, http: r.status, escalations: body.escalations ?? null, learned: body.learned ?? null, ...(ok ? {} : { why: `HTTP ${r.status}` }) };
+      line = { kind: "purge", ok, http: r.status, escalations: body.escalations ?? null, followups: body.followups ?? null, learned: body.learned ?? null, ...(ok ? {} : { why: `HTTP ${r.status}` }) };
     } catch (e) {
       line = { kind: "purge", ok: false, http: null, why: e?.name === "TimeoutError" ? "timeout" : "no answer" };
     }
