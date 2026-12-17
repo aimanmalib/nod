@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 const variant = { live: "default", tested: "secondary", off: "outline" } as const;
 
 /**
- * The idea sheet's checklist, line by line: the official words, what Nod does for it, how real it is today, and the file that
+ * The idea sheet's checklist, line by line: what the sheet asks, what Nod does for it, how real it is today, and the file that
  * proves it. Rows, states and file paths are data in data/demo.json `mustShow`; the words are must.* in messages/*.json.
  */
 export async function MustShow() {
@@ -15,9 +15,7 @@ export async function MustShow() {
       {demo.mustShow.map((row) => (
         <li key={row.id} className="grid gap-x-10 gap-y-3 border-b py-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <div className="min-w-0">
-            <p className="text-lg font-semibold">
-              <q>{t(`must.${row.id}`)}</q>
-            </p>
+            <p className="text-lg font-semibold">{t(`must.${row.id}`)}</p>
             <Badge className="mt-3" variant={variant[row.state as keyof typeof variant] ?? "outline"}>
               {t(`must.state.${row.state}`)}
             </Badge>

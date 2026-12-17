@@ -554,7 +554,7 @@
   },
   "must": {
     "title": "Every submission must show",
-    "lead": "The five lines from the Kipps idea sheet, each with what Nod does for it, how real it is today, and the file that proves it.",
+    "lead": "The five things the Kipps idea sheet asks every entry to show, each with what Nod does for it, how real it is today, and the file that proves it.",
     "proof": "Proof:",
     "state": {
       "live": "Live, measured",
@@ -563,7 +563,7 @@
     },
     "contact": "A contact created or updated in Kipps, with tags or custom fields",
     "contactHow": "When a guest gives a booking code, the server saves them as a Kipps contact with six custom fields and a tag, then updates the same contact on every status change. Done against Kipps once with a fictional guest: created, then updated with a second tag.",
-    "action": "At least 1 AI action: qualify, book, quote or collect",
+    "action": "At least one action: qualify, book, quote or collect",
     "actionHow": "Book: a room move or a new checkout time is written to the hotel's booking system (fictional here). Quote: an airport pickup inside the allowed hours comes back with its price from the hotel's rules. Covered by the offline guest scenarios.",
     "followups": "At least 2 automated follow-ups, time- or event-based",
     "followupsHow": "Time-based: if the manager stays silent, a reminder goes out, then the backup manager is paged and the guest is told the request is still open, then the rule's fallback applies. Event-based: when a request closes, the guest is asked to rate it from 1 to 5.",

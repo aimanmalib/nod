@@ -18,12 +18,12 @@ The page scaffold is our own starter code from before build week ([THIRD_PARTY.m
 
 ## Every submission must show
 
-The Kipps idea sheet's five lines. "Live" = done on the real Kipps account; "offline" = code and tests, not yet on WhatsApp.
+What the Kipps idea sheet asks every entry to show. "Live" = done on the real Kipps account; "offline" = code and tests, not yet on WhatsApp.
 
-| Idea sheet line | What Nod does | State | Proof |
+| The idea sheet asks for | What Nod does | State | Proof |
 |---|---|---|---|
 | A contact created or updated in Kipps, with tags or custom fields | Saves the guest with six custom fields and a tag, updates it on every status change | Live, once, fictional guest | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
-| At least 1 AI action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Offline, 44 of 44 | [`evidence/suite/offline-202612171433.json`](evidence/suite/offline-202612171433.json) |
+| At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Offline, 44 of 44 | [`evidence/suite/offline-202612171433.json`](evidence/suite/offline-202612171433.json) |
 | At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** 1-to-5 rating when a request closes | Offline | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts) |
 | A stage change on the contact | `request_status` follows the request (waiting, approved, declined, closed) | Live, once | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
 | Bonus: voice fallback when there's no WhatsApp reply | A Kipps voice call to a silent manager | Offline; off, no voice number | [`voice.test.ts`](tests/unit/voice.test.ts) |

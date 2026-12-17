@@ -554,7 +554,7 @@
   },
   "must": {
     "title": "Apa yang setiap penyertaan mesti tunjukkan",
-    "lead": "Lima baris dari lembaran idea Kipps, setiap satu dengan apa yang Nod buat untuknya, sejauh mana ia benar hari ini, dan fail yang membuktikannya.",
+    "lead": "Lima perkara yang lembaran idea Kipps minta setiap penyertaan tunjukkan, setiap satu dengan apa yang Nod buat untuknya, sejauh mana ia benar hari ini, dan fail yang membuktikannya.",
     "proof": "Bukti:",
     "state": {
       "live": "Hidup, diukur",
@@ -563,7 +563,7 @@
     },
     "contact": "Kenalan dicipta atau dikemas kini dalam Kipps, dengan tag atau medan tersuai",
     "contactHow": "Bila tetamu memberi kod tempahan, pelayan menyimpannya sebagai kenalan Kipps dengan enam medan tersuai dan satu tag, kemudian mengemas kini kenalan yang sama pada setiap perubahan status. Dibuat dengan Kipps sekali menggunakan tetamu fiksyen: dicipta, kemudian dikemas kini dengan tag kedua.",
-    "action": "Sekurang-kurangnya 1 tindakan AI: menilai, menempah, memberi harga atau mengumpul",
+    "action": "Sekurang-kurangnya satu tindakan: menilai, menempah, memberi harga atau mengumpul",
     "actionHow": "Menempah: pindah bilik atau masa daftar keluar baharu ditulis ke sistem tempahan hotel (fiksyen di sini). Memberi harga: jemputan lapangan terbang dalam waktu yang dibenarkan dijawab dengan harganya dari peraturan hotel. Diliputi senario tetamu luar talian.",
     "followups": "Sekurang-kurangnya 2 susulan automatik, ikut masa atau peristiwa",
     "followupsHow": "Ikut masa: jika pengurus diam, peringatan dihantar, kemudian pengurus sandaran dipanggil dan tetamu diberitahu permintaannya masih terbuka, kemudian sandaran peraturan dikenakan. Ikut peristiwa: bila permintaan ditutup, tetamu diminta menilainya dari 1 hingga 5.",
