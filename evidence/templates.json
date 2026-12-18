@@ -1,13 +1,13 @@
 {
   "question": "Does the Kipps dashboard hold the templates, functions and built-ins that kipps/ defines (kipps/APPLY.md steps 5-7)?",
-  "measured_at": "2026-12-18T02:13:53.748Z",
+  "measured_at": "2026-12-18T11:46:39.064Z",
   "credits_spent": 0,
   "reads": [
     {
       "method": "GET",
       "path": "/integrations/get-whatsapp-templates/",
       "status": 200,
-      "count": 8
+      "count": 12
     },
     {
       "method": "GET",
@@ -58,36 +58,36 @@
       "name": "nod_manager_card_btn_en",
       "language": "en",
       "category": "UTILITY",
-      "status": "NOT_SUBMITTED",
-      "live_language": null,
-      "live_category": null
+      "status": "PENDING",
+      "live_language": "en",
+      "live_category": "UTILITY"
     },
     {
       "name": "nod_manager_card_short_en",
       "language": "en",
       "category": "UTILITY",
-      "status": "NOT_SUBMITTED",
-      "live_language": null,
-      "live_category": null
+      "status": "PENDING",
+      "live_language": "en",
+      "live_category": "UTILITY"
     },
     {
       "name": "nod_request_notice_en",
       "language": "en",
       "category": "UTILITY",
-      "status": "NOT_SUBMITTED",
-      "live_language": null,
-      "live_category": null
+      "status": "PENDING",
+      "live_language": "en",
+      "live_category": "UTILITY"
     },
     {
       "name": "nod_request_notice_hi",
       "language": "hi",
       "category": "UTILITY",
-      "status": "NOT_SUBMITTED",
-      "live_language": null,
-      "live_category": null
+      "status": "PENDING",
+      "live_language": "hi",
+      "live_category": "UTILITY"
     }
   ],
-  "templates_submitted": 4,
+  "templates_submitted": 8,
   "templates_approved": 0,
   "templates_unknown": [
     "nod_guest_update_en",
