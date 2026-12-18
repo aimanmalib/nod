@@ -7,6 +7,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.18] - 2026-12-18
+
+### Changed
+
+- The home page notes on message templates say what WhatsApp has approved (the rating and fix-check questions in English
+  and Hindi) and what still waits (the manager's card and guest updates), read from `evidence/templates.json`.
+- The submission answers, README, Limits and deck follow the current evidence (four of eight templates approved, both voice
+  routes refused once, suite language counts 13 and 11).
+
 ## [0.2.17] - 2026-12-18
 
 ### Added
