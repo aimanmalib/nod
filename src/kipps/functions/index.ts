@@ -1,5 +1,6 @@
 import type { Ctx } from "../desk";
 import { recordCall } from "@/src/live/calls";
+import { sessionPhone, withSessionPhone, type RequestMeta } from "../session";
 import { answerLookup } from "./answer";
 import { recordCsat } from "./csat";
 import { recordFixCheck } from "./fixcheck";
@@ -43,16 +44,18 @@ export function unwrap(body: unknown): Input | null {
  * A function that throws answers 500 with a handover, so the guest is never left without a person. Every call to a known
  * function is recorded in function_calls (src/live/calls.ts) for the live run reader.
  */
-export async function runFunction(ctx: Ctx, name: string, body: unknown): Promise<FnResult> {
-  const r = await answer(ctx, name, body);
-  if (FUNCTIONS[name] || GATED[name]) recordCall(ctx.db, ctx.now(), name, r.status, r.body, unwrap(body), senderClass(ctx, unwrap(body)));
+export async function runFunction(ctx: Ctx, name: string, body: unknown, meta?: RequestMeta): Promise<FnResult> {
+  const raw = unwrap(body);
+  const s = raw ? sessionPhone(raw, meta, ctx.nod.kipps.session_phone) : null;
+  const input = raw && s ? withSessionPhone(raw, s) : raw;
+  const r = await answer(ctx, name, input);
+  if (FUNCTIONS[name] || GATED[name]) recordCall(ctx.db, ctx.now(), name, r.status, r.body, input, senderClass(ctx, input), s ?? undefined);
   return r;
 }
 
-async function answer(ctx: Ctx, name: string, body: unknown): Promise<FnResult> {
+async function answer(ctx: Ctx, name: string, input: Input | null): Promise<FnResult> {
   const fn = FUNCTIONS[name] ?? GATED[name];
   if (!fn) return { status: 404, body: { ok: false, error: "unknown_function" } };
-  const input = unwrap(body);
   if (!input) return bad("bad_json", "the body must be a JSON object");
   if (name !== "request_action") {
     const now = ctx.now().getTime();

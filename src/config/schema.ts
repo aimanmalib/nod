@@ -105,6 +105,13 @@ export const nodSchema = z.object({
     template_sample_ref: z.string().min(1),
     /** Built-in agent functions the dashboard must hold (kipps/APPLY.md step 6), found by function-name pattern (npm run kipps:status). */
     built_in: z.array(z.object({ label: z.string().min(1), pattern: z.string().min(1) })).min(1),
+    /** Where the platform's sender number may sit in a function request (D53, src/kipps/session.ts). */
+    session_phone: z.object({
+      key_pattern: z.string().min(1).refine((p) => { try { new RegExp(p); return true; } catch { return false; } }, "a valid regular expression"),
+      digits_min: z.number().int().min(6).max(15),
+      digits_max: z.number().int().min(6).max(15),
+      keys_max: z.number().int().min(1).max(100),
+    }),
     /** Kipps Contacts (D-N15, D-N17, D32): ./contacts-schema.ts. */
     contacts: contactsSchema,
     /** Kipps Voice Agent call to the duty manager (G-v, J9, JG11): ./voice-schema.ts. */

@@ -1,13 +1,33 @@
 {
   "spike": "S1",
   "question": "Does the sender's WhatsApp number reach Nod's API functions when the Kipps agent calls them (the agent fills `phone` from the chat)?",
-  "method": "Every function call stores only the class of the `phone` it carried (function_calls.sender: none, manager or other; migration 9). `npm run s1:read -- --db <copy of nod.db> --write` counts them. No number is kept.",
-  "measured_at": null,
-  "since": null,
-  "status": "pending",
-  "passed": null,
+  "method": "Every function call stores only the class of the number it carried (function_calls.sender: none, manager or other; migration 9) and, from 0.2.16, where it came from (sender_from) and the names of the request's keys (request_keys; migration 11, D53). `npm run s1:read -- --db <copy of nod.db> --since <start> --write` counts them. No number is kept.",
+  "measured_at": "2026-12-18T12:37:48.554Z",
+  "since": "2026-12-18T09:05:00.000Z",
+  "status": "measured",
+  "passed": false,
   "credits_spent": 0,
-  "found": null,
-  "why_pending": "No guest has written to the bot yet: the live run (docs/LIVE-RUN.md) is the first WhatsApp traffic.",
-  "if_failed": "manager_inbox answers no_phone and cards stay on the signed decision link the agent gives in the chat (judge mode) and on /board."
+  "found": {
+    "calls": 13,
+    "with_phone": 0,
+    "manager": 0,
+    "by_fn": {
+      "answer_lookup": {
+        "calls": 3,
+        "with_phone": 0
+      },
+      "request_action": {
+        "calls": 10,
+        "with_phone": 0
+      }
+    },
+    "by_source": {
+      "unknown": 13
+    },
+    "passed": false
+  },
+  "if_failed": "manager_inbox answers no_phone and cards stay on the signed decision link the agent gives in the chat (judge mode) and on /board.",
+  "run": "Live run of 18 Dec 2026, 09:09-09:42 UTC (evidence/live/20261218-windows.md): the 13 function calls of that run, the only calls since migration 9.",
+  "finding": "0 of 13 calls carried a number in `phone`: the model does not see the sender's number, so it cannot fill the parameter. Kipps documents that a function 'uses the phone number of the active WhatsApp session' by default without saying where in the request; the server of that run kept no record of other keys or headers (by_source unknown).",
+  "next": "0.2.16 (D53) takes the number from a header, query parameter or body key whose name matches config/nod.json kipps.session_phone.key_pattern and records where it came from; the second live run re-measures S1 with by_source filled."
 }

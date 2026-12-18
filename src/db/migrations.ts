@@ -226,4 +226,14 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    id: 11,
+    name: "function_calls_sender_from",
+    // Where the sender's number came from (D53, src/kipps/session.ts): param, body:<path>, query:<name>, header:<name> or none,
+    // and the names (never values) of the body keys, query parameters and matching headers of the request.
+    sql: `
+      ALTER TABLE function_calls ADD COLUMN sender_from TEXT;
+      ALTER TABLE function_calls ADD COLUMN request_keys TEXT;
+    `,
+  },
 ];

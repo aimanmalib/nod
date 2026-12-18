@@ -6,22 +6,49 @@ import { maskPhones } from "@/src/events/mask";
 // spike S1 (D36) the class of the sender number the agent passed: none, manager or other — never the number.
 
 export type Sender = "none" | "manager" | "other";
-export type FunctionCall = { at: string; fn: string; status: number; result: string | null; booking_code: string | null; sender: Sender | null };
+export type FunctionCall = {
+  at: string;
+  fn: string;
+  status: number;
+  result: string | null;
+  booking_code: string | null;
+  sender: Sender | null;
+  /** Where the number came from (D53): param, body:<path>, query:<name>, header:<name>, none; null before migration 11. */
+  sender_from?: string | null;
+  /** Names of the request's body keys, query parameters and matching headers, comma-separated; never values. */
+  request_keys?: string | null;
+};
+
+/** How the sender's number arrived (src/kipps/session.ts); only names, never the number. */
+export type SenderSource = { from: string; keys: string[] };
 
 const word = (v: unknown) => (typeof v === "string" && /^[a-z_]{1,40}$/.test(v) ? v : null);
 const code = (v: unknown) => (typeof v === "string" && v.trim() ? maskPhones(v.trim().toUpperCase()).slice(0, 24) : null);
 
 /** Record one call. Never throws: a failed write must not change the agent's answer. */
-export function recordCall(db: Db, at: Date, fn: string, status: number, body: Record<string, unknown>, input: unknown, sender: Sender): void {
+export function recordCall(
+  db: Db,
+  at: Date,
+  fn: string,
+  status: number,
+  body: Record<string, unknown>,
+  input: unknown,
+  sender: Sender,
+  source?: SenderSource,
+): void {
   try {
     const i = input && typeof input === "object" ? (input as Record<string, unknown>) : {};
-    db.prepare("INSERT INTO function_calls (at, fn, status, result, booking_code, sender) VALUES (?, ?, ?, ?, ?, ?)").run(
+    db.prepare(
+      "INSERT INTO function_calls (at, fn, status, result, booking_code, sender, sender_from, request_keys) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+    ).run(
       at.toISOString(),
       fn.slice(0, 40),
       status,
       word(body.result) ?? word(body.error),
       code(body.booking_code) ?? code(i.booking_code),
       sender,
+      source ? source.from.slice(0, 80) : null,
+      source ? source.keys.join(",").slice(0, 1000) : null,
     );
   } catch (e) {
     console.error("nod: function call not recorded:", e instanceof Error ? e.message : e);
@@ -31,6 +58,6 @@ export function recordCall(db: Db, at: Date, fn: string, status: number, body: R
 /** Calls at or after `since` (ISO), oldest first. */
 export function callsSince(db: Db, since: string): FunctionCall[] {
   return db
-    .prepare("SELECT at, fn, status, result, booking_code, sender FROM function_calls WHERE at >= ? ORDER BY id")
+    .prepare("SELECT at, fn, status, result, booking_code, sender, sender_from, request_keys FROM function_calls WHERE at >= ? ORDER BY id")
     .all(since) as FunctionCall[];
 }

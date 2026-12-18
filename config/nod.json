@@ -62,6 +62,7 @@
       { "label": "Send WhatsApp Notification", "pattern": "notification" },
       { "label": "Tag Contact", "pattern": "^tag_" }
     ],
+    "session_phone": { "key_pattern": "phone|mobile|msisdn|wa_?id|whatsapp|sender|from|caller|contact|customer|user", "digits_min": 8, "digits_max": 15, "keys_max": 40 },
     "contacts": {
       "enabled": true,
       "tag": "nod:{type}:{outcome}",

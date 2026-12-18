@@ -15,7 +15,8 @@ if (!a.db) {
 const since = a.since ? new Date(a.since).toISOString() : "1970-01-01T00:00:00.000Z";
 const db = new DatabaseSync(a.db, { readOnly: true });
 const cols = db.prepare("PRAGMA table_info(function_calls)").all().map((c) => c.name);
-const calls = cols.includes("sender") ? db.prepare("SELECT fn, sender FROM function_calls WHERE at >= ? ORDER BY id").all(since) : [];
+const pick = cols.includes("sender_from") ? "fn, sender, sender_from" : "fn, sender";
+const calls = cols.includes("sender") ? db.prepare(`SELECT ${pick} FROM function_calls WHERE at >= ? ORDER BY id`).all(since) : [];
 db.close();
 const s = summariseS1(calls);
 const file = new URL("../evidence/spikes/S1.json", import.meta.url);

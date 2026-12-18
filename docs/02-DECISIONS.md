@@ -1076,3 +1076,28 @@ event log shows no `watch.tick_failed`.
 
 **Undo.** `watch.enabled: false` and deploy, or `bash deploy/deploy.sh --rollback` (0.2.13).
 
+
+## D53. The sender's number is taken from where the platform puts it, and where it came from is recorded (18 December 2026)
+
+**Context.** Spike S1 is now measured on the live run of 18 December (`evidence/spikes/S1.json`): 0 of 13 function calls carried
+a number in `phone`. The model fills the parameters and, by this result, is not given the sender's number, so judge mode by phone (D49),
+`manager_inbox`, `guest_context` and the contact write on `request_action` never had a number to work with. The Kipps docs say
+only that a function «uses the phone number of the active WhatsApp session» by default; they do not say whether, or where, that
+number reaches an external API. The server of that run kept no record of the request's other keys or headers.
+
+**Decision.** Before a function runs, `src/kipps/session.ts` looks for a phone-shaped value (8 to 15 digits, optional `+`,
+spaces, dashes, brackets) in headers, query parameters and body keys (one level deep) whose name matches
+`config/nod.json kipps.session_phone.key_pattern`. A value found there wins over the `phone` parameter, because the platform
+knows the number and the model can only guess it. Each call records `sender_from` (`param`, `header:<name>`, `query:<name>`,
+`body:<path>` or `none`) and `request_keys`: the names, never the values, of the body keys, query parameters and matching headers
+(migration 11). `npm run s1:read` counts calls per source (`by_source`).
+
+**Check.** `tests/unit/session-phone.test.ts`: a number only in a header gives a request without a booking code the sender's judge
+stay and is recorded as `header:x-user-phone` (red on the old handler, which ignored headers); no number anywhere keeps
+`needs_info` and `none`; a manager's number in the query reaches `manager_inbox`; the stored row holds no digits of the number.
+
+**What it does not settle.** If Kipps sends the number nowhere, the second live run will show `none` again, and `request_keys`
+will show what Kipps does send. The signed decision link in the chat (D-N2) and `/board` stay the decision path either way.
+
+**Undo.** Set `kipps.session_phone.key_pattern` to a name no request uses (for example `^$`) and deploy: only the `phone`
+parameter counts again. The migration only adds two columns.

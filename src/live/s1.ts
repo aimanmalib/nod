@@ -8,17 +8,22 @@ export type S1Summary = {
   with_phone: number;
   manager: number;
   by_fn: Record<string, { calls: number; with_phone: number }>;
+  /** Calls per place the number came from (D53): param, header:<name>, query:<name>, body:<path>, none; rows before migration 11 = unknown. */
+  by_source: Record<string, number>;
   /** true once a call carried a number; false when calls exist and none did; null with no calls to judge by. */
   passed: boolean | null;
 };
 
-export function summariseS1(calls: Pick<FunctionCall, "fn" | "sender">[]): S1Summary {
+export function summariseS1(calls: (Pick<FunctionCall, "fn" | "sender"> & Pick<Partial<FunctionCall>, "sender_from">)[]): S1Summary {
   const seen = calls.filter((c) => c.sender !== null);
   const by_fn: S1Summary["by_fn"] = {};
+  const by_source: S1Summary["by_source"] = {};
   for (const c of seen) {
     const f = (by_fn[c.fn] ??= { calls: 0, with_phone: 0 });
     f.calls++;
     if (c.sender !== "none") f.with_phone++;
+    const src = c.sender_from ?? "unknown";
+    by_source[src] = (by_source[src] ?? 0) + 1;
   }
   const with_phone = seen.filter((c) => c.sender !== "none").length;
   return {
@@ -26,6 +31,7 @@ export function summariseS1(calls: Pick<FunctionCall, "fn" | "sender">[]): S1Sum
     with_phone,
     manager: seen.filter((c) => c.sender === "manager").length,
     by_fn,
+    by_source,
     passed: seen.length === 0 ? null : with_phone > 0,
   };
 }

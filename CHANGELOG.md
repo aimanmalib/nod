@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.16] - 2026-12-18
+
+### Added
+
+- API functions take the sender's number from a header, query parameter or body key the platform adds (D53), because spike S1
+  measured on the live run of 18 December that 0 of 13 calls carried it in `phone`. Each call records where the number came
+  from and the names of the request's keys, never values (migration 11); `npm run s1:read` counts calls per source.
+
 ## [0.2.15] - 2026-12-18
 
 ### Changed
