@@ -3,6 +3,7 @@
 The answers for the Kipps.AI Developer Hackathon Season 2 submission form (Google Form), ready to paste. Every claim below has a
 file behind it in this repository; a sentence that could not be backed was left out rather than softened. Update this file when
 the evidence changes (for example after the templates are approved), not the form directly.
+After each change, `npm run submission:snapshot` records the answers, the files' hashes and the links in `evidence/submission/`.
 
 | Form field | Answer |
 |---|---|

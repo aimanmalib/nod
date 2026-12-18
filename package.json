@@ -27,7 +27,8 @@
     "kipps:apply": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON kipps/apply.ts",
     "live:read": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/live-run-read.mjs",
     "s1:read": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/s1-read.mjs",
-    "video:thumbnail": "node scripts/video-thumbnail.mjs"
+    "video:thumbnail": "node scripts/video-thumbnail.mjs",
+    "submission:snapshot": "node scripts/submission-snapshot.mjs"
   },
   "dependencies": {
     "class-variance-authority": "0.7.1",

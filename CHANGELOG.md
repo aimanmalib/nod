@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- `npm run submission:snapshot` writes a timestamped record of the submission to `evidence/submission/`: the form answers with their
+  word counts, the sha256 of the video, thumbnail and deck, and the public links; anything missing is listed and `ready` stays false (D48).
 - The live run carries one Hindi voice note (`config/live-run.json` `voice_note`, docs/LIVE-RUN.md): `npm run live:read -- --voice-note`
   writes `evidence/live/voice-note-<YYYYMMDD>.json` with what Kipps stored for it, the field names of that message, the function called
   and the reply's script; no text from Kipps is kept.

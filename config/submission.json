@@ -1,0 +1,55 @@
+{
+  "_note": "What `npm run submission:snapshot` records in evidence/submission/: the form answers as pasted, the files the form points to (by sha256) and the public links. Word limits are the submission tool's limits for each answer. Links (the ones the form or the README asks for) are read from kit.config.json; an empty link is listed under `missing`, never invented.",
+  "form": {
+    "file": "docs/submission/FORM.md",
+    "answers": [
+      {
+        "id": "problem",
+        "field": "Problem",
+        "start": "<!-- problem start -->",
+        "end": "<!-- problem end -->",
+        "min_words": 120,
+        "max_words": 250
+      },
+      {
+        "id": "kipps",
+        "field": "How you used Kipps to solve the problem",
+        "start": "<!-- kipps start -->",
+        "end": "<!-- kipps end -->",
+        "min_words": 200,
+        "max_words": 450
+      }
+    ]
+  },
+  "files": [
+    {
+      "id": "video",
+      "path": "video/demo.mp4",
+      "length_from": "video/filem.json",
+      "max_seconds": 300
+    },
+    {
+      "id": "thumbnail",
+      "path": "video/thumbnail.jpg"
+    },
+    {
+      "id": "deck",
+      "path": "docs/deck.pdf"
+    }
+  ],
+  "links": [
+    {
+      "id": "demo",
+      "key": "url"
+    },
+    {
+      "id": "youtube",
+      "key": "video"
+    },
+    {
+      "id": "repo",
+      "key": "repo"
+    }
+  ],
+  "out_dir": "evidence/submission"
+}

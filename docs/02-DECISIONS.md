@@ -973,3 +973,19 @@ written for the thumbnail alone.
 
 **Undo.** Upload the video without a custom thumbnail; YouTube falls back to its own frame. Delete the script, the template and
 the two files.
+
+## D48. The submission is recorded as a timestamped snapshot, rebuilt on each change (18 December 2026)
+
+**Context.** The form answers, the video, the deck and the links change until the last hour, and after the deadline there must be
+one record of exactly what was handed in. Copying values by hand into a file drifts from the files themselves.
+
+**Decision.** `npm run submission:snapshot` reads `config/submission.json` and writes `evidence/submission/<UTC stamp>.json`: the
+commit, each form answer exactly as pasted with its word count against the form limit, the sha256 and size of the video, thumbnail
+and deck (the video's length from `video/filem.json`, at most 300 seconds), and the links from `kit.config.json`. An empty link or a
+missing file is listed under `missing` and sets `ready` to false; nothing is guessed. A new snapshot is taken whenever one of
+those changes (YouTube link, public repo link, final video); older snapshots stay as history.
+
+**Check.** `tests/submission.test.mjs` runs the script on a temporary folder: word limits, a video over five minutes, missing
+links and files, and the ready case.
+
+**Undo.** Delete the script, its config and test, and the snapshot folder.
