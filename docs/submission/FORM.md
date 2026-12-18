@@ -18,45 +18,43 @@ After each change, `npm run submission:snapshot` records the answers, the files'
 ## Problem
 
 <!-- problem start -->
-Many small hotels in India answer guests on one WhatsApp number, often the manager's own phone. A guest writes at 11 pm: "AC kharab hai, room badal do". The night staff can't approve a room move or a refund, so the guest waits until the manager wakes up and scrolls the whole chat to work out what happened.
+Room 12 of a small heritage hotel in Udaipur. It is 11 at night and the AC has stopped. The guest writes on WhatsApp: "AC kharab hai, room badal do." The night staff can't move a guest to a better room or give money back. Only the manager can say yes to that, and the manager is asleep. So the guest waits, and the hotel hears about it the next morning in a review.
 
-Most guest messages never needed the manager. The hotel's own rules already decide a later checkout or an airport pickup. The few that do need a person arrive as a long chat with no summary and no deadline, and nobody tells the guest what is going on.
+Most guest messages are easier. Checkout time or the Wi-Fi password can be answered straight from the house rules, at any hour, in the guest's own language. The hard part is the few requests that really need a person. A bot that sends everything to the manager wakes them up for nothing. A bot that sends nothing leaves the guest stuck.
 
-Nod is a WhatsApp front desk for a small hotel. I built it around a made-up heritage hotel in Udaipur. It answers what the hotel's rules allow, in the guest's language (Hindi, Hinglish, English, Malay or Tamil). Everything else goes to the duty manager as one short card with a decision link and a clock. If the manager doesn't answer in 5 minutes, Nod reminds them. At 10 minutes it asks the backup manager and tells the guest what is happening.
+I built Nod for that night. It settles on WhatsApp what the house rules already allow. It asks the manager only for the one yes, with the whole conversation attached. The guest is kept told while they wait. The hotel in my demo is fictional. The Kipps agent and the WhatsApp number behind it are real.
 <!-- problem end -->
 
 ## How you used Kipps
 
 <!-- kipps start -->
-The guest only talks to one Kipps WhatsApp agent, "Nod Desk". My server sits behind its function calls and decides; it never starts a guest conversation.
+Nod runs on a Kipps WhatsApp AI agent called Nod Desk, connected to a real WhatsApp Business number. The agent talks to guests in their language. It never makes up a policy. It calls my server through 9 API functions, and the server answers from the hotel's rules.
 
-1. Agent: the instructions and the hotel knowledge base live as files in the repo (kipps/agent.md, kipps/knowledge/). I applied them in the Kipps dashboard and read them back.
+Save. When a guest gives a booking code, lookup_booking finds the stay and my server writes the guest to Kipps Contacts through the Contacts API. Each guest gets seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage field moves on every step, from new to waiting_manager to decided to closed.
 
-2. API Functions: lookup_booking, answer_lookup, request_action, check_status and judge_mode are set on the agent and call my hosted server. request_action returns auto_done, needs_info, sent_to_manager or refused, so the agent can't say something is done unless the server did it.
+Action. request_action sends the request to a rules engine on my server. The engine either settles it from the rules or sends it up. When a detail is missing, it asks for it first. In my offline suite of 46 guest conversations in English, Hindi, Hinglish, Malay and Tamil, it got all 46 right. All 16 that had to reach a manager did, and none of the others went up by mistake.
 
-3. Save: when a guest gives a booking code, the server saves them as a Kipps contact through the Contacts API, with six custom fields (booking code, room, language, last request, request status, rating). Every status change updates the same contact and keeps its existing tags. This ran live in my organisation with a fictional number.
+Escalation. The duty manager gets a card with the guest's own words, the room, what the rules allow and the choices. One tap on a signed, one-time link decides it. The guest gets the answer from the agent as soon as they write again. If nobody answers, the server works down a ladder. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked and the guest gets an update. At 30 the request closes.
 
-4. Action: requests inside the rules (a later checkout when the hotel isn't full, an airport pickup, a fee waived once) are done on the spot. Anything else goes to the duty manager as one WhatsApp card sent with Kipps send-template: who asks, what they want, what was tried, the rule, a suggestion, and a signed link to Approve or Decline. Safety words or "I want a person" go to Assign to Human Agent.
+Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change or repair, the guest is asked if it fixed the problem. A "no" reopens the request with the manager.
 
-5. Follow-up: if the manager stays quiet, the server reminds them at 5 minutes, asks the backup manager and updates the guest at 10, and closes the request with the rule's fallback at 30. When a request closes, the guest is asked for a rating from 1 to 5, saved on their contact. After an approved fix it asks whether it works; a No or a low rating reopens the request (tested offline). The ladder also ships as an n8n flow file using the Kipps API.
+Kipps parts in use: the WhatsApp AI agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and WhatsApp templates. Meta has approved four of my eight templates: the rating and fix-check questions in English and Hindi. The manager card is still in review, so for now a manager who writes "cards" to the bot gets the waiting requests with their links. The follow-up ladder also ships as an n8n workflow built on the official Kipps node.
 
-Idea sheet must-shows: a contact with fields and tags (live), book and quote actions, time- and event-based follow-ups, a contact stage change (live), and a voice fallback built but switched off.
-
-The rules, prices, minutes and every sentence the server sends live in config/, so a hotel can change Nod without touching code. Offline, against a fake Kipps, 46 of 46 guest conversations pass: all 16 that need a manager are escalated and none of the 24 it should settle alone are.
-
-The WhatsApp number is connected. Not live yet: templates aren't approved, so card, reminders and rating ran only against a fake Kipps. In one live WhatsApp run of 20 scripted messages, 12 got the right function call and 0 of 5 escalations reached a manager; the cause (judge mode skipped) is fixed, rerun pending.
+On 18 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 12 of them. What went wrong in that run, and what I changed, is written up in the repository's LIMITS file.
 <!-- kipps end -->
 
 ## Where each claim is backed
 
 | Claim | File |
 |---|---|
-| Agent applied and read back; five functions set | `evidence/kipps-apply/README.md` |
-| Function server | `app/api/kipps/`, `kipps/functions.json` |
-| Contacts written live with a fictional number | `evidence/contacts/live-20261217.json` |
-| Manager card, signed link, follow-up ladder, rating | `src/escalation/`, `src/csat/`, `app/d/`, tests in `tests/` |
-| n8n flow | `n8n/nod-follow-up.json`, `n8n/README.md` |
-| 46 of 46, 16 escalated, 0 wrong | `evidence/suite/offline-202612180033.json` |
-| WhatsApp number connected | `evidence/whatsapp.json` |
-| Eight templates pending review, none approved | `evidence/templates.json` |
-| What is not live | `docs/LIMITS.md` |
+| Kipps agent on a real WhatsApp number | `evidence/whatsapp.json`, `evidence/templates.json` (`number_on_agent`) |
+| 9 API functions on the live agent; Assign to Human Agent and Tag Contact | `evidence/templates.json` (`functions_present`, `built_in`), `kipps/functions.json` |
+| Knowledge Base with the house rules | `evidence/kipps-apply/README.md` (step 4), `kipps/knowledge/` |
+| Seven custom fields and an outcome tag; stage moves new → waiting_manager → decided → closed | `config/nod.json` (`kipps.contacts.fields`), `evidence/contacts/live-20261217.json`, `evidence/contacts/live-20261217-stage.json` |
+| 46 of 46 offline, five languages; 16 of 16 escalated; 0 wrong | `evidence/suite/offline-202612180033.json` |
+| Ladder at 5, 10 and 30 minutes | `config/nod.json` (`sla.ladder`), `src/escalation/` |
+| Rating 10 minutes after close; fix check 30 minutes after a room change or repair; a "no" reopens | `config/nod.json` (`csat`, `fix_check`), `src/csat/`, `src/fixcheck/` |
+| Four of eight templates approved (rating and fix check, English and Hindi) | `evidence/templates.json`, one approved send in `evidence/templates/send-20261218.json` |
+| "cards" returns the waiting requests (tested offline, not yet from a phone) | `tests/unit/manager-inbox.test.ts`, `docs/LIMITS.md` |
+| n8n workflow on the official Kipps node | `n8n/nod-follow-up.json`, `evidence/n8n/node-types.json` |
+| Live run: 12 of 20 right function calls | `evidence/live/20261218-windows.md`, `docs/LIMITS.md` |

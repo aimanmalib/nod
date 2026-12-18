@@ -48,7 +48,7 @@
       "langkah": [
         {
           "nama": "Save",
-          "kecil": "lookup_booking finds the stay and saves the guest as a Kipps contact with six custom fields."
+          "kecil": "lookup_booking finds the stay and saves the guest as a Kipps contact with seven custom fields."
         },
         {
           "nama": "Action",
@@ -67,7 +67,7 @@
       "kriteria": "Kipps usage",
       "poin": [
         "Agent Nod Desk, rules kept as files in the repo",
-        "API functions call the Nod server",
+        "Nine API functions call the Nod server",
         "Assign to Human Agent and Tag Contact",
         "Contacts with custom fields, written live",
         "send-template, and the ladder as an n8n flow"
@@ -102,16 +102,16 @@
       "jalan": [
         "Kipps agent applied; the hosted server answers its functions",
         "WhatsApp number connected to the agent",
-        "Card, decision page and ladder tested against a fake Kipps"
+        "Card, decision page and ladder tested against a fake Kipps; one approved rating message sent"
       ],
       "had": [
-        "Templates pending Meta approval, so cards cannot reach a phone yet",
+        "Rating and fix-check templates approved; manager card templates still in Meta's review",
         "Live run: 12 of 20 right calls, 0 of 5 escalations (fixed, rerun pending)",
         "Voice call to the manager built and tested, switched off"
       ],
       "langkah": [
         {
-          "nama": "Approve the templates",
+          "nama": "Card templates approved",
           "buka": "The manager card and guest updates reach real phones."
         },
         {

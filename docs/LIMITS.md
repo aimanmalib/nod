@@ -47,7 +47,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   records where it came from (D53); the second live run measures that. The host now has one manager (`/api/health` `managers: 1`, 0.2.15) and `manager_inbox`
   is on the live agent (`evidence/templates.json`), but no manager has used it from WhatsApp yet.
 - **The pushed card.** `send-template` to a manager and the built-in Send WhatsApp Notification both need an approved card
-  template; none of the three card templates is approved yet, so neither has been measured. Until then the pull path and the
+  template; none of the card templates is approved yet (`evidence/templates.json`), so neither has been measured. Until then the pull path and the
   link in judge mode are how a decision is taken.
 
 ## Satisfaction question: built and tested, not yet sent to a real guest
@@ -98,8 +98,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   API / Webhook trigger, a WhatsApp reminder template to the manager, then a voice agent call after a delay. Kipps' own
   check (`workflow/check`) says it can be saved, and the graph read back matches the file
   (`evidence/flow/nod-manager-no-answer.json`). The ladder's `flow_webhook` voice route points at this flow.
-- **What does not, yet.** The check says it cannot start: the call step has no voice agent (no voice number, above). The
-  campaign is not started and its webhook has not been called, so no message was sent and no credit spent by it.
+- **What does not, yet.** The check says it cannot start: the call step has no voice number (above). Its webhook was called
+  once on 18 December and answered HTTP 400 "phone is required" (`evidence/voice/20261218.json`), so no message was sent by it.
 - **No "no reply" ending.** A WhatsApp step ends as sent, delivered, replied or failed; the call follows delivered or failed
   after the delay, so a manager who answers within it may still be called. Nod's own ladder only triggers the flow once the
   manager has been silent through the earlier steps.

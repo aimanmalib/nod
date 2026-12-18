@@ -16,11 +16,11 @@
   "links": []
  },
  {
-  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nWORKFLOW DEPTH\nSAVE, ACTION, FOLLOW-UP\nThe Kipps agent talks; the Nod server decides. No language model on the server.\nSave\nlookup_booking finds the stay and saves the guest as a Kipps contact with six custom fields.\nAction\nrequest_action runs the policy engine: act inside the rules, or send the duty manager one card with a signed decision link.\nFollow-up\nReminder at 5 minutes, backup manager and guest update at 10, fallback at 30, then a 1 to 5 satisfaction question.",
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nWORKFLOW DEPTH\nSAVE, ACTION, FOLLOW-UP\nThe Kipps agent talks; the Nod server decides. No language model on the server.\nSave\nlookup_booking finds the stay and saves the guest as a Kipps contact with seven custom fields.\nAction\nrequest_action runs the policy engine: act inside the rules, or send the duty manager one card with a signed decision link.\nFollow-up\nReminder at 5 minutes, backup manager and guest update at 10, fallback at 30, then a 1 to 5 satisfaction question.",
   "links": []
  },
  {
-  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nKIPPS USAGE\nHOW NOD USES KIPPS\nAgent Nod Desk, rules kept as files in the repo\nAPI functions call the Nod server\nAssign to Human Agent and Tag Contact\nContacts with custom fields, written live\nsend-template, and the ladder as an n8n flow",
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nKIPPS USAGE\nHOW NOD USES KIPPS\nAgent Nod Desk, rules kept as files in the repo\nNine API functions call the Nod server\nAssign to Human Agent and Tag Contact\nContacts with custom fields, written live\nsend-template, and the ladder as an n8n flow",
   "links": []
  },
  {
@@ -28,7 +28,7 @@
   "links": []
  },
  {
-  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nHONEST LIMITS, AND WHAT LIFTS THEM\nApprove the templates\nThe manager card and guest updates reach real phones.\nMeasure live chats\nGuest conversations on WhatsApp, scored like the offline suite.\nTry it now\nOpen nod.sasateguh.com/stage and press Play.\nWORKS\nKipps agent applied; the hosted server answers its functions\nWhatsApp number connected to the agent\nCard, decision page and ladder tested against a fake Kipps\nKNOWN LIMITS\nTemplates pending Meta approval, so cards cannot reach a phone yet\nLive run: 12 of 20 right calls, 0 of 5 escalations (fixed, rerun pending)\nVoice call to the manager built and tested, switched off",
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nHONEST LIMITS, AND WHAT LIFTS THEM\nCard templates approved\nThe manager card and guest updates reach real phones.\nMeasure live chats\nGuest conversations on WhatsApp, scored like the offline suite.\nTry it now\nOpen nod.sasateguh.com/stage and press Play.\nWORKS\nKipps agent applied; the hosted server answers its functions\nWhatsApp number connected to the agent\nCard, decision page and ladder tested against a fake Kipps; one approved rating message sent\nKNOWN LIMITS\nRating and fix-check templates approved; manager card templates still in Meta's review\nLive run: 12 of 20 right calls, 0 of 5 escalations (fixed, rerun pending)\nVoice call to the manager built and tested, switched off",
   "links": []
  }
 ]
