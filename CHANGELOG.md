@@ -19,6 +19,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   booking code), so a returning guest is greeted without being asked again. `npm run kipps:context-live` measures it on a
   fictional contact (`evidence/spikes/S9-contact-read.json`).
 
+### Changed
+
+- The offline suite was re-run on the current code (`evidence/suite/offline-202612180033.json`: 46 of 46, 16 of 16
+  escalated, 0 wrong). The board, home page, README, judge guide, form draft and regenerated deck now cite that run; the
+  deck had still shown the older 44-scenario run.
+
 ## [0.2.10] - 2026-12-17
 
 ### Added
