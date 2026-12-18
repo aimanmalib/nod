@@ -1,21 +1,72 @@
 {
  "_nota": "Narration. sari = caption on screen, baca = text read (optional). Every claim traces to a file: suite numbers = evidence/suite/offline-202612180033.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md. The hotel, guests and bookings are fictional; the stage is a replay of the server's states.",
  "baris": [
-  {"id": "buka", "sari": "Eleven at night. The air conditioning in room 104 is broken, and the guest asks for another room. The person who can say yes is off shift."},
-  {"id": "nod", "sari": "Nod checks the booking and the hotel's rules, then asks the duty manager one question on one card. One tap, and the guest has the answer in their own language."},
-  {"id": "nama", "sari": "Nod: a WhatsApp front desk for small hotels, built on a Kipps AI agent.", "baca": "Nod. A WhatsApp front desk for small hotels, built on a Kipps A.I. agent."},
-  {"id": "masalah", "sari": "A chatbot alone either refuses what it is unsure about, or promises what the hotel never agreed to. Nod acts inside the rules and asks a person only for the one yes."},
-  {"id": "kipps", "sari": "Inside Kipps: the Nod Desk agent, its instructions and knowledge base, and the API functions it calls to look up a booking, act on a request and check its status."},
-  {"id": "kontak", "sari": "Manage Contact lets the agent keep the guest's Kipps contact up to date: room, language and the stage of the request."},
-  {"id": "seni", "sari": "Kipps does the talking. Every action goes to Nod's server: a rules engine reads the hotel's policy from config files, and each request either settles inside the rules or becomes one card for the manager."},
-  {"id": "cuba", "sari": "On the card the manager sees the request, what the rules allow, and a suggestion. Approve, and the booking changes and the guest is told."},
-  {"id": "auto", "sari": "A late checkout inside the rules needs no one. Nod settles it and replies straight away."},
-  {"id": "susul", "sari": "If the manager stays silent, the follow-up ladder runs: a reminder at five minutes, the backup manager at ten, and the rule's fallback at thirty. Then the guest is asked for a rating."},
-  {"id": "aliran", "sari": "The same ladder is saved as a flow in the Kipps flow builder, and exported as an n8n workflow that uses the Kipps node.", "baca": "The same ladder is saved as a flow in the Kipps flow builder, and exported as an n-eight-n workflow that uses the Kipps node."},
-  {"id": "simpan", "sari": "Every guest is saved as a Kipps contact with seven custom fields and a stage. That write was made on the live Kipps account, for a fictional guest."},
-  {"id": "papan", "sari": "The front desk board shows what waits for a manager and what was decided. Every rule lives in a config file, so the hotel changes a rule without touching code."},
-  {"id": "suite", "sari": "All 46 offline guest scenarios pass, in English, Hindi, Hinglish, Malay and Tamil. All 16 that must reach a manager do.", "baca": "All forty-six offline guest scenarios pass, in English, Hindi, Hinglish, Malay and Tamil. All sixteen that must reach a manager do."},
-  {"id": "jujur", "sari": "What is not live yet is written down: the voice call stays off without a voice number. The limits are listed in the repository."},
-  {"id": "tutup", "sari": "Nod. Try it at nod.sasateguh.com.", "baca": "Nod. Try it at nod dot sasateguh dot com."}
+  {
+   "id": "buka",
+   "sari": "Eleven at night. The air conditioning in room 104 is broken, and the guest asks for another room. The person who can say yes is off shift."
+  },
+  {
+   "id": "nod",
+   "sari": "Nod checks the booking and the hotel's rules, then asks the duty manager one question on one card. One tap, and the guest has the answer in their own language."
+  },
+  {
+   "id": "nama",
+   "sari": "Nod: a WhatsApp front desk for small hotels, built on a Kipps WhatsApp agent."
+  },
+  {
+   "id": "masalah",
+   "sari": "A chatbot alone either refuses what it is unsure about, or promises what the hotel never agreed to. Nod acts inside the rules and asks a person only for the one yes."
+  },
+  {
+   "id": "kipps",
+   "sari": "Inside Kipps: the Nod Desk agent, its instructions and knowledge base, and the API functions it calls to look up a booking, act on a request and check its status."
+  },
+  {
+   "id": "kontak",
+   "sari": "Manage Contact lets the agent keep the guest's Kipps contact up to date: room, language and the stage of the request."
+  },
+  {
+   "id": "seni",
+   "sari": "Kipps does the talking. Every action goes to Nod's server: a rules engine reads the hotel's policy from config files, and each request either settles inside the rules or becomes one card for the manager."
+  },
+  {
+   "id": "cuba",
+   "sari": "On the card the manager sees the request, what the rules allow, and a suggestion. Approve, and the booking changes and the guest is told."
+  },
+  {
+   "id": "auto",
+   "sari": "A late checkout inside the rules needs no one. Nod settles it and replies straight away."
+  },
+  {
+   "id": "susul",
+   "sari": "If the manager stays silent, the follow-up ladder runs: a reminder at five minutes, the backup manager at ten, and the rule's fallback at thirty. Then the guest is asked for a rating."
+  },
+  {
+   "id": "aliran",
+   "sari": "The same ladder is saved as a flow in the Kipps flow builder, and exported as an n8n workflow that uses the Kipps node.",
+   "baca": "The same ladder is saved as a flow in the Kipps flow builder, and exported as an n-eight-n workflow that uses the Kipps node."
+  },
+  {
+   "id": "simpan",
+   "sari": "Every guest is saved as a Kipps contact with seven custom fields and a stage. That write was made on the live Kipps account, for a fictional guest."
+  },
+  {
+   "id": "papan",
+   "sari": "The front desk board shows what waits for a manager and what was decided. Every rule lives in a config file, so the hotel changes a rule without touching code."
+  },
+  {
+   "id": "suite",
+   "sari": "All 46 offline guest scenarios pass, in English, Hindi, Hinglish, Malay and Tamil. All 16 that must reach a manager do.",
+   "baca": "All forty-six offline guest scenarios pass, in English, Hindi, Hinglish, Malay and Tamil. All sixteen that must reach a manager do."
+  },
+  {
+   "id": "jujur",
+   "sari": "What is not live yet is written down: the voice call stays off without a voice number. The limits are listed in the repository."
+  },
+  {
+   "id": "tutup",
+   "sari": "Nod. Try it at nod.sasateguh.com.",
+   "baca": "Nod. Try it at nod dot sasateguh dot com."
+  }
  ]
 }

@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "15e597a0ee08",
- "masa": "2026-12-18T03:01:22Z",
+ "masa": "2026-12-18T03:17:38Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "b026f64ef8c3040bb80c14db2f04a815e4b29ff5a0158c08918bbe72373159c3",
- "bait_mp4": 108809434,
+ "sha256_mp4": "4e6f53045ccf5c410819d158b9ba462c5c702f38e999626071a0579cdb24397c",
+ "bait_mp4": 105516079,
  "ukur": {
   "fail": "video/demo.mp4",
   "tempoh_video": 155.333,
   "tempoh_audio": 155.328,
   "lufs": -16.5,
-  "puncak_dbtp": -3.1,
+  "puncak_dbtp": -3.2,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -14.2,
-  "puncak_dbtp": -1.0
+  "lufs": -14.3,
+  "puncak_dbtp": -1.3
  },
  "suara": {
   "penjana": "vp",
@@ -40,7 +40,7 @@
    },
    {
     "id": "nama",
-    "sha256": "2c1593357efb005b7cdc44dcd72c4e298938cd5f371aaa9fbd887f841ac19dbe"
+    "sha256": "cc18903ab1443cfb6cb98074bd5ec5733329b44a9bdfe1c52d62fc6f09d9eb6e"
    },
    {
     "id": "masalah",

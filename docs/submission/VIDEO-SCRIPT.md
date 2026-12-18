@@ -8,7 +8,7 @@ of the server's states and says so on screen; the hotel, guests and bookings are
 |---|---|---|---|
 | 0:00.5 | Stage replay: the guest's Hinglish message, rules checked (`/stage`) | Eleven at night. The air conditioning in room 104 is broken, and the guest asks for another room. The person who can say yes is off shift. | `data/demo.json`; stage labelled as a replay |
 | 0:09.9 | Stage replay → manager card on `/try` → approved | Nod checks the booking and the hotel's rules, then asks the duty manager one question on one card. One tap, and the guest has the answer in their own language. | `data/demo.json`, `tests/e2e/judge-path.spec.ts` |
-| 0:20.1 | Name card: logo, one line, URL (end of the 30 s cut) | Nod: a WhatsApp front desk for small hotels, built on a Kipps AI agent. | — |
+| 0:20.1 | Name card: logo, one line, URL (end of the 30 s cut) | Nod: a WhatsApp front desk for small hotels, built on a Kipps WhatsApp agent. | — |
 | 0:30.4 | Home page first screen (`/`) | A chatbot alone either refuses what it is unsure about, or promises what the hotel never agreed to. Nod acts inside the rules and asks a person only for the one yes. | README «The problem» |
 | 0:42.4 | Kipps dashboard: Nod Desk instructions, functions list, `guest_context` function | Inside Kipps: the Nod Desk agent, its instructions and knowledge base, and the API functions it calls to look up a booking, act on a request and check its status. | `evidence/kipps-apply/` (dashboard screenshots), `evidence/kipps-apply/README.md` |
 | 0:53.0 | Kipps dashboard: Manage Contact (room, guest_lang, stage) | Manage Contact lets the agent keep the guest's Kipps contact up to date: room, language and the stage of the request. | `evidence/kipps-apply/` |
