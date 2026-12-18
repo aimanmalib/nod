@@ -1,0 +1,12 @@
+{
+  "name": "nod_request_status_ta",
+  "category": "UTILITY",
+  "language": "ta",
+  "body": "உங்கள் கோரிக்கை {{1}} இன் புதிய நிலை: {{2}}. ஏதேனும் மாறினால் இங்கே மீண்டும் தெரிவிப்போம்.",
+  "parameter_count": 2,
+  "example": [
+    "esc-sample",
+    "மேலாளர் இதற்கு ஒப்புதல் அளித்துள்ளார்"
+  ],
+  "submittable": false
+}

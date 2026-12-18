@@ -44,11 +44,13 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
      `nod_manager_card_short_en` (five slots; add one **Visit website** button with the file's button text, type
      **Dynamic**, URL `https://nod.sasateguh.com/d/{{1}}` and the file's example URL as its sample) and
      `nod_manager_card_btn_en` (quick replies Approve / Change / Take over).
-   - Guest update: `nod_guest_update_en`, `nod_guest_update_hi`.
+   - Guest update: `nod_request_status_en`, `nod_request_status_hi`. They replace `nod_guest_update_en` and
+     `nod_guest_update_hi`, which Meta filed as Marketing (reading of 17 Dec 18:33 UTC, commit a92bd9a): leave those two where
+     they are, do not resubmit or edit them; the server no longer sends them.
    - Satisfaction question: `nod_csat_en`, `nod_csat_hi`.
    - Fix check after an approved fix: `nod_fix_check_en`, `nod_fix_check_hi` (quick replies from the file).
    - Kept for later, not submittable (the form has no Malay or Tamil; those guests get the English template, the agent still
-     replies in their language): `nod_guest_update_ms`, `nod_guest_update_ta`, `nod_csat_ta`. Their files say
+     replies in their language): `nod_request_status_ms`, `nod_request_status_ta`, `nod_csat_ta`. Their files say
      `"submittable": false`.
 
    Submit each for approval as soon as the number is connected. Screenshot the template list with its review status:

@@ -77,4 +77,7 @@ test("the committed reading covers every template file and every ungated functio
   expect([...reading.functions_present, ...reading.functions_missing].sort()).toEqual(fns.map((f: { name: string }) => f.name).sort());
   expect(reading.built_in.map((b: { label: string }) => b.label)).toEqual(settings.nod.kipps.built_in.map((b) => b.label));
   expect(JSON.stringify(reading)).not.toMatch(/\d{8,}|https?:\/\//);
+  // KJ11: a template Meta filed under another category is replaced by a new name the same day, so the committed reading
+  // never shows a template the server still sends as recategorised.
+  expect(reading.templates_recategorised).toEqual([]);
 });

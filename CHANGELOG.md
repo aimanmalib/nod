@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Guest status updates use the new Utility templates `nod_request_status_en` / `_hi` (D43): Meta filed the old
+  `nod_guest_update_*` pair as Marketing. `npm run kipps:kb` removes template files config no longer builds.
+
 ## [0.2.11] - 2026-12-18
 
 ### Added

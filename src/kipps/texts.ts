@@ -18,7 +18,7 @@ export function textsFor(langs: Langs, code: string | undefined, fallback: strin
   return { code: c, t: langs[c] };
 }
 
-/** nod_guest_update_<lang>: a language with an approved template keeps it, everything else gets the fallback's. */
+/** nod_request_status_<lang>: a language with an approved template keeps it, everything else gets the fallback's. */
 export const guestTemplate = (k: NodConfig["kipps"], code: string | undefined) =>
   k.guest_template.replace("{lang}", code && k.template_langs.includes(code) ? code : k.template_lang_fallback);
 

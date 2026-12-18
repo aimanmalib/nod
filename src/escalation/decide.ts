@@ -16,7 +16,7 @@ import type { Escalation } from "./store";
 // A manager's decision from the page /d/<token> (PRD §5.4, §5.5 steps 6–7, D-N02). The page only reads; this is the one
 // place a decision is written. In one transaction: the link is used up, the decision recorded, the offer done in the mock
 // property system, and the request closed. Anything refused on the way (a used link, no free room) rolls all of it back,
-// so a link is never spent on a decision that did not happen. The guest's update (nod_guest_update_<lang>) goes out after
+// so a link is never spent on a decision that did not happen. The guest's update (nod_request_status_<lang>) goes out after
 // the page has answered (`later`), like every other Kipps send.
 
 export type Choice =

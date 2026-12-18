@@ -4,7 +4,7 @@
 //   node scripts/kipps-kb.mjs           write the files
 //   node scripts/kipps-kb.mjs --check   exit 1 when a file is missing or differs (npm test runs it)
 // Same config in → same bytes out: no dates, no randomness, keys in a fixed order.
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, unlinkSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -127,6 +127,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       mkdirSync(dirname(abs), { recursive: true });
       writeFileSync(abs, text);
       console.log(`wrote ${path}`);
+    }
+  }
+  // A template file config no longer builds (a renamed template, KJ11) is removed, or named by --check.
+  const built = build();
+  for (const f of readdirSync(join(root, "kipps/templates")).filter((n) => n.endsWith(".json"))) {
+    const path = `kipps/templates/${f}`;
+    if (path in built) continue;
+    if (check) stale.push(path);
+    else {
+      unlinkSync(join(root, path));
+      console.log(`removed ${path}`);
     }
   }
   if (stale.length) {

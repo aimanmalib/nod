@@ -21,8 +21,8 @@
       "ask": "AC kharab hai, room badal do",
       "ack": "Maaf kijiye. Standard room abhi khaali nahi hai, isliye manager se pooch rahe hain.",
       "reply": {
-        "approved": "Update on your request: you are moving to Deluxe room 203 at the same price. The key is at the desk.",
-        "declined": "Update on your request: no other room is free tonight. A technician is coming to fix the AC in room 104."
+        "approved": "Your request has a new status: you are moving to Deluxe room 203 at the same price, the key is at the desk. We will message you here again if anything changes.",
+        "declined": "Your request has a new status: no other room is free tonight, a technician is coming to fix the AC in room 104. We will message you here again if anything changes."
       },
       "card": {
         "asks": "Change room, the AC in 104 is broken",

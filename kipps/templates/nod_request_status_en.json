@@ -1,0 +1,11 @@
+{
+  "name": "nod_request_status_en",
+  "category": "UTILITY",
+  "language": "en",
+  "body": "Your request {{1}} has a new status: {{2}}. We will message you here again if anything changes.",
+  "parameter_count": 2,
+  "example": [
+    "esc-sample",
+    "the manager approved it"
+  ]
+}

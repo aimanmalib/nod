@@ -91,7 +91,7 @@ export function readBrief(ctx: Ctx, token: string, locale: string): BriefResult 
           ? { outcome: esc.choice === "answered" ? "answered" : esc.outcome, choice: esc.choice && esc.choice !== "answered" ? label(esc.choice) : null, at: esc.decided_at, by }
           : null,
       lapsed: !waiting && !esc.decided_at,
-      // The whole message the guest receives: the nod_guest_update template body with the request id and the update.
+      // The whole message the guest receives: the nod_request_status template body with the request id and the update.
       reply: waiting ? "" : render(guestT.template.guest_update, [esc.id, update]),
       reply_lang: replyLang,
     },

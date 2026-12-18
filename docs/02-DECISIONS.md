@@ -872,3 +872,23 @@ goal put back. No message, no credit. Rows 10 to 12 of the feedback file cite it
 **Measured 18 December.** Phone-call and SIP-call paths not in the 64-path schema, webhook listed; PATCH `tags: ["nod:recheck"]`
 left only that tag (two gone), restored; goal of 50 characters 200, 51 characters 500 without a field error, restored.
 **Undo.** Delete the script and its `package.json` line; the evidence file stays as a dated reading.
+
+## D43. The guest status template gets a new name after Meta filed the old one as Marketing (18 December 2026)
+
+**Context.** The reading of 17 Dec 18:33 UTC (commit a92bd9a) shows `nod_guest_update_en` and `nod_guest_update_hi` filed as
+MARKETING by Meta, though submitted as Utility. Meta keeps a template name for good, so the category cannot be fixed by an edit.
+A Marketing template costs more per message and is held to opt-in rules a request update should not need.
+
+**Decision.** KJ11: the server's guest template is now `nod_request_status_<lang>` (`config/nod.json kipps.guest_template`).
+Its body is about one request and nothing else: «Your request {{1}} has a new status: {{2}}. We will message you here again if
+anything changes.» The old closing line invited any further reply, which reads as general engagement; the new one only promises
+the next update on the same request. Hindi, Malay and Tamil follow the same shape in `config/lang/*.json`; Malay and Tamil stay
+drafts. `npm run kipps:kb` now removes a template file config no longer builds, and `--check` names it. The `/stage` replay
+lines in `data/demo.json` use the same wording.
+
+**Check.** `tests/unit/apply-status.test.ts` asks the committed reading to show no recategorised template the server still sends
+(red on the reading before this change). Reading 18 Dec 01:33 UTC: four pending (satisfaction and fix check), five not
+submitted (three manager cards, the two new status templates); the old pair is listed under `templates_unknown`.
+
+**Undo.** Set `kipps.guest_template` back to `nod_guest_update_{lang}`, restore the four `config/lang` lines and run
+`npm run kipps:kb`. The old names are still on Meta's side; nothing there was deleted.

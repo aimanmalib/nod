@@ -1,8 +1,8 @@
 {
-  "name": "nod_guest_update_ms",
+  "name": "nod_request_status_ms",
   "category": "UTILITY",
   "language": "ms",
-  "body": "Kemas kini permintaan anda {{1}}: {{2}}. Balas di sini jika anda perlukan apa-apa lagi.",
+  "body": "Permintaan anda {{1}} ada status baharu: {{2}}. Kami akan memesej anda di sini lagi jika ada perubahan.",
   "parameter_count": 2,
   "example": [
     "esc-sample",

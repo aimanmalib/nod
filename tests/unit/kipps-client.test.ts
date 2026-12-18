@@ -8,7 +8,7 @@ import { ENV, fakeKipps, GUEST } from "./kipps-fixture";
 
 const env = { baseUrl: ENV.KIPPS_BASE_URL, apiKey: ENV.KIPPS_API_KEY, orgId: ENV.KIPPS_ORG_ID };
 const k = settings.nod.kipps;
-const msg: Template = { to: GUEST, template_name: "nod_guest_update_en", parameters: { body: ["esc_x", "text"] } };
+const msg: Template = { to: GUEST, template_name: "nod_request_status_en", parameters: { body: ["esc_x", "text"] } };
 const client = (reply: Parameters<typeof fakeKipps>[0], guard = new BudgetGuard(settings.budget)) => {
   const f = fakeKipps(reply);
   return { c: new KippsClient(k, env, guard, f.fetcher), calls: f.calls, guard };
