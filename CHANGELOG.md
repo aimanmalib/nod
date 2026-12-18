@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.15] - 2026-12-18
+
+### Changed
+
+- The home page states the measured live run of 18 December (12 of 20 right function calls, 0 of 5 escalations, cause fixed
+  in D49) instead of saying no guest conversation was measured; README, limits, form draft and deck say the same.
+
 ## [0.2.14] - 2026-12-18
 
 ### Added
