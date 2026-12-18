@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.11] - 2026-12-18
+
 ### Added
 
 - Judge chat in one minute: once `NOD_WA_NUMBER` is set, `/` and `/board` show the WhatsApp chat link with «judge mode»
