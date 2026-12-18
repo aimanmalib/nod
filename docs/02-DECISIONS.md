@@ -1217,3 +1217,22 @@ maps `frame` or `ink` onto the text colour (red on the old generator). Rendered 
 (Chromium) in both schemes on `/`, `/board`, `/stage`, `/settings`: no horizontal overflow, no card inside a card.
 
 **Undo.** `followSystem: false` and `npm run tokens`: the CSS is the light theme alone again.
+
+## D59. The demo watch runs five days past the results, not up to them (19 December 2026)
+
+Overrides: PRD M2 (hourly check «until Wednesday 23 December»), for the end date only.
+
+**Context.** D29 stopped the hourly health check at 23:59 IST on 23 December, the day the organisers announce the results.
+A judge who opens the demo on the evening of the announcement, or a day later, would hit a site nobody watches. The
+pre-submission check flags any expiry in tracked config that ends before the judging can be over.
+
+**Decision.** `config/monitor.json` gains `results_on` (23 December, the organisers' date) and `watch_days_after_results`
+(5); `watch_until` moves to 29 December 00:00 IST, one day before the purge. The purge date (`purge_at`, PRD §5.11) and the
+`TAMAT:2026-12-31` end of the cron line stay as they are, so the generic two-week floor of that check (3 January) is not
+met on purpose: keeping guest text longer is a privacy cost, an unwatched site after the results is not. The running cron
+line reads the file on each run, so no deploy is needed.
+
+**Check.** `tests/monitor.test.mjs`: `watch_until` is at least `watch_days_after_results` days after `results_on` (red on the
+old file), still before `purge_at`, and the existing phase tests pass with the new dates.
+
+**Undo.** Set `watch_until` back to `2026-12-23T23:59:00+05:30`.

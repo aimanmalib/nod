@@ -40,6 +40,13 @@ test("config dates are ordered and the cron line ends after the purge", () => {
   for (const k of ["down", "up", "purge_failed", "purged"]) assert.equal(typeof cfg.alerts[k], "string", k);
 });
 
+test("the watch runs past the results day, not up to it", () => {
+  const results = Date.parse(`${cfg.results_on}T23:59:00+05:30`);
+  const margin = cfg.watch_days_after_results * 86_400_000;
+  assert.ok(cfg.watch_days_after_results >= 1);
+  assert.ok(Date.parse(cfg.watch_until) >= results + margin, "watch_until covers the days after the results");
+});
+
 test("phase: watch, idle, purge, done", () => {
   assert.equal(phase(before(cfg.watch_until, 1), cfg, {}), "watch");
   assert.equal(phase(after(cfg.watch_until, 1), cfg, {}), "idle");

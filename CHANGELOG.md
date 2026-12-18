@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The hourly demo watch now runs until 29 December (five days past the announced results) instead of stopping on the
+  results day; the judge-text purge on 30 December is unchanged (D59).
 - README pictures shot again from the hosted 0.2.19 in light and dark; a reader in GitHub's dark theme gets the dark pair.
   `scripts/shots.mjs` takes the colour scheme and also shoots the manager's card on `/try` after the guest message is sent.
 

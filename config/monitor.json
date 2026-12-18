@@ -1,8 +1,10 @@
 {
-  "_about": "Host monitor (scripts/monitor.mjs, one hourly cron line): health and credit reading until watch_until, then one purge of guest text on purge_at, then the cron line removes itself. The site origin is kit.config.json url. While watching it also asks Kipps whether the WhatsApp number is still connected (the rented number can be taken back).",
+  "_about": "Host monitor (scripts/monitor.mjs, one hourly cron line): health and credit reading until watch_until (watch_days_after_results past the announced results_on, so a late judge still gets a watched demo; it ends before purge_at), then one purge of guest text on purge_at, then the cron line removes itself. The site origin is kit.config.json url. While watching it also asks Kipps whether the WhatsApp number is still connected (the rented number can be taken back).",
   "health_path": "/api/health",
   "purge_path": "/api/admin/purge",
-  "watch_until": "2026-12-23T23:59:00+05:30",
+  "results_on": "2026-12-23",
+  "watch_days_after_results": 5,
+  "watch_until": "2026-12-29T00:00:00+05:30",
   "purge_at": "2026-12-30T00:00:00+05:30",
   "alert_after_failures": 2,
   "timeout_s": 20,
