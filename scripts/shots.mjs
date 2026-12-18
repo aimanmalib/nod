@@ -29,7 +29,9 @@ for (const target of targets) {
     await page.waitForTimeout(p.wait);
     const file = join(out, `${prefix}-${p.name}-${target.name}.png`);
     await page.screenshot({ path: file });
-    if (p.name !== "try") await page.screenshot({ path: file.replace(".png", "-full.png"), fullPage: true });
+    // WebKit can fail a full-page capture of a long page; the viewport shot above is the one the README uses.
+    if (p.name !== "try")
+      await page.screenshot({ path: file.replace(".png", "-full.png"), fullPage: true }).catch((e) => console.error(`${file}: full page skipped (${e.message.split("\n")[0]})`));
     console.log(file);
     await page.close();
   }

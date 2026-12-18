@@ -4,7 +4,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 
 ## Kipps Contacts: switched on, the agent must pass the number
 
-- **What works.** The server creates six custom fields and saves one contact per guest number (lookup, every request status,
+- **What works.** The server creates seven custom fields and saves one contact per guest number (lookup, every request status,
   the final outcome as the tag `nod:<type>:<outcome>`), tested against a fake Kipps (D-N17) and written once live: six fields
   created, one fictional contact created and then updated with its first tag and fields kept
   (`evidence/contacts/live-20261217.json`). `config/nod.json` `kipps.contacts.enabled` is `true`. The agent can also tag with
@@ -12,9 +12,9 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **The number comes from the agent.** Without `phone` in the function call nothing is saved (`kipps.contact_skipped`
   `no_contact`); after a restart the server no longer knows open requests' numbers (D-N11). No real guest chat has passed a
   number yet: the WhatsApp number is connected (`evidence/whatsapp.json`), but no chat on it has been measured.
-- **Stage and assignee are built, not yet live** (D32). A seventh field, `stage` (single select), follows the request
-  (new → waiting_manager → decided → closed), and the contact gets an org member as assignee while a manager is asked; tested
-  against a fake Kipps only. Until the live read-back (`evidence/contacts/live-*-stage.json`) the Kipps org has six fields.
+- **Stage and assignee, written once live** (D32, D33). A seventh field, `stage` (single select), follows the request
+  (new → waiting_manager → decided → closed), and the contact gets an org member as assignee while a manager is asked. One
+  fictional contact was moved through it in our own org (`evidence/contacts/live-20261217-stage.json`).
 - **The agent reads the contact back** (D38). `guest_context(phone)` answers the saved room, language and stage, never the
   booking code; measured live on a fictional contact, saved then read back, and an unsaved number read as new
   (`evidence/spikes/S9-contact-read.json`). Not yet measured in a WhatsApp chat: the function is not yet on the live agent.

@@ -33,7 +33,7 @@
   <rect x="40" y="130" width="250" height="118" rx="14" class="box"/>
   <text x="60" y="162" class="h">Guest</text>
   <text x="60" y="186" class="b">WhatsApp, in English, Hindi,</text>
-  <text x="60" y="206" class="b">Hinglish or Malay</text>
+  <text x="60" y="206" class="b">Hinglish, Malay or Tamil</text>
   <text x="60" y="230" class="s">no app, no form</text>
 
   <rect x="40" y="470" width="250" height="150" rx="14" class="box"/>
@@ -48,30 +48,33 @@
   <text x="372" y="142" class="h">Kipps</text>
   <text x="372" y="162" class="s">the hackathon sponsor's WhatsApp platform</text>
 
-  <rect x="372" y="180" width="336" height="112" rx="12" class="box"/>
-  <text x="390" y="208" class="l">WhatsApp agent «Nod Desk»</text>
-  <text x="390" y="230" class="s">10 rules in kipps/agent.md, hotel knowledge base,</text>
-  <text x="390" y="250" class="s">replies in the guest's language, calls a function</text>
-  <text x="390" y="270" class="s">before it promises anything</text>
+  <rect x="372" y="180" width="336" height="96" rx="12" class="box"/>
+  <text x="390" y="206" class="l">WhatsApp agent «Nod Desk»</text>
+  <text x="390" y="226" class="s">12 rules in kipps/agent.md, hotel knowledge base,</text>
+  <text x="390" y="244" class="s">replies in the guest's language, calls a function</text>
+  <text x="390" y="262" class="s">before it promises anything</text>
 
-  <rect x="372" y="306" width="336" height="118" rx="12" class="box"/>
-  <text x="390" y="334" class="l">API Functions (kipps/functions.json)</text>
-  <text x="390" y="358" class="m">lookup_booking   answer_lookup</text>
-  <text x="390" y="378" class="m">request_action   check_status</text>
-  <text x="390" y="398" class="m">judge_mode       record_csat</text>
-  <text x="390" y="416" class="s">built-in: Assign to Human Agent, Tag Contact</text>
+  <rect x="372" y="288" width="336" height="164" rx="12" class="box"/>
+  <text x="390" y="314" class="l">API Functions (kipps/functions.json)</text>
+  <text x="390" y="336" class="m">lookup_booking</text><text x="545" y="336" class="m">answer_lookup</text>
+  <text x="390" y="354" class="m">request_action</text><text x="545" y="354" class="m">check_status</text>
+  <text x="390" y="372" class="m">guest_context</text><text x="545" y="372" class="m">judge_mode</text>
+  <text x="390" y="390" class="m">record_csat</text><text x="545" y="390" class="m">record_fix_check</text>
+  <text x="390" y="408" class="m">manager_inbox</text><text x="545" y="408" class="m">manager_reply</text>
+  <text x="390" y="426" class="m">voice_decision</text>
+  <text x="390" y="444" class="s">built-in: Assign to Human Agent, Tag Contact</text>
 
-  <rect x="372" y="438" width="336" height="190" rx="12" class="box"/>
-  <text x="390" y="466" class="l">Developer API, called by Nod</text>
-  <text x="390" y="492" class="m">send-template</text>
-  <text x="520" y="492" class="s">manager card, guest</text>
-  <text x="520" y="510" class="s">update, 1–5 question</text>
-  <text x="390" y="538" class="m">contacts</text>
-  <text x="520" y="538" class="s">one contact per guest,</text>
-  <text x="520" y="556" class="s">6 custom fields + tag</text>
-  <text x="390" y="584" class="m">phone-call</text>
-  <text x="520" y="584" class="s">voice call to manager</text>
-  <text x="520" y="602" class="s">(ladder step, off for now)</text>
+  <rect x="372" y="464" width="336" height="166" rx="12" class="box"/>
+  <text x="390" y="490" class="l">Developer API, called by Nod</text>
+  <text x="390" y="514" class="m">send-template</text>
+  <text x="520" y="514" class="s">manager card, guest</text>
+  <text x="520" y="532" class="s">update, 1–5 question</text>
+  <text x="390" y="558" class="m">contacts</text>
+  <text x="520" y="558" class="s">one contact per guest,</text>
+  <text x="520" y="576" class="s">7 custom fields + tags</text>
+  <text x="390" y="602" class="m">phone-call</text>
+  <text x="520" y="602" class="s">voice call to manager</text>
+  <text x="520" y="620" class="s">(ladder step, off for now)</text>
 
   <!-- Nod server -->
   <rect x="800" y="110" width="360" height="540" rx="18" class="pan"/>

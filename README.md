@@ -74,7 +74,7 @@ The ladder minutes, the rules, the prices and every sentence the server sends ar
 
 | Kipps part | How Nod uses it | State |
 |---|---|---|
-| WhatsApp agent | `Nod Desk`: ten rules (`kipps/agent.md`) and a hotel knowledge base generated from config (`kipps/knowledge/`). Replies in the guest's language; never claims an action that a function result did not confirm. | Applied in the Kipps dashboard, read back field by field ([record](evidence/kipps-apply/README.md)) |
+| WhatsApp agent | `Nod Desk`: twelve rules (`kipps/agent.md`) and a hotel knowledge base generated from config (`kipps/knowledge/`). Replies in the guest's language; never claims an action that a function result did not confirm. | Applied in the Kipps dashboard, read back field by field ([record](evidence/kipps-apply/README.md)) |
 | API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat` (`kipps/functions.json`), served at `POST /api/kipps/<secret>/<function>`. | First five applied and answering on the hosted server; `record_csat` waits for the next apply |
 | Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | Assign applied; Tag Contact is in the instructions |
 | Message templates | Nine templates in `kipps/templates/`: the manager card and its buttons, guest updates in English, Hindi, Malay and Tamil, and the satisfaction question in English, Hindi and Tamil. | Files ready; not submitted for approval yet (`evidence/templates.json`) |
