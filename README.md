@@ -77,11 +77,11 @@ The ladder minutes, the rules, the prices and every sentence the server sends ar
 | WhatsApp agent | `Nod Desk`: twelve rules (`kipps/agent.md`) and a hotel knowledge base generated from config (`kipps/knowledge/`). Replies in the guest's language; never claims an action that a function result did not confirm. | Applied in the Kipps dashboard, read back field by field ([record](evidence/kipps-apply/README.md)) |
 | API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`, `record_fix_check`, `manager_inbox`, `guest_context` (`kipps/functions.json`), served at `POST /api/kipps/<secret>/<function>`. | All nine on the live agent ([reading](evidence/templates.json)), answering on the hosted server |
 | Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | Both on the live agent; Send WhatsApp Notification not yet |
-| Message templates | Nine templates in `kipps/templates/`: three manager cards, guest status, satisfaction question and fix check in English and Hindi. | Eight sent for review: four approved (satisfaction question and fix check, English and Hindi), the manager cards and guest notice still pending (`evidence/templates.json`); the guest status pair was renamed after Meta filed it as Marketing |
+| Message templates | Nine templates in `kipps/templates/`: three manager cards, guest status, satisfaction question and fix check in English and Hindi. | Four of eight approved: rating and fix check, English and Hindi; cards and guest notice pending ([reading](evidence/templates.json)) |
 | Contacts API | One contact per guest number, seven custom fields, an outcome tag, updated on every status change. | Written live once with a fictional number ([evidence](evidence/contacts/live-20261217.json)) |
-| `send-template` | The server sends cards, reminders, guest updates and the satisfaction question through Kipps. | Tested against a fake Kipps; one approved satisfaction question sent to the duty manager, accepted by Kipps ([record](evidence/templates/send-20261218.json)) |
+| `send-template` | The server sends cards, reminders, guest updates and the satisfaction question through Kipps. | Fake Kipps; one live rating send accepted ([record](evidence/templates/send-20261218.json)) |
 | n8n | `n8n/nod-follow-up.json` sends the follow-up ladder from n8n instead of the server's timer. | Checked by tests, not run inside n8n |
-| Workflow builder | Flow `nod-manager-no-answer`: webhook trigger, reminder template, voice call ([file](kipps/flows/nod-manager-no-answer.json)). | Saved in Kipps ([check](evidence/flow/nod-manager-no-answer.json)); one trigger tried, refused with "phone is required" ([record](evidence/voice/20261218.json)) |
+| Workflow builder | Flow `nod-manager-no-answer`: webhook trigger, reminder template, voice call ([file](kipps/flows/nod-manager-no-answer.json)). | Saved in Kipps ([check](evidence/flow/nod-manager-no-answer.json)); one trigger refused ([record](evidence/voice/20261218.json)) |
 
 The follow-up ladder as an n8n flow, drawn from the flow file by `scripts/n8n-canvas.mjs`:
 
@@ -111,8 +111,8 @@ With Docker, from a clean clone:
 bash demo/run.sh            # builds the image, serves http://localhost:3000
 ```
 
-Random secrets, data in memory, a ready `curl` for an agent function; Ctrl-C removes the container. Works with macOS bash 3.2.
-No account, key or phone number is needed.
+Random secrets, data in memory, a ready `curl` for an agent function; Ctrl-C removes the container. No account, key or
+phone number is needed.
 
 With Node 22 or newer:
 
@@ -124,10 +124,10 @@ npm run start        # http://localhost:3000
 
 | Page | What it shows |
 |---|---|
-| `/` | The problem, save / action / follow-up, who talks to whom, the suite results, and the true state of every Kipps part |
+| `/` | The problem, save / action / follow-up, the suite results, the state of every Kipps part |
 | `/try` | Send a guest message, then play the manager |
 | `/stage` | Guest, manager and front desk board on one screen |
-| `/board` | The live desk: requests waiting for a manager with their follow-up countdown, decisions, requests the rules settled, and the event log; refreshes every 2 s |
+| `/board` | The live desk: waiting requests with their countdown, decisions, settled requests, the event log |
 | `/settings` | The hotel's rules and the desk's settings, read-only |
 | `GET /api/board` | What `/board` shows, as JSON (no names, numbers or chat text) |
 | `/api/health` | Whether the desk can read its data and whether Kipps is configured |
@@ -163,7 +163,7 @@ The offline suite plays 46 guest conversations against a fake Kipps
 | Needs more information first | 4 of 4 |
 | Teaches a new answer | 4 of 4 |
 | Wrong escalations | 0 |
-| Languages | English 12, Hindi 10, Hinglish 8, Malay 10, Tamil 4 |
+| Languages | English 13, Hindi 11, Hinglish 8, Malay 10, Tamil 4 |
 
 Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platform problems we met:
 [docs/KIPPS-FEEDBACK.md](docs/KIPPS-FEEDBACK.md).
@@ -173,11 +173,11 @@ Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platf
 | Works today | Not yet |
 |---|---|
 | Kipps agent `Nod Desk` applied with nine API functions; hosted server answers them | Live run: 12 of 20 right calls, 0 of 5 escalations; cause fixed ([D49](docs/02-DECISIONS.md)), rerun pending |
-| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Manager card and guest notice templates still in Meta's review, so cards and updates cannot be pushed to a phone yet |
+| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Card and guest notice templates in review, so cards cannot be pushed to a phone yet |
 | Contacts written live with a fictional number | Contacts not yet written from a guest's chat |
-| Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Satisfaction question approved and sent once to the duty manager; not yet sent to a guest |
+| Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Rating question approved, sent once to the duty manager, not yet to a guest |
 | n8n flow file checked against the published node packages | Not run inside an n8n instance |
-| Voice call to the duty manager and its `voice_decision` function, tested against a fake Kipps | Switched off: no voice number bought; one call tried on each route, both refused, no phone rang ([record](evidence/voice/20261218.json)) |
+| Voice call to the duty manager and its `voice_decision` function, tested against a fake Kipps | Off: no voice number; both call routes refused once ([record](evidence/voice/20261218.json)) |
 | Website pages replay the server's states, and say so on screen | Not a live chat: the Kipps chat API serves web chatbots only (`evidence/spikes/S6-v2.json`) |
 
 The full list, with what lifts each limit, is [`docs/LIMITS.md`](docs/LIMITS.md).
