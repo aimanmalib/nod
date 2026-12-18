@@ -253,7 +253,8 @@
       "stop": {
         "live_suite": "live test suite",
         "development": "live building",
-        "web_chat": "web chat on /try"
+        "web_chat": "web chat on /try",
+        "voice_call": "voice call to the duty manager"
       }
     },
     "langs": {

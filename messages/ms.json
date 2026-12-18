@@ -253,7 +253,8 @@
       "stop": {
         "live_suite": "suite ujian langsung",
         "development": "pembinaan langsung",
-        "web_chat": "sembang web di /try"
+        "web_chat": "sembang web di /try",
+        "voice_call": "panggilan suara kepada pengurus bertugas"
       }
     },
     "langs": {
