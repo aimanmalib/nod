@@ -23,6 +23,7 @@
     "kipps:schema": "node scripts/kipps-schema-read.mjs",
     "kipps:bugs": "node scripts/kipps-bugs-recheck.mjs",
     "kipps:flow": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-flow.mjs",
+    "kipps:voice": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-voice-call.mjs",
     "kipps:status": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-status.mjs",
     "kipps:apply": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON kipps/apply.ts",
     "live:read": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/live-run-read.mjs",

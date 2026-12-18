@@ -1,0 +1,47 @@
+{
+  "measured_at": "2026-12-18T21:06:30.952Z",
+  "source": "npm run kipps:voice -- --call: one POST per route with the org's own API key; numbers, ids and the key are not recorded",
+  "voice_agent": "Nod Duty Call (Kipps Voice Agent, Free plan, no phone number bought)",
+  "to": "primary duty manager in the server's manager list (number not recorded)",
+  "test_request": "w8test",
+  "script_words": 54,
+  "attempts": [
+    {
+      "route": "sip_call",
+      "at": "2026-12-18T21:06:29.154Z",
+      "path_in_schema": false,
+      "http": 400,
+      "ms": 181,
+      "fields": [
+        "error"
+      ],
+      "values": {
+        "error": "voicebot_id, end_user_number, and did_number are required."
+      }
+    },
+    {
+      "route": "flow_webhook",
+      "at": "2026-12-18T21:06:30.951Z",
+      "path_in_schema": true,
+      "http": 400,
+      "ms": 1796,
+      "fields": [
+        "status",
+        "code",
+        "message"
+      ],
+      "values": {
+        "status": "error",
+        "message": "phone is required"
+      }
+    }
+  ],
+  "placed": false,
+  "balance_before": {
+    "credits": 966.2,
+    "at": "2026-12-18T20:55Z",
+    "source": "dashboard"
+  },
+  "credits": null,
+  "credits_note": "The wallet path answers 404 to the API key; the spend is read in the dashboard (Call Logs, wallet)."
+}

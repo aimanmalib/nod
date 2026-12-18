@@ -234,3 +234,17 @@ describe("voice_decision", () => {
     expect(d.ctx.store.get(id)!.choice).toBe(reasons[0]);
   });
 });
+
+describe("voice routes as Kipps answered them (W8, measured 18 Dec 2026, evidence/voice/20261218.json)", () => {
+  const v = settings.nod.kipps.voice;
+  test("flow_webhook sends phone: Kipps answered 400 'phone is required' to phone_number alone", () => {
+    expect(v.routes.flow_webhook.body).toHaveProperty("phone", "{to}");
+  });
+  test("sip_call names voicebot_id and end_user_number, the keys Kipps listed as required", () => {
+    expect(v.routes.sip_call.body).toMatchObject({ voicebot_id: "{voicebot}", end_user_number: "{to}" });
+  });
+  test("the shipped route is not sip_call: it needs a did_number (a bought number), and none is bought", () => {
+    expect(v.route).not.toBe("sip_call");
+    expect(settings.nod.sla.voice_enabled).toBe(false);
+  });
+});

@@ -1152,3 +1152,24 @@ has a whole `ms` (both red on the old runner). `tests/unit/live-timing.test.ts`:
 times (red: the functions did not exist).
 
 **Undo.** Revert the runner to record known functions only; the migration only adds one column.
+
+## D56. The voice route is measured once; it stays switched off and the route is the workflow webhook (18 December 2026)
+
+**Context.** W8 asked for one real outbound call from the Kipps Voice Agent to the duty manager on the Free plan, without
+buying a number: the SIP route first, the workflow webhook once if that answered 4xx. The voice agent "Nod Duty Call" was
+created in the dashboard from `kipps/voice-agent.md`; `GET /speech/voicebot/` lists it.
+
+**Measured** (`npm run kipps:voice -- --call`, `evidence/voice/20261218.json`, balance 966.20 credits in the dashboard before
+the call, above the 350 floor of `config/budget.json`). `/speech/outbound-sip-call/` answered HTTP 400 "voicebot_id,
+end_user_number, and did_number are required". The workflow webhook answered HTTP 400 "phone is required". No phone rang.
+
+**Decision.** (1) `kipps.voice.voicebot_id` is the agent's id. (2) The SIP body uses the keys Kipps named; the route still
+cannot ring, because `did_number` is a number bought in Kipps and none is bought (no spend, KJ5). (3) The webhook body carries
+`phone` (and keeps `phone_number`); `route` is `flow_webhook`, the only published path whose remaining miss was on our side.
+(4) `sla.voice_enabled` stays `false`: the corrected body has not been sent, and W8 allowed one try per route.
+(5) `scripts/kipps-voice-call.mjs` refuses a second call on the same day and below the credit floor.
+
+**Check.** `tests/unit/voice.test.ts` "voice routes as Kipps answered them": the shipped bodies carry the keys Kipps asked for
+and the shipped route is not `sip_call` (red on the old config). `docs/LIMITS.md` names what was measured.
+
+**Undo.** Set `route` back to `phone_call` and empty `voicebot_id`; nothing else depends on them while the switch is off.

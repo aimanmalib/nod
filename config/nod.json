@@ -94,7 +94,7 @@
     "dashboard_url": "https://app.kipps.ai/"
     },
     "voice": {
-      "route": "phone_call",
+      "route": "flow_webhook",
       "routes": {
         "phone_call": {
           "path": "/speech/phone-call/",
@@ -103,16 +103,16 @@
         },
         "sip_call": {
           "path": "/speech/outbound-sip-call/",
-          "source": "path named in public Kipps projects; not in the published API schema; body keys from the schema's PhoneCall model",
-          "body": { "voicebot": "{voicebot}", "to_phone_number": "{to}", "room_name": "{room}", "call_origin": "outbound" }
+          "source": "path named in public Kipps projects; not in the published API schema. Measured 18 Dec 2026 (evidence/voice/20261218.json): HTTP 400 'voicebot_id, end_user_number, and did_number are required'; did_number is a number bought in Kipps and none is bought, so this route cannot ring",
+          "body": { "voicebot_id": "{voicebot}", "end_user_number": "{to}", "room_name": "{room}", "call_origin": "outbound" }
         },
         "flow_webhook": {
           "path": "/campaign/webhook/{campaign}/inbound/",
-          "source": "published API schema: workflow builder API/Webhook trigger, body = one contact object; the workflow's voice-call node phones the contact",
-          "body": { "phone_number": "{to}", "first_name": "{manager}", "custom_fields": { "nod_ref": "{ref}", "nod_call_script": "{script}" } }
+          "source": "published API schema: workflow builder API/Webhook trigger, body = one contact object; the workflow's voice-call node phones the contact. Measured 18 Dec 2026 (evidence/voice/20261218.json): HTTP 400 'phone is required' to a body with phone_number alone, so the body carries phone",
+          "body": { "phone": "{to}", "phone_number": "{to}", "first_name": "{manager}", "custom_fields": { "nod_ref": "{ref}", "nod_call_script": "{script}" } }
         }
       },
-      "voicebot_id": "",
+      "voicebot_id": "385920a6-9582-4d39-accb-c1c9eaca07a8",
       "campaign_id": "6d484912-7a46-4340-a21a-8c07221a7e1f",
       "credit_use": "voice_call",
       "room": "nod-{id}",

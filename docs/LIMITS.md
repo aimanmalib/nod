@@ -76,14 +76,18 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (the route `kipps.voice.route` names, below) and the function `voice_decision` records the manager's
   approve, decline or take over through the same transaction as the decision page (D-N19). Tested against a fake Kipps:
   one call, none when switched off, a failed call leaves the ladder running, no call below the credit reserve.
-- **Switched off.** `sla.voice_enabled` is `false` and `kipps.voice.voicebot_id` is empty: no voice number has been bought
-  (S8: the price is shown only in the dashboard) and no call has been placed. Lifting it needs a voice number, a voice
-  agent with `voice_decision`, then the switch.
+- **Switched off.** `sla.voice_enabled` is `false`. The voice agent "Nod Duty Call" exists in the org (Free plan,
+  `kipps/voice-agent.md`) and its id is in `kipps.voice.voicebot_id`; no voice number has been bought (S8: the price is shown
+  only in the dashboard).
 - **No outbound-call path is published.** The Kipps API schema (64 paths, read 17 Dec, `npm run kipps:schema` →
   `evidence/spikes/S10-voice-routes.json`) lists neither `/speech/phone-call/` (the official n8n node) nor
   `/speech/outbound-sip-call/`; it does list the workflow builder's webhook trigger. All three are routes in config, each a
-  path and a body template, tested for its body against a fake Kipps; `route` picks one. None has rung a phone yet: one call
-  per route is the live measurement still to come, and the route is chosen from it.
+  path and a body template, tested for its body against a fake Kipps; `route` picks one.
+- **Measured 18 December (`npm run kipps:voice -- --call`, `evidence/voice/20261218.json`): no phone rang.** One POST per
+  route, to the duty manager on the server's list: `/speech/outbound-sip-call/` answered HTTP 400 "voicebot_id,
+  end_user_number, and did_number are required" (`did_number` is a number bought in Kipps; none is), and the workflow webhook
+  answered HTTP 400 "phone is required" (the body sent `phone_number`). Config now names the keys Kipps asked for and the
+  route is `flow_webhook`; the corrected body has not been sent, so the switch stays off. `/speech/phone-call/` was not tried.
 - **The script reaches Kipps only on the workflow route** (as a contact custom field); on the speech routes the body has no
   measured field for call context, so the voice agent's own prompt must ask for the request until one is measured.
 

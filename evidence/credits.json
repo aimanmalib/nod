@@ -12,6 +12,12 @@
       "balance": null,
       "source": "api",
       "note": "J6 before and after the Contacts writes: GET /wallet/ answered 404 both times (evidence/contacts/live-20261217.json)."
+    },
+    {
+      "at": "2026-12-18T20:55Z",
+      "balance": 966.2,
+      "source": "dashboard",
+      "note": "Wallet shown in the Kipps dashboard header on the voice agent screen (evidence/kipps-apply/2026-12-19-10-voice-agent.png), before the W8 voice call."
     }
   ],
   "spent": [
