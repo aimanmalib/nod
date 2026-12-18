@@ -33,8 +33,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   other guests. Tested against a fake Kipps (`tests/unit/manager-inbox.test.ts`).
 - **What is not measured.** It works only if the agent can pass the sender's number to a function (spike S1). Each call now
   keeps whether a number arrived (none, manager or other; never the number); `evidence/spikes/S1.json` is `pending` until
-  the first WhatsApp chat. The host has no manager list yet (`/api/health` `managers: 0`), and `manager_inbox` is not yet
-  added to the live agent (`evidence/templates.json`).
+  the first WhatsApp chat. The host now has one manager (`/api/health` `managers: 1`, 0.2.15) and `manager_inbox`
+  is on the live agent (`evidence/templates.json`), but no manager has used it from WhatsApp yet.
 - **The pushed card.** `send-template` to a manager and the built-in Send WhatsApp Notification both need an approved card
   template; none of the three card templates is approved yet, so neither has been measured. Until then the pull path and the
   link in judge mode are how a decision is taken.
