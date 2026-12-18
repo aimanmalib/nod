@@ -536,7 +536,7 @@
     "mock": "Mock",
     "scripted": "Replay",
     "agent": "WhatsApp agent",
-    "agentNote": "Nod Desk has its instructions, hotel knowledge and a connected WhatsApp number. No guest conversation has been measured yet.",
+    "agentNote": "Nod Desk has its instructions, hotel knowledge and a connected WhatsApp number. In one live run of 20 guest messages, 12 got the right function call and none of the 5 escalations reached a manager; the cause is fixed and a rerun is pending.",
     "functions": "API Functions",
     "functionsNote": "Five functions are set on the agent and answered by this server. Each reply says what was really done, so the agent cannot promise more.",
     "contacts": "Contacts",
@@ -605,7 +605,7 @@
   "faq": {
     "title": "Questions",
     "live": "Can I talk to it on WhatsApp now?",
-    "liveA": "The agent is set up and its WhatsApp number is connected, but we have not yet measured a real guest conversation. When the chat is open to visitors, its link appears in the list above. The guest message page is a replay and says so.",
+    "liveA": "The agent is set up and its WhatsApp number is connected, and one live run of 20 scripted guest messages is measured: 12 got the right function call, 0 of 5 escalations (the cause is fixed; a rerun is pending). When the chat is open to visitors, its link appears in the list above. The guest message page is a replay and says so.",
     "model": "Does an AI decide who gets a refund?",
     "modelA": "No. The Kipps agent understands the guest and fills in the request. The server then applies the hotel's written rules, so the same request always gets the same answer, and a refund always goes to a person.",
     "silent": "What happens if no manager ever answers?",

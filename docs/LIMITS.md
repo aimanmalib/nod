@@ -10,8 +10,9 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (`evidence/contacts/live-20261217.json`). `config/nod.json` `kipps.contacts.enabled` is `true`. The agent can also tag with
   the built-in Tag Contact function, using the `contact_tag` that `check_status` returns (D-N15).
 - **The number comes from the agent.** Without `phone` in the function call nothing is saved (`kipps.contact_skipped`
-  `no_contact`); after a restart the server no longer knows open requests' numbers (D-N11). No real guest chat has passed a
-  number yet: the WhatsApp number is connected (`evidence/whatsapp.json`), but no chat on it has been measured.
+  `no_contact`); after a restart the server no longer knows open requests' numbers (D-N11). No real guest chat has been shown
+  to save a contact yet: in the one live run (`evidence/live/20261218-windows.md`) every request stopped at `needs_info`
+  because no booking code existed (fixed in D49; rerun pending).
 - **Stage and assignee, written once live** (D32, D33). A seventh field, `stage` (single select), follows the request
   (new → waiting_manager → decided → closed), and the contact gets an org member as assignee while a manager is asked. One
   fictional contact was moved through it in our own org (`evidence/contacts/live-20261217-stage.json`).

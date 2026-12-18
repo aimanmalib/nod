@@ -36,13 +36,13 @@ Two minutes, nothing to install:
    the guest's WhatsApp, the duty manager's decision card, and the front desk board: a labelled replay of the server's
    states, not a live chat.
 2. Open **[/try](https://nod.sasateguh.com/try)**. Pick a guest message, send it, then play the manager: approve or decline,
-   and see what the guest is told. Try "Can we check out at 11:30 tomorrow?" to see a request the rules settle with no one asked.
+   and see what the guest is told. Try "Can we check out at 11:30 tomorrow?": the rules settle it, no one asked.
 3. Read **[docs/JUDGE-GUIDE.md](docs/JUDGE-GUIDE.md)**: where each judging criterion is answered, and how to call the
    server's agent functions yourself.
 
-To run the whole server on your machine: `bash demo/run.sh` (Docker only; see [Run it](#run-it)).
+To run the whole server on your machine: `bash demo/run.sh` (Docker only; [Run it](#run-it)).
 
-The WhatsApp number is connected to the agent ([reading](evidence/whatsapp.json)); no guest conversation on it is measured yet. See [Limits](#limits).
+WhatsApp number connected ([reading](evidence/whatsapp.json)); live run: 12 of 20 right calls, 0 of 5 escalations ([table](evidence/live/20261218-windows.md), [Limits](#limits)).
 
 ## The problem
 
@@ -172,7 +172,7 @@ Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platf
 
 | Works today | Not yet |
 |---|---|
-| Kipps agent `Nod Desk` applied with nine API functions; hosted server answers them | No guest conversation on WhatsApp measured yet |
+| Kipps agent `Nod Desk` applied with nine API functions; hosted server answers them | Live run: 12 of 20 right calls, 0 of 5 escalations; cause fixed ([D49](docs/02-DECISIONS.md)), rerun pending |
 | WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Templates pending Meta approval, so cards and updates cannot reach a phone yet |
 | Contacts written live with a fictional number | Contacts not yet written from a guest's chat |
 | Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Satisfaction question on the hosted server, not yet sent to a real guest (templates not approved) |

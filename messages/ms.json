@@ -536,7 +536,7 @@
     "mock": "Olok",
     "scripted": "Ulang tayang",
     "agent": "Ejen WhatsApp",
-    "agentNote": "Nod Desk sudah ada arahan, pengetahuan hotel dan nombor WhatsApp yang disambung. Belum ada perbualan tetamu yang diukur.",
+    "agentNote": "Nod Desk sudah ada arahan, pengetahuan hotel dan nombor WhatsApp yang disambung. Dalam satu larian hidup 20 mesej tetamu, 12 mendapat panggilan fungsi yang betul dan tiada satu pun daripada 5 eskalasi sampai kepada pengurus; puncanya sudah dibaiki dan larian semula belum dibuat.",
     "functions": "API Functions",
     "functionsNote": "Lima fungsi dipasang pada ejen dan dijawab oleh pelayan ini. Setiap jawapan menyatakan apa yang benar-benar dibuat, jadi ejen tidak boleh berjanji lebih.",
     "contacts": "Contacts",
@@ -605,7 +605,7 @@
   "faq": {
     "title": "Soalan",
     "live": "Boleh saya bersembang dengannya di WhatsApp sekarang?",
-    "liveA": "Ejen sudah dipasang dan nombor WhatsApp sudah disambung, tetapi kami belum mengukur perbualan tetamu sebenar. Bila sembang dibuka kepada pelawat, pautannya muncul dalam senarai di atas. Halaman mesej tetamu ialah ulang tayang dan menyatakannya.",
+    "liveA": "Ejen sudah dipasang dan nombor WhatsApp sudah disambung, dan satu larian hidup 20 mesej tetamu berskrip sudah diukur: 12 mendapat panggilan fungsi yang betul, 0 daripada 5 eskalasi (puncanya sudah dibaiki; larian semula belum dibuat). Bila sembang dibuka kepada pelawat, pautannya muncul dalam senarai di atas. Halaman mesej tetamu ialah ulang tayang dan menyatakannya.",
     "model": "Adakah AI memutuskan siapa mendapat bayaran balik?",
     "modelA": "Tidak. Ejen Kipps memahami tetamu dan mengisi permintaan. Pelayan kemudian menggunakan peraturan bertulis hotel, jadi permintaan yang sama sentiasa mendapat jawapan yang sama, dan bayaran balik sentiasa diputuskan oleh manusia.",
     "silent": "Apa berlaku jika tiada pengurus menjawab?",

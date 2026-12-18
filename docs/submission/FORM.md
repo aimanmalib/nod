@@ -44,7 +44,7 @@ Against the idea sheet's must-show list: a contact with fields and tags (live), 
 
 The rules, prices, minutes and every sentence the server sends live in config/, so a hotel can change Nod without touching code. Offline, against a fake Kipps, 46 of 46 guest conversations pass: all 16 that need a manager are escalated and none of the 24 it should settle alone are.
 
-The agent's WhatsApp number is connected. Not live yet: the message templates aren't approved, so the card, the reminders and the rating have only run against a fake Kipps, and I haven't measured a guest conversation on WhatsApp yet.
+The agent's WhatsApp number is connected. Not live yet: the message templates aren't approved, so the card, the reminders and the rating have only run against a fake Kipps, and in the one live run on WhatsApp (18 December, 20 scripted guest messages) the agent made the right function call for 12 and none of the 5 escalations reached a manager. The cause, the agent skipping judge mode, is fixed on the server; the rerun is pending.
 <!-- kipps end -->
 
 ## Where each claim is backed
