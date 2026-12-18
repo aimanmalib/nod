@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.17] - 2026-12-18
+
+### Added
+
+- Every authorised API function call is recorded with the milliseconds Nod took to answer, including an unknown function name
+  or a body that is not JSON; the live run readers print the median, p95 and the count over the 5-second limit (D55).
+- Reading a live run back after every 4 sends keeps the reply times an earlier read of the same run found (D55).
+
 ### Changed
 
 - Agent instructions open with the `{{phone_number}}` placeholder and pass it as `phone` to every function that takes it; Malay

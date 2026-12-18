@@ -35,18 +35,33 @@ describe("config/live-run.json", () => {
 });
 
 describe("function_calls", () => {
-  test("each call to a known function is one row: name, status, result and booking code, no guest text", async () => {
+  test("each call is one row: name, status, result and booking code, no guest text; unknown names and bad bodies too (D55)", async () => {
     const { ctx } = deskCtx();
     const start = ctx.now().toISOString();
     await runFunction(ctx, "lookup_booking", { booking_code: "nod-0002", last_name: "Bravo Kumar", guest_text: "secret words" });
     await runFunction(ctx, "lookup_booking", { booking_code: "NOD-0002" });
     await runFunction(ctx, "no_such_function", {});
+    await runFunction(ctx, "Lookup Booking!", {});
+    await runFunction(ctx, "answer_lookup", null);
     const rows = callsSince(ctx.db, start);
-    expect(rows.map((r) => [r.fn, r.status, r.booking_code])).toEqual([
-      ["lookup_booking", 200, "NOD-0002"],
-      ["lookup_booking", 400, "NOD-0002"],
+    expect(rows.map((r) => [r.fn, r.status, r.result, r.booking_code])).toEqual([
+      ["lookup_booking", 200, null, "NOD-0002"],
+      ["lookup_booking", 400, "missing_parameters", "NOD-0002"],
+      ["no_such_function", 404, "unknown_function", null],
+      ["?", 404, "unknown_function", null],
+      ["answer_lookup", 400, "bad_json", null],
     ]);
     expect(JSON.stringify(rows)).not.toContain("secret");
+  });
+
+  test("each row carries the milliseconds Nod took to answer (D55)", async () => {
+    const { ctx } = deskCtx();
+    const start = ctx.now().toISOString();
+    await runFunction(ctx, "answer_lookup", { topic: "wifi", lang: "en" });
+    const [row] = callsSince(ctx.db, start);
+    expect(Number.isInteger(row.ms)).toBe(true);
+    expect(row.ms).toBeGreaterThanOrEqual(0);
+    expect(row.ms).toBeLessThan(5000);
   });
 });
 

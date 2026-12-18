@@ -22,6 +22,8 @@ offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the sui
 2. Note the start time in UTC (ISO, for example `2026-12-18T10:00:00Z`).
 3. Send the 20 messages below, in order, one at a time. Wait for the agent's reply (up to 2 minutes) before the next one. Write
    down the UTC time of each send in the send log `evidence/live/<YYYYMMDD>-sends.json` (ids and times only, see below).
+   After every 4 sends (lr-04, lr-08, lr-12, lr-16, lr-20), run the read-back below with `--write`: Kipps keeps only the last 10
+   messages, so a reply time is read while it is still there, and each later read keeps the times an earlier one found (D55).
 4. After message lr-06, open the decision link the agent sent and approve. The guest update that follows belongs to the run.
 5. Message lr-20 asks for a person: the agent hands the chat over and stops replying. That is the expected end.
 6. Record the chat screen (it feeds the video) and read the credit balance again.
@@ -42,7 +44,9 @@ The reader (`scripts/live-run-read.mjs`, scoring in `src/live/`) reads the conve
 call (function name, status, result word, booking code; no guest text). For each message it takes the calls between that guest line
 and the next one, and the first agent line after it. It writes `evidence/live/<YYYYMMDD>.json`: per message the expected and called
 functions, the first reply time and whether it reached the manager; in total the correct calls out of 20, the median first reply,
-escalations against the plan, and credits. The guest number is stored only as a salted sha256; no message text from Kipps is kept.
+escalations against the plan, and credits. `server_ms` is how fast Nod answered the calls of the run: median, p95, maximum and the count
+over `function_ms_limit` (5000 ms, the limit Kipps sets for function answers). Every authorised call is in the log, an unknown
+function name or a body that is not JSON too, and a call with a wrong URL key is one line in the container log (D55). The guest number is stored only as a salted sha256; no message text from Kipps is kept.
 
 ### The send log
 

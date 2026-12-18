@@ -41,15 +41,18 @@ export function unwrap(body: unknown): Input | null {
 
 /**
  * Run one function. Every call counts against functions_per_hour; request_action also counts per booking inside the engine.
- * A function that throws answers 500 with a handover, so the guest is never left without a person. Every call to a known
- * function is recorded in function_calls (src/live/calls.ts) for the live run reader.
+ * A function that throws answers 500 with a handover, so the guest is never left without a person. Every call is recorded in
+ * function_calls (src/live/calls.ts) for the live run reader, with the milliseconds Nod took (D55): an unknown function name and
+ * a body that is not a JSON object too, so a call the agent made in a wrong shape shows up instead of vanishing.
  */
 export async function runFunction(ctx: Ctx, name: string, body: unknown, meta?: RequestMeta): Promise<FnResult> {
+  const t0 = performance.now();
   const raw = unwrap(body);
   const s = raw ? sessionPhone(raw, meta, ctx.nod.kipps.session_phone) : null;
   const input = raw && s ? withSessionPhone(raw, s) : raw;
   const r = await answer(ctx, name, input);
-  if (FUNCTIONS[name] || GATED[name]) recordCall(ctx.db, ctx.now(), name, r.status, r.body, input, senderClass(ctx, input), s ?? undefined);
+  const ms = performance.now() - t0;
+  recordCall(ctx.db, ctx.now(), name, r.status, r.body, input, senderClass(ctx, input), s ?? undefined, ms);
   return r;
 }
 

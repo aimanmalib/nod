@@ -9,13 +9,15 @@
 // evidence/live/voice-note-<YYYYMMDD>.json; --voice-source says who spoke it (a person, or text-to-speech).
 // --sends takes the guest side's send log (ids + UTC times, src/live/sends.ts, D50): Kipps returns only the last 10 messages of a
 // conversation, so the windows come from the log and Kipps is read only for reply times. With --sends and no KIPPS_API_KEY or
-// NOD_LIVE_GUEST, Kipps is not read at all and first reply times stay empty.
+// NOD_LIVE_GUEST, Kipps is not read at all and first reply times stay empty. A later read of the same run (same --since) keeps the
+// reply times an earlier one found (keepReplies, src/live/score.ts); `server_ms` is how fast Nod answered (src/live/timing.ts, D55).
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { parseArgs } from "node:util";
 import { messageFields, pickConversation } from "../src/live/conversation.ts";
-import { checkPlan, scoreRun } from "../src/live/score.ts";
+import { checkPlan, keepReplies, scoreRun } from "../src/live/score.ts";
+import { summariseTiming } from "../src/live/timing.ts";
 import { linesFromSends, parseSends } from "../src/live/sends.ts";
 import { scoreVoiceNote } from "../src/live/voice-note.ts";
 
@@ -81,7 +83,10 @@ const conv = readKipps ? pickConversation(pages, guest) : { found: false, lines:
 const kippsLines = conv.lines.filter((l) => l.at >= since.toISOString() && (!a.until || l.at <= new Date(a.until).toISOString()));
 const lines = sends ? linesFromSends(plan, sends, kippsLines) : kippsLines;
 const db = new DatabaseSync(a.db, { readOnly: true });
-const calls = db.prepare("SELECT at, fn, status, result, booking_code FROM function_calls WHERE at >= ? ORDER BY id").all(since.toISOString());
+const hasMs = db.prepare("PRAGMA table_info(function_calls)").all().some((c) => c.name === "ms");
+const calls = db
+  .prepare(`SELECT at, fn, status, result, booking_code${hasMs ? ", ms" : ""} FROM function_calls WHERE at >= ? ORDER BY id`)
+  .all(since.toISOString());
 db.close();
 
 const num = (v) => (v === undefined ? null : Number.isFinite(Number(v)) ? Number(v) : fail(`not a number: ${v}`));
@@ -109,7 +114,7 @@ if (a["voice-note"]) {
   process.exit(0);
 }
 const score = scoreRun(plan, lines, calls, a.until ? new Date(a.until).toISOString() : undefined);
-const result = {
+const fresh = {
   question: "In a live WhatsApp run of the 20 planned guest messages, how often did the Kipps agent call the expected Nod function?",
   measured_at: new Date().toISOString(),
   since: since.toISOString(),
@@ -121,11 +126,15 @@ const result = {
   conversation_truncated: conv.truncated,
   function_calls_read: calls.length,
   credits: { before, after, spent: before !== null && after !== null ? before - after : null, cap: json("config/budget.json").allocations.live_suite },
+  server_ms: summariseTiming(calls, plan.function_ms_limit),
   ...score,
   note: "Message texts are config/live-run.json; no text, number or id from Kipps is kept. The guest number is a salted sha256.",
 };
+// A read after every 4 sends (docs/LIVE-RUN.md) keeps the reply times an earlier read of the same run saw (keepReplies, src/live/score.ts).
+const out = at(`evidence/live/${day}.json`);
+const result = keepReplies(existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : null, fresh);
 console.log(JSON.stringify({ ...result, messages: `${result.messages.length} rows` }, null, 2));
 if (a.write) {
   mkdirSync(at("evidence/live/"), { recursive: true });
-  writeFileSync(at(`evidence/live/${day}.json`), JSON.stringify(result, null, 2) + "\n");
+  writeFileSync(out, JSON.stringify(result, null, 2) + "\n");
 }

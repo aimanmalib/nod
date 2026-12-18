@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { parseArgs } from "node:util";
 import { summariseS1 } from "../src/live/s1.ts";
+import { summariseTiming } from "../src/live/timing.ts";
 
 const { values: a } = parseArgs({ options: { db: { type: "string" }, since: { type: "string" }, write: { type: "boolean", default: false } } });
 if (!a.db) {
@@ -15,7 +16,7 @@ if (!a.db) {
 const since = a.since ? new Date(a.since).toISOString() : "1970-01-01T00:00:00.000Z";
 const db = new DatabaseSync(a.db, { readOnly: true });
 const cols = db.prepare("PRAGMA table_info(function_calls)").all().map((c) => c.name);
-const pick = cols.includes("sender_from") ? "fn, sender, sender_from" : "fn, sender";
+const pick = ["fn", "sender", ...["sender_from", "ms"].filter((c) => cols.includes(c))].join(", ");
 const calls = cols.includes("sender") ? db.prepare(`SELECT ${pick} FROM function_calls WHERE at >= ? ORDER BY id`).all(since) : [];
 db.close();
 const s = summariseS1(calls);
@@ -28,6 +29,8 @@ const result = {
   status: s.passed === null ? "pending" : "measured",
   passed: s.passed,
   found: s,
+  // How fast Nod answered every call in the window (D55); the limit is config/live-run.json function_ms_limit.
+  server_ms: summariseTiming(calls, JSON.parse(readFileSync(new URL("../config/live-run.json", import.meta.url), "utf8")).function_ms_limit),
 };
 console.log(JSON.stringify(result, null, 2));
 if (a.write) writeFileSync(file, JSON.stringify(result, null, 2) + "\n");

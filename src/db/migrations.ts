@@ -236,4 +236,11 @@ export const migrations: Migration[] = [
       ALTER TABLE function_calls ADD COLUMN request_keys TEXT;
     `,
   },
+  {
+    id: 12,
+    name: "function_calls_ms",
+    // How long Nod took to answer each call, in milliseconds (W3a, D55): Kipps asks for function answers under 5 seconds, and the
+    // live run reader prints the median, p95 and the count over the limit in config/live-run.json function_ms_limit.
+    sql: `ALTER TABLE function_calls ADD COLUMN ms INTEGER;`,
+  },
 ];

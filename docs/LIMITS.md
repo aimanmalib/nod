@@ -25,6 +25,16 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **New contacts show the source `CSV`**, the API's default; Nod does not set a source.
 - **Credits.** The wallet path answers 404 to the API key, so the spend of these calls is read in the dashboard, not by API.
 
+## Live run: three «trouble» replies in run 1 are not explained yet
+
+- **What was measured.** In the run of 18 December, lr-13, lr-14 and lr-17 got a «trouble sending / processing / fetching» reply
+  from the agent. Nod's function log has no call in those three windows; its 13 calls in the run all answered 200, and no function
+  failed (`evidence/live/20261218-windows.md`). The server did not then record calls with a wrong URL key, an unknown function
+  name or a body that was not JSON, and kept no answer times.
+- **Since D55.** Every authorised call is a row with its answer time in milliseconds, and a refused call is one log line, so the
+  second run shows whether such a reply comes from a call that reached Nod. `server_ms` in the read-back counts answers over the
+  5-second limit Kipps sets.
+
 ## Manager cards: the pull path is built, no card has reached a phone yet
 
 - **What works.** A manager on the list (`NOD_MANAGERS` or `state/managers.json`, D-N11) who writes «cards» (or «pending», «inbox») to the bot gets every request

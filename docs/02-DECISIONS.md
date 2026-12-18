@@ -1125,3 +1125,30 @@ which is not phone-shaped, and behaves as with no number (`needs_info`, D53). Ju
 
 **Undo.** Remove the first pasted line and the placeholder from the `phone` line and descriptions, and paste the instructions
 again. Nothing on the server changes.
+
+## D55. Every authorised function call is recorded with its answer time; read-backs every 4 sends keep reply times (18 December 2026)
+
+**Context.** In the live run of 18 December three messages (lr-13, lr-14, lr-17) got a «trouble sending / processing /
+fetching» reply from the agent. The server database of that run holds 13 function calls between 09:11 and 09:42 UTC, all HTTP
+200, and none in those three windows; the event log has no failed function (`desk.function_failed`) either. So nothing that
+reached a recorded path failed. But the server then recorded only calls to a known function with a JSON body: a call with a wrong
+secret, an unknown function name or a body that was not JSON answered 404 or 400 and left no trace, and no answer time was kept
+at all. Kipps asks for function answers under 5 seconds. The reader also lost reply times, because Kipps returns only the last
+10 messages of a conversation.
+
+**Decision.** (1) `runFunction` records every authorised call, including an unknown name (stored when it looks like a name,
+otherwise `?`) and a body that is not a JSON object (`bad_json`), with `ms`, the milliseconds from the runner receiving the call
+to its answer (migration 12). (2) A wrong secret or key writes one log line with the function name only (no secret, no body).
+(3) `src/live/timing.ts` gives the median, p95 (nearest rank), maximum and the count over `config/live-run.json
+function_ms_limit` (5000); `npm run s1:read` and `npm run live:read` print it as `server_ms`. (4) `docs/LIVE-RUN.md` reads the run
+back after every 4 sends; `keepReplies` keeps reply times an earlier read of the same run (`since`) found.
+
+**What it settles about lr-13/14/17.** Nothing on Nod's side failed in a way it recorded; whether the agent's requests reached
+the server at all in those windows is unknown for run 1. In run 2, the function log answers it: a row with 404 or 400 means a
+wrong shape on our side to fix; no row plus a container log line means a wrong URL or key; neither means the agent did not call.
+
+**Check.** `tests/unit/live-run.test.ts`: an unknown name, a name with spaces and a null body are rows with 404 / 400; each row
+has a whole `ms` (both red on the old runner). `tests/unit/live-timing.test.ts`: the figures, untimed old rows, and kept reply
+times (red: the functions did not exist).
+
+**Undo.** Revert the runner to record known functions only; the migration only adds one column.

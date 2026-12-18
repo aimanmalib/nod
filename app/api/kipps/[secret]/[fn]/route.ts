@@ -17,13 +17,13 @@ const json = (status: number, body: Record<string, unknown>) =>
 
 export async function POST(req: Request, { params }: Params) {
   const { secret, fn } = await params;
-  if (!authorized(secret, req.headers.get("x-nod-key"))) return json(404, { ok: false, error: "not_found" });
-  let body: unknown;
-  try {
-    body = await req.json();
-  } catch {
-    return json(400, { ok: false, error: "bad_json", detail: "the body must be a JSON object" });
+  if (!authorized(secret, req.headers.get("x-nod-key"))) {
+    // One log line, no secret and no body: a call with a wrong URL or key is otherwise invisible in a live run (D55).
+    console.warn(`nod: function call refused (wrong secret or key): ${/^[A-Za-z0-9_-]{1,40}$/.test(fn) ? fn : "?"}`);
+    return json(404, { ok: false, error: "not_found" });
   }
+  // A body that is not JSON goes to the runner as null: it answers bad_json (400) and records the call (D55).
+  const body: unknown = await req.json().catch(() => null);
   let ctx;
   try {
     ctx = nodContext();

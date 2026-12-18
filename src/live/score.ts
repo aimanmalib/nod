@@ -16,6 +16,8 @@ export type LivePlan = {
   target_rate: number;
   window_slack_s: number;
   max_pages: number;
+  /** Function answers slower than this are counted (Kipps: under 5 s); see src/live/timing.ts. */
+  function_ms_limit: number;
   messages: LiveMessage[];
 };
 
@@ -32,6 +34,7 @@ export function checkPlan(p: LivePlan): string[] {
   if (esc < p.min_escalate) problems.push(`${esc} escalations, at least ${p.min_escalate} needed`);
   if (p.messages[0]?.expect_fn !== "judge_mode") problems.push("the first message must start judge mode");
   if (new Set(p.messages.map((m) => m.id)).size !== p.messages.length) problems.push("message ids repeat");
+  if (!(Number.isInteger(p.function_ms_limit) && p.function_ms_limit > 0)) problems.push("function_ms_limit must be a whole number of milliseconds");
   return problems;
 }
 
@@ -117,4 +120,25 @@ export function scoreRun(plan: LivePlan, lines: ChatLine[], calls: FunctionCall[
     },
     messages,
   };
+}
+
+// Kipps returns only the last 10 messages of a WhatsApp conversation, so a reply time can be read only while its message is still
+// among them. docs/LIVE-RUN.md reads the run back after every 4 sends; each read keeps the reply times an earlier read of the same
+// run already found (same `since`) and the later read has lost (W3a, D55). Calls always come from Nod's own log, so only reply
+// times are carried over.
+
+type Saved = { since?: unknown; messages?: { id?: unknown; first_reply_s?: unknown }[] };
+
+export function keepReplies<T extends RunScore & { since: string }>(prev: unknown, next: T): T & { replies_kept: string[] } {
+  const p = (prev && typeof prev === "object" ? prev : {}) as Saved;
+  if (p.since !== next.since || !Array.isArray(p.messages)) return { ...next, replies_kept: [] };
+  const old = new Map(p.messages.filter((m) => typeof m?.first_reply_s === "number").map((m) => [m.id, m.first_reply_s as number]));
+  const kept: string[] = [];
+  const messages = next.messages.map((m) => {
+    if (m.first_reply_s !== null || !m.sent || !old.has(m.id)) return m;
+    kept.push(m.id);
+    return { ...m, first_reply_s: old.get(m.id) as number };
+  });
+  const median_first_reply_s = median(messages.map((m) => m.first_reply_s).filter((x): x is number => x !== null));
+  return { ...next, messages, median_first_reply_s, replies_kept: kept };
 }
