@@ -1,7 +1,8 @@
 // Generates app/tokens.css (and the favicon app/icon.svg) from design/tokens.json (measured taste values) + kit.config.json (this entry's identity).
 //   node scripts/tokens.mjs           write app/tokens.css
 //   node scripts/tokens.mjs --check   exit 1 when app/tokens.css is stale (runs before every build)
-// Code reads tokens; code does not store values. One theme is emitted (kit.config.json "theme").
+// Code reads tokens; code does not store values. kit.config.json "theme" is the base; "followSystem" adds the other
+// theme under prefers-color-scheme.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
@@ -41,20 +42,50 @@ const fluid = (a, b) => {
 };
 const fonts = (list) => list.map((f) => (f.includes(" ") ? `"${f}"` : f)).join(", ");
 
-export function build(tokens, config) {
-  const theme = config.theme === "dark" ? "dark" : "light";
+// The colour block of one theme: every value that changes between light and dark, with its contrast floors checked.
+function palette(tokens, config, theme) {
   const c = tokens.color[theme];
   const accent = config.accent || tokens.color.accent;
   const onAccent = [c.text, c.background].sort((x, y) => contrast(y, accent) - contrast(x, accent))[0];
   const mutedText = mix(c.text, c.background, 0.68);
   const checks = [
-    ["text on background", contrast(c.text, c.background), BODY_CONTRAST_MIN],
-    ["muted text on background", contrast(mutedText, c.background), BODY_CONTRAST_MIN],
-    ["text on accent", contrast(onAccent, accent), BODY_CONTRAST_MIN],
-    ["accent on background (large text, UI)", contrast(accent, c.background), LARGE_CONTRAST_MIN],
+    [`${theme}: text on background`, contrast(c.text, c.background), BODY_CONTRAST_MIN],
+    [`${theme}: muted text on background`, contrast(mutedText, c.background), BODY_CONTRAST_MIN],
+    [`${theme}: text on accent`, contrast(onAccent, accent), BODY_CONTRAST_MIN],
+    [`${theme}: accent on background (large text, UI)`, contrast(accent, c.background), LARGE_CONTRAST_MIN],
   ];
   const failed = checks.filter(([, v, min]) => v < min);
   if (failed.length) throw new Error("contrast below floor: " + failed.map(([n, v, m]) => `${n} ${v.toFixed(2)} < ${m}`).join("; "));
+  // A device drawn in ink on paper; on a dark page the same ink would be a white phone, so the frame is a lifted charcoal
+  // and its shadow falls in black rather than glowing in the text colour.
+  const dark = theme === "dark";
+  const lines = [
+    `  --background: ${c.background};`,
+    `  --foreground: ${c.text};`,
+    `  --primary: ${accent};`,
+    `  --primary-foreground: ${onAccent}; /* ${contrast(onAccent, accent).toFixed(1)}:1 */`,
+    `  --accent: ${config.accent ? "color-mix(in oklab, var(--primary) 16%, var(--background))" : c.accentSoft};`,
+    `  --border: ${c.border};`,
+    `  --muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--background)); /* ${contrast(mutedText, c.background).toFixed(1)}:1 */`,
+    `  --frame: ${dark ? "color-mix(in oklab, var(--foreground) 22%, var(--background))" : "var(--foreground)"};`,
+    // The ink band (notice strip, the night section): ink on paper in light; in dark a lifted charcoal, never a white slab.
+    `  --ink: ${dark ? "color-mix(in oklab, var(--foreground) 9%, var(--background))" : "var(--foreground)"};`,
+    `  --ink-foreground: ${dark ? "var(--foreground)" : "var(--background)"};`,
+    `  --frame-shadow: 0 1.5rem 3.5rem -1.5rem color-mix(in oklab, ${dark ? "#000 80%" : "var(--foreground) 42%"}, transparent);`,
+    `  color-scheme: ${theme};`,
+  ];
+  return { lines, checks };
+}
+
+export function build(tokens, config) {
+  const theme = config.theme === "dark" ? "dark" : "light";
+  const other = theme === "light" ? "dark" : "light";
+  const base = palette(tokens, config, theme);
+  // kit.config.json "followSystem": the visitor's system setting picks the other theme too.
+  const alt = config.followSystem ? palette(tokens, config, other) : null;
+  const checks = [...base.checks, ...(alt ? alt.checks : [])];
+  const accent = config.accent || tokens.color.accent;
+  const c = tokens.color[theme];
 
   const p = tokens.size.phone, d = tokens.size.desktop;
   const geo = (a, b) => Math.sqrt(a * b); // sizes between two measured steps are derived, never picked
@@ -76,13 +107,8 @@ export function build(tokens, config) {
     `  --content-max: ${rem(tokens.space.contentMax)};`,
     `  --touch-min: ${rem(44)}; /* WCAG 2.5.5 target size */`,
     `  --radius: ${rem(config.radius)};`,
-    `  --background: ${c.background};`,
-    `  --foreground: ${c.text};`,
-    `  --primary: ${accent};`,
-    `  --primary-foreground: ${onAccent}; /* ${contrast(onAccent, accent).toFixed(1)}:1 */`,
-    `  --accent: ${config.accent ? "color-mix(in oklab, var(--primary) 16%, var(--background))" : c.accentSoft};`,
+    ...base.lines,
     "  --accent-foreground: var(--foreground);",
-    `  --border: ${c.border};`,
     "  --input: color-mix(in oklab, var(--foreground) 28%, var(--background));",
     "  --ring: var(--foreground);",
     "  --card: var(--background);",
@@ -92,12 +118,9 @@ export function build(tokens, config) {
     "  --secondary: color-mix(in oklab, var(--foreground) 6%, var(--background));",
     "  --secondary-foreground: var(--foreground);",
     "  --muted: color-mix(in oklab, var(--foreground) 4%, var(--background));",
-    `  --muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--background)); /* ${contrast(mutedText, c.background).toFixed(1)}:1 */`,
     "  --destructive: var(--primary);",
-    "  --frame: var(--foreground);",
-    "  --frame-shadow: 0 1.5rem 3.5rem -1.5rem color-mix(in oklab, var(--foreground) 42%, transparent);",
-    `  color-scheme: ${theme};`,
     "}",
+    ...(alt ? [`@media (prefers-color-scheme: ${other}) {`, "  :root {", ...alt.lines.map((l) => "  " + l), "  }", "}"] : []),
   ];
   // The favicon cannot read CSS variables, so it is generated from the same values.
   // The mark is a chat bubble with one yes in it.

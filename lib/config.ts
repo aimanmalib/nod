@@ -15,6 +15,8 @@ export const config = kit as {
   defaultLocale: string;
   locales: string[];
   theme: "light" | "dark";
+  /** Also follow the visitor's system light/dark setting (tokens emit the other theme under prefers-color-scheme). */
+  followSystem?: boolean;
   accent: string;
   radius: number;
 };

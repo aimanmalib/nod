@@ -1199,3 +1199,21 @@ answer's field names, never the number or a message id.
 answer carries no number or message id.
 
 **Undo.** Delete the script and its npm entry; the server path does not use it.
+
+## D58. The site follows the visitor's light or dark setting; one doubled card edge removed (19 December 2026)
+
+**Context.** The site shipped one theme (light). `design/tokens.json` already held a measured dark palette, unused. On the
+desktop hero the floating manager card sat in a wrapper with the frame shadow around a card that has its own border: two
+edges on one card, counted as a card inside a card by the look check of 16 December (J13).
+
+**Decision.** `kit.config.json` `followSystem: true`; `scripts/tokens.mjs` emits the light theme in `:root` and the dark one
+under `@media (prefers-color-scheme: dark)`, with the contrast floors checked for both (dark: text 18.4:1, muted 8.7:1, text
+on accent 5.2:1). Two roles change meaning in dark: `frame` (drawn phones) becomes a lifted charcoal, and a new `ink` /
+`ink-foreground` pair carries the notice strip and the night section, which would otherwise turn into white slabs. Toasts
+follow the system too. The hero card keeps its border and loses the wrapper shadow. Light renders are unchanged otherwise.
+
+**Check.** `tests/static.test.mjs`: the dark block exists only with `followSystem`, carries the dark page colour, and never
+maps `frame` or `ink` onto the text colour (red on the old generator). Rendered at iPhone 13 (WebKit), 320 px and 1440 px
+(Chromium) in both schemes on `/`, `/board`, `/stage`, `/settings`: no horizontal overflow, no card inside a card.
+
+**Undo.** `followSystem: false` and `npm run tokens`: the CSS is the light theme alone again.

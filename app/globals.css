@@ -40,6 +40,8 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-frame: var(--frame);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
 
   --font-sans: var(--font-display);
   --font-mono: var(--font-data);
@@ -97,6 +99,10 @@
   h2,
   h3 {
     text-wrap: balance;
+  }
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
   }
   :focus-visible {
     outline: calc(var(--space-unit) / 4) solid var(--ring);

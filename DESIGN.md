@@ -51,7 +51,11 @@ Change the look by editing the two JSON files. Components contain no colour or s
 | Quiet fill | `secondary`, `muted` | ink 6 % / 4 % on page | the hotel's replies, secondary badges |
 | Rule | `border`, `input` | `#e3e1db`, ink 28 % | table rows, field outlines |
 
-One theme (`kit.config.json` → `theme`). One accent. Set `accent` to a hex to rebrand; text on the accent is chosen by measured contrast.
+Light is the base (`kit.config.json` → `theme`); `followSystem: true` adds the dark theme under `prefers-color-scheme: dark`
+(page `#0b1010`, ink `#fafafa`, accent soft `#2d140e`, rule `#282c2c`; every contrast floor is checked for both themes by
+`npm run tokens`). In dark, the drawn devices are a lifted charcoal (`frame`) and the ink band (`ink`: notice strip, the night
+section) stays a dark surface instead of flipping into a white slab. One accent. Set `accent` to a hex to rebrand; text on the
+accent is chosen by measured contrast.
 
 **Type.** Figtree for everything, Geist Mono for data only (clock, room numbers, booking codes). Self-hosted in `public/fonts`, OFL.
 Seven sizes, fluid between phone (390 px) and desktop (1440 px): `text-7xl` hero · `text-3xl` page and section titles ·

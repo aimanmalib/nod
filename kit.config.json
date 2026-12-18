@@ -13,6 +13,7 @@
     "ms"
   ],
   "theme": "light",
+  "followSystem": true,
   "accent": "",
   "radius": 14
 }

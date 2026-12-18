@@ -60,7 +60,7 @@ export function HeroPhone() {
               initial={{ opacity: 0, y: 48, rotate: 0 }}
               animate={{ opacity: 1, y: 0, rotate: -3 }}
               transition={{ type: "spring", stiffness: 210, damping: 22 }}
-              className="absolute -bottom-4 left-4 w-64 rounded-xl shadow-frame @container"
+              className="absolute -bottom-4 left-4 w-64 @container"
             >
               <DecisionCard run={shown} scenario={scenario} rows={["asks", "suggested"]} />
             </motion.div>

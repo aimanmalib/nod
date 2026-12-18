@@ -20,8 +20,14 @@
   --primary: #ff2f00;
   --primary-foreground: #181818; /* 4.8:1 */
   --accent: #ffdfd4;
-  --accent-foreground: var(--foreground);
   --border: #e3e1db;
+  --muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--background)); /* 6.0:1 */
+  --frame: var(--foreground);
+  --ink: var(--foreground);
+  --ink-foreground: var(--background);
+  --frame-shadow: 0 1.5rem 3.5rem -1.5rem color-mix(in oklab, var(--foreground) 42%, transparent);
+  color-scheme: light;
+  --accent-foreground: var(--foreground);
   --input: color-mix(in oklab, var(--foreground) 28%, var(--background));
   --ring: var(--foreground);
   --card: var(--background);
@@ -31,9 +37,21 @@
   --secondary: color-mix(in oklab, var(--foreground) 6%, var(--background));
   --secondary-foreground: var(--foreground);
   --muted: color-mix(in oklab, var(--foreground) 4%, var(--background));
-  --muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--background)); /* 6.0:1 */
   --destructive: var(--primary);
-  --frame: var(--foreground);
-  --frame-shadow: 0 1.5rem 3.5rem -1.5rem color-mix(in oklab, var(--foreground) 42%, transparent);
-  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0b1010;
+    --foreground: #fafafa;
+    --primary: #ff2f00;
+    --primary-foreground: #0b1010; /* 5.2:1 */
+    --accent: #2d140e;
+    --border: #282c2c;
+    --muted-foreground: color-mix(in srgb, var(--foreground) 68%, var(--background)); /* 8.7:1 */
+    --frame: color-mix(in oklab, var(--foreground) 22%, var(--background));
+    --ink: color-mix(in oklab, var(--foreground) 9%, var(--background));
+    --ink-foreground: var(--foreground);
+    --frame-shadow: 0 1.5rem 3.5rem -1.5rem color-mix(in oklab, #000 80%, transparent);
+    color-scheme: dark;
+  }
 }

@@ -46,6 +46,31 @@ test("tokens.css and icon.svg match their sources", () => {
   assert.equal(readFileSync(join(root, "app/icon.svg"), "utf8"), icon, "run: npm run tokens");
 });
 
+test("followSystem emits the other theme under prefers-color-scheme, with its own contrast checks", () => {
+  const tokens = json("design/tokens.json");
+  const config = { ...json("kit.config.json"), theme: "light" };
+  const off = build(tokens, { ...config, followSystem: false });
+  assert.doesNotMatch(off.css, /prefers-color-scheme/);
+  const on = build(tokens, { ...config, followSystem: true });
+  const block = on.css.slice(on.css.indexOf("@media (prefers-color-scheme: dark)"));
+  assert.ok(block.startsWith("@media"), "dark block missing");
+  assert.match(block, new RegExp(`--background: ${tokens.color.dark.background};`));
+  assert.match(block, /color-scheme: dark;/);
+  // The drawn phone must not turn into the text colour (a white phone) in the dark theme.
+  assert.doesNotMatch(block, /--frame: var\(--foreground\);/);
+  // Nor may the ink band turn into a white slab across a dark page.
+  assert.match(block, /--ink: color-mix\(/);
+  assert.ok(on.checks.some(([name]) => name.startsWith("dark:")), "dark contrast not checked");
+});
+
+test("every credit stop in config/budget.json has a label in every language", () => {
+  const stops = json("config/budget.json").guard.stops;
+  for (const file of readdirSync(join(root, "messages")).filter((f) => f.endsWith(".json"))) {
+    const labels = json(`messages/${file}`).settings.credits.stop;
+    assert.deepEqual(stops.filter((s) => typeof labels[s] !== "string"), [], `messages/${file}`);
+  }
+});
+
 test("every language has the same message keys", () => {
   const config = json("kit.config.json");
   const base = keys(json(`messages/${config.defaultLocale}.json`)).sort();
