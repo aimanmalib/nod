@@ -36,3 +36,9 @@ of the server's states and says so on screen; the hotel, guests and bookings are
 
 Replace the `buka` and `nod` scenes with the screen recording of the first live run and rewrite those two narration lines from
 `evidence/live/<date>.json` (real reply time, not an estimate). The rest of the film keeps its timings.
+
+## Thumbnail
+
+Upload `video/thumbnail.jpg` with the video (YouTube Studio, video details, Thumbnail). It is rendered from the hosted home page
+by `npm run video:thumbnail` ([D47](../02-DECISIONS.md)); `video/thumbnail.json` says which commit it came from. Render it again
+after the home hero or its title changes, and after upload check the plain `i.ytimg.com/vi/<id>/maxresdefault.jpg` URL shows it.

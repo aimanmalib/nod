@@ -956,3 +956,20 @@ mp3 lengths with the same gap and holds as before. Length 4:07.2.
 true peak).
 
 **Undo.** Remove the nine lines from `video/skrip.json` and their scenes from `video/index.tmpl`, then rebuild; D45 holds.
+
+## D47. The video thumbnail is rendered from the live home page, not drawn (18 December 2026)
+
+**Context.** YouTube picks a frame from the middle of the video as its thumbnail unless one is uploaded with it, and that frame
+is what a judge sees in the form, the gallery and the README link. A middle frame of this video is a dense dashboard with a caption.
+
+**Decision.** `npm run video:thumbnail` opens the hosted home page, lets the hero replay reach the manager's decision and captures
+the phone with its decision card (YES stamp), then fills `video/thumbnail.tmpl.html` with that capture, the home page title
+(`messages/en.json` `hero.title`), the URL and event from `video/filem.json` and the mark from `app/icon.svg`. The result is
+`video/thumbnail.jpg` (1280 x 720, under YouTube's 2 MB limit, enforced by the script) and `video/thumbnail.json`, which records
+the source URL, the commit and the time, so a later change to the hero or the copy shows the thumbnail is stale. No text is
+written for the thumbnail alone.
+
+**Check.** The script fails when the hero phone is missing or the JPEG is over 2 MB; the image was looked at after each render.
+
+**Undo.** Upload the video without a custom thumbnail; YouTube falls back to its own frame. Delete the script, the template and
+the two files.
