@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Agent instructions open with the `{{phone_number}}` placeholder and pass it as `phone` to every function that takes it; Malay
+  guests are answered in Malay and never asked to write in another language (D54).
+
 ## [0.2.16] - 2026-12-18
 
 ### Added

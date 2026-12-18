@@ -1101,3 +1101,27 @@ will show what Kipps does send. The signed decision link in the chat (D-N2) and 
 
 **Undo.** Set `kipps.session_phone.key_pattern` to a name no request uses (for example `^$`) and deploy: only the `phone`
 parameter counts again. The migration only adds two columns.
+
+## D54. The `{{phone_number}}` placeholder comes first; the server-side sender (D53) stays the second path (18 December 2026)
+
+**Context.** Spike S1 measured 0 of 13 function calls with a number in `phone` (D53). The Kipps documentation on dynamic
+parameters (docs.kipps.ai, «Voice Agent → Dynamic parameters», read 18 December) says the `{{phone_number}}` placeholder is always
+available in an agent's instructions and is replaced with the contact's number. Whether the WhatsApp agent replaces it the same
+way is not documented; it is measured by the second live run. The same run showed a Malay guest asked to repeat in English (lr-05,
+`evidence/live/20261218-windows.md`).
+
+**Decision.** The pasted instructions in `kipps/agent.md` open with «The guest's WhatsApp number is {{phone_number}}. Pass it as
+`phone` in every function call. Never ask the guest for their number.» The `phone` line under «How to fill the functions» names the
+placeholder and all seven functions that take `phone`; each `phone` description in `kipps/functions.json` points to it. Rule 1
+now answers Malay in Malay and never asks a guest to write in another language. A number found by `src/kipps/session.ts` (D53)
+still wins over the parameter, so the two paths do not conflict; `sender_from` shows which one carried it.
+
+**Check.** `tests/kipps.test.mjs` «W1 / D54» (red on the previous `kipps/agent.md` and `kipps/functions.json`): the first pasted
+line, the placeholder on every `phone` parameter, every function with `phone` named where it is explained, and the Malay rule.
+The live measure is `npm run s1:read` after the second run: `with_phone` ≥ 1 with `sender_from` `param`.
+
+**What it does not settle.** If the WhatsApp agent leaves the placeholder as literal text, the server sees `{{phone_number}}`,
+which is not phone-shaped, and behaves as with no number (`needs_info`, D53). Judge mode by booking code stays the fallback.
+
+**Undo.** Remove the first pasted line and the placeholder from the `phone` line and descriptions, and paste the instructions
+again. Nothing on the server changes.

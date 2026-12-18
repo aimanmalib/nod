@@ -35,7 +35,7 @@
           "name": "phone",
           "type": "string",
           "required": false,
-          "description": "The guest's WhatsApp number in this chat, with country code. Saves the guest's Kipps contact."
+          "description": "The guest's WhatsApp number in this chat ({{phone_number}} in the instructions), with country code. Saves the guest's Kipps contact."
         }
       ],
       "returns": [
@@ -139,7 +139,7 @@
           "name": "phone",
           "type": "string",
           "required": false,
-          "description": "The guest's WhatsApp number in this chat, with country code. Saves the guest's Kipps contact."
+          "description": "The guest's WhatsApp number in this chat ({{phone_number}} in the instructions), with country code. Saves the guest's Kipps contact."
         }
       ],
       "returns": [
@@ -199,7 +199,7 @@
           "name": "phone",
           "type": "string",
           "required": false,
-          "description": "The sender's WhatsApp number in this chat, with country code. Later requests from this number without a booking code use this stay."
+          "description": "The sender's WhatsApp number in this chat ({{phone_number}} in the instructions), with country code. Later requests from this number without a booking code use this stay."
         }
       ],
       "returns": [
@@ -237,7 +237,7 @@
           "name": "phone",
           "type": "string",
           "required": false,
-          "description": "The guest's WhatsApp number in this chat, with country code. Saves the rating on the guest's Kipps contact."
+          "description": "The guest's WhatsApp number in this chat ({{phone_number}} in the instructions), with country code. Saves the rating on the guest's Kipps contact."
         }
       ],
       "returns": [
@@ -272,7 +272,7 @@
           "name": "phone",
           "type": "string",
           "required": false,
-          "description": "The guest's WhatsApp number in this chat, with country code. Lets Nod tell the guest what the manager decides on a reopened request."
+          "description": "The guest's WhatsApp number in this chat ({{phone_number}} in the instructions), with country code. Lets Nod tell the guest what the manager decides on a reopened request."
         }
       ],
       "returns": [
@@ -292,7 +292,7 @@
           "name": "phone",
           "type": "string",
           "required": true,
-          "description": "The sender's WhatsApp number in this chat, with country code."
+          "description": "The sender's WhatsApp number in this chat ({{phone_number}} in the instructions), with country code."
         }
       ],
       "returns": [
@@ -373,7 +373,7 @@
           "name": "phone",
           "type": "string",
           "required": true,
-          "description": "The sender's WhatsApp number in this chat, with country code."
+          "description": "The sender's WhatsApp number in this chat ({{phone_number}} in the instructions), with country code."
         }
       ],
       "returns": [

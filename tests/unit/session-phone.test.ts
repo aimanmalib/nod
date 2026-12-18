@@ -35,6 +35,10 @@ describe("sessionPhone", () => {
     expect(phoneShaped(Number(digits), CFG)).toBe(digits);
     for (const v of ["NOD-0001", "1234567", "call me", "", null, { a: 1 }, "1".repeat(16)]) expect(phoneShaped(v, CFG)).toBe("");
   });
+
+  test("D54: an unreplaced {{phone_number}} placeholder in `phone` counts as no number, never as a guest", () => {
+    expect(sessionPhone({ phone: "{{phone_number}}" }, undefined, CFG)).toMatchObject({ phone: "", from: "none" });
+  });
 });
 
 describe("functions take the session number", () => {

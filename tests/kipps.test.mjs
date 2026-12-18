@@ -39,6 +39,22 @@ test("agent.md has rules 1 to 12, each naming the functions it needs", () => {
   assert.match(agent, /End Conversation After Inactivity = 1440/);
 });
 
+test("W1 / D54: the pasted instructions open with the {{phone_number}} line and every phone parameter points to it; Malay is answered in Malay", () => {
+  const agent = read("kipps/agent.md");
+  const pasted = agent.slice(agent.indexOf("\n---\n") + 5).trim();
+  assert.equal(pasted.split("\n")[0], "The guest's WhatsApp number is {{phone_number}}. Pass it as `phone` in every function call. Never ask the guest for their number.");
+  const withPhone = json("kipps/functions.json").functions.filter((f) => f.parameters.some((p) => p.name === "phone"));
+  const howTo = pasted.split("\n").filter((l) => l.startsWith("- `phone`") || l.startsWith("  ")).join(" ");
+  assert.match(howTo, /`phone`: \{\{phone_number\}\}/);
+  for (const f of withPhone) {
+    assert.ok(howTo.includes(`\`${f.name}\``), `${f.name} is named where phone is explained`);
+    assert.match(f.parameters.find((p) => p.name === "phone").description, /\{\{phone_number\}\}/, f.name);
+  }
+  const rule1 = pasted.match(/^1\. .*$/m)[0];
+  assert.match(rule1, /Malay if the guest writes Malay/);
+  assert.match(rule1, /Never ask a guest to write in another language/);
+});
+
 test("functions.json matches the server and config/escalation.json", () => {
   const spec = json("kipps/functions.json");
   const served = [...read("src/kipps/functions/index.ts").matchAll(/^\s+(\w+): \w+,$/gm)].map((m) => m[1]);
