@@ -35,10 +35,16 @@ export function newJudgeStay(ctx: Ctx, name: string, lang: string, phone = ""): 
 
 /** The sender's sandbox stay: the one already linked while it is still booked, else a new one (`started` true). */
 export function judgeStayFor(ctx: Ctx, phone: string, lang: string): { booking: Booking; started: boolean } {
-  const known = bySender(ctx).get(key(ctx, phone));
-  const b = known ? ctx.pms.booking(known) : undefined;
-  if (b && b.status === "booked") return { booking: b, started: false };
+  const b = knownJudgeStay(ctx, phone);
+  if (b) return { booking: b, started: false };
   const booking = newJudgeStay(ctx, "", lang, phone);
   ctx.log.append({ kind: "desk.judge_by_phone", booking_code: booking.code, data: { room: booking.room } });
   return { booking, started: true };
+}
+
+/** The sender's sandbox stay when one is linked and still booked; never makes one (the monitor, src/watch). */
+export function knownJudgeStay(ctx: Ctx, phone: string): Booking | undefined {
+  const known = bySender(ctx).get(key(ctx, phone));
+  const b = known ? ctx.pms.booking(known) : undefined;
+  return b && b.status === "booked" ? b : undefined;
 }

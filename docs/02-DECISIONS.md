@@ -1034,3 +1034,29 @@ hand-read table. The next live run writes the log.
 1), a call after the next send moves to the next message, the voice note closes a window, and a bad log names every problem.
 
 **Undo.** Run `live:read` without `--sends`.
+
+## D51. A server-side monitor opens a request when the agent missed a guest message (18 December 2026)
+**Context.** In the live run of 18 December, 8 of 20 guest messages got no Nod function call. Nod's log shows no failed or
+rejected call in that window (13 successful calls, no `desk.function_failed`), so the misses happened before Kipps reached Nod:
+four replies were error-style («trouble sending, please try again»), one promised the duty manager and called nothing
+(`evidence/live/20261218-windows.md`). PLAN row J20 builds a fallback only when the live rate is under 95 %; it was 60 %.
+
+**Decision.** `src/watch/` reads the WhatsApp conversation list in Kipps every `watch.poll_s` (the same
+`/integrations/whatsapp-conversation-by-number/` read the live reader uses; it returns every conversation's last 10 messages).
+A guest message is judged once it is `settle_s` old and younger than `max_age_min`; its window runs to the next guest message.
+No call to any `acted_fns` function in the window, plus no agent reply, a reply with a `promise_reply` word, or a reply with an
+`error_reply` word = a miss. A plain answer with no call is never flagged. Each miss opens one `human_request` through the same
+`request_action` path the agent uses (card, ladder, `/board`), on the sender's sandbox stay when judge mode linked one, else with
+room `unknown_room`. Matching is lower-case substrings from config: no model, no translation (D-N3, D-N10). A manager's chat is
+skipped. Each message is acted on once (`watch_seen`: salted hash of number + time, the reason, the request id; no number, no
+text). The monitor's request is not written to `function_calls`, so the live score still measures the agent alone.
+
+**Not done.** `watch.enabled` is `false` in this change: the read is a Kipps call, and live Kipps calls belong to the live-run
+rows (J18). It is switched on and deployed before the second live run, which then measures it. Function calls carry no number,
+so a call from another chat in the same window counts as acted (fewer false alarms, some misses not caught).
+
+**Check.** `tests/unit/watch.test.ts`: the three miss kinds, a call or a plain answer not flagged, the window ending at the next
+guest message, settle and age limits, off = no read, one request per message across passes with no `function_calls` row, the
+judge stay used, a manager's chat skipped, a failed read logged.
+
+**Undo.** `watch.enabled: false` (the default here); the table stays empty.

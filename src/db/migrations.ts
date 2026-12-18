@@ -211,4 +211,19 @@ export const migrations: Migration[] = [
     // parameter), 'manager' (it matched state/managers.json) or 'other'. Never the number.
     sql: `ALTER TABLE function_calls ADD COLUMN sender TEXT CHECK (sender IN ('none', 'manager', 'other'));`,
   },
+  {
+    id: 10,
+    name: "watch_seen",
+    // Guest messages the monitor already judged (J20, D51, src/watch): a salted sha256 of number + message time, what it found
+    // and the request it opened, so each message is acted on once across restarts. No number and no guest text.
+    sql: `
+      CREATE TABLE IF NOT EXISTS watch_seen (
+        key           TEXT PRIMARY KEY,
+        at            TEXT NOT NULL,
+        why           TEXT NOT NULL,
+        escalation_id TEXT,
+        created_at    TEXT NOT NULL
+      );
+    `,
+  },
 ];

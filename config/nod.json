@@ -160,5 +160,25 @@
     "line": "• {need} · {guest} · room {room}: {ask} {link}",
     "more": "{more} more are waiting; ask again after deciding these."
   },
+  "watch": {
+    "enabled": false,
+    "path": "/integrations/whatsapp-conversation-by-number/",
+    "poll_s": 60,
+    "settle_s": 90,
+    "max_age_min": 30,
+    "max_pages": 2,
+    "acted_fns": ["lookup_booking", "answer_lookup", "request_action", "check_status", "judge_mode", "record_csat", "record_fix_check", "manager_inbox", "guest_context", "voice_decision"],
+    "error_reply": ["trouble", "try again", "technical issue", "could not", "couldn't", "unable to", "समस्या", "दिक्कत", "dikkat", "samasya", "cuba lagi", "masalah teknikal", "tidak dapat"],
+    "promise_reply": ["manager", "front desk team", "staff will", "मैनेजर", "प्रबंधक", "pengurus"],
+    "reason": "agent_missed",
+    "ask_en": "Guest wrote (not translated): {text}",
+    "tried": "{why}; opened by Nod's monitor",
+    "why": {
+      "no_reply": "the agent did not answer",
+      "error_reply": "the agent replied with an error and called nothing",
+      "promise_reply": "the agent promised a person but sent no request"
+    },
+    "unknown_room": "not given"
+  },
   "judge_data_delete_on": "2026-12-30"
 }

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { apiPath } from "./atoms";
 import { contactsSchema } from "./contacts-schema";
 import { voiceSchema } from "./voice-schema";
+import { watchSchema } from "./watch-schema";
 
 // Shapes of the files in config/. The loader (./load.ts) parses every file with these and then runs the
 // cross-file checks in ./checks.ts, so a broken value stops the build instead of reaching a guest.
@@ -159,6 +160,8 @@ export const nodSchema = z.object({
     /** Added when more are waiting than max_cards: {more}. */
     more: z.string().includes("{more}"),
   }),
+  /** Server-side fallback when the agent misses a function call (J20, D51): ./watch-schema.ts. */
+  watch: watchSchema,
   judge_data_delete_on: z.iso.date(),
 });
 

@@ -10,6 +10,7 @@ import type { EventLog } from "@/src/events/log";
 import { CsatStore } from "@/src/csat/store";
 import { FixCheckStore } from "@/src/fixcheck/store";
 import { startCsat } from "@/src/csat/runner";
+import { startWatch } from "@/src/watch/runner";
 import { FollowupOutbox } from "@/src/followup/outbox";
 import { ladderEffect } from "@/src/followup/runner";
 import { LearnStore } from "@/src/learn/store";
@@ -103,6 +104,7 @@ export function nodContext(): Ctx {
   ctx = createContext(desk);
   slot.__nodCtx = ctx;
   startCsat(ctx);
+  startWatch(ctx);
   return ctx;
 }
 
