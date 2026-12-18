@@ -7,6 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.19] - 2026-12-19
+
+### Added
+
+- The site follows the visitor's light or dark setting. Both themes come from the same token file, with contrast checked
+  for each; drawn phones and the dark bands stay dark surfaces in dark mode.
+
+### Fixed
+
+- The floating manager card on the desktop home page has one edge (its border), not a border inside a shadow.
+- The credits panel in Settings names the voice-call stop instead of showing a raw key.
+
 ## [0.2.18] - 2026-12-18
 
 ### Changed
