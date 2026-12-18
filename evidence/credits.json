@@ -38,6 +38,12 @@
       "use": "measurements",
       "credits": 0,
       "what": "S6-v2: GET agents, chatbots, schema; one POST /v2/kipps/conversation/ answered 400 (no conversation opened, no AI reply)"
+    },
+    {
+      "at": "2026-12-18T21:29Z",
+      "use": "development",
+      "credits": null,
+      "what": "W5: one POST send-template nod_csat_en to the duty manager test number, answered 200 (evidence/templates/send-20261218.json); spend read in the dashboard, the wallet path answers 404 to the key"
     }
   ]
 }

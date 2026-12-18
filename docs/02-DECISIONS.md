@@ -1173,3 +1173,24 @@ cannot ring, because `did_number` is a number bought in Kipps and none is bought
 and the shipped route is not `sip_call` (red on the old config). `docs/LIMITS.md` names what was measured.
 
 **Undo.** Set `route` back to `phone_call` and empty `voicebot_id`; nothing else depends on them while the switch is off.
+
+## D57. An approved follow-up template is proven with one send to the duty manager, not by waiting for a guest (18 December 2026)
+
+**Context.** The template reading of 18 December 20:55 UTC (`evidence/templates.json`) shows `nod_csat_en/hi` and
+`nod_fix_check_en/hi` APPROVED. The server already schedules both after a request closes (D-N18, D34), so nothing has to be
+switched on; what was missing is one real send through Kipps with the body the server uses. No guest of a closed request was
+waiting, and messages go only to guests who wrote first and to the managers on the server's list.
+
+**Decision.** `npm run kipps:template-send -- <template>` (`scripts/kipps-template-send.mjs`) sends ONE follow-up template to
+the primary manager in the server's manager list with the body of `src/followup/ask.ts` and a fictional request id. It refuses
+a template that is not a follow-up template or not APPROVED in the last reading, a second send on the same day, and a send
+when the last balance reading is at or below the credit floor of `config/budget.json`. It records the HTTP status and the
+answer's field names, never the number or a message id.
+
+**Measured.** `nod_csat_en` → HTTP 200 in 3 992 ms, answer `{ result }` (`evidence/templates/send-20261218.json`, balance
+966.20 before). Delivery on the handset is not recorded by the script.
+
+**Check.** `tests/unit/template-send.test.ts`: approved follow-up templates only, once a day, above the floor; the recorded
+answer carries no number or message id.
+
+**Undo.** Delete the script and its npm entry; the server path does not use it.
