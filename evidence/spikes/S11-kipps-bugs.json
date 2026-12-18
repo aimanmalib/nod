@@ -1,0 +1,54 @@
+{
+  "read_at": "2026-12-18T00:10:47.948Z",
+  "source": "Kipps API with the org's own key (one public schema GET without a key); each check run once, state put back",
+  "credits_spent": 0,
+  "voice_routes": {
+    "http": 200,
+    "paths_total": 64,
+    "routes": {
+      "phone_call": {
+        "path": "/speech/phone-call/",
+        "in_schema": false
+      },
+      "sip_call": {
+        "path": "/speech/outbound-sip-call/",
+        "in_schema": false
+      },
+      "flow_webhook": {
+        "path": "/campaign/webhook/{campaign}/inbound/",
+        "in_schema": true
+      }
+    }
+  },
+  "tags_patch": {
+    "sent": {
+      "tags": [
+        "nod:recheck"
+      ]
+    },
+    "before": [
+      "nod:late_checkout:approved",
+      "nod:test-guest"
+    ],
+    "patch_http": 200,
+    "after": [
+      "nod:recheck"
+    ],
+    "old_tags_kept": false,
+    "restore_http": 200,
+    "restored_matches_before": true
+  },
+  "campaign_goal": {
+    "at_max": {
+      "length": 50,
+      "http": 200
+    },
+    "over_max": {
+      "length": 51,
+      "http": 500,
+      "names_the_field": false
+    },
+    "restore_http": 200,
+    "restored_matches_flow_file": true
+  }
+}

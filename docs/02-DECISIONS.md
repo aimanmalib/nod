@@ -859,3 +859,16 @@ credentials answers 401.
 
 **Undo.** Set `kipps.voice.campaign_id` to `""` (the `flow_webhook` route then reports not configured). The campaign stays in
 Kipps unstarted (nothing is deleted from Kipps — house rule).
+
+## D42. The Kipps bugs in the feedback file are re-run by a script, not remembered (18 December 2026)
+
+**Context.** `docs/KIPPS-FEEDBACK.md` goes to Kipps and to the judges. Three of the bugs met while building (voice paths missing
+from the schema, a tags PATCH that replaces the list, HTTP 500 for a long campaign goal) were seen once, in passing.
+**Decision.** `npm run kipps:bugs` (`scripts/kipps-bugs-recheck.mjs`) runs each once in our own org and writes
+`evidence/spikes/S11-kipps-bugs.json`: a schema GET without a key; a PATCH of one tag on the fictional J6 contact (never
+messaged) and the old tags put back; a goal of max and max+1 characters on the unstarted flow campaign and the flow file's
+goal put back. No message, no credit. Rows 10 to 12 of the feedback file cite it; rows 13 (template form languages) and 14
+(Find Contact by Field) are dashboard readings and say so, and row 14 says it was not run.
+**Measured 18 December.** Phone-call and SIP-call paths not in the 64-path schema, webhook listed; PATCH `tags: ["nod:recheck"]`
+left only that tag (two gone), restored; goal of 50 characters 200, 51 characters 500 without a field error, restored.
+**Undo.** Delete the script and its `package.json` line; the evidence file stays as a dated reading.

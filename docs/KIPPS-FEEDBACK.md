@@ -1,7 +1,8 @@
 # Kipps platform feedback
 
 Functional issues and gaps we met while building Nod on the Kipps API and dashboard, each with the file that records it.
-Nothing here is a security issue. Readings are from our own organisation, 16 December 2026, unless a line says otherwise.
+Nothing here is a security issue. Readings are from our own organisation, 16 December 2026, unless a line says otherwise. Rows 10 to 12 were run again once
+on 18 December with `npm run kipps:bugs` (no message sent, no credit spent, each change put back).
 
 | # | Where | What we saw | What would help | Record |
 |---|---|---|---|---|
@@ -14,3 +15,8 @@ Nothing here is a security issue. Readings are from our own organisation, 16 Dec
 | 7 | API function form | Attributes offer string, number, integer, boolean, object and array, with no enum, so allowed values go into the description text. | An enum (allowed values) field on string attributes. | `evidence/kipps-apply/README.md` |
 | 8 | Knowledge | File upload accepts PDF only. Markdown has to go through "Paste text", which has no document name field. | Markdown or text upload, or a name field on pasted text. | `evidence/kipps-apply/README.md` |
 | 9 | n8n node | In `n8n-nodes-kipps` 1.1.0 the WhatsApp branch builds the template values from an empty object and never reads the mapped Parameters field, so `send-template` goes out with empty `{{1}}`… slots (read from the published package on 17 December, not run). | Read `mappedParameters` into the body values. | `evidence/n8n/node-types.json`, `n8n/README.md` |
+| 10 | Voice API | `/speech/phone-call/`, the voice path the `n8n-nodes-kipps` package calls, and `/speech/outbound-sip-call/` are not in the published API schema (`/api/schema/`, 64 paths); the campaign webhook is. An integration cannot tell from the docs which outbound call path is supported. | The supported outbound call path in the schema, with its body. | `evidence/spikes/S10-voice-routes.json`, `evidence/spikes/S11-kipps-bugs.json`, `evidence/n8n/node-types.json` |
+| 11 | Contacts API | `PATCH /api/v1/contacts/contacts/<id>/` with `tags: ["a"]` replaces the contact's tag list: two existing tags were gone after the call. Nod reads the tags first and sends the merged list, which races with any other writer. | Document the replace behaviour, or an add/remove tags field or endpoint. | `evidence/spikes/S11-kipps-bugs.json` |
+| 12 | Workflow builder API | `PATCH /campaign/campaigns/<id>/` with a `campaign_goal` of 51 characters answers HTTP 500 with no field error; 50 characters answers 200. | HTTP 400 naming `campaign_goal` and its limit. | `evidence/spikes/S11-kipps-bugs.json`, `evidence/flow/nod-manager-no-answer.json` |
+| 13 | WhatsApp templates | The Create Template form offers two languages, English (US) and Hindi, so Malay and Tamil updates fall back to English templates while the agent itself replies in Malay or Tamil (dashboard form, 17 December). | The other languages WhatsApp templates support. | `kipps/APPLY.md` |
+| 14 | Agent functions | Find Contact by Field, as the dashboard describes it, looks up stored information about the customer from one value they give, with no list of fields it may return. Looked up by a booking code, that would skip any second check such as a last name. We left it off and did not run it. | A field allow-list on Find Contact by Field, like Manage Contact's «Allowed Fields for AI». | `docs/02-DECISIONS.md` (D38) |
