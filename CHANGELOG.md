@@ -7,6 +7,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.14] - 2026-12-18
+
+### Added
+
+- Missed-message monitor on the hosted demo (D51, D52): every minute the server reads the WhatsApp conversations in Kipps and
+  opens one request for a guest message the agent left with no function call (no reply, an error reply, or a promised person
+  with no request). `config/nod.json watch.enabled` is now `true`.
+- `npm run live:read -- --sends <file>` scores each live-run window from the guest side's logged send times (D50).
+
 ## [0.2.13] - 2026-12-18
 
 ### Added

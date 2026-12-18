@@ -1060,3 +1060,19 @@ guest message, settle and age limits, off = no read, one request per message acr
 judge stay used, a manager's chat skipped, a failed read logged.
 
 **Undo.** `watch.enabled: false` (the default here); the table stays empty.
+
+## D52. The missed-message monitor is switched on before the second live run (18 December 2026)
+
+**Context.** D51 built the monitor switched off and left switching it on to the second live run. That run is done by a
+helper on the guest side at a time no builder session controls; if the hosted demo still ran with the monitor off, the run
+could not measure it.
+
+**Decision.** `watch.enabled` is `true` from 0.2.14 and the hosted demo is deployed with it now. The read is one GET of the
+conversation list per minute (`watch.poll_s`, up to `max_pages`); the status reads of the same API cost 0 credits
+(`npm run kipps:status`, `credits_spent` 0). A miss sends a manager card only to numbers in `state/managers.json`.
+
+**Check.** `tests/unit/watch.test.ts` (on, off, read failure); after the deploy `/api/health` answers 200 with 0.2.14 and the
+event log shows no `watch.tick_failed`.
+
+**Undo.** `watch.enabled: false` and deploy, or `bash deploy/deploy.sh --rollback` (0.2.13).
+

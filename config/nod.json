@@ -161,7 +161,7 @@
     "more": "{more} more are waiting; ask again after deciding these."
   },
   "watch": {
-    "enabled": false,
+    "enabled": true,
     "path": "/integrations/whatsapp-conversation-by-number/",
     "poll_s": 60,
     "settle_s": 90,
