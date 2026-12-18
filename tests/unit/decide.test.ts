@@ -2,11 +2,10 @@ import { describe, expect, test } from "vitest";
 import { decideByLink, optionsFor } from "@/src/escalation/decide";
 import { signLink } from "@/src/escalation/links";
 import { runFunction } from "@/src/kipps/functions";
-import { statusReply } from "@/src/kipps/functions/status";
 import { deskCtx, ENV, GUEST, PRIMARY, settle } from "./kipps-fixture";
 
 // The decision page's one write path (PRD §5.4, §5.5 steps 6–7): link used once, decision recorded, offer done in the mock
-// property system, request closed, guest told on nod_request_status_<lang>. Offers and reasons are read from the policy
+// property system, request closed, guest told on nod_request_notice_<lang> (request id only, D44). Offers and reasons are read from the policy
 // config the fixture loads, so an owner's edit of the offer list does not turn these red.
 
 type Desk = ReturnType<typeof deskCtx>;
@@ -44,7 +43,7 @@ describe("decideByLink", () => {
     await settle();
     const update = sends(d).slice(n);
     expect(update).toHaveLength(1);
-    expect(update[0].body).toMatchObject({ to: GUEST, template_name: "nod_request_status_en", parameters: { body: [esc.id, statusReply(d.ctx, r.esc)] } });
+    expect(update[0].body).toMatchObject({ to: GUEST, template_name: "nod_request_notice_en", parameters: { body: [esc.id] } });
     const kinds = d.ctx.log.list({ booking: "NOD-0001" }).filter((e) => e.ref === esc.id).map((e) => e.kind);
     expect(kinds).toEqual(expect.arrayContaining(["escalation.decided", "escalation.executed", "escalation.closed"]));
   });
@@ -115,7 +114,7 @@ describe("decideByLink", () => {
   });
 
   test("a Hinglish guest is told on the English template (D-N14), a Hindi guest on the Hindi one", async () => {
-    for (const [lang, template] of [["hi-Latn", "nod_request_status_en"], ["hi", "nod_request_status_hi"]] as const) {
+    for (const [lang, template] of [["hi-Latn", "nod_request_notice_en"], ["hi", "nod_request_notice_hi"]] as const) {
       const d = deskCtx();
       const esc = await open(d, { ...refund, lang });
       const r = decideByLink(d.ctx, link(d, esc.id), { outcome: "taken_over" });

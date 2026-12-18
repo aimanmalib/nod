@@ -1,0 +1,10 @@
+{
+  "name": "nod_request_notice_en",
+  "category": "UTILITY",
+  "language": "en",
+  "body": "There is an update on your request {{1}} from the hotel front desk. Reply to this message to read it.",
+  "parameter_count": 1,
+  "example": [
+    "esc-sample"
+  ]
+}

@@ -75,16 +75,28 @@ test("templates: UTILITY, numbered parameters, no variable at either end, card �
   assert.equal(json(`kipps/templates/${nod.card.button_template}.json`).buttons.length, nod.card.buttons.length);
 });
 
-test("KJ11: short card ≤ 5 body parameters with a dynamic URL button; fix check Yes / No; drafts are marked, not submitted", () => {
+test("KJ11 / D44: short card ≤ 5 body parameters, link in the body or a URL button (one place); guest notice = request id only; fix check Yes / No; drafts are marked, not submitted", () => {
   const nod = json("config/nod.json");
   const short = json(`kipps/templates/${nod.card.short.template}.json`);
   assert.ok(short.parameter_count <= 5, `short card has ${short.parameter_count} parameters`);
-  assert.equal(short.buttons.length, 1);
-  const [b] = short.buttons;
-  assert.equal(b.type, "URL");
-  assert.match(b.url, /^https:\/\/[^{}\s]+\{\{1\}\}$/);
-  assert.equal(b.example.length, 1);
-  assert.ok(b.example[0].startsWith(b.url.replace("{{1}}", "")), "the button example is the URL with a sample token");
+  const inBody = nod.card.short.slots.includes("link");
+  assert.equal(inBody, !short.buttons, "the link rides in exactly one place");
+  if (!inBody) {
+    const [b] = short.buttons;
+    assert.equal(b.type, "URL");
+    assert.match(b.url, /^https:\/\/[^{}\s]+\{\{1\}\}$/);
+    assert.ok(b.example[0].startsWith(b.url.replace("{{1}}", "")), "the button example is the URL with a sample token");
+  }
+  // Meta refused the eight-slot card («Params Words Ratio Exceeds Limit», 18 Dec): every submitted card has ≥ 8 words per slot.
+  for (const name of [nod.card.short.template, nod.card.button_template]) {
+    const t = json(`kipps/templates/${name}.json`);
+    assert.ok(t.body.replace(/\{\{\d+\}\}/g, "").split(/\s+/).filter(Boolean).length >= 8 * t.parameter_count, `${name}: too few words per slot`);
+  }
+  assert.equal(json(`kipps/templates/${nod.card.full_template}.json`).submittable, nod.card.full_submittable ? undefined : false);
+  for (const lang of [...nod.kipps.template_langs, ...nod.kipps.draft_langs]) {
+    const t = json(`kipps/templates/${nod.kipps.guest_template.replace("{lang}", lang)}.json`);
+    assert.equal(t.parameter_count, 1, `${t.name}: the notice carries the request id only (D44)`);
+  }
   for (const lang of nod.fix_check.template_langs) {
     const t = json(`kipps/templates/${nod.fix_check.template.replace("{lang}", lang)}.json`);
     assert.deepEqual(t.buttons.map((x) => x.type), ["QUICK_REPLY", "QUICK_REPLY"], t.name);
@@ -95,7 +107,8 @@ test("KJ11: short card ≤ 5 body parameters with a dynamic URL button; fix chec
     const t = json(`kipps/templates/${f}`);
     (t.submittable === false ? drafts : submit).push(t);
   }
-  for (const t of drafts) assert.ok(!nod.kipps.template_langs.includes(t.language), `${t.name}: a draft in a submitted language`);
+  // A draft in a submitted language is only the eight-slot card (full_submittable false); other drafts are languages the form lacks.
+  for (const t of drafts.filter((d) => d.name !== nod.card.full_template)) assert.ok(!nod.kipps.template_langs.includes(t.language), `${t.name}: a draft in a submitted language`);
   for (const t of submit) assert.ok(nod.kipps.template_langs.includes(t.language), `${t.name}: ${t.language} is not a submitted language`);
   // kipps/APPLY.md step 7 names exactly the templates to submit, and lists the drafts as not submittable.
   const apply = read("kipps/APPLY.md");

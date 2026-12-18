@@ -15,6 +15,8 @@ export function statusReply(ctx: Ctx, esc: Escalation): string {
   const { t } = textsFor(ctx.langs, esc.guest_lang, ctx.nod.kipps.template_lang_fallback);
   if (esc.state === "expired")
     return guestUpdateText(ctx, esc, { action: "expire", outcome: esc.outcome }) ?? t.update.waiting;
+  // A question the manager answered (src/learn/teach.ts): the answer in English after a short line in the guest's language.
+  if (esc.choice === "answered" && esc.fields.answer_en) return `${t.update.learned_intro} ${esc.fields.answer_en}`;
   if (esc.outcome && esc.outcome in t.outcome && ["decided", "executed", "closed"].includes(esc.state)) {
     const offer = esc.choice ? (t.offer[esc.choice] ?? t.decline_reason[esc.choice]) : undefined;
     const detail = offer ? fill(offer, esc.fields as Record<string, string>) : "";

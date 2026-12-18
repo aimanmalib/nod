@@ -7,7 +7,8 @@ import { desk, req, T0 } from "./escalation-fixture";
 // H2: the card is one paragraph of at most card.max_words words; H3: no slot is empty; D-N02: decision links are signed,
 // expire after links.ttl_min and work once.
 
-const card = settings.nod.card;
+// The eight-slot card (a draft on Meta's side since D44, still built when card.template names it).
+const card = { ...settings.nod.card, template: settings.nod.card.full_template };
 const SECRET = "s".repeat(32);
 const now = new Date(T0);
 

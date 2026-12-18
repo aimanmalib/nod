@@ -5,7 +5,7 @@
   "body": "Nod: decision needed ({{1}}). Guest {{2}}, room {{3}}, asks: {{4}}. Tried: {{5}}. Policy: {{6}}. Suggested: {{7}}. Decide here: {{8}} (link valid 2 hours).",
   "parameter_count": 8,
   "example": [
-    "room_move",
+    "P2, room move",
     "Judge",
     "204",
     "move from room 204, the AC is broken",
@@ -13,5 +13,6 @@
     "An upgrade needs the duty manager",
     "free upgrade to Deluxe",
     "https://nod.sasateguh.com/d/sample"
-  ]
+  ],
+  "submittable": false
 }

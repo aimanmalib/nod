@@ -4,7 +4,6 @@ import { tx } from "@/src/db/open";
 import type { Ctx } from "@/src/kipps/desk";
 import { syncContact } from "@/src/kipps/contacts";
 import { messageGuest } from "@/src/kipps/effect";
-import { statusReply } from "@/src/kipps/functions/status";
 import { answerQuestion } from "@/src/learn/teach";
 import { isPmsError } from "@/src/pms/port";
 import { isPaymentError } from "@/src/payment/port";
@@ -16,7 +15,7 @@ import type { Escalation } from "./store";
 // A manager's decision from the page /d/<token> (PRD §5.4, §5.5 steps 6–7, D-N02). The page only reads; this is the one
 // place a decision is written. In one transaction: the link is used up, the decision recorded, the offer done in the mock
 // property system, and the request closed. Anything refused on the way (a used link, no free room) rolls all of it back,
-// so a link is never spent on a decision that did not happen. The guest's update (nod_request_status_<lang>) goes out after
+// so a link is never spent on a decision that did not happen. The guest's update (nod_request_notice_<lang>) goes out after
 // the page has answered (`later`), like every other Kipps send.
 
 export type Choice =
@@ -133,8 +132,7 @@ function record(ctx: Ctx, esc: Escalation, c: Choice, by: string): () => Promise
   if (c.outcome === "answered") {
     const r = answerQuestion(ctx, esc.id, { answer_en: c.answer_en, by, save: c.save });
     if (!r.ok) throw new Refused(r.error === "empty_answer" ? "empty_answer" : "not_possible");
-    // Kept on the request so the page can show, read-only, what the guest was sent (the answer may not be saved for others).
-    ctx.store.patch(esc.id, { fields: { ...esc.fields, answer_en: c.answer_en.replace(/\s+/g, " ").trim() } });
+    // answerQuestion keeps the answer on the request: the page shows it read-only, check_status reads it to the guest.
     return r.later;
   }
   if (c.outcome === "taken_over") {
@@ -153,6 +151,5 @@ function record(ctx: Ctx, esc: Escalation, c: Choice, by: string): () => Promise
     ctx.store.move(esc.id, "closed");
   }
   const closed = ctx.store.get(esc.id)!;
-  const text = statusReply(ctx, closed);
-  return () => messageGuest(ctx, closed, text, `decided_${c.outcome}`);
+  return () => messageGuest(ctx, closed, `decided_${c.outcome}`);
 }

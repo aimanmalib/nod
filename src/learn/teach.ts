@@ -2,7 +2,6 @@ import { tx } from "@/src/db/open";
 import { isDecidable } from "@/src/escalation/machine";
 import type { Ctx } from "@/src/kipps/desk";
 import { messageGuest } from "@/src/kipps/effect";
-import { textsFor } from "@/src/kipps/texts";
 import type { Learned } from "./store";
 
 // The manager answers a new question (an unknown_question escalation): the request is decided and closed, the answer is
@@ -25,11 +24,11 @@ export function answerQuestion(ctx: Ctx, escalationId: string, a: { answer_en: s
   const learned = tx(ctx.db, () => {
     ctx.store.decide(esc.id, { outcome: "approved", by: a.by, choice: "answered" });
     const l = a.save === false ? null : ctx.learn.teach({ question_en: question, answer_en: answer, topic, escalation_id: esc.id, by: a.by });
-    ctx.store.move(esc.id, "executed", {}, { learned_id: l?.id ?? null });
+    // The answer stays on the request for check_status: the guest reads it after the notice (D44); the purge blanks it.
+    ctx.store.move(esc.id, "executed", { fields: { ...esc.fields, answer_en: answer } }, { learned_id: l?.id ?? null });
     ctx.store.move(esc.id, "closed");
     return l;
   });
-  const { t } = textsFor(ctx.langs, esc.guest_lang, ctx.nod.kipps.template_lang_fallback);
   const decided = ctx.store.get(esc.id)!;
-  return { ok: true, learned, later: () => messageGuest(ctx, decided, `${t.update.learned_intro} ${answer}`, "answered") };
+  return { ok: true, learned, later: () => messageGuest(ctx, decided, "answered") };
 }

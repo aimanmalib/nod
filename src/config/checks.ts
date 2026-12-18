@@ -31,6 +31,9 @@ export function crossCheck(c: ConfigSet): string[] {
   const shortSlots = [...short.body.matchAll(/\{\{(\d+)\}\}/g)].map((m) => Number(m[1]));
   if (shortSlots.join() !== short.slots.map((_, i) => i + 1).join())
     say("config/nod.json", `card.short.body must use {{1}} to {{${short.slots.length}}} once each, in order (one per card.short.slots)`);
+  // The link rides in exactly one place: a body slot named link, or the URL button (D44).
+  if (short.slots.includes("link") === Boolean(short.button))
+    say("config/nod.json", "card.short needs the link in exactly one place: a slot named link or a button, not both or neither");
   if (![c.nod.card.full_template, short.template].includes(c.nod.card.template))
     say("config/nod.json", `card.template "${c.nod.card.template}" is neither card.full_template nor card.short.template`);
   for (const [key, body] of [["card.body", card], ["card.short.body", short.body]]) {
@@ -69,6 +72,9 @@ export function crossCheck(c: ConfigSet): string[] {
   const offers = new Set(Object.values(c.escalation.types).flatMap((t) => t.offers));
   for (const o of c.nod.fix_check.on_offers) if (!offers.has(o)) say("config/nod.json", `fix_check.on_offers "${o}" is no request type's offer`);
   for (const l of k.draft_langs) if (k.template_langs.includes(l)) say("config/nod.json", `kipps.draft_langs "${l}" is also in template_langs`);
+  // The guest notice carries the request id only; the update itself is read through check_status (D44).
+  for (const [lang, l] of Object.entries(c.lang))
+    if ((l.template.guest_update.match(/\{\{\d+\}\}/g) ?? []).join() !== "{{1}}") say(`config/lang/${lang}.json`, "template.guest_update must use {{1}} (the request id) and nothing else");
 
   const b = c.budget;
   const planned = Object.values(b.allocations).reduce((a, n) => a + n, 0) + b.judge_reserve;

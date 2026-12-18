@@ -42,7 +42,9 @@ describe("SLA effects", () => {
     const guest = to(GUEST);
     expect(guest).toHaveLength(count("update_guest") + count("expire"));
     expect(guest.every((c) => c.body.template_name === guestTemplate(ctx.nod.kipps, "hi"))).toBe(true);
-    if (count("update_guest")) expect(guest[0].body.parameters.body[1]).toBe(ctx.langs.hi.update.waiting);
+    // The notice carries the request id only (D44); the guest's reply gets the update through check_status, in Hindi.
+    expect(guest.every((c) => c.body.parameters.body.length === 1)).toBe(true);
+    expect(String((await runFunction(ctx, "check_status", { escalation_id: guest[0].body.parameters.body[0] })).body.reply)).toMatch(/[\u0900-\u097F]/);
   });
 
   test("Hinglish gets the fallback template (D-N14)", async () => {
@@ -53,12 +55,12 @@ describe("SLA effects", () => {
   });
 
   test("a Tamil guest (ta) is told from config/lang/ta.json, on the Tamil template when ta has one", async () => {
-    const { calls, ctx, ladder } = await runLadder("ta");
+    const { calls, ctx } = await runLadder("ta");
     expect(ctx.langs.ta).toBeDefined();
     const guest = calls.filter((c) => c.body.to === GUEST);
     expect(guest.length).toBeGreaterThan(0);
     expect(guest.every((c) => c.body.template_name === guestTemplate(ctx.nod.kipps, "ta"))).toBe(true);
-    if (ladder.some((s) => s.action === "update_guest")) expect(guest[0].body.parameters.body[1]).toBe(ctx.langs.ta.update.waiting);
+    expect(String((await runFunction(ctx, "check_status", { escalation_id: guest[0].body.parameters.body[0] })).body.reply)).toMatch(/[\u0B80-\u0BFF]/);
   });
 
   test("a Tamil guest's first answer comes from the Tamil file", async () => {

@@ -7,6 +7,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Guest updates are a one-slot notice, `nod_request_notice_en` / `_hi` (D44): «There is an update on your request {{1}} …
+  Reply to this message to read it.» The guest's reply reaches the agent, whose `check_status` reads the update. Meta filed
+  both two-slot versions (`nod_guest_update_*`, `nod_request_status_*`) as Marketing.
+- The manager card the server sends is now the short card: three slots, the decision link in the text, no URL button
+  (the Kipps template form has no example field for a dynamic button). The button card uses the same text with quick
+  replies. The eight-slot card stays in the repo as a draft: Meta refused it with «Params Words Ratio Exceeds Limit».
+- Every card slot must be filled before any card goes out (H3), the short card included: the page it links to shows all eight.
+
 ## [0.2.12] - 2026-12-18
 
 ### Changed

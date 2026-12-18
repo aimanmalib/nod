@@ -72,18 +72,20 @@ export function templates(nod, langs) {
   const card = nod.card;
   const short = card.short;
   const sample = Object.fromEntries(CARD_SLOTS.map((k, i) => [k, card.sample[i]]));
-  const urlButton = { type: "URL", text: short.button.text, url: short.button.url, example: [short.button.url.replace("{{1}}", short.button.sample)] };
+  const urlButton = short.button && { type: "URL", text: short.button.text, url: short.button.url, example: [short.button.url.replace("{{1}}", short.button.sample)] };
+  const shortSample = short.slots.map((k) => sample[k]);
+  // D44: the button card is the short card with quick replies; the eight-slot card stays a draft while full_submittable is false.
   const out = {
-    [card.full_template]: make(card.full_template, "en", card.body, card.sample),
-    [card.button_template]: make(card.button_template, "en", card.body, card.sample, quick(card.buttons)),
-    [short.template]: make(short.template, "en", short.body, short.slots.map((k) => sample[k]), [urlButton]),
+    [card.full_template]: make(card.full_template, "en", card.body, card.sample, undefined, !card.full_submittable),
+    [card.button_template]: make(card.button_template, "en", short.body, shortSample, quick(card.buttons)),
+    [short.template]: make(short.template, "en", short.body, shortSample, urlButton ? [urlButton] : undefined),
   };
   const ref = nod.kipps.template_sample_ref;
   const each = (live, drafts, fn) => [...live.map((l) => [l, false]), ...drafts.map((l) => [l, true])].forEach(([l, d]) => fn(l, d));
   each(nod.kipps.template_langs, nod.kipps.draft_langs, (lang, draft) => {
     const l = langs[lang];
     const name = nod.kipps.guest_template.replace("{lang}", lang);
-    out[name] = make(name, lang, l.template.guest_update, [ref, l.outcome.approved.replace(/\{detail\}/, "").replace(/[\s.।]+$/, "")], undefined, draft);
+    out[name] = make(name, lang, l.template.guest_update, [ref], undefined, draft);
   });
   each(nod.csat.template_langs, nod.csat.draft_langs, (lang, draft) => {
     const name = nod.csat.template.replace("{lang}", lang);

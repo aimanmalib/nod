@@ -1,13 +1,13 @@
 {
   "question": "Does the Kipps dashboard hold the templates, functions and built-ins that kipps/ defines (kipps/APPLY.md steps 5-7)?",
-  "measured_at": "2026-12-18T01:33:10.851Z",
+  "measured_at": "2026-12-18T02:13:53.748Z",
   "credits_spent": 0,
   "reads": [
     {
       "method": "GET",
       "path": "/integrations/get-whatsapp-templates/",
       "status": 200,
-      "count": 6
+      "count": 8
     },
     {
       "method": "GET",
@@ -63,14 +63,6 @@
       "live_category": null
     },
     {
-      "name": "nod_manager_card_en",
-      "language": "en",
-      "category": "UTILITY",
-      "status": "NOT_SUBMITTED",
-      "live_language": null,
-      "live_category": null
-    },
-    {
       "name": "nod_manager_card_short_en",
       "language": "en",
       "category": "UTILITY",
@@ -79,7 +71,7 @@
       "live_category": null
     },
     {
-      "name": "nod_request_status_en",
+      "name": "nod_request_notice_en",
       "language": "en",
       "category": "UTILITY",
       "status": "NOT_SUBMITTED",
@@ -87,7 +79,7 @@
       "live_category": null
     },
     {
-      "name": "nod_request_status_hi",
+      "name": "nod_request_notice_hi",
       "language": "hi",
       "category": "UTILITY",
       "status": "NOT_SUBMITTED",
@@ -99,7 +91,9 @@
   "templates_approved": 0,
   "templates_unknown": [
     "nod_guest_update_en",
-    "nod_guest_update_hi"
+    "nod_guest_update_hi",
+    "nod_request_status_en",
+    "nod_request_status_hi"
   ],
   "templates_recategorised": [],
   "functions_present": [
@@ -108,13 +102,12 @@
     "request_action",
     "check_status",
     "judge_mode",
-    "record_csat"
-  ],
-  "functions_missing": [
+    "record_csat",
     "record_fix_check",
     "manager_inbox",
     "guest_context"
   ],
+  "functions_missing": [],
   "built_in": [
     {
       "label": "Assign to Human Agent",

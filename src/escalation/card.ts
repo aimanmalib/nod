@@ -51,14 +51,16 @@ export const linkToken = (link: string) => link.slice(link.lastIndexOf("/") + 1)
 
 /**
  * The card config/nod.json card.template names: the eight-slot card (link in the body) or the short card (card.short: at
- * most five slots, the link token in a URL button, KJ11). Every slot the chosen card uses, and the link, must be filled.
+ * most five slots; the link in its own slot, or its token in a URL button when card.short.button is set — KJ11, D44). Every
+ * slot the chosen card uses, and the link, must be filled.
  */
 export function buildCard(input: CardInput, card: NodConfig["card"]): Card {
   const isShort = card.template === card.short.template;
   const slots: readonly (keyof CardInput)[] = isShort ? card.short.slots : SLOTS;
   const template = isShort ? card.short.body : card.body;
   const p = Object.fromEntries(SLOTS.map((k) => [k, oneLine(input[k])])) as CardInput;
-  const missing = SLOTS.filter((k) => !p[k] && (k === "link" || slots.includes(k)));
+  // H3 holds for every card: the short card sends fewer slots, but the decision page it links to shows all eight (D44).
+  const missing = SLOTS.filter((k) => !p[k]);
   if (missing.length) return { ok: false, missing };
 
   const shortenable = SHORTENABLE.filter((k) => slots.includes(k));
@@ -75,5 +77,5 @@ export function buildCard(input: CardInput, card: NodConfig["card"]): Card {
   }
   const params = slots.map((k) => p[k]);
   const out = { ok: true as const, template: card.template, params, body, words: wordCount(body) };
-  return isShort ? { ...out, button: linkToken(p.link) } : out;
+  return isShort && card.short.button ? { ...out, button: linkToken(p.link) } : out;
 }

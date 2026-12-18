@@ -59,7 +59,7 @@ describe("LearnStore", () => {
 });
 
 describe("answerQuestion", () => {
-  test("decides and closes the question, saves the answer, messages the guest with the local introduction", async () => {
+  test("decides and closes the question, saves the answer, sends the notice; check_status gives the answer with the local introduction (D44)", async () => {
     const { ctx, calls } = deskCtx();
     const id = await openQuestion(ctx);
     const before = calls.length;
@@ -72,7 +72,10 @@ describe("answerQuestion", () => {
     const sent = calls.slice(before);
     expect(sent).toHaveLength(1);
     expect(sent[0].body.to).toBe(GUEST);
-    expect(sent[0].body.parameters.body[1]).toBe(`${ctx.langs.en.update.learned_intro} Small dogs are welcome.`);
+    expect(sent[0].body.parameters.body).toEqual([id]);
+    // The answer is kept on the request (saved for others or not), so check_status can read it to the guest.
+    const st = await runFunction(ctx, "check_status", { escalation_id: id });
+    expect(st.body).toMatchObject({ reply: `${ctx.langs.en.update.learned_intro} Small dogs are welcome.` });
     expect((await runFunction(ctx, "answer_lookup", { question_en: "Can I bring a dog along?" })).body).toMatchObject({ found: true, source: "learned" });
   });
 

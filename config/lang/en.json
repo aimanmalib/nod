@@ -1,5 +1,5 @@
 {
-  "template": { "guest_update": "Your request {{1}} has a new status: {{2}}. We will message you here again if anything changes.", "csat": "How did we do with your request {{1}}? Reply with one number from 1 (poor) to 5 (great).", "fix_check": "We have finished the work on your request {{1}}. Is it working now? Tap Yes or No.", "fix_check_buttons": ["Yes", "No"] },
+  "template": { "guest_update": "There is an update on your request {{1}} from the hotel front desk. Reply to this message to read it.", "csat": "How did we do with your request {{1}}? Reply with one number from 1 (poor) to 5 (great).", "fix_check": "We have finished the work on your request {{1}}. Is it working now? Tap Yes or No.", "fix_check_buttons": ["Yes", "No"] },
   "hint": {
     "auto_done": "Done: {detail}.",
     "needs_info": "I need one more detail first: {field}.",

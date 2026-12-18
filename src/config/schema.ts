@@ -48,6 +48,8 @@ export const nodSchema = z.object({
     template: id,
     /** The eight-slot card ({{8}} = the link in the body). */
     full_template: id,
+    /** false: the eight-slot card stays a draft file, never submitted (Meta refuses its params-to-words ratio, D44). */
+    full_submittable: z.boolean(),
     body: z.string().min(1),
     max_words: z.number().int().positive(),
     no_suggestion: z.string().min(1),
@@ -58,12 +60,12 @@ export const nodSchema = z.object({
     buttons: z.array(z.string().min(1).max(20)).min(1).max(3),
     /** Example values Meta asks for when a template is submitted ({{1}}…{{8}}); fiction, no phone numbers. */
     sample: z.array(z.string().min(1)).length(8),
-    /** The short card: at most five body slots, the link token in a dynamic URL button (KJ11). */
+    /** The short card: at most five body slots; the link in the body (a slot named link) or, with `button`, in a dynamic URL button (KJ11, D44). */
     short: z.object({
       template: id,
       body: z.string().min(1),
-      slots: z.array(z.enum(["need", "guest", "room", "ask", "tried", "policy", "suggested"])).min(1).max(5),
-      button: z.object({ text: z.string().min(1).max(20), url: z.string().regex(/^https:\/\/[^{}\s]+\{\{1\}\}$/, "an https URL ending in {{1}}"), sample: z.string().min(1) }),
+      slots: z.array(z.enum(["need", "guest", "room", "ask", "tried", "policy", "suggested", "link"])).min(1).max(5),
+      button: z.optional(z.object({ text: z.string().min(1).max(20), url: z.string().regex(/^https:\/\/[^{}\s]+\{\{1\}\}$/, "an https URL ending in {{1}}"), sample: z.string().min(1) })),
     }),
   }),
   board: z.object({

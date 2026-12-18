@@ -22,20 +22,20 @@
   "followup": { "due_limit": 50 },
   "links": { "ttl_min": 120, "path": "/d/" },
   "card": {
-    "template": "nod_manager_card_en",
+    "template": "nod_manager_card_short_en",
     "full_template": "nod_manager_card_en",
+    "full_submittable": false,
     "body": "Nod: decision needed ({{1}}). Guest {{2}}, room {{3}}, asks: {{4}}. Tried: {{5}}. Policy: {{6}}. Suggested: {{7}}. Decide here: {{8}} (link valid 2 hours).",
     "max_words": 60,
     "no_suggestion": "none, choose on the page",
     "unknown_guest": "not identified yet",
     "button_template": "nod_manager_card_btn_en",
     "buttons": ["Approve", "Change", "Take over"],
-    "sample": ["room_move", "Judge", "204", "move from room 204, the AC is broken", "same-type room: none clean", "An upgrade needs the duty manager", "free upgrade to Deluxe", "https://nod.sasateguh.com/d/sample"],
+    "sample": ["P2, room move", "Judge", "204", "move from room 204, the AC is broken", "same-type room: none clean", "An upgrade needs the duty manager", "free upgrade to Deluxe", "https://nod.sasateguh.com/d/sample"],
     "short": {
       "template": "nod_manager_card_short_en",
-      "body": "Nod needs a duty manager decision ({{1}}). The guest in room {{2}} asks: {{3}}. Policy: {{4}}. Suggested answer: {{5}}. Tap Decide to approve or change it; the link is valid 2 hours.",
-      "slots": ["need", "room", "ask", "policy", "suggested"],
-      "button": { "text": "Decide", "url": "https://nod.sasateguh.com/d/{{1}}", "sample": "sample" }
+      "body": "A hotel guest request needs your decision as duty manager: {{1}}, room {{2}}. Open this page to approve it, change the answer or take it over: {{3}} (the link is valid 2 hours). Reply cards in this chat to see every request still waiting for you.",
+      "slots": ["need", "room", "link"]
     }
   },
   "board": { "poll_ms": 2000, "scan_max": 200, "lane_max": 12, "events_max": 14, "ask_chars": 120 },
@@ -51,7 +51,7 @@
       { "name": "api_key", "headers": { "Authorization": "Api-Key {key}" } },
       { "name": "bearer", "headers": { "Authorization": "Bearer {key}", "X-Organization-ID": "{org}" } }
     ],
-    "guest_template": "nod_request_status_{lang}",
+    "guest_template": "nod_request_notice_{lang}",
     "template_langs": ["en", "hi"],
     "draft_langs": ["ms", "ta"],
     "template_lang_fallback": "en",

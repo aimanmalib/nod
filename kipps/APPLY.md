@@ -35,31 +35,27 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
    4. Leave the session phone number setting at its default (the active WhatsApp session's number).
    Screenshot each function with the URL covered: `05-<function name>`.
 6. Turn on the built-in functions **Assign to Human Agent** (assignee: the owner's Kipps account), **Send WhatsApp
-   Notification** (template `nod_manager_card_en`, number list: the duty managers only) and **Tag Contact**. Screenshot:
+   Notification** (template `nod_manager_card_short_en`, number list: the duty managers only) and **Tag Contact**. Screenshot:
    `06-built-in`.
-7. Templates: submit exactly these nine, each as a WhatsApp template with the file's `name`, `category` (Utility), `body`,
+7. Templates: submit exactly these seven, each as a WhatsApp template with the file's `name`, `category` (Utility), `body`,
    the `example` values as the samples for `{{1}}`, `{{2}}`, … in order, and the `buttons` when the file has them. Language:
    `en` = **English (US)**, `hi` = **Hindi** (the only two the Create Template form offers).
-   - Manager card, three variants sent at once: `nod_manager_card_en` (eight slots, link in the text),
-     `nod_manager_card_short_en` (five slots; add one **Visit website** button with the file's button text, type
-     **Dynamic**, URL `https://nod.sasateguh.com/d/{{1}}` and the file's example URL as its sample) and
-     `nod_manager_card_btn_en` (quick replies Approve / Change / Take over).
-   - Guest update: `nod_request_status_en`, `nod_request_status_hi`. They replace `nod_guest_update_en` and
-     `nod_guest_update_hi`, which Meta filed as Marketing (reading of 17 Dec 18:33 UTC, commit a92bd9a): leave those two where
-     they are, do not resubmit or edit them; the server no longer sends them.
+   - Manager card, two variants sent at once: `nod_manager_card_short_en` (three slots, the decision link in the text, no
+     button) and `nod_manager_card_btn_en` (the same text with quick replies Approve / Change / Take over).
+   - Guest update notice: `nod_request_notice_en`, `nod_request_notice_hi` (the request id only; the guest's reply gets the
+     update through `check_status`). They replace `nod_request_status_*` and `nod_guest_update_*`, which Meta filed as
+     Marketing (readings of 17 Dec 18:33 UTC and 18 Dec 02:01 UTC): leave those four where they are, do not resubmit or edit
+     them; the server no longer sends them.
    - Satisfaction question: `nod_csat_en`, `nod_csat_hi`.
    - Fix check after an approved fix: `nod_fix_check_en`, `nod_fix_check_hi` (quick replies from the file).
-   - Kept for later, not submittable (the form has no Malay or Tamil; those guests get the English template, the agent still
-     replies in their language): `nod_request_status_ms`, `nod_request_status_ta`, `nod_csat_ta`. Their files say
-     `"submittable": false`.
+   - Kept, not submittable: `nod_manager_card_en` (eight slots; Meta refused it with «Params Words Ratio Exceeds Limit», 18 Dec)
+     and, for languages the form does not offer (those guests get the English template, the agent still replies in their
+     language), `nod_request_notice_ms`, `nod_request_notice_ta`, `nod_csat_ta`. Their files say `"submittable": false`.
 
    Submit each for approval as soon as the number is connected. Screenshot the template list with its review status:
-   `07-templates`. The server sends whichever card `config/nod.json` `card.template` names: when the short card is approved
-   before `nod_manager_card_en`, set `card.template` to `nod_manager_card_short_en` (the server then sends the link as the
-   button's parameter through `template_components`, a field the send-template schema lists without a shape; the first
-   live card is its test). A template name is kept by Meta for good, so a changed card gets a new name, never an edit. When
-   `npm run kipps:status` lists a template under `templates_recategorised` (Meta filed it as Marketing), write a Utility
-   version under a new name the same day.
+   `07-templates`. The server sends the card `config/nod.json` `card.template` names (now the short card). A template name is
+   kept by Meta for good, so a changed card gets a new name, never an edit. When `npm run kipps:status` lists a template under
+   `templates_recategorised` (Meta filed it as Marketing), write a Utility version under a new name the same day.
 8. Test in the agent's test chat: send `judge mode`. Expected: a booking code starting `NOD-J` and three messages to try. Send
    the first of them. Expected: the agent says the duty manager has been asked, with a wait in minutes, and the chat shows a
    decision link. Screenshot: `08-test`. Open the link, press Approve, then ask the agent «any news on my request?».

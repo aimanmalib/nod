@@ -892,3 +892,32 @@ submitted (three manager cards, the two new status templates); the old pair is l
 
 **Undo.** Set `kipps.guest_template` back to `nod_guest_update_{lang}`, restore the four `config/lang` lines and run
 `npm run kipps:kb`. The old names are still on Meta's side; nothing there was deleted.
+
+## D44. Guest notice with the request id only; the short card carries the link in its text (18 December 2026)
+
+**Context.** Reading of 18 Dec 02:01 UTC (`npm run kipps:status`): the D43 pair `nod_request_status_en` / `_hi` was filed as
+MARKETING the moment it was submitted, like `nod_guest_update_*` before it. Both pairs had a second slot holding a whole
+sentence (the update text); the one-slot templates (`nod_csat_*`, `nod_fix_check_*`) stayed UTILITY. The same session's
+dashboard report: the eight-slot cards were refused with HTTP 400 «Params Words Ratio Exceeds Limit», and the short card's
+dynamic URL button was refused with «BUTTONS is missing expected field(s) (example)» because the Kipps Create Template form
+has no example field for it. All nine agent functions were present; Send WhatsApp Notification still waits for an approved card.
+
+**Decision.** Menindih: D43 (guest template body), KJ11 (short card URL button; unused short-card slots may be empty).
+- Guest template `nod_request_notice_<lang>`, one slot: «There is an update on your request {{1}} from the hotel front desk.
+  Reply to this message to read it.» The server sends the request id only; the guest's reply reaches the agent, which calls
+  `check_status` (agent rule updated) and gives its `reply`. A manager's answer to a new question is kept on the request
+  (`fields.answer_en`, blanked by the purge) so `check_status` can read it. `config/checks.ts` refuses a `guest_update` body
+  with any slot but `{{1}}`.
+- Short card: three slots (`need`, `room`, `link`), the link in the text, about 45 words; the button card is the same text
+  with quick replies. `card.short.button` stays optional in the schema (link in a slot or in a button, exactly one, checked).
+  `card.template` now names the short card. The eight-slot card's file is kept with `"submittable": false`
+  (`card.full_submittable`).
+- H3 holds for every card: all eight slots must be filled before any card goes out, because the page it links to shows them.
+
+**Check.** Unit tests: the notice carries `[id]` only and `check_status` gives the update (red on the old send path); a
+learned answer reaches the guest through `check_status`; the config check refuses a second slot or a link in two places;
+`tests/kipps.test.mjs` asks ≥ 8 words per slot of every submitted card. The committed reading lists the new names as not
+submitted.
+
+**Undo.** Set `kipps.guest_template` back to `nod_request_status_{lang}`, `card.template` to `nod_manager_card_en`, restore the
+short card's button in `config/nod.json`, the four `config/lang` bodies and run `npm run kipps:kb`.

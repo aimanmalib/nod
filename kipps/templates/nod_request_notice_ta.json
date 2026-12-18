@@ -1,0 +1,11 @@
+{
+  "name": "nod_request_notice_ta",
+  "category": "UTILITY",
+  "language": "ta",
+  "body": "ஹோட்டல் முன் மேசையிலிருந்து உங்கள் கோரிக்கை {{1}} பற்றி ஒரு புதுப்பிப்பு உள்ளது. அதைப் படிக்க இந்தச் செய்திக்குப் பதிலளிக்கவும்.",
+  "parameter_count": 1,
+  "example": [
+    "esc-sample"
+  ],
+  "submittable": false
+}

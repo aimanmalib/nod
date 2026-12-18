@@ -1,0 +1,11 @@
+{
+  "name": "nod_request_notice_ms",
+  "category": "UTILITY",
+  "language": "ms",
+  "body": "Ada kemas kini daripada kaunter hadapan hotel tentang permintaan anda {{1}}. Balas mesej ini untuk membacanya.",
+  "parameter_count": 1,
+  "example": [
+    "esc-sample"
+  ],
+  "submittable": false
+}

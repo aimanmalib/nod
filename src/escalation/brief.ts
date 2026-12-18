@@ -1,7 +1,6 @@
 import type { Ctx } from "@/src/kipps/desk";
 import { statusReply } from "@/src/kipps/functions/status";
 import { fill, textsFor, type Vars } from "@/src/kipps/texts";
-import { render } from "./card";
 import { optionsFor } from "./decide";
 import { CHAT } from "@/src/kipps/cards";
 import { verifyLink } from "./links";
@@ -53,7 +52,7 @@ export function readBrief(ctx: Ctx, token: string, locale: string): BriefResult 
   if (!esc) return { ok: false, reason: "not_found" };
 
   const { t } = textsFor(ctx.langs, locale, ctx.nod.kipps.template_lang_fallback);
-  const { t: guestT, code: replyLang } = textsFor(ctx.langs, esc.guest_lang, ctx.nod.kipps.template_lang_fallback);
+  const { code: replyLang } = textsFor(ctx.langs, esc.guest_lang, ctx.nod.kipps.template_lang_fallback);
   const vars = esc.fields as Vars;
   const label = (id: string): Option => ({ id, label: fill(t.offer[id] ?? t.decline_reason[id] ?? id.replace(/_/g, " "), vars) });
   const o = optionsFor(ctx, esc);
@@ -62,7 +61,7 @@ export function readBrief(ctx: Ctx, token: string, locale: string): BriefResult 
   const ladder = ladderFor(esc.priority, ctx.nod.sla);
   const step = ladder[esc.ladder_step];
   const waiting = isDecidable(esc.state, esc.outcome);
-  const update = esc.choice === "answered" ? `${guestT.update.learned_intro} ${str(esc.fields.answer_en)}` : statusReply(ctx, esc);
+  const update = statusReply(ctx, esc);
   const by = esc.decided_by === CHAT ? CHAT : (ctx.managers.list.find((m) => m.id === esc.decided_by)?.name ?? str(esc.decided_by));
 
   return {
@@ -91,8 +90,9 @@ export function readBrief(ctx: Ctx, token: string, locale: string): BriefResult 
           ? { outcome: esc.choice === "answered" ? "answered" : esc.outcome, choice: esc.choice && esc.choice !== "answered" ? label(esc.choice) : null, at: esc.decided_at, by }
           : null,
       lapsed: !waiting && !esc.decided_at,
-      // The whole message the guest receives: the nod_request_status template body with the request id and the update.
-      reply: waiting ? "" : render(guestT.template.guest_update, [esc.id, update]),
+      // What the guest is told: the notice (nod_request_notice_<lang>, request id only) asks them to reply, and the reply
+      // gets this text through check_status (D44).
+      reply: waiting ? "" : update,
       reply_lang: replyLang,
     },
   };

@@ -10,8 +10,8 @@ import { placeCall } from "./voice";
 // What each SLA ladder step does on WhatsApp (PRD §5.5 step 5, wired here in P7):
 //   remind_primary → the card again to the primary manager, with a fresh link
 //   notify_backup  → the card to every backup manager
-//   update_guest   → nod_request_status_<lang> to the guest: still open, being followed up
-//   expire         → nod_request_status_<lang> with the type's on_expire text
+//   update_guest   → nod_request_notice_<lang> to the guest; their reply gets check_status: still open, being followed up
+//   expire         → nod_request_notice_<lang>; their reply gets check_status: the type's on_expire text
 //   voice_call     → a Kipps Voice Agent call to the primary manager (./voice.ts); off until gate G-v opens (sla.voice_enabled)
 // After every step the guest's Kipps contact gets the request's new state (./contacts.ts).
 // Messages go only to the guest who started the chat and to managers in the managers list (Kipps terms: no spam).
@@ -26,14 +26,18 @@ export function guestUpdateText(ctx: Ctx, esc: Escalation, step: Pick<Fired, "ac
   return fill(t.expire[outcome], { room, office_from: ctx.nod.sla.office_hours.from });
 }
 
-export async function messageGuest(ctx: Ctx, esc: Escalation, text: string, why: string) {
+/**
+ * Tell the guest there is news on a request. The template carries the request id only (D44: Meta filed the templates that
+ * carried the update text as Marketing, twice); the guest's reply reaches the agent, whose check_status reads the update.
+ */
+export async function messageGuest(ctx: Ctx, esc: Escalation, why: string) {
   const to = ctx.phones.get(esc.id);
   if (!to) {
     ctx.log.append({ kind: "kipps.guest_update_skipped", booking_code: esc.booking_code, ref: esc.id, data: { why, reason: "no_contact" } });
     return;
   }
   const template_name = guestTemplate(ctx.nod.kipps, esc.guest_lang);
-  const r = await ctx.client.sendTemplate({ to, template_name, parameters: { body: [esc.id, text] } }, creditUse());
+  const r = await ctx.client.sendTemplate({ to, template_name, parameters: { body: [esc.id] } }, creditUse());
   ctx.log.append({
     kind: r.ok ? "kipps.guest_updated" : "kipps.send_failed",
     booking_code: esc.booking_code,
@@ -70,8 +74,7 @@ function stepEffect(ctx: Ctx): SlaEffect {
         return;
       case "update_guest":
       case "expire": {
-        const text = guestUpdateText(ctx, esc, step);
-        if (text) await messageGuest(ctx, esc, text, step.action);
+        if (guestUpdateText(ctx, esc, step)) await messageGuest(ctx, esc, step.action);
         return;
       }
       case "voice_call":

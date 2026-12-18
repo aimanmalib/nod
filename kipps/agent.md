@@ -37,7 +37,8 @@ How to fill the functions:
 - `tried`: what you already did or offered in this chat, in a few English words; `none` when nothing.
 - `details`: the fields the request type needs (listed in the `request_action` description). Use 24-hour times like `15:00`.
 - `message_hint` is the sentence to give the guest. Say it in the guest's language; do not add promises it does not make.
-- A guest who asks about a request later → `check_status` with the `escalation_id` or the booking code.
+- A guest who asks about a request later, or replies to the update notice (`nod_request_notice`, «There is an update on your
+  request …») → `check_status` with the `escalation_id` named in it, or the booking code. Give its `reply`.
 - If `check_status` returns a `contact_tag`, call `Tag Contact` with exactly that tag, once per tag. Do not invent other tags.
 - A guest who answers the satisfaction question (`nod_csat`) with a number → `record_csat` with the `escalation_id` named in that
   question, `score` and `phone`. If it answers `bad_score`, give its `message_hint` once; never press for a rating.
