@@ -105,7 +105,7 @@
         "Card, decision page and ladder tested against a fake Kipps"
       ],
       "had": [
-        "Templates not submitted for approval yet, so cards cannot reach a phone",
+        "Templates pending Meta approval, so cards cannot reach a phone yet",
         "No guest conversation on WhatsApp measured yet",
         "Voice call to the manager built and tested, switched off"
       ],

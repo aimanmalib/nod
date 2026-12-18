@@ -75,9 +75,9 @@ The ladder minutes, the rules, the prices and every sentence the server sends ar
 | Kipps part | How Nod uses it | State |
 |---|---|---|
 | WhatsApp agent | `Nod Desk`: twelve rules (`kipps/agent.md`) and a hotel knowledge base generated from config (`kipps/knowledge/`). Replies in the guest's language; never claims an action that a function result did not confirm. | Applied in the Kipps dashboard, read back field by field ([record](evidence/kipps-apply/README.md)) |
-| API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat` (`kipps/functions.json`), served at `POST /api/kipps/<secret>/<function>`. | First five applied and answering on the hosted server; `record_csat` waits for the next apply |
-| Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | Assign applied; Tag Contact is in the instructions |
-| Message templates | Nine templates in `kipps/templates/`: three manager cards, guest status, satisfaction question and fix check in English and Hindi. | Four pending review, none approved; the guest status pair renamed after Meta filed it as Marketing (`evidence/templates.json`) |
+| API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat` (`kipps/functions.json`), served at `POST /api/kipps/<secret>/<function>`. | All nine on the live agent ([reading](evidence/templates.json)), answering on the hosted server |
+| Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | Both on the live agent; Send WhatsApp Notification not yet |
+| Message templates | Nine templates in `kipps/templates/`: three manager cards, guest status, satisfaction question and fix check in English and Hindi. | Eight pending review, none approved; the guest status pair renamed after Meta filed it as Marketing (`evidence/templates.json`) |
 | Contacts API | One contact per guest number, seven custom fields, an outcome tag, updated on every status change. | Written live once with a fictional number ([evidence](evidence/contacts/live-20261217.json)) |
 | `send-template` | The server sends cards, reminders, guest updates and the satisfaction question through Kipps. | Tested against a fake Kipps |
 | n8n | `n8n/nod-follow-up.json` sends the follow-up ladder from n8n instead of the server's timer. | Checked by tests, not run inside n8n |
@@ -172,8 +172,8 @@ Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platf
 
 | Works today | Not yet |
 |---|---|
-| Kipps agent `Nod Desk` applied with five API functions; hosted server answers them | No guest conversation on WhatsApp measured yet |
-| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Templates not submitted for approval, so cards and updates cannot reach a phone |
+| Kipps agent `Nod Desk` applied with nine API functions; hosted server answers them | No guest conversation on WhatsApp measured yet |
+| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Templates pending Meta approval, so cards and updates cannot reach a phone yet |
 | Contacts written live with a fictional number | Contacts not yet written from a guest's chat |
 | Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Satisfaction question on the hosted server, not yet sent to a real guest (templates not approved) |
 | n8n flow file checked against the published node packages | Not run inside an n8n instance |

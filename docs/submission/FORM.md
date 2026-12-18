@@ -57,5 +57,6 @@ The agent's WhatsApp number is connected. Not live yet: the message templates ar
 | Manager card, signed link, follow-up ladder, rating | `src/escalation/`, `src/csat/`, `app/d/`, tests in `tests/` |
 | n8n flow | `n8n/nod-follow-up.json`, `n8n/README.md` |
 | 46 of 46, 16 escalated, 0 wrong | `evidence/suite/offline-202612180033.json` |
-| WhatsApp number connected, no template submitted | `evidence/whatsapp.json` |
+| WhatsApp number connected | `evidence/whatsapp.json` |
+| Eight templates pending review, none approved | `evidence/templates.json` |
 | What is not live | `docs/LIMITS.md` |

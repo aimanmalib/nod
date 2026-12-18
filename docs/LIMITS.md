@@ -43,8 +43,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **What works.** A closed request schedules one 1–5 question (`nod_csat_<lang>`) `csat.delay_min` later; the server timer
   sends it once, also after a restart, and `record_csat` keeps the answer on the guest's Kipps contact (D-N18). Tested
   against a fake Kipps.
-- **What does not yet.** The templates `nod_csat_en` and `nod_csat_hi` are not approved and `record_csat` is not yet added to
-  the live agent, so no real guest has been asked. After a restart the question is skipped for guests whose number the
+- **What does not yet.** `record_csat` is on the live agent, but the templates `nod_csat_en` and `nod_csat_hi` are still
+  pending approval ([reading](../evidence/templates.json)), so no real guest has been asked. After a restart the question is skipped for guests whose number the
   server no longer holds (D-N11). Malay guests get the English template.
 
 ## n8n follow-up flow: checked, not run in n8n
