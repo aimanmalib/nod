@@ -10,7 +10,7 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 All 46 offline guest scenarios pass in English, Hindi, Hinglish, Malay and Tamil, and all 16 that must reach a manager do.
 
-<p align="center"><img src="docs/images/screenshot-desktop.png" width="640" alt="Nod stage: the guest's WhatsApp, the manager's decision card with a YES stamp, and the front desk board"> <img src="docs/images/screenshot-mobile.png" width="180" alt="Nod on iPhone: the manager's decision card with Approve and Decline"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-desktop-dark.png"><img src="docs/images/screenshot-desktop.png" width="640" alt="Nod stage: the guest's WhatsApp, the manager's decision card with a YES stamp, and the front desk board"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-mobile-dark.png"><img src="docs/images/screenshot-mobile.png" width="180" alt="Nod on iPhone: the manager's decision card with Approve and Decline"></picture></p>
 
 Entry for the **Kipps.AI Developer Hackathon Season 2 (WhatsApp + Kipps)**, Track 02 · Support: WhatsApp Resolution + Escalation.
 Built 13–20 December 2026. The hotel, its guests and their bookings are fictional.

@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- README pictures shot again from the hosted 0.2.19 in light and dark; a reader in GitHub's dark theme gets the dark pair.
+  `scripts/shots.mjs` takes the colour scheme and also shoots the manager's card on `/try` after the guest message is sent.
+
 ## [0.2.19] - 2026-12-19
 
 ### Added
