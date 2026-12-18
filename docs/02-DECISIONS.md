@@ -921,3 +921,20 @@ submitted.
 
 **Undo.** Set `kipps.guest_template` back to `nod_request_status_{lang}`, `card.template` to `nod_manager_card_en`, restore the
 short card's button in `config/nod.json`, the four `config/lang` bodies and run `npm run kipps:kb`.
+
+## D45. The demo video is built from real screens before the live run, and its opening is swapped afterwards (18 December 2026)
+
+**Context.** The video must exist before Saturday 19 December 21:00 MYT; the WhatsApp guest run (`docs/LIVE-RUN.md`) and the
+template approvals are still waiting on the Kipps account. A video that waits for both risks having no video at all.
+
+**Decision.** Build the video now from screens that are already true: the hosted stage replay and `/try` (captured by
+`scripts/video-shots.mjs`, 1440×810 drawn at 1920×1080), the Kipps dashboard screenshots in `evidence/kipps-apply/` (URLs
+masked), and the `docs/img` diagrams. Every narration line in `video/skrip.json` names its source file; the replay is labelled
+on screen for the first 20 seconds and the hotel is called fictional. The first 30 seconds (problem, Nod's answer, name card
+with URL) stand alone for the ceremony cut. Once a live WhatsApp run is recorded, only the `buka`/`nod` scenes and their two
+narration lines change; the rest of the film keeps its timings (`video/filem.json`). The mp4 stays out of git.
+
+**Check.** `pakej video bina` (Hyperframes check passes) and `pakej video akhir` + `ukur` (length = audio length, loudness,
+true peak) on the rendered file; `docs/submission/VIDEO-SCRIPT.md` lists each scene, its screen and its proof file.
+
+**Undo.** Delete `video/` and `scripts/video-shots.mjs`; nothing in the product reads them.

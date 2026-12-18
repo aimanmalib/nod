@@ -42,3 +42,9 @@ shots/
 # Kipps dashboard screenshots (may show the WhatsApp number); the text record README.md is tracked (kipps/APPLY.md)
 /evidence/kipps-apply/*
 !/evidence/kipps-apply/README.md
+
+# Video work files (generated; the final mp4 goes to the file drop, not git)
+/video/work/
+/video/out/
+/video/index.html
+/video/.hyperframes/

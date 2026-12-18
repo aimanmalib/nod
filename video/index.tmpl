@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- SOURCE (index.tmpl, method v2). index.html is generated: the video engine (pakej video bina). Look tokens = the deck's tokens. -->
+<!-- Every frame is a real screen: the hosted product (scripts/video-shots.mjs), the Kipps dashboard (evidence/kipps-apply, URLs masked) and docs/img diagrams. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      :root { --merah: #ff2f00; --malam: #181818; } /* brand red and ink from design/tokens.json; the deck token set has no full-strength red */
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--malam); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--malam); color: var(--dakwat); font-family: var(--fon-teks); }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .dark { background: var(--malam); }
+      .card { background: var(--latar); display: flex; flex-direction: column; justify-content: center; padding: 0 180px; }
+      .shot { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+      .frame { position: absolute; left: 50%; top: 46%; transform-origin: 50% 50%; translate: -50% -50%; border-radius: 18px; overflow: hidden; background: var(--latar); box-shadow: 0 40px 90px -30px rgba(0,0,0,.7); }
+      .frame .bar { height: 40px; display: flex; gap: 10px; align-items: center; padding: 0 18px; background: var(--garis); }
+      .frame .bar i { width: 13px; height: 13px; border-radius: 50%; background: color-mix(in oklab, var(--dakwat) 25%, var(--garis)); }
+      .frame img { display: block; }
+      .browser img { width: 1700px; }
+      .diagram img { height: 900px; }
+      .diagram .bar, .wide .bar { display: none; }
+      .wide img { width: 1780px; }
+      .wide { padding: 24px; }
+      .logo { width: 120px; height: 120px; margin-bottom: 36px; }
+      .tajuk { font: 900 168px/1 var(--fon-paparan); letter-spacing: -0.03em; color: var(--malam); }
+      .slogan { font: 600 54px/1.18 var(--fon-paparan); color: var(--malam); margin-top: 28px; max-width: 1400px; }
+      .url { font: 500 42px/1 var(--fon-mono); color: var(--merah); margin-top: 48px; }
+      .halus { position: absolute; left: 180px; bottom: 200px; font: 500 28px/1.3 var(--fon-mono); color: color-mix(in srgb, var(--malam) 68%, var(--latar)); }
+      .besar { font: 900 300px/0.9 var(--fon-paparan); letter-spacing: -0.04em; color: var(--malam); }
+      .besar .per { color: var(--merah); font-size: 160px; margin-left: 24px; }
+      .langs { display: flex; gap: 22px; margin-top: 44px; flex-wrap: wrap; }
+      .langs span { font: 600 40px/1 var(--fon-paparan); padding: 14px 26px; border: 3px solid var(--malam); border-radius: 999px; color: var(--malam); }
+      .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.84); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
+      .tanda { position: absolute; right: 36px; top: 64px; z-index: 40; font: 500 22px/1 var(--fon-mono); color: #fff; background: rgba(10,12,15,.78); padding: 10px 16px; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+        <div id="s-buka" class="clip scene dark" data-start="0" data-duration="9.62" data-track-index="1" data-track-kind="graphics">
+        <img id="buka-0" class="shot" src="work/ui/stage-0.png" alt="" style="opacity:1;transform-origin:62% 45%" />
+        <img id="buka-1" class="shot" src="work/ui/stage-1.png" alt="" style="opacity:0;transform-origin:62% 45%" />
+        <img id="buka-2" class="shot" src="work/ui/stage-2.png" alt="" style="opacity:0;transform-origin:62% 45%" />
+        </div>
+        <div id="s-nod" class="clip scene dark" data-start="9.62" data-duration="10.22" data-track-index="1" data-track-kind="graphics">
+        <img id="nod-0" class="shot" src="work/ui/stage-3.png" alt="" style="opacity:1;transform-origin:62% 45%" />
+        <img id="nod-1" class="shot" src="work/ui/try-a-card.png" alt="" style="opacity:0;transform-origin:62% 45%" />
+        <img id="nod-2" class="shot" src="work/ui/try-a-decided.png" alt="" style="opacity:0;transform-origin:62% 45%" />
+        </div>
+        <div id="s-nama" class="clip scene card" data-start="19.84" data-duration="10.26" data-track-index="1" data-track-kind="graphics">
+          <img class="logo" id="nama-logo" src="work/ui/logo.svg" alt="" /><div id="nama-tajuk" class="tajuk">{{tajuk}}</div><div id="nama-slogan" class="slogan">{{slogan}}</div><div id="nama-url" class="url">{{url}}</div><div class="halus">{{ulang}}</div>
+        </div>
+        <div id="s-masalah" class="clip scene dark" data-start="30.1" data-duration="11.98" data-track-index="1" data-track-kind="graphics">
+        <img id="masalah-0" class="shot" src="work/ui/home.png" alt="" style="opacity:1;transform-origin:30% 40%" />
+        </div>
+        <div id="s-kipps" class="clip scene dark" data-start="42.08" data-duration="10.61" data-track-index="1" data-track-kind="graphics">
+        <div id="kipps-0" class="frame browser" style="opacity:1"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/k-instructions.png" alt="" /></div>
+        <div id="kipps-1" class="frame browser" style="opacity:0"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/k-functions.png" alt="" /></div>
+        <div id="kipps-2" class="frame browser" style="opacity:0"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/k-guest-context.png" alt="" /></div>
+        </div>
+        <div id="s-kontak" class="clip scene dark" data-start="52.69" data-duration="7.51" data-track-index="1" data-track-kind="graphics">
+        <div id="kontak-0" class="frame browser" style="opacity:1"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/k-manage-contact.png" alt="" /></div>
+        </div>
+        <div id="s-seni" class="clip scene dark" data-start="60.2" data-duration="14.68" data-track-index="1" data-track-kind="graphics">
+        <div id="seni-0" class="frame diagram" style="opacity:1"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/architecture.png" alt="" /></div>
+        </div>
+        <div id="s-cuba" class="clip scene dark" data-start="74.88" data-duration="8.82" data-track-index="1" data-track-kind="graphics">
+        <img id="cuba-0" class="shot" src="work/ui/try-a-card.png" alt="" style="opacity:1;transform-origin:70% 45%" />
+        <img id="cuba-1" class="shot" src="work/ui/try-a-decided.png" alt="" style="opacity:0;transform-origin:70% 45%" />
+        </div>
+        <div id="s-auto" class="clip scene dark" data-start="83.7" data-duration="5.81" data-track-index="1" data-track-kind="graphics">
+        <img id="auto-0" class="shot" src="work/ui/try-b.png" alt="" style="opacity:1;transform-origin:70% 45%" />
+        </div>
+        <div id="s-susul" class="clip scene dark" data-start="89.51" data-duration="10.78" data-track-index="1" data-track-kind="graphics">
+        <img id="susul-0" class="shot" src="work/ui/home-follow.png" alt="" style="opacity:1;transform-origin:75% 40%" />
+        </div>
+        <div id="s-aliran" class="clip scene dark" data-start="100.29" data-duration="9.56" data-track-index="1" data-track-kind="graphics">
+        <div id="aliran-0" class="frame wide" style="opacity:1"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/kipps-flow.png" alt="" /></div>
+        <div id="aliran-1" class="frame wide" style="opacity:0"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/n8n-follow-up.png" alt="" /></div>
+        </div>
+        <div id="s-simpan" class="clip scene dark" data-start="109.85" data-duration="8.86" data-track-index="1" data-track-kind="graphics">
+        <img id="simpan-0" class="shot" src="work/ui/home-save.png" alt="" style="opacity:1;transform-origin:75% 40%" />
+        </div>
+        <div id="s-papan" class="clip scene dark" data-start="118.71" data-duration="9.81" data-track-index="1" data-track-kind="graphics">
+        <img id="papan-0" class="shot" src="work/ui/board.png" alt="" style="opacity:1;transform-origin:50% 40%" />
+        <img id="papan-1" class="shot" src="work/ui/settings.png" alt="" style="opacity:0;transform-origin:50% 40%" />
+        </div>
+        <div id="s-suite" class="clip scene card" data-start="128.52" data-duration="11.23" data-track-index="1" data-track-kind="graphics">
+          <div class="besar"><span id="suite-n">46</span><span class="per">/ 46</span></div><div id="suite-l" class="slogan">offline guest scenarios pass</div><div id="suite-lang" class="langs"><span>English</span><span>हिन्दी</span><span>Hinglish</span><span>Melayu</span><span>தமிழ்</span></div><div id="suite-e" class="url">16 of 16 that must reach a manager do</div>
+        </div>
+        <div id="s-jujur" class="clip scene dark" data-start="139.75" data-duration="7.98" data-track-index="1" data-track-kind="graphics">
+        <img id="jujur-0" class="shot" src="work/ui/home-build.png" alt="" style="opacity:1;transform-origin:40% 30%" />
+        </div>
+        <div id="s-tutup" class="clip scene card" data-start="147.73" data-duration="7.59" data-track-index="1" data-track-kind="graphics">
+          <img class="logo" id="tutup-logo" src="work/ui/logo.svg" alt="" /><div id="tutup-tajuk" class="tajuk">{{tajuk}}</div><div id="tutup-url" class="url">{{url}}</div><div class="halus">{{acara}}</div>
+        </div>
+      <div id="tanda-ulang" class="clip tanda" data-start="0" data-duration="20" data-track-index="5">{{ulang}}</div>
+      <div id="captions" data-track-kind="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#buka-0",{scale:1},{scale:1.12,duration:3.71,ease:"none"},0.0);
+      tl.fromTo("#buka-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},3.21);
+      tl.fromTo("#buka-1",{scale:1},{scale:1.12,duration:3.71,ease:"none"},3.21);
+      tl.fromTo("#buka-2",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},6.41);
+      tl.fromTo("#buka-2",{scale:1},{scale:1.12,duration:3.71,ease:"none"},6.41);
+      tl.fromTo("#nod-0",{scale:1},{scale:1.08,duration:3.91,ease:"none"},9.62);
+      tl.fromTo("#nod-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},13.03);
+      tl.fromTo("#nod-1",{scale:1},{scale:1.08,duration:3.91,ease:"none"},13.03);
+      tl.fromTo("#nod-2",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},16.43);
+      tl.fromTo("#nod-2",{scale:1},{scale:1.08,duration:3.91,ease:"none"},16.43);
+      tl.fromTo("#nama-logo",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.5,ease:"back.out(2)"},19.84);tl.fromTo("#nama-tajuk",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.55,ease:"power3.out"},19.84+0.2);tl.fromTo("#nama-slogan",{y:24,opacity:0},{y:0,opacity:1,duration:0.6,ease:"expo.out"},19.84+0.6);tl.fromTo("#nama-url",{opacity:0},{opacity:1,duration:0.3},19.84+1.2);
+      tl.fromTo("#masalah-0",{scale:1},{scale:1.1,duration:12.48,ease:"none"},30.1);
+      tl.fromTo("#kipps-0",{scale:1},{scale:1.04,duration:4.04,ease:"none"},42.08);
+      tl.fromTo("#kipps-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},45.62);
+      tl.fromTo("#kipps-1",{scale:1},{scale:1.04,duration:4.04,ease:"none"},45.62);
+      tl.fromTo("#kipps-2",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},49.15);
+      tl.fromTo("#kipps-2",{scale:1},{scale:1.04,duration:4.04,ease:"none"},49.15);
+      tl.fromTo("#kontak-0",{scale:1},{scale:1.06,duration:8.01,ease:"none"},52.69);
+      tl.fromTo("#seni-0",{scale:1},{scale:1.05,duration:15.18,ease:"none"},60.2);
+      tl.fromTo("#cuba-0",{scale:1},{scale:1.06,duration:4.91,ease:"none"},74.88);
+      tl.fromTo("#cuba-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},79.29);
+      tl.fromTo("#cuba-1",{scale:1},{scale:1.06,duration:4.91,ease:"none"},79.29);
+      tl.fromTo("#auto-0",{scale:1},{scale:1.08,duration:6.31,ease:"none"},83.7);
+      tl.fromTo("#susul-0",{scale:1},{scale:1.08,duration:11.28,ease:"none"},89.51);
+      tl.fromTo("#aliran-0",{scale:1},{scale:1.03,duration:5.28,ease:"none"},100.29);
+      tl.fromTo("#aliran-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},105.07);
+      tl.fromTo("#aliran-1",{scale:1},{scale:1.03,duration:5.28,ease:"none"},105.07);
+      tl.fromTo("#simpan-0",{scale:1},{scale:1.08,duration:9.36,ease:"none"},109.85);
+      tl.fromTo("#papan-0",{scale:1},{scale:1.06,duration:5.41,ease:"none"},118.71);
+      tl.fromTo("#papan-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},123.62);
+      tl.fromTo("#papan-1",{scale:1},{scale:1.06,duration:5.41,ease:"none"},123.62);
+      tl.fromTo("#suite-n",{innerText:0},{innerText:46,duration:1.2,snap:{innerText:1},ease:"power2.out"},128.52);tl.fromTo("#suite-l",{opacity:0,y:20},{opacity:1,y:0,duration:0.5},128.52+0.6);tl.fromTo("#suite-lang span",{opacity:0,y:16},{opacity:1,y:0,duration:0.4,stagger:0.35},128.52+2.4);tl.fromTo("#suite-e",{opacity:0},{opacity:1,duration:0.4},128.52+6.2);
+      tl.fromTo("#jujur-0",{scale:1},{scale:1.05,duration:8.48,ease:"none"},139.75);
+      tl.fromTo("#tutup-tajuk",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.5,ease:"power3.out"},147.73+0.1);tl.fromTo("#tutup-url",{opacity:0},{opacity:1,duration:0.3},147.73+0.7);
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+{
+ "_nota": "Film values (method v2): total length, start second of each voice line, caption limits, template text. Start = previous line end + 0.9 s + a hold after the name card, architecture, card, flow and suite scenes; the first 30 s (to the name card) stand alone. Rebuild with the video engine (pakej video bina).",
+ "tempoh": 155.32,
+ "sari": {
+  "maks_perkataan": 7,
+  "tanpa": [
+   "tutup"
+  ]
+ },
+ "suara": [
+  {
+   "id": "buka",
+   "mula": 0.5
+  },
+  {
+   "id": "nod",
+   "mula": 9.92
+  },
+  {
+   "id": "nama",
+   "mula": 20.14
+  },
+  {
+   "id": "masalah",
+   "mula": 30.4
+  },
+  {
+   "id": "kipps",
+   "mula": 42.38
+  },
+  {
+   "id": "kontak",
+   "mula": 52.99
+  },
+  {
+   "id": "seni",
+   "mula": 60.5
+  },
+  {
+   "id": "cuba",
+   "mula": 75.18
+  },
+  {
+   "id": "auto",
+   "mula": 84.0
+  },
+  {
+   "id": "susul",
+   "mula": 89.81
+  },
+  {
+   "id": "aliran",
+   "mula": 100.59
+  },
+  {
+   "id": "simpan",
+   "mula": 110.15
+  },
+  {
+   "id": "papan",
+   "mula": 119.01
+  },
+  {
+   "id": "suite",
+   "mula": 128.82
+  },
+  {
+   "id": "jujur",
+   "mula": 140.05
+  },
+  {
+   "id": "tutup",
+   "mula": 148.03
+  }
+ ],
+ "teks": {
+  "tajuk": "Nod",
+  "slogan": "A WhatsApp front desk for small hotels that asks the manager only for the one yes.",
+  "url": "nod.sasateguh.com",
+  "acara": "Kipps.AI Developer Hackathon Season 2 · Track 02 Support",
+  "ulang": "Replay of the server's states. The hotel, guests and bookings are fictional.",
+  "label_ai": ""
+ }
+}
