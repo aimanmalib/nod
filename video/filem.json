@@ -1,6 +1,6 @@
 {
  "_nota": "Film values (method v2): total length, start second of each voice line, caption limits, template text. Start = previous line end + 0.9 s + a hold after the name card, architecture, card, flow and suite scenes; the first 30 s (to the name card) stand alone. Rebuild with the video engine (pakej video bina).",
- "tempoh": 155.32,
+ "tempoh": 247.21,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -14,63 +14,99 @@
   },
   {
    "id": "nod",
-   "mula": 9.92
+   "mula": 9.96
   },
   {
    "id": "nama",
-   "mula": 20.14
+   "mula": 20.23
   },
   {
    "id": "masalah",
-   "mula": 30.4
+   "mula": 30.52
   },
   {
    "id": "kipps",
-   "mula": 42.38
+   "mula": 43.54
   },
   {
    "id": "kontak",
-   "mula": 52.99
+   "mula": 54.2
+  },
+  {
+   "id": "kenal",
+   "mula": 61.75
+  },
+  {
+   "id": "manusia",
+   "mula": 71.47
   },
   {
    "id": "seni",
-   "mula": 60.5
+   "mula": 79.25
+  },
+  {
+   "id": "tahan",
+   "mula": 92.97
   },
   {
    "id": "cuba",
-   "mula": 75.18
+   "mula": 102.46
   },
   {
    "id": "auto",
-   "mula": 84.0
+   "mula": 111.32
+  },
+  {
+   "id": "bahasa",
+   "mula": 117.17
   },
   {
    "id": "susul",
-   "mula": 89.81
+   "mula": 126.97
+  },
+  {
+   "id": "semak",
+   "mula": 138.28
   },
   {
    "id": "aliran",
-   "mula": 100.59
+   "mula": 150.8
   },
   {
    "id": "simpan",
-   "mula": 110.15
+   "mula": 160.4
+  },
+  {
+   "id": "tarik",
+   "mula": 169.81
   },
   {
    "id": "papan",
-   "mula": 119.01
+   "mula": 178.22
+  },
+  {
+   "id": "ajar",
+   "mula": 188.87
+  },
+  {
+   "id": "wajib",
+   "mula": 199.06
   },
   {
    "id": "suite",
-   "mula": 128.82
+   "mula": 208.69
   },
   {
    "id": "jujur",
-   "mula": 140.05
+   "mula": 219.96
+  },
+  {
+   "id": "juri",
+   "mula": 228.58
   },
   {
    "id": "tutup",
-   "mula": 148.03
+   "mula": 238.92
   }
  ],
  "teks": {

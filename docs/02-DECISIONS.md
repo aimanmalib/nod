@@ -938,3 +938,21 @@ narration lines change; the rest of the film keeps its timings (`video/filem.jso
 true peak) on the rendered file; `docs/submission/VIDEO-SCRIPT.md` lists each scene, its screen and its proof file.
 
 **Undo.** Delete `video/` and `scripts/video-shots.mjs`; nothing in the product reads them.
+
+## D46. The demo video runs 4:07 so it covers the whole setup, not only the happy path (18 December 2026)
+
+**Context.** The first cut (D45) ran 2:35. The rules ask the video to explain the complete setup, UI and backend, and our plan
+aims for four minutes or more with at least 30 seconds of margin under the 5:00 limit. The draft skipped parts the judges score:
+the human handover, what the agent reads back from a contact, the fix check and reopen, the manager's pull path, taught answers,
+the timers that survive a restart, and how to try Nod.
+
+**Decision.** Nine narration lines are added (`video/skrip.json`), each tied to a file in its note and in
+`docs/submission/VIDEO-SCRIPT.md`; every new frame is an existing real screen (hosted pages already captured by
+`scripts/video-shots.mjs`, and the masked Kipps dashboard capture of `manager_inbox` from `evidence/kipps-apply/`). The first
+30 seconds are unchanged, so the ceremony cut still stands alone. Scene and voice start times are recomputed from the
+mp3 lengths with the same gap and holds as before. Length 4:07.2.
+
+**Check.** `pakej video bina` check passes; `pakej video akhir` + `ukur` on the rendered file (length = audio length, loudness,
+true peak).
+
+**Undo.** Remove the nine lines from `video/skrip.json` and their scenes from `video/index.tmpl`, then rebuild; D45 holds.
