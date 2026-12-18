@@ -28,7 +28,7 @@ I built Nod for that night. It settles on WhatsApp what the house rules already 
 ## How you used Kipps
 
 <!-- kipps start -->
-Nod runs on a Kipps WhatsApp AI agent called Nod Desk, connected to a real WhatsApp Business number. The agent talks to guests in their language. It never makes up a policy. It calls my server through 9 API functions, and the server answers from the hotel's rules.
+Nod runs on a Kipps WhatsApp agent called Nod Desk, connected to a real WhatsApp Business number. The agent talks to guests in their language. It never makes up a policy. It calls my server through 9 API functions, and the server answers from the hotel's rules.
 
 Save. When a guest gives a booking code, lookup_booking finds the stay and my server writes the guest to Kipps Contacts through the Contacts API. Each guest gets seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage field moves on every step, from new to waiting_manager to decided to closed.
 
@@ -38,9 +38,9 @@ Escalation. The duty manager gets a card with the guest's own words, the room, w
 
 Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change or repair, the guest is asked if it fixed the problem. A "no" reopens the request with the manager.
 
-Kipps parts in use: the WhatsApp AI agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and WhatsApp templates. Meta has approved four of my eight templates: the rating and fix-check questions in English and Hindi. The manager card is still in review, so for now a manager who writes "cards" to the bot gets the waiting requests with their links. The follow-up ladder also ships as an n8n workflow built on the official Kipps node.
+Kipps parts in use: the WhatsApp agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and WhatsApp templates. Meta has approved four of my eight templates: the rating and fix-check questions in English and Hindi. The manager card is still in review, so for now a manager who writes "cards" to the bot gets the waiting requests with their links. The follow-up ladder also ships as an n8n workflow built on the official Kipps node.
 
-On 18 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 12 of them. What went wrong in that run, and what I changed, is written up in the repository's LIMITS file.
+On 18 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 12 of them. What went wrong in that run, and what I changed, is written up in the repository's Limits page.
 <!-- kipps end -->
 
 ## Where each claim is backed
