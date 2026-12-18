@@ -63,8 +63,13 @@ runs from its send to the next send, the calls come from `function_calls`, and K
 lines it still returns). The result names its `source` and the send log. Without `KIPPS_API_KEY` and `NOD_LIVE_GUEST` the reader
 skips Kipps and leaves reply times empty. Checks: `src/live/sends.ts`, `tests/unit/live-sends.test.ts`.
 
-The run of 18 Dec 2026 kept no send log; its score is the hand-read table `evidence/live/20261218-windows.md`, not
-`evidence/live/20261218.json` (that file saw 4 of the 20 messages).
+The guest side writes plain time lines (`<ISO> <id> hantar|balas …`) while it sends; `npm run live:sends -- <time log> --since <ISO
+start> > evidence/live/<YYYYMMDD>-sends.json` turns them into the send log: the first `hantar` time of each planned id at or after
+`--since`, checked against the plan (exit 1 names every problem). Checks: `tests/unit/live-sends-log.test.ts`.
+
+The guest side's time log of 18 Dec 2026 holds a send time for all 20 messages (D50, amendment). Until
+`evidence/live/20261218.json` is regenerated from it, that file saw 4 of the 20 messages and the score of that run is the hand-read
+table `evidence/live/20261218-windows.md`.
 
 ## Voice note
 

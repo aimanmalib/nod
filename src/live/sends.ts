@@ -43,3 +43,25 @@ export function linesFromSends(plan: LivePlan & { voice_note?: { id: string; tex
   const guest = sends.map((s): ChatLine => ({ from: "guest", text: text.get(s.id) ?? "", at: s.at }));
   return [...guest, ...kipps.filter((l) => l.from === "agent")].sort((a, b) => a.at.localeCompare(b.at));
 }
+
+/** Ids a guest-side time log may carry: the planned messages (lr-NN) and the voice note (vn-NN). */
+const LOG_ID = /^(lr|vn)-\d\d$/;
+
+/**
+ * The send log from the guest side's time log (LK1 of the second live run): lines `<ISO> <id> <verb> …`. Only `hantar` (sent) lines
+ * count — a `balas` line is a reply time, not a send time. The FIRST send of each id at or after `since` wins (a resend keeps the
+ * original time); lines without a zoned ISO time, other ids or other verbs are ignored. Sorted by time; check with parseSends.
+ */
+export function sendsFromLog(text: string, since?: string): Send[] {
+  const from = since ? Date.parse(since) : Number.NEGATIVE_INFINITY;
+  if (Number.isNaN(from)) throw new Error(`--since ${JSON.stringify(since)} is not a time`);
+  const first = new Map<string, number>();
+  for (const line of text.split(/\r?\n/)) {
+    const [at, id, verb] = line.trim().split(/\s+/);
+    if (!id || !LOG_ID.test(id) || verb !== "hantar" || !/[zZ]|[+-]\d\d:?\d\d$/.test(at ?? "")) continue;
+    const t = Date.parse(at);
+    if (Number.isNaN(t) || t < from || first.has(id)) continue;
+    first.set(id, t);
+  }
+  return [...first].sort((a, b) => a[1] - b[1]).map(([id, t]) => ({ id, at: new Date(t).toISOString() }));
+}

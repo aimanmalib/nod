@@ -1030,6 +1030,11 @@ the run's pace and still loses lines if one read is missed.
 **Not done.** The 18 December run kept no send log, so `evidence/live/20261218.json` is not regenerated: its score stays the
 hand-read table. The next live run writes the log.
 
+**Amendment (18 December 2026, 21:45 UTC).** The sentence above is wrong: the guest side's plain time log of the 18 December run
+holds one `hantar` time for each of lr-01 to lr-20 (counted 17:37 UTC). `npm run live:sends` (`scripts/live-sends.mjs`,
+`sendsFromLog` in `src/live/sends.ts`) turns such a log into the send log, so `evidence/live/20261218.json` is to be regenerated
+from it with `--sends`; `evidence/live/20261218-windows.md` stays as the cross-check.
+
 **Check.** `tests/unit/live-sends.test.ts`: a 20-message log with a 2-line Kipps tail scores all 20 (the Kipps-only reading sees
 1), a call after the next send moves to the next message, the voice note closes a window, and a bad log names every problem.
 

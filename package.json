@@ -27,6 +27,7 @@
     "kipps:template-send": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-template-send.mjs",
     "kipps:status": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-status.mjs",
     "kipps:apply": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON kipps/apply.ts",
+    "live:sends": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/live-sends.mjs",
     "live:read": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/live-run-read.mjs",
     "s1:read": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/s1-read.mjs",
     "video:thumbnail": "node scripts/video-thumbnail.mjs",
