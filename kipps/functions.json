@@ -148,7 +148,8 @@
         "message_hint",
         "eta_min",
         "escalation_id",
-        "handover"
+        "handover",
+        "judge_stay"
       ]
     },
     {
@@ -180,7 +181,7 @@
     {
       "name": "judge_mode",
       "gate": null,
-      "description": "Start a sandbox stay for a judge when the message is judge mode. Returns a booking to use and three messages to try.",
+      "description": "Start a sandbox stay for a judge when the message is judge mode. Call it before saying judge mode is on. Returns a booking to use and three messages to try.",
       "parameters": [
         {
           "name": "name",
@@ -193,6 +194,12 @@
           "type": "string",
           "required": false,
           "description": "Language of the chat: en, hi, hi-Latn, ms or ta."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": false,
+          "description": "The sender's WhatsApp number in this chat, with country code. Later requests from this number without a booking code use this stay."
         }
       ],
       "returns": [

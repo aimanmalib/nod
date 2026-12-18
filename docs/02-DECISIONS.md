@@ -989,3 +989,25 @@ those changes (YouTube link, public repo link, final video); older snapshots sta
 links and files, and the ready case.
 
 **Undo.** Delete the script, its config and test, and the snapshot folder.
+
+## D49. A request with the sender's number and no booking code gets that sender's judge stay (18 December 2026)
+
+**Context.** In the live run of 18 December (`evidence/live/20261218-windows.md`) the Kipps agent answered «judge mode» from its
+instructions without calling `judge_mode`. No sandbox stay existed, so every `request_action` came back `needs_info` (booking
+code) and none of the five planned escalations happened. A judge who messages the number would see the same. The fix cannot rely
+on the agent alone: the agent's choice of function is the part Nod does not control.
+
+**Decision.** `request_action` with a `phone` and no `booking_code`, for a request type whose policy needs a booking code, gets the
+sender's sandbox stay (D-N13): the stay already linked to that sender while it is still booked, else a new one. The answer carries
+`judge_stay` (code, last name, room, `started`), and on a new stay the guest's text starts with `config/lang` `judge.auto_intro`.
+`judge_mode` called with `phone` links its stay to the sender the same way. The sender is kept as a salted sha256 in memory only
+(D-N11); a restart forgets it and the next request gets a new stay. `config/nod.json judge.by_phone` switches it: `true` for this
+demo, where every hotel, stay and guest is fictional and every visitor is a judge; a real hotel sets `false` and keeps
+«booking code?». The agent instructions now say that only `judge_mode` starts judge mode, to use `judge_stay.booking_code`, and to
+retry a failed function once (rules 9 and «How to fill»); they reach the Kipps dashboard through `kipps/APPLY.md`.
+
+**Check.** `tests/unit/judge-by-phone.test.ts`: a request with the number and no code escalates with the decision link in the
+chat (red on the old handler), one stay per sender with the intro once, `judge_mode` with the number links, and a booking code, no
+number, a type without a booking, or `by_phone: false` change nothing.
+
+**Undo.** `judge.by_phone: false` in `config/nod.json` and deploy.

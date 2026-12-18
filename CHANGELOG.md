@@ -7,8 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.13] - 2026-12-18
+
 ### Added
 
+- Judge mode by phone (D49): a request with the sender's number and no booking code gets that sender's sandbox stay, so the
+  request reaches the manager step even when the agent did not call `judge_mode` (`config/nod.json judge.by_phone`).
+  The agent instructions say only `judge_mode` starts judge mode and to retry a failed function once.
 - `npm run submission:snapshot` writes a timestamped record of the submission to `evidence/submission/`: the form answers with their
   word counts, the sha256 of the video, thumbnail and deck, and the public links; anything missing is listed and `ready` stays false (D48).
 - The live run carries one Hindi voice note (`config/live-run.json` `voice_note`, docs/LIVE-RUN.md): `npm run live:read -- --voice-note`

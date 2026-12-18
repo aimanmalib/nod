@@ -1,12 +1,13 @@
 import { bestMatch } from "@/src/learn/match";
 import { knownAnswers } from "@/src/learn/store";
-import { decide, dedupeKey } from "@/src/policy/engine";
+import { decide, dedupeKey, missingFields } from "@/src/policy/engine";
 import type { EscalationType, Fields, Request } from "@/src/policy/types";
 import type { Ctx } from "../desk";
-import { hintText, textsFor } from "../texts";
+import { fill, hintText, textsFor } from "../texts";
 import { act, toManager } from "./act";
 import { escalate } from "./escalate";
-import { bad, META, ok, text, type Fn, type Input } from "./shape";
+import { judgeStayFor } from "./judge-stay";
+import { bad, META, ok, text, type Fn, type FnResult, type Input } from "./shape";
 
 // request_action(type, booking_code, details{} or flat fields, guest_lang | lang, guest_text, ask_en, tried, sentiment, phone): the one function that changes
 // something. The policy engine decides (D6); the desk acts alone when allowed, refuses with the clause, asks for a missing
@@ -35,7 +36,14 @@ export const requestAction: Fn = (ctx, input) => {
   const types = Object.keys(ctx.policy.escalation.types);
   if (!types.includes(type)) return bad("unknown_type", `type must be one of: ${types.join(", ")}`);
   const req: Request = { type: type as EscalationType, fields: fieldsOf(input) };
-  const code = text(req.fields.booking_code) || undefined;
+  let code = text(req.fields.booking_code) || undefined;
+  // No booking code but the sender's number: in judge mode by phone the sender gets a sandbox stay instead of «booking code?» (D49).
+  const phone = text(input.phone);
+  const stay =
+    !code && phone && ctx.nod.judge.by_phone && missingFields(req, ctx.policy).includes("booking_code")
+      ? judgeStayFor(ctx, phone, text(input.lang) || text(input.guest_lang) || ctx.nod.kipps.template_lang_fallback)
+      : undefined;
+  if (stay) req.fields.booking_code = code = stay.booking.code;
 
   const now = ctx.now().getTime();
   const load = ctx.rate.load(code, now);
@@ -60,18 +68,28 @@ export const requestAction: Fn = (ctx, input) => {
   const reply = (extra: { etaMin?: number; escalationId?: string } = {}) =>
     hintText(d, t, { property: ctx.policy.property, fields: req.fields, answer, ...extra });
 
-  switch (d.kind) {
-    case "busy":
-      return { status: 429, body: { ok: false, result: "busy", scope: d.scope, reply: reply() } };
-    case "needs_info":
-      return ok({ result: "needs_info", missing: d.missing, reply: reply() });
-    case "duplicate":
-      return ok({ result: "duplicate", escalation_id: d.of, reply: reply() });
-    case "refuse":
-      return ok({ result: "refused", reason: d.reason, clause: d.clause.text, detail: d.detail ?? {}, reply: reply() });
-    case "auto":
-      return ok({ result: "done", reason: d.reason, detail: d.detail ?? {}, ...(answer ? { answer_en: answer } : {}), reply: reply() });
-    case "manager":
-      return escalate(ctx, { req, d, input, lang, reply, t, pending });
-  }
+  const outcome = (): FnResult => {
+    switch (d.kind) {
+      case "busy":
+        return { status: 429, body: { ok: false, result: "busy", scope: d.scope, reply: reply() } };
+      case "needs_info":
+        return ok({ result: "needs_info", missing: d.missing, reply: reply() });
+      case "duplicate":
+        return ok({ result: "duplicate", escalation_id: d.of, reply: reply() });
+      case "refuse":
+        return ok({ result: "refused", reason: d.reason, clause: d.clause.text, detail: d.detail ?? {}, reply: reply() });
+      case "auto":
+        return ok({ result: "done", reason: d.reason, detail: d.detail ?? {}, ...(answer ? { answer_en: answer } : {}), reply: reply() });
+      case "manager":
+        return escalate(ctx, { req, d, input, lang, reply, t, pending });
+    }
+  };
+  const res = outcome();
+  if (!stay) return res;
+  // The guest learns the stay once, in front of the answer; the agent gets the code to use from here on.
+  const b = stay.booking;
+  res.body.judge_stay = { booking_code: b.code, last_name: b.last_name, room: b.room, started: stay.started };
+  if (stay.started && typeof res.body.reply === "string")
+    res.body.reply = `${fill(t.judge.auto_intro, { code: b.code, last_name: b.last_name, room: b.room })}\n${res.body.reply}`;
+  return res;
 };
