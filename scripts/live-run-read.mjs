@@ -1,4 +1,5 @@
 // npm run live:read -- --since <ISO start of the run> --db <copy of nod.db> [--credits-before N --credits-after N] [--write]
+// npm run live:read -- --since <ISO> --db <copy> --sends evidence/live/<YYYYMMDD>-sends.json [--write]
 // npm run live:read -- --voice-note --voice-source person|tts --since <ISO just before the note> --db <copy> [--write]
 // Reads the live run of docs/LIVE-RUN.md back: the guest's WhatsApp conversation from Kipps (GET only, no credits) and the API
 // function calls Nod recorded (function_calls table of a copy of the server's database), scored by src/live/score.ts.
@@ -6,12 +7,16 @@
 // of the recorded hash). --write saves evidence/live/<YYYYMMDD>.json: ids, languages, function names, times and counts only.
 // --voice-note scores the one voice note of config/live-run.json voice_note instead (src/live/voice-note.ts) and saves
 // evidence/live/voice-note-<YYYYMMDD>.json; --voice-source says who spoke it (a person, or text-to-speech).
+// --sends takes the guest side's send log (ids + UTC times, src/live/sends.ts, D50): Kipps returns only the last 10 messages of a
+// conversation, so the windows come from the log and Kipps is read only for reply times. With --sends and no KIPPS_API_KEY or
+// NOD_LIVE_GUEST, Kipps is not read at all and first reply times stay empty.
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { parseArgs } from "node:util";
 import { messageFields, pickConversation } from "../src/live/conversation.ts";
 import { checkPlan, scoreRun } from "../src/live/score.ts";
+import { linesFromSends, parseSends } from "../src/live/sends.ts";
 import { scoreVoiceNote } from "../src/live/voice-note.ts";
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
@@ -26,6 +31,7 @@ const { values: a } = parseArgs({
     write: { type: "boolean", default: false },
     "voice-note": { type: "boolean", default: false },
     "voice-source": { type: "string" },
+    sends: { type: "string" },
   },
 });
 const fail = (msg) => {
@@ -41,8 +47,19 @@ if (!since || Number.isNaN(since.getTime())) fail("--since <ISO time the first m
 const voiceSources = ["person", "tts"];
 if (a["voice-note"] && !voiceSources.includes(a["voice-source"] ?? "")) fail(`--voice-source ${voiceSources.join("|")} is required with --voice-note`);
 if (!a.db) fail("--db <copy of the server's nod.db> is required (docs/LIVE-RUN.md step 5)");
+if (a.sends && a["voice-note"]) fail("--sends scores the 20 messages; read the voice note without it");
+let sends = null;
+if (a.sends) {
+  try {
+    sends = parseSends(JSON.parse(readFileSync(a.sends, "utf8")), plan);
+  } catch (e) {
+    fail(e instanceof Error ? e.message : String(e));
+  }
+}
 const { KIPPS_API_KEY: key, NOD_LIVE_GUEST: guest, NOD_LINK_SECRET: salt } = process.env;
-if (!key || !guest || !salt) fail("KIPPS_API_KEY, NOD_LIVE_GUEST and NOD_LINK_SECRET must be set; nothing read.");
+const readKipps = Boolean(key && guest);
+if (!sends && (!key || !guest || !salt)) fail("KIPPS_API_KEY, NOD_LIVE_GUEST and NOD_LINK_SECRET must be set; nothing read.");
+if (readKipps && !salt) fail("NOD_LINK_SECRET must be set to hash the guest number; nothing read.");
 
 const cfg = json("config/nod.json").kipps;
 const base = (process.env.KIPPS_BASE_URL || cfg.base_url).replace(/\/$/, "");
@@ -50,7 +67,7 @@ const headers = Object.fromEntries(Object.entries(cfg.auth[0].headers).map(([k, 
 const path = "/integrations/whatsapp-conversation-by-number/";
 const pages = [];
 const reads = [];
-let url = `${base}${path}?phone_number=${encodeURIComponent(guest.replace(/\D/g, ""))}`;
+let url = readKipps ? `${base}${path}?phone_number=${encodeURIComponent(guest.replace(/\D/g, ""))}` : null;
 while (url && pages.length < plan.max_pages) {
   const res = await fetch(url, { headers, signal: AbortSignal.timeout(cfg.timeout_ms * 4) });
   reads.push({ method: "GET", path, status: res.status });
@@ -60,8 +77,9 @@ while (url && pages.length < plan.max_pages) {
   url = typeof body?.next === "string" && body.next.startsWith(base) ? body.next : null;
 }
 
-const conv = pickConversation(pages, guest);
-const lines = conv.lines.filter((l) => l.at >= since.toISOString() && (!a.until || l.at <= new Date(a.until).toISOString()));
+const conv = readKipps ? pickConversation(pages, guest) : { found: false, lines: [], truncated: false };
+const kippsLines = conv.lines.filter((l) => l.at >= since.toISOString() && (!a.until || l.at <= new Date(a.until).toISOString()));
+const lines = sends ? linesFromSends(plan, sends, kippsLines) : kippsLines;
 const db = new DatabaseSync(a.db, { readOnly: true });
 const calls = db.prepare("SELECT at, fn, status, result, booking_code FROM function_calls WHERE at >= ? ORDER BY id").all(since.toISOString());
 db.close();
@@ -69,7 +87,7 @@ db.close();
 const num = (v) => (v === undefined ? null : Number.isFinite(Number(v)) ? Number(v) : fail(`not a number: ${v}`));
 const before = num(a["credits-before"]);
 const after = num(a["credits-after"]);
-const guestHash = createHash("sha256").update(`${salt}:${guest.replace(/\D/g, "")}`).digest("hex");
+const guestHash = !readKipps ? null : createHash("sha256").update(`${salt}:${guest.replace(/\D/g, "")}`).digest("hex");
 const day = since.toISOString().slice(0, 10).replace(/-/g, "");
 if (a["voice-note"]) {
   const note = {
@@ -97,6 +115,8 @@ const result = {
   since: since.toISOString(),
   guest: guestHash,
   reads,
+  source: sends ? "send log + function_calls" : "Kipps conversation + function_calls",
+  send_log: sends ? { file: a.sends.split("/").pop(), rows: sends.length } : null,
   conversation_found: conv.found,
   conversation_truncated: conv.truncated,
   function_calls_read: calls.length,

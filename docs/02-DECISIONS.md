@@ -1011,3 +1011,26 @@ chat (red on the old handler), one stay per sender with the intro once, `judge_m
 number, a type without a booking, or `by_phone: false` change nothing.
 
 **Undo.** `judge.by_phone: false` in `config/nod.json` and deploy.
+
+## D50. A live run is scored from the guest side's send log, not from the Kipps conversation (18 December 2026)
+
+**Context.** `npm run live:read` matched planned messages against the WhatsApp conversation from
+`GET /integrations/whatsapp-conversation-by-number/`. On 18 December that endpoint returned the last 10 of 46 messages
+(`has_more_messages: true`; `page`, `page_size`, `search` change nothing, and the API schema has no other conversation read), so
+the reader saw 4 of the 20 messages and wrote 3 of 20 correct, while the hand-read table from the send times said 12 of 20
+(`evidence/live/20261218-windows.md`).
+
+**Decision.** The guest side keeps a send log (`evidence/live/<YYYYMMDD>-sends.json`: message id and UTC time, no text, no
+number) and `live:read --sends <file>` takes each message's window from its send to the next send, reads the calls from
+`function_calls`, and uses Kipps only for first reply times. The log is checked before any read (known ids including the voice
+note, zoned times, no repeats, rising order) and the result records `source` and the log's file name. With `--sends` and no Kipps
+key or guest number, Kipps is not read. Reading back every 4 messages during the run was the other option; it ties the reader to
+the run's pace and still loses lines if one read is missed.
+
+**Not done.** The 18 December run kept no send log, so `evidence/live/20261218.json` is not regenerated: its score stays the
+hand-read table. The next live run writes the log.
+
+**Check.** `tests/unit/live-sends.test.ts`: a 20-message log with a 2-line Kipps tail scores all 20 (the Kipps-only reading sees
+1), a call after the next send moves to the next message, the voice note closes a window, and a bad log names every problem.
+
+**Undo.** Run `live:read` without `--sends`.

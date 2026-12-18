@@ -20,7 +20,8 @@ offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the sui
 
 1. Check the desk is up: `https://nod.sasateguh.com/api/health` answers 200. Read the credit balance on the dashboard.
 2. Note the start time in UTC (ISO, for example `2026-12-18T10:00:00Z`).
-3. Send the 20 messages below, in order, one at a time. Wait for the agent's reply (up to 2 minutes) before the next one.
+3. Send the 20 messages below, in order, one at a time. Wait for the agent's reply (up to 2 minutes) before the next one. Write
+   down the UTC time of each send in the send log `evidence/live/<YYYYMMDD>-sends.json` (ids and times only, see below).
 4. After message lr-06, open the decision link the agent sent and approve. The guest update that follows belongs to the run.
 5. Message lr-20 asks for a person: the agent hands the chat over and stops replying. That is the expected end.
 6. Record the chat screen (it feeds the video) and read the credit balance again.
@@ -31,7 +32,7 @@ offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the sui
 D=$(mktemp -d) && docker cp nod-web:/data/. "$D"        # the server's database with its WAL files
 set -a; . state/kipps.env; . state/nod.env; set +a
 NOD_LIVE_GUEST='<the guest chat number>' npm run live:read -- --since <start, UTC> --db "$D/nod.db" \
-  --credits-before <balance> --credits-after <balance> --write
+  --sends evidence/live/<YYYYMMDD>-sends.json --credits-before <balance> --credits-after <balance> --write
 npm run s1:read -- --db "$D/nod.db" --since <start, UTC> --write   # spike S1: did the sender's number reach the functions?
 rm -rf "$D"
 ```
@@ -42,6 +43,24 @@ call (function name, status, result word, booking code; no guest text). For each
 and the next one, and the first agent line after it. It writes `evidence/live/<YYYYMMDD>.json`: per message the expected and called
 functions, the first reply time and whether it reached the manager; in total the correct calls out of 20, the median first reply,
 escalations against the plan, and credits. The guest number is stored only as a salted sha256; no message text from Kipps is kept.
+
+### The send log
+
+Kipps returns only the last 10 messages of a WhatsApp conversation (measured 18 Dec 2026: 10 of 46, `has_more_messages: true`;
+`page`, `page_size` and `search` change nothing), so a 20-message run cannot be read back from Kipps alone. The guest side keeps a
+send log instead, with no text and no number:
+
+```json
+{ "sends": [{ "id": "lr-01", "at": "2026-12-19T10:00:05Z" }, { "id": "lr-02", "at": "2026-12-19T10:01:12Z" }] }
+```
+
+Ids are the `#` column below (and `vn-01` for the voice note); times carry a zone and rise. With `--sends`, each message's window
+runs from its send to the next send, the calls come from `function_calls`, and Kipps is read only for first reply times (the
+lines it still returns). The result names its `source` and the send log. Without `KIPPS_API_KEY` and `NOD_LIVE_GUEST` the reader
+skips Kipps and leaves reply times empty. Checks: `src/live/sends.ts`, `tests/unit/live-sends.test.ts`.
+
+The run of 18 Dec 2026 kept no send log; its score is the hand-read table `evidence/live/20261218-windows.md`, not
+`evidence/live/20261218.json` (that file saw 4 of the 20 messages).
 
 ## Voice note
 
