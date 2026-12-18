@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- The live run carries one Hindi voice note (`config/live-run.json` `voice_note`, docs/LIVE-RUN.md): `npm run live:read -- --voice-note`
+  writes `evidence/live/voice-note-<YYYYMMDD>.json` with what Kipps stored for it, the field names of that message, the function called
+  and the reply's script; no text from Kipps is kept.
+
 ### Changed
 
 - Guest updates are a one-slot notice, `nod_request_notice_en` / `_hi` (D44): «There is an update on your request {{1}} …

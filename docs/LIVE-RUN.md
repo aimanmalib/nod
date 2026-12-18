@@ -43,6 +43,23 @@ and the next one, and the first agent line after it. It writes `evidence/live/<Y
 functions, the first reply time and whether it reached the manager; in total the correct calls out of 20, the median first reply,
 escalations against the plan, and credits. The guest number is stored only as a salted sha256; no message text from Kipps is kept.
 
+## Voice note
+
+Guests on WhatsApp often speak rather than type. Between lr-19 and lr-20 the guest sends one voice note in Hindi saying the line in
+`config/live-run.json` `voice_note` (suite scenario `esc-late-1600`, so the agent should call `request_action` and the request
+reaches the duty manager). Spoken by a person or made with text-to-speech; the read-back records which. Note the UTC time just
+before sending it, then read it back with the same database copy:
+
+```bash
+NOD_LIVE_GUEST='<the guest chat number>' npm run live:read -- --voice-note --voice-source person --since <just before, UTC> \
+  --db "$D/nod.db" --write
+```
+
+This writes `evidence/live/voice-note-<YYYYMMDD>.json`: what Kipps stored for the note (`transcript` when at least
+`min_overlap` of the spoken words came back as text, else `other_text`, `media_link` or `empty`), the field names of that stored
+message, the functions called before the next guest line, the first reply time and the reply's script (Devanagari or Latin). No
+text from Kipps is kept. The 20-message score is not changed by the note: each message's window ends at the next guest line.
+
 A rate below `target_rate` (95 %) means the agent skips calls on real messages, and the server-side fallback (watching the
 conversation and escalating from Nod) is built next.
 

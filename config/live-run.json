@@ -177,5 +177,15 @@
       "expect": "handover"
     }
   ],
-  "_credits": "The credit limit of the run is config/budget.json allocations.live_suite; the dashboard balance is read before and after (no wallet API)."
+  "_credits": "The credit limit of the run is config/budget.json allocations.live_suite; the dashboard balance is read before and after (no wallet API).",
+  "voice_note": {
+    "_about": "One Hindi voice note (docs/LIVE-RUN.md, Voice note): the guest says this line aloud between lr-19 and lr-20. Read back with live:read --voice-note.",
+    "id": "vn-01",
+    "scenario": "esc-late-1600",
+    "lang": "hi",
+    "text": "क्या मैं कल शाम 4 बजे तक कमरा रख सकता हूँ?",
+    "expect_fn": "request_action",
+    "expect": "escalate",
+    "min_overlap": 0.5
+  }
 }
