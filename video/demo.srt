@@ -199,333 +199,261 @@ inside the rules or becomes one card
 for the manager.
 
 51
-00:01:40,670 --> 00:01:42,540
-Every timer lives in the database,
-
-52
-00:01:42,550 --> 00:01:44,380
-so a restart loses none of them,
-
-53
-00:01:44,390 --> 00:01:46,180
-and each booking can ask for at
-
-54
-00:01:46,190 --> 00:01:48,490
-most 20 actions an hour.
-
-55
-00:01:50,160 --> 00:01:51,450
+00:01:40,670 --> 00:01:41,960
 On the card the manager sees the
 
-56
-00:01:51,460 --> 00:01:52,780
+52
+00:01:41,970 --> 00:01:43,290
 request, what the rules allow,
 
-57
-00:01:52,790 --> 00:01:53,560
+53
+00:01:43,300 --> 00:01:44,070
 and a suggestion.
 
-58
-00:01:53,570 --> 00:01:56,270
+54
+00:01:44,080 --> 00:01:46,780
 Approve, and the booking changes and the
 
-59
-00:01:56,280 --> 00:01:57,340
+55
+00:01:46,790 --> 00:01:47,850
 guest is told.
 
-60
-00:01:59,020 --> 00:02:01,060
-A late checkout inside the rules needs
-
-61
-00:02:01,070 --> 00:02:01,670
-no one.
-
-62
-00:02:01,240 --> 00:02:04,200
-Nod settles it and replies straight away.
-
-63
-00:02:04,870 --> 00:02:05,580
+56
+00:01:49,530 --> 00:01:50,240
 Guests write in Hindi,
 
-64
-00:02:05,590 --> 00:02:08,560
+57
+00:01:50,250 --> 00:01:53,220
 Hinglish, English, Malay or Tamil,
 
-65
-00:02:08,570 --> 00:02:09,870
+58
+00:01:53,230 --> 00:01:54,530
 and the agent answers in the same
 
-66
-00:02:09,880 --> 00:02:10,540
+59
+00:01:54,540 --> 00:01:55,200
 language.
 
-67
-00:02:10,550 --> 00:02:12,270
+60
+00:01:55,210 --> 00:01:56,930
 Here a Malay refund request has gone
 
-68
-00:02:12,280 --> 00:02:13,490
+61
+00:01:56,940 --> 00:01:58,150
 to the manager.
 
-69
-00:02:14,670 --> 00:02:16,360
+62
+00:01:59,330 --> 00:02:01,020
 If the manager stays silent,
 
-70
-00:02:16,370 --> 00:02:18,450
+63
+00:02:01,030 --> 00:02:03,110
 the follow-up ladder runs: a reminder at
 
-71
-00:02:18,460 --> 00:02:20,760
+64
+00:02:03,120 --> 00:02:05,420
 five minutes, the backup manager at ten,
 
-72
-00:02:20,770 --> 00:02:22,780
+65
+00:02:05,430 --> 00:02:07,440
 and the rule's fallback at thirty.
 
-73
-00:02:22,790 --> 00:02:23,820
+66
+00:02:07,450 --> 00:02:08,480
 Then the guest is asked for a
 
-74
-00:02:23,830 --> 00:02:24,810
+67
+00:02:08,490 --> 00:02:09,470
 rating.
 
-75
-00:02:25,980 --> 00:02:28,520
+68
+00:02:10,640 --> 00:02:13,180
 Thirty minutes after an approved room move
 
-76
-00:02:28,530 --> 00:02:30,420
+69
+00:02:13,190 --> 00:02:15,080
 or repair, Nod asks the guest whether
 
-77
-00:02:30,430 --> 00:02:31,360
+70
+00:02:15,090 --> 00:02:16,020
 it works now.
 
-78
-00:02:31,370 --> 00:02:32,610
+71
+00:02:16,030 --> 00:02:17,270
 A no, or a rating of two
 
-79
-00:02:32,620 --> 00:02:34,950
+72
+00:02:17,280 --> 00:02:19,610
 or less, reopens the request,
 
-80
-00:02:34,960 --> 00:02:36,250
+73
+00:02:19,620 --> 00:02:20,910
 and the new card shows the first
 
-81
-00:02:36,260 --> 00:02:37,320
+74
+00:02:20,920 --> 00:02:21,980
 attempt.
 
-82
-00:02:38,500 --> 00:02:41,030
-The rating and fix-check messages are WhatsApp
+75
+00:02:23,160 --> 00:02:25,610
+Eight WhatsApp templates are approved by Meta:
 
-83
-00:02:41,040 --> 00:02:43,100
-templates that Meta has approved,
+76
+00:02:25,620 --> 00:02:27,200
+the rating, the fix check and the
 
-84
-00:02:43,110 --> 00:02:44,700
-in English and Hindi.
+77
+00:02:27,210 --> 00:02:29,230
+request notice in English and Hindi,
 
-85
-00:02:44,710 --> 00:02:46,310
+78
+00:02:29,240 --> 00:02:30,580
+and two for the manager card.
+
+79
+00:02:30,590 --> 00:02:32,330
 One rating request went out through the
 
-86
-00:02:46,320 --> 00:02:48,560
+80
+00:02:32,340 --> 00:02:34,340
 live Kipps account as a test.
 
-87
-00:02:50,240 --> 00:02:51,790
+81
+00:02:36,020 --> 00:02:37,570
 The same ladder is saved as a
 
-88
-00:02:51,800 --> 00:02:52,990
+82
+00:02:37,580 --> 00:02:38,770
 flow in the Kipps flow builder,
 
-89
-00:02:53,000 --> 00:02:55,730
+83
+00:02:38,780 --> 00:02:41,510
 and exported as an n8n workflow that
 
-90
-00:02:55,740 --> 00:02:57,660
+84
+00:02:41,520 --> 00:02:43,440
 uses the Kipps node.
 
-91
-00:02:59,840 --> 00:03:01,070
+85
+00:02:45,620 --> 00:02:46,850
 Every guest is saved as a Kipps
 
-92
-00:03:01,080 --> 00:03:03,230
+86
+00:02:46,860 --> 00:02:49,010
 contact with seven custom fields and a
 
-93
-00:03:03,240 --> 00:03:03,840
+87
+00:02:49,020 --> 00:02:49,620
 stage.
 
-94
-00:03:03,360 --> 00:03:05,210
+88
+00:02:49,140 --> 00:02:50,990
 That write was made on the live
 
-95
-00:03:05,220 --> 00:03:08,060
+89
+00:02:51,000 --> 00:02:53,840
 Kipps account, for a fictional guest.
 
-96
-00:03:09,250 --> 00:03:10,260
-A manager on the list can also
-
-97
-00:03:10,270 --> 00:03:12,000
-message the bot and ask for cards.
-
-98
-00:03:12,010 --> 00:03:14,780
-Nod sends back every request waiting for
-
-99
-00:03:14,790 --> 00:03:16,990
-them, each with its decision link.
-
-100
-00:03:17,660 --> 00:03:19,690
+90
+00:02:55,030 --> 00:02:57,060
 The front desk board shows what waits
 
-101
-00:03:19,700 --> 00:03:21,240
+91
+00:02:57,070 --> 00:02:58,610
 for a manager and what was decided.
 
-102
-00:03:21,250 --> 00:03:23,620
+92
+00:02:58,620 --> 00:03:00,990
 Every rule lives in a config file,
 
-103
-00:03:23,630 --> 00:03:25,530
+93
+00:03:01,000 --> 00:03:02,900
 so the hotel changes a rule without
 
-104
-00:03:25,540 --> 00:03:26,840
+94
+00:03:02,910 --> 00:03:04,210
 touching code.
 
-105
-00:03:28,310 --> 00:03:29,890
-When a manager answers a new question
+95
+00:03:05,680 --> 00:03:08,760
+All 47 offline guest scenarios pass,
 
-106
-00:03:29,900 --> 00:03:31,870
-and keeps it for future guests,
-
-107
-00:03:31,880 --> 00:03:34,420
-the agent reuses that answer.
-
-108
-00:03:34,430 --> 00:03:36,670
-The hotel can undo any taught answer
-
-109
-00:03:36,680 --> 00:03:37,330
-here.
-
-110
-00:03:38,500 --> 00:03:40,570
-The site lists the five things the
-
-111
-00:03:40,580 --> 00:03:42,860
-Kipps idea sheet asks every entry to
-
-112
-00:03:42,870 --> 00:03:45,010
-show, how real each one is today,
-
-113
-00:03:45,020 --> 00:03:46,640
-and the file that proves it.
-
-114
-00:03:48,130 --> 00:03:51,080
-All 46 offline guest scenarios pass,
-
-115
-00:03:51,090 --> 00:03:52,640
+96
+00:03:08,770 --> 00:03:10,350
 in English, Hindi,
 
-116
-00:03:52,650 --> 00:03:54,980
+97
+00:03:10,360 --> 00:03:12,280
 Hinglish, Malay and Tamil.
 
-117
-00:03:54,990 --> 00:03:56,790
-All 16 that must reach a manager
+98
+00:03:12,290 --> 00:03:14,150
+All 17 that must reach a manager
 
-118
-00:03:56,800 --> 00:03:57,710
+99
+00:03:14,160 --> 00:03:14,780
 do.
 
-119
-00:03:59,400 --> 00:04:00,560
+100
+00:03:16,460 --> 00:03:17,680
 What is not live yet is written
 
-120
-00:04:00,570 --> 00:04:01,170
+101
+00:03:17,690 --> 00:03:18,290
 down.
 
-121
-00:04:00,880 --> 00:04:02,150
+102
+00:03:17,940 --> 00:03:19,290
 In the second WhatsApp run,
 
-122
-00:04:02,160 --> 00:04:04,890
+103
+00:03:19,300 --> 00:03:22,470
 eighteen of twenty test messages called the
 
-123
-00:04:04,900 --> 00:04:06,930
+104
+00:03:22,480 --> 00:03:24,290
 right function, and three of the five
 
-124
-00:04:06,940 --> 00:04:09,620
+105
+00:03:24,300 --> 00:03:27,240
 planned escalations reached the manager.
 
-125
-00:04:09,630 --> 00:04:11,390
-The voice call stays off without a
+106
+00:03:27,250 --> 00:03:28,590
+No phone has rung for the voice
 
-126
-00:04:11,400 --> 00:04:12,580
-voice number.
+107
+00:03:28,600 --> 00:03:30,480
+call: that needs a voice number,
 
-127
-00:04:13,870 --> 00:04:14,470
+108
+00:03:30,490 --> 00:03:31,880
+which is a purchase.
+
+109
+00:03:33,150 --> 00:03:33,750
 To try it,
 
-128
-00:04:14,320 --> 00:04:14,980
+110
+00:03:33,600 --> 00:03:34,260
 open the site,
 
-129
-00:04:14,990 --> 00:04:16,640
+111
+00:03:34,270 --> 00:03:35,920
 send a guest message and play the
 
-130
-00:04:16,650 --> 00:04:17,250
+112
+00:03:35,930 --> 00:03:36,530
 manager.
 
-131
-00:04:17,050 --> 00:04:19,270
+113
+00:03:36,330 --> 00:03:38,550
 In judge mode the ladder runs on
 
-132
-00:04:19,280 --> 00:04:21,120
+114
+00:03:38,560 --> 00:03:40,400
 a fast clock: one minute takes six
 
-133
-00:04:21,130 --> 00:04:22,330
+115
+00:03:40,410 --> 00:03:41,610
 seconds.

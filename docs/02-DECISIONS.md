@@ -1759,3 +1759,21 @@ only while the switch is on (G-v), so it would have heard "the voice step is off
 (red on the script's first output), and no record carries a number.
 
 **Undo.** `git revert` the commit; the 19 December record stays as a measurement.
+
+## D86. Second video cut: 3:51.8, numbers from evidence, the voice limit said plainly (19 December 2026)
+**Context.** The uploaded cut (4:32.6, D67/D68) carries two stale frames: a "4 / 8 templates approved" card (all eight are
+approved now, `evidence/templates.json`) and a 3:09 line saying a manager can message the bot for cards, which no WhatsApp run
+has shown. The offline suite is 47 of 47 with 17 escalations since X3a (`evidence/suite/offline-202612191819.json`), and the
+voice routes were measured on 19 December with no phone ringing (D85). The target for the second cut is 4:00.
+
+**Decision.** Five scenes leave the cut: the manager inbox (`tarik`), the restart-safe timers (`tahan`), the second late-checkout
+shot (`auto`, already shown in the opening chat), taught answers (`ajar`) and the idea-sheet list (`wajib`). Three lines are
+rewritten and voiced again: the template card names the eight approved templates, the suite card says 47 and 17, and the closing
+limits line adds "No phone has rung for the voice call: that needs a voice number, which is a purchase." Every other scene keeps
+its narration, its gap and its hold; the start times are recomputed from the new voice lengths. Product frames are shot again
+from the hosted 1.0.4. The 15-second live escalation opening and the contact-stage scene wait for runs that have not happened;
+the cut says nothing about them. `tests/video-cut.test.mjs` holds the length to `config/submission.json`
+`files.video.target_seconds` and the card numbers to `evidence/` (red on the first cut: 272.55 s, 4 templates, 46 scenarios).
+
+**Undo.** `git revert` the commit and render again; the first cut is still on YouTube and stays the linked one until the new
+upload replaces it in `kit.config.json`, the README and the form.

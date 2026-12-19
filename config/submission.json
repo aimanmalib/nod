@@ -26,7 +26,8 @@
       "id": "video",
       "path": "video/demo.mp4",
       "length_from": "video/filem.json",
-      "max_seconds": 300
+      "max_seconds": 300,
+      "target_seconds": 240
     },
     {
       "id": "thumbnail",
