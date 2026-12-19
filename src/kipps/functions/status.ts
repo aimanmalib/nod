@@ -5,6 +5,7 @@ import { fill, textsFor } from "../texts";
 import { contactTag } from "../contacts";
 import { guestUpdateText } from "../effect";
 import { bad, ok, text, type Fn } from "./shape";
+import { ANSWERED_EVENT, hasDecision } from "./answered";
 
 // check_status(escalation_id | booking_code, lang): where a request stands, in words for the guest. `handover: true` when a
 // manager took it over or the card could not be delivered (the agent hands the chat to a person). `contact_tag` once the
@@ -32,7 +33,12 @@ export const checkStatus: Fn = (ctx, input) => {
   const esc = id ? ctx.store.get(id) : ctx.store.latestFor(code);
   if (!esc) return ok({ found: false });
   const handover = esc.outcome === "taken_over" || ctx.store.hasEvent(esc.id, "kipps.handover");
+  // A decided request is answered here as well (X2a): `answered_request` names it, and the first such answer is marked.
+  const decided = hasDecision(esc);
+  if (decided && !ctx.store.hasEvent(esc.id, ANSWERED_EVENT))
+    ctx.log.append({ kind: ANSWERED_EVENT, booking_code: esc.booking_code, ref: esc.id, data: { fn: "check_status", state: esc.state, outcome: esc.outcome } });
   return ok({
+    ...(decided ? { answered_request: esc.id } : {}),
     found: true,
     escalation_id: esc.id,
     type: esc.type,

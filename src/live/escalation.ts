@@ -3,10 +3,11 @@
 // event log (`events`, rows of this request by `ref`) and `function_calls` (by booking code); the steps are data in
 // config/live-run.json `escalation.steps`. No guest text, number or decision link is read or kept.
 
-export type EscalationStep = { step: string; event?: string[]; fn?: string[]; after?: string; any_booking?: boolean; required: boolean };
+/** `same_request`: a function call counts only when its answer named this request (function_calls.answered, X2a). */
+export type EscalationStep = { step: string; event?: string[]; fn?: string[]; after?: string; any_booking?: boolean; same_request?: boolean; required: boolean };
 export type EscalationRequest = { id: string; type: string; priority: string; state: string; outcome: string | null; booking_code: string | null; created_at: string };
 export type EventRow = { at: string; kind: string; ref: string | null };
-export type CallRow = { at: string; fn: string; status: number; booking_code: string | null };
+export type CallRow = { at: string; fn: string; status: number; booking_code: string | null; answered?: string | null };
 
 export type StepTime = { step: string; at: string | null; after_ask_s: number | null };
 export type Timeline = {
@@ -43,7 +44,7 @@ export function pickRequest(db: Reader, since: string, id?: string): EscalationR
 /** Event rows of the request and the function calls from `from` on (all of them: inbox reads carry no booking code). */
 export function requestRows(db: Reader, req: EscalationRequest, from: string): { events: EventRow[]; calls: CallRow[] } {
   const events = db.prepare("SELECT at, kind, ref FROM events WHERE ref = ? ORDER BY id").all(req.id) as EventRow[];
-  const calls = db.prepare("SELECT at, fn, status, booking_code FROM function_calls WHERE at >= ? ORDER BY id").all(from) as CallRow[];
+  const calls = db.prepare("SELECT at, fn, status, booking_code, answered FROM function_calls WHERE at >= ? ORDER BY id").all(from) as CallRow[];
   return { events, calls };
 }
 
@@ -60,6 +61,7 @@ export function escalationTimeline(req: EscalationRequest, steps: EscalationStep
         ? rows.calls
             .filter((c) => s.fn!.includes(c.fn) && c.status < 400)
             .filter((c) => s.any_booking || !req.booking_code || !c.booking_code || c.booking_code === req.booking_code)
+            .filter((c) => !s.same_request || c.answered === req.id)
             .map((c) => c.at)
         : [];
       at = [...events, ...calls].filter((t) => (s.after ? t > after : t >= after)).sort()[0] ?? null;

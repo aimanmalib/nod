@@ -12,6 +12,8 @@ export const STATUS_OF: Record<string, string> = {
   handover: "sent_to_manager",
   safety: "sent_to_manager",
   busy: "busy",
+  // The decision of the guest's earlier request, asked about again (X2a): the agent sends `message_hint` unchanged.
+  answered: "answered",
 };
 
 export function withPrdNames(fn: string, body: Record<string, unknown>): Record<string, unknown> {

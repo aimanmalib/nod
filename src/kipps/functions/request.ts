@@ -5,6 +5,7 @@ import type { EscalationType, Fields, Request } from "@/src/policy/types";
 import type { Ctx } from "../desk";
 import { fill, hintText, textsFor } from "../texts";
 import { act, toManager } from "./act";
+import { answerDecision, unansweredDecision } from "./answered";
 import { escalate } from "./escalate";
 import { judgeStayFor } from "./judge-stay";
 import { bad, META, ok, text, type Fn, type FnResult, type Input } from "./shape";
@@ -48,6 +49,13 @@ export const requestAction: Fn = (ctx, input) => {
   const now = ctx.now().getTime();
   const load = ctx.rate.load(code, now);
   ctx.rate.hit(code, now);
+  // A manager decided this booking's last request and the guest has not heard it in the chat (X2a, ./answered.ts): the same type
+  // again is the guest asking how it went, so the decision is the whole answer; any other request carries it in front.
+  const prior = unansweredDecision(ctx, code ?? "");
+  if (prior && prior.type === type) {
+    const said = answerDecision(ctx, prior, "request_action");
+    return ok({ result: "answered", escalation_id: prior.id, answered_request: prior.id, state: prior.state, outcome: prior.outcome, reply: said });
+  }
   const pending = ctx.store.incompleteFor(dedupeKey(req));
   const open = ctx.store.openList().filter((o) => o.id !== pending?.id) as { id: string; type: EscalationType; key: string }[];
   const facts = ctx.pms.facts(code ?? "", open);
@@ -85,6 +93,11 @@ export const requestAction: Fn = (ctx, input) => {
     }
   };
   const res = outcome();
+  if (prior) {
+    const said = answerDecision(ctx, prior, "request_action");
+    res.body.answered_request = prior.id;
+    res.body.reply = typeof res.body.reply === "string" ? `${said}\n${res.body.reply}` : said;
+  }
   if (!stay) return res;
   // The guest learns the stay once, in front of the answer; the agent gets the code to use from here on.
   const b = stay.booking;

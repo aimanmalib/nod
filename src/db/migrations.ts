@@ -243,4 +243,11 @@ export const migrations: Migration[] = [
     // live run reader prints the median, p95 and the count over the limit in config/live-run.json function_ms_limit.
     sql: `ALTER TABLE function_calls ADD COLUMN ms INTEGER;`,
   },
+  {
+    id: 13,
+    name: "function_calls_answered",
+    // The request whose decision a call's answer carried to the guest (X2a, D80): the live run reader counts guest_answered only
+    // on a call that names the same request. A plain ADD COLUMN: no table is rebuilt, no row is lost.
+    sql: `ALTER TABLE function_calls ADD COLUMN answered TEXT;`,
+  },
 ];

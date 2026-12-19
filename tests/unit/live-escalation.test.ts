@@ -97,6 +97,22 @@ describe("live:escalation timeline", () => {
     expect(by.guest_answered).toBe(90);
   });
 
+  test("X2a: a call after the decision that did not carry it is not the answer; the request_action that did is", async () => {
+    const d = deskCtx();
+    const id = await ask(d);
+    d.clock.t += 30_000;
+    await decide(d, id);
+    d.clock.t += 20_000;
+    await runFunction(d.ctx, "answer_lookup", { question_en: "wifi password", topic: "wifi" });
+    await runFunction(d.ctx, "guest_context", { phone: GUEST });
+    expect(read(d, id).missing).toEqual(["guest_answered"]);
+    d.clock.t += 40_000;
+    const r = await runFunction(d.ctx, "request_action", { booking_code: "NOD-0001", type: "late_checkout", until_time: "14:00", guest_lang: "en", phone: GUEST });
+    expect(r.body.answered_request).toBe(id);
+    const by = Object.fromEntries(read(d, id).steps.map((s) => [s.step, s.after_ask_s]));
+    expect(by.guest_answered).toBe(90);
+  });
+
   test("no request since the start: none to follow", () => {
     expect(pickRequest(deskCtx().ctx.db, SINCE)).toBeNull();
   });

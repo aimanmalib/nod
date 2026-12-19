@@ -191,7 +191,7 @@
     "min_overlap": 0.5
   },
   "escalation": {
-    "_about": "One full escalation of a live run (docs/LIVE-RUN.md step 4, W3e): the times of each step, read from the server's event log and function_calls by scripts/live-escalation.mjs into evidence/live/<YYYYMMDD>-escalation.json. A step is the first matching row at or after the request was opened (minus window_slack_s), and after the step named in `after`. `required` steps make the escalation complete; `inbox` happens only when a manager asks the bot for their cards.",
+    "_about": "One full escalation of a live run (docs/LIVE-RUN.md step 4, W3e): the times of each step, read from the server's event log and function_calls by scripts/live-escalation.mjs into evidence/live/<YYYYMMDD>-escalation.json. A step is the first matching row at or after the request was opened (minus window_slack_s), and after the step named in `after`. `required` steps make the escalation complete; `inbox` happens only when a manager asks the bot for their cards. `same_request`: a function call counts only when its answer named this request (function_calls.answered), so guest_answered is the call that carried the decision to the guest, not any call after it (X2a, D80).",
     "steps": [
       {
         "step": "asked",
@@ -247,10 +247,12 @@
       {
         "step": "guest_answered",
         "fn": [
-          "check_status",
-          "guest_context"
+          "request_action",
+          "answer_lookup",
+          "check_status"
         ],
         "after": "decided",
+        "same_request": true,
         "required": true
       }
     ]

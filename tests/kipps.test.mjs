@@ -86,6 +86,14 @@ test("W3e retry 6 / D78: rule 5 passes on the decision link that request_action'
   assert.match(rule5, /when its `reply` ends with a decision link \(judge mode: the guest also plays the duty manager\) send that last line unchanged, link included/);
 });
 
+test("X2a / D80: rule 5 sends a guest's status question to request_action and tells a carried decision first", () => {
+  // Kipps never delivered check_status in the live runs; request_action did. The decision of a request now rides on it.
+  const agent = read("kipps/agent.md");
+  const rule5 = agent.slice(agent.indexOf("\n---\n") + 5).match(/^5\. .*$/m)[0];
+  assert.match(rule5, /When the guest asks how a request went .* call `request_action` again with the same booking code and type: on `answered` send its `message_hint` unchanged/);
+  assert.match(rule5, /Whenever a result carries `answered_request`, its `message_hint` starts with the manager's decision: tell it first/);
+});
+
 test("W3e retry 2 / D75: rule 11 makes the inbox function the first and only action for «cards»", () => {
   // 19 Dec, second try: lr-06 called request_action for real, but «cards» was answered with a list made from the chat and no
   // manager_inbox call, so no decision link came back (evidence/live/20261219-escalation-w3e2.json, function_calls: one row).

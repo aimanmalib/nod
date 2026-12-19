@@ -1619,3 +1619,29 @@ value, never a body value. The answer stays 404.
 it fails on the old code, which has no `refusal` export.
 
 **Undo.** Put back the single «wrong secret or key» line in the route; `authorized()` keeps working either way.
+
+## D80. The decision goes back to the guest through request_action and answer_lookup (19 December 2026)
+
+**Context.** Kipps sends a WhatsApp message only when the guest writes, and in the live runs `check_status`, `manager_inbox`
+and `manager_cards` never reached the server, while `request_action` and `answer_lookup` did (`evidence/live/`, D76–D78). The
+step `guest_answered` of `config/live-run.json` counted any `check_status` or `guest_context` after the decision, even one that
+did not carry it.
+
+**Decision.** `src/kipps/functions/answered.ts`: when a booking's newest request is decided, executed, closed or expired and the
+guest has not been told in the chat, the next `request_action` or `answer_lookup` for that booking (code passed, or the
+sender's judge stay) carries the decision in `reply`, from the guest's language file (`statusReply`, four languages), and names
+it in `answered_request`. The same request type again is the guest asking how it went: the answer is the decision alone
+(`result` and `status` `answered`), no second request opens. Any other request gets the decision in front of its own reply.
+The event `guest.answered` marks the request, so this happens once. `check_status` names `answered_request` for a decided
+request as before it answered. Migration 13 adds `function_calls.answered` (plain `ADD COLUMN`); the reader's step option
+`same_request` counts a call only when it names the same request, and `guest_answered` now lists `request_action`,
+`answer_lookup` and `check_status` (not `guest_context`, which never carries a decision). Rule 5 of `kipps/agent.md`: a
+status question goes to `request_action` with the same booking code and type, and a result with `answered_request` is told
+first. No function is added in Kipps; `answer_lookup` takes `booking_code` and `phone` when the agent passes them, but the
+Kipps parameter list is unchanged, so on the live agent the decision rides on `request_action`.
+
+**Check.** `tests/unit/answered.test.ts`, `tests/unit/live-escalation.test.ts` "X2a" and `tests/kipps.test.mjs` "X2a / D80";
+all fail on the old code.
+
+**Undo.** Drop the three call sites of `answered.ts`, the `same_request` key and the rule 5 sentence; the column stays
+(empty).
