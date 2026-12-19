@@ -25,6 +25,7 @@
     "kipps:flow": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-flow.mjs",
     "kipps:voice": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-voice-call.mjs",
     "kipps:template-send": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-template-send.mjs",
+    "kipps:contact": "node scripts/kipps-contact-snapshot.mjs",
     "kipps:status": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/kipps-status.mjs",
     "kipps:apply": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON kipps/apply.ts",
     "live:sends": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/live-sends.mjs",

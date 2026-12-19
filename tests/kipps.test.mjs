@@ -177,3 +177,34 @@ test("KJ11 / D44: short card ≤ 5 body parameters, link in the body or a URL bu
   for (const t of drafts) assert.ok(kept.includes(`\`${t.name}\``), `${t.name} is not in the «not submittable» list`);
   for (const t of submit) assert.ok(!kept.includes(`\`${t.name}\``), `${t.name} is listed as not submittable`);
 });
+
+test("X1 (2): the contact snapshot keeps stage, status and nod tags, never the number, the name or what the guest typed", async () => {
+  const { snapshot } = await import("../scripts/kipps-contact-snapshot.mjs");
+  const phone = ["+91", "90000", "00042"].join(" ");
+  const list = {
+    count: 2,
+    results: [
+      { id: 7, phone_number: ["+91", "90000", "00043"].join(""), name: "Other", custom_fields: { stage: "new" }, tags: [] },
+      {
+        id: 9,
+        phone_number: phone.replace(/ /g, ""),
+        name: "Asha Guest",
+        custom_fields: { stage: "decided", request_status: "executed", last_request: "late checkout 2pm", room: "204", booking_code: "" },
+        tags: [{ name: "nod:late_checkout:approved" }, "vip"],
+        updated_at: "2026-12-19T15:06:49",
+      },
+    ],
+  };
+  const out = snapshot(list, phone, "salt");
+  assert.equal(out.found, true);
+  assert.equal(out.fields.stage, "decided");
+  assert.equal(out.fields.request_status, "executed");
+  assert.equal(out.fields.last_request, "set");
+  assert.equal(out.fields.room, "set");
+  assert.equal(out.fields.booking_code, "empty");
+  assert.deepEqual(out.nod_tags, ["nod:late_checkout:approved"]);
+  const text = JSON.stringify(out);
+  for (const leak of ["90000", "Asha", "late checkout", "204", "vip", '"9"']) assert.ok(!text.includes(leak), leak);
+  assert.match(out.contact, /^[0-9a-f]{16}$/);
+  assert.deepEqual(snapshot({ results: [] }, phone, "salt"), { found: false });
+});

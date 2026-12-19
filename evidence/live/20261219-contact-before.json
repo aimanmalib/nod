@@ -1,0 +1,29 @@
+{
+  "measured_at": "2026-12-19T17:53:39.345Z",
+  "tag": "before",
+  "read": {
+    "method": "GET",
+    "path": "/api/v1/contacts/contacts/",
+    "query": "search",
+    "status": 200
+  },
+  "credits_spent": 0,
+  "guest": "live-run guest chat (number not kept)",
+  "found": true,
+  "contact": "6ce80ca6bd4cd578",
+  "fields": {
+    "booking_code": "set",
+    "room": "empty",
+    "guest_lang": "en",
+    "last_request": "set",
+    "request_status": "expired",
+    "csat": null,
+    "stage": "closed"
+  },
+  "nod_tags": [
+    "nod:fee_waiver:expired",
+    "nod:late_checkout:expired",
+    "nod:pickup:expired"
+  ],
+  "contact_updated_at": "2026-12-19T15:06:49.487508"
+}

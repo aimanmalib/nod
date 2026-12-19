@@ -31,6 +31,9 @@ offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the sui
    Marking the chat resolved in the Kipps inbox does not start a new conversation (19 Dec). The request expires after about
    3 minutes on the judge-mode fast clock: approve within that time. In judge mode the agent's answer to lr-06 ends with the
    decision link (D78); «cards» is only needed when that line is missing.
+   The guest's Kipps contact (stage, request status, `nod:` tags; no number or name) is read before step 1 and after step 4 with
+   `npm run kipps:contact -- --tag before --write` and `--tag after --write` (`NOD_LIVE_GUEST`, `NOD_LINK_SECRET` set): the two
+   files `evidence/live/<YYYYMMDD>-contact-<tag>.json` show whether the stage moved during the escalation.
 5. Message lr-20 asks for a person: the agent hands the chat over and stops replying. That is the expected end.
 6. Record the chat screen (it feeds the video) and read the credit balance again.
 
