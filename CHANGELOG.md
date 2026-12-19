@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.5] - 2026-12-19
+
 ### Changed
 - Demo video, second cut (3:51.8, D86): the template card shows all eight approved templates, the suite card 47 of 47 with 17
   escalations, the closing line says no phone has rung for the voice call; five scenes cut, including the manager inbox line no
