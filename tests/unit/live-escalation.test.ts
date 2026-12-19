@@ -113,6 +113,19 @@ describe("live:escalation timeline", () => {
     expect(by.guest_answered).toBe(90);
   });
 
+  test("X2a: a call that carried ANOTHER request's decision is not this request's answer; the one naming this request is", async () => {
+    const d = deskCtx();
+    const id = await ask(d);
+    d.clock.t += 30_000;
+    await decide(d, id);
+    const row = d.ctx.db.prepare("INSERT INTO function_calls (at, fn, status, result, booking_code, answered) VALUES (?, 'request_action', 200, 'decided', 'NOD-0001', ?)");
+    row.run(new Date(d.clock.t + 20_000).toISOString(), `${id}-other`);
+    expect(read(d, id).missing).toEqual(["guest_answered"]);
+    row.run(new Date(d.clock.t + 60_000).toISOString(), id);
+    const by = Object.fromEntries(read(d, id).steps.map((s) => [s.step, s.after_ask_s]));
+    expect(by.guest_answered).toBe(90);
+  });
+
   test("no request since the start: none to follow", () => {
     expect(pickRequest(deskCtx().ctx.db, SINCE)).toBeNull();
   });
