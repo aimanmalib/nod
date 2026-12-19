@@ -4,7 +4,8 @@ import { z } from "zod";
 // human_request when a guest message got no function call and the agent's reply shows it did not act. The word lists are data:
 // a reply is matched by lower-case substring, no model and no translation (D-N3, D-N10).
 
-const words = z.array(z.string().min(2).transform((s) => s.toLowerCase())).min(1);
+const wordList = z.array(z.string().min(2).transform((s) => s.toLowerCase()));
+const words = wordList.min(1);
 
 export const watchSchema = z.object({
   /** Off = no reads, no escalations. */
@@ -23,13 +24,28 @@ export const watchSchema = z.object({
   error_reply: words,
   /** An agent reply with one of these, and no request_action = it promised a person without asking one. */
   promise_reply: words,
+  /** An agent reply with one of these, and no call = it asked leave to act instead of acting («would you like me to…», D61).
+   *  Empty = off. */
+  offer_reply: wordList,
+  /** A guest line with one of these and no judge_mode call = the agent skipped judge mode; with judge.by_phone the monitor
+   *  links a sandbox stay to that chat's number (D61). No message is sent. */
+  judge_text: words,
+  /** With judge.by_phone: a window whose only calls are request_action → needs_info with no sender number, in a chat that has
+   *  a judge stay, = stuck at «booking code?»; the monitor opens the request on that stay (D61). */
+  stuck_needs_info: z.boolean(),
   /** request_action's `reason` for the opened human_request. */
   reason: z.string().regex(/^[a-z_]+$/),
   /** The card's «Ask» slot: {text} = the guest's words as sent (not translated). */
   ask_en: z.string().includes("{text}"),
   /** The card's «Tried» slot: {why} = one of `why`. */
   tried: z.string().includes("{why}"),
-  why: z.object({ no_reply: z.string().min(1), error_reply: z.string().min(1), promise_reply: z.string().min(1) }),
+  why: z.object({
+    no_reply: z.string().min(1),
+    error_reply: z.string().min(1),
+    promise_reply: z.string().min(1),
+    offer_reply: z.string().min(1),
+    needs_info_no_number: z.string().min(1),
+  }),
   /** The card's «Room» slot when the sender has no stay Nod knows. */
   unknown_room: z.string().min(1),
 });

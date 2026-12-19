@@ -1,41 +1,15 @@
 import { describe, expect, test } from "vitest";
-import type { WatchConfig } from "@/src/config/watch-schema";
-import { watchSchema } from "@/src/config/watch-schema";
 import { runFunction } from "@/src/kipps/functions";
-import type { FunctionCall } from "@/src/live/calls";
 import type { ChatLine } from "@/src/live/conversation";
 import { misses } from "@/src/watch/rules";
 import { tickWatch } from "@/src/watch/runner";
-import { deskCtx, GUEST, phone, PRIMARY } from "./kipps-fixture";
+import { GUEST, phone, PRIMARY } from "./kipps-fixture";
 import { NOW } from "./pms-fixture";
+import { agent, call, type Conv, guest, kippsAt, page, reads, WATCH, watchDesk } from "./watch-fixture";
 
 // The server-side fallback for a missed function call (J20, D51). Live run of 18 December: four guest messages got an
 // error-style reply with no function call («trouble sending, try again») and one reply promised the duty manager with no call.
-// Frozen config here, so the tests do not pin the word lists in config/nod.json.
-
-const WATCH: WatchConfig = watchSchema.parse({
-  enabled: true,
-  path: "/integrations/whatsapp-conversation-by-number/",
-  poll_s: 60,
-  settle_s: 90,
-  max_age_min: 30,
-  max_pages: 2,
-  acted_fns: ["request_action", "answer_lookup", "judge_mode"],
-  error_reply: ["trouble", "try again"],
-  promise_reply: ["manager"],
-  reason: "agent_missed",
-  ask_en: "Guest wrote: {text}",
-  tried: "{why}; monitor",
-  why: { no_reply: "no answer", error_reply: "error reply", promise_reply: "promised a person" },
-  unknown_room: "not given",
-});
-
-const ago = (s: number) => new Date(NOW.getTime() - s * 1000).toISOString();
-/** Kipps writes times without a zone. */
-const kippsAt = (s: number) => ago(s).replace("Z", "");
-const guest = (s: number, text: string): ChatLine => ({ from: "guest", text, at: ago(s) });
-const agent = (s: number, text: string): ChatLine => ({ from: "agent", text, at: ago(s) });
-const call = (s: number, fn: string): FunctionCall => ({ at: ago(s), fn, status: 200, result: "ok", booking_code: null, sender: "other" });
+// Config and helpers: ./watch-fixture.ts.
 
 describe("which guest messages the agent missed", () => {
   const chat = (lines: ChatLine[]) => [{ phone: GUEST, lines }];
@@ -71,28 +45,13 @@ describe("which guest messages the agent missed", () => {
   });
 });
 
-type Msg = { role: string; content: string; created_at: string };
-const page = (convs: { phone_number: string; messages: Msg[] }[]) => ({ results: convs.map((c) => ({ ...c, has_more_messages: false })) });
-const missed = (who: string): { phone_number: string; messages: Msg[] } => ({
+const missed = (who: string): Conv => ({
   phone_number: who.replace("+", ""),
   messages: [
     { role: "user", content: "AC kharab hai, room badal do", created_at: kippsAt(600) },
     { role: "assistant", content: "I'm having trouble processing that, please try again", created_at: kippsAt(590) },
   ],
 });
-
-function watchDesk(pages: unknown[], o: { enabled?: boolean; status?: number } = {}) {
-  let n = 0;
-  return deskCtx({
-    reply: (c) => {
-      if (c.method === "GET" && c.url.includes(WATCH.path)) return Response.json(pages[n++] ?? { results: [] }, { status: o.status ?? 200 });
-      return Response.json({ ok: true });
-    },
-    nod: (nod) => ({ ...nod, watch: { ...WATCH, enabled: o.enabled ?? true } }),
-  });
-}
-
-const reads = (calls: { method: string; url: string }[]) => calls.filter((c) => c.method === "GET" && c.url.includes(WATCH.path));
 
 describe("the monitor's pass", () => {
   test("off = no read and nothing opened", async () => {

@@ -5,12 +5,15 @@ import { requestAction } from "@/src/kipps/functions/request";
 import { fill } from "@/src/kipps/texts";
 import { callsSince } from "@/src/live/calls";
 import { conversationsOf, pickConversation } from "@/src/live/conversation";
+import { linkJudges } from "./judge";
 import { misses, type Chat, type Miss } from "./rules";
 
 // The monitor's timer (J20, D51): every watch.poll_s it reads the WhatsApp conversations in Kipps (one GET, up to max_pages),
 // finds the guest messages the agent missed (./rules.ts) and opens one human_request for each, through the same request_action
 // path the agent uses, so the card, the ladder and /board work as usual. A manager's own chat is never judged. Each message is
 // acted on once: a salted hash of number + time is kept in watch_seen. Off unless config/nod.json watch.enabled is true.
+// With judge.by_phone (D61) it first links a judge stay to chats that asked for judge mode (./judge.ts), and a request stuck at
+// needs_info with no number is opened on that chat's judge stay; a chat with no judge stay is left alone (a real guest needs a code).
 
 export type WatchResult = { why: Miss["why"]; escalation_id: string | null; result: string };
 
@@ -54,15 +57,22 @@ export async function tickWatch(ctx: Ctx): Promise<WatchResult[]> {
   const since = new Date(now.getTime() - cfg.max_age_min * 60_000).toISOString();
   const chats = chatsOf(pages).filter((c) => !ctx.managers.isManager(c.phone));
   const seen = ctx.db.prepare("SELECT 1 FROM watch_seen WHERE key = ?");
-  const fresh = misses(chats, callsSince(ctx.db, since), now, cfg).filter((m) => !seen.get(seenKey(ctx, m)));
+  const calls = callsSince(ctx.db, since);
+  linkJudges(ctx, chats, calls);
+  const byPhone = ctx.nod.judge.by_phone;
+  const fresh = misses(chats, calls, now, cfg, { byPhone }).filter((m) => !seen.get(seenKey(ctx, m)));
   const out: WatchResult[] = [];
-  for (const m of fresh) out.push(await open(ctx, m));
+  for (const m of fresh) {
+    const r = await open(ctx, m);
+    if (r) out.push(r);
+  }
   return out;
 }
 
-async function open(ctx: Ctx, m: Miss): Promise<WatchResult> {
+async function open(ctx: Ctx, m: Miss): Promise<WatchResult | null> {
   const cfg = ctx.nod.watch;
   const stay = knownJudgeStay(ctx, m.phone);
+  if (m.why === "needs_info_no_number" && !stay) return null;
   const r = await requestAction(ctx, {
     type: "human_request",
     reason: cfg.reason,

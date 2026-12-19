@@ -48,3 +48,11 @@ export function knownJudgeStay(ctx: Ctx, phone: string): Booking | undefined {
   const b = known ? ctx.pms.booking(known) : undefined;
   return b && b.status === "booked" ? b : undefined;
 }
+
+/** Link a stay judge_mode already made (no number reached it) to the sender; false when the code is not a booked judge stay. */
+export function linkJudgeStay(ctx: Ctx, phone: string, code: string): boolean {
+  const b = ctx.pms.booking(code);
+  if (!b || b.status !== "booked" || !code.startsWith(ctx.nod.judge.code_prefix) || !phone.replace(/\D/g, "")) return false;
+  bySender(ctx).set(key(ctx, phone), b.code);
+  return true;
+}

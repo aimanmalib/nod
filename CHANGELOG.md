@@ -7,8 +7,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.20] - 2026-12-19
+
+### Added
+
+- The monitor closes the three gaps of the first WhatsApp run (D61): a reply that asks leave to act («would you like me
+  to…») with no call opens a request; a chat that asked for judge mode with no numbered `judge_mode` call gets a sandbox
+  stay linked to its number (nothing is sent to it); and, in such a chat, a request stuck at «booking code?» because no
+  number arrived is opened on that stay. Word lists and switches in `config/nod.json` `watch`.
+
 ### Changed
 
+- Agent rules 5 and 9: call `request_action` as soon as the guest asks, never ask whether to send it, never mention the
+  manager without `sent_to_manager`; «judge mode» = `judge_mode` first and alone.
 - The demo video is rebuilt at 4:23 from the hosted 0.2.19 screens: the limits line gives the first WhatsApp run as
   measured, and a new line shows the four templates Meta approved and the one test send (D60).
 - The hourly demo watch now runs until 29 December (five days past the announced results) instead of stopping on the

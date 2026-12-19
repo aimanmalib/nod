@@ -35,6 +35,16 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   second run shows whether such a reply comes from a call that reached Nod. `server_ms` in the read-back counts answers over the
   5-second limit Kipps sets.
 
+## Monitor: judge chats are matched by time, not by number
+
+- **What it does (D61).** When a chat asks for judge mode and no `judge_mode` call carried the sender's number, Nod's monitor
+  links a sandbox stay to that chat, and a request stuck at «booking code?» in that chat is opened on the stay. Function calls
+  carry no number, so a call is tied to a chat only because it fell between that chat's guest message and the next one.
+- **What can go wrong.** Two judge chats whose messages interleave can have their calls swapped: one judge's request may land
+  on the other judge's stay. A real guest's chat is never escalated this way (no judge stay, no flag), and `judge.by_phone: false`
+  turns all of it off. The escalations the monitor opens are counted apart from the agent's calls; the agent's score does not
+  change.
+
 ## Manager cards: the pull path is built, no card has reached a phone yet
 
 - **What works.** A manager on the list (`NOD_MANAGERS` or `state/managers.json`, D-N11) who writes «cards» (or «pending», «inbox») to the bot gets every request

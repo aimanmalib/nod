@@ -1255,3 +1255,30 @@ tag stay with the rest of the video row; when the second run's recording exists,
 (length ≤ 300 s, −16 LUFS, peak, picture and sound lengths) into `video/JANA.json`.
 
 **Undo.** `git revert` of this change restores the 4:07 script and timings; the 4:07 mp4 was not uploaded anywhere.
+
+## D61. The monitor closes the three gaps of the first WhatsApp run, and the agent rules forbid asking leave (19 December 2026)
+
+**Context.** The live run of 18 December scored 12 of 20 right calls and none of 5 escalations reached a manager
+(`evidence/live/20261218.json`). Three gaps were left after D49–D53: the agent asked «would you like me to request…» instead of
+calling (lr-06), which the monitor did not flag because it is an ordinary reply; «judge mode» was answered from the instructions
+with no `judge_mode` call; and with no sender number every request stopped at `needs_info` «booking code?». Whether Kipps passes
+the sender's number at all is not measured yet (`function_calls` has no `sender_from` other than `none` since the run). The
+monitor is the only part of Nod that sees each chat's number, through the Kipps conversation list.
+
+**Decision.** Two layers. (1) Agent rules 5 and 9 (`kipps/agent.md`): call `request_action` as soon as the guest asks, never ask
+whether to send it, never mention the manager without `sent_to_manager`; «judge mode» = `judge_mode` as the first and only
+action. (2) The monitor (`src/watch/`, words and switches in `config/nod.json` `watch`): a reply with an `offer_reply` phrase
+and no call is a miss (`offer_reply`); with `judge.by_phone`, a guest line with a `judge_text` phrase and no `judge_mode` call
+that carried a number links a sandbox stay to that chat (the stay `judge_mode` made when its code is in the call log, else a new
+one; event `watch.judge_linked`, nothing is sent); and with `judge.by_phone` and `stuck_needs_info`, a window whose only calls are
+`request_action` → `needs_info` with no number, in a chat that has a judge stay, opens a `human_request` on that stay
+(`needs_info_no_number`). A chat with no judge stay is left alone: a real guest does need a booking code. Matching is still by
+time; two judge chats in the same window can be swapped (`docs/LIMITS.md`). Word matching stays lower-case substrings from
+config, no model and no translation (D-N3, D-N10). The agent's score (`function_calls`) does not change; the monitor's
+escalations are its own rows in `watch_seen`.
+
+**Check.** `tests/unit/watch-judge.test.ts` (8 of its 10 tests fail on the D52 monitor) and `tests/unit/watch.test.ts`.
+
+**Undo.** `config/nod.json` `watch.offer_reply: []` and `watch.stuck_needs_info: false` (or `judge.by_phone: false`, which also
+stops the links), then deploy; or `bash deploy/deploy.sh --rollback` to 0.2.19. The agent rules go back by choosing the Kipps
+version of 18 December, 05:34:31 PM in the Versions menu.
