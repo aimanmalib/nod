@@ -77,6 +77,12 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager
   (`/api/health` `managers: 1`) and `manager_inbox` is on the live agent (`evidence/templates.json`), but no manager has used
   it from WhatsApp yet: neither run has a `manager_inbox` call.
+- **The full loop on WhatsApp: one attempt, failed.** On 19 December a third short run (a late-checkout ask, then «cards»
+  from the manager's phone, in the same chat as run 2) got two replies and no function call: the server holds no call,
+  event or request for that window ([reading](../evidence/live/20261219-w3e-attempt.json)). The agent said the duty manager
+  had been asked and listed three decision links that do not exist, copied from earlier in the chat. With no request there
+  was nothing to approve. Rule 2 of the agent's instructions now says only a result returned in the same turn counts and no
+  web address may be written unless a function gave it (D74); a retry in a new chat is planned before the deadline.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.

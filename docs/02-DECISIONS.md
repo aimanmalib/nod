@@ -1499,3 +1499,20 @@ Menindih: the «not readable» reason in D72 (its result rows stand).
 **Check.** `tests/unit/live-languages.test.ts` "the voice clip matches its record" (hash of the committed file).
 
 **Undo.** Delete the clip and its record; LIMITS falls back to D72's wording.
+
+## D74. The agent may only trust results from the same turn and may not write web addresses of its own (19 December 2026)
+
+**Context.** The one full escalation on WhatsApp (plan row W3e) was tried in the same chat as the second live run. The agent
+answered the late-checkout ask and the manager's «cards» from what the chat already showed: it said the manager had been asked
+and listed three decision links that do not exist, with no function call (`evidence/live/20261219-w3e-attempt.json`, server
+log: 0 calls, 0 events, 0 requests in the window). Rule 2 already said function results are the only source of truth; a long
+chat full of earlier answers outweighed it.
+
+**Decision.** Rule 2 of `kipps/agent.md` adds two sentences: only a result returned in this turn counts (call the function
+again even if the chat shows a similar answer), and no web address unless it came from a function result in this turn. The rule
+count stays twelve. The retry pastes the new instructions and, where the Kipps inbox lets the old conversation be closed,
+starts a new one, so earlier replies are not in the model's context. LIMITS states the failed attempt now; it changes only when a retry is read back.
+
+**Check.** `tests/kipps.test.mjs` "W3e retry / D74" (fails on the old rule 2).
+
+**Undo.** Revert rule 2 and its test; the evidence file and the LIMITS lines stay (they describe what happened).

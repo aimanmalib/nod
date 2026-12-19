@@ -1,4 +1,4 @@
-// npm run live:escalation -- --db <copy of nod.db> --since <ISO start of the run> [--id <request id>] [--write]
+// npm run live:escalation -- --db <copy of nod.db> --since <ISO start of the run> [--id <request id>] [--write] [--tag <name>]
 // One full escalation of the live run (docs/LIVE-RUN.md step 4, W3e): when the guest asked, the request opened and went to the duty
 // manager, the manager decided, and the guest got the answer by writing again. Read from a copy of the server's database only (no
 // Kipps call, no credits); steps are config/live-run.json `escalation.steps`, matching in src/live/escalation.ts. --write saves
@@ -9,7 +9,7 @@ import { parseArgs } from "node:util";
 import { checkSteps, escalationTimeline, pickRequest, requestRows } from "../src/live/escalation.ts";
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
-const { values: a } = parseArgs({ options: { db: { type: "string" }, since: { type: "string" }, id: { type: "string" }, write: { type: "boolean", default: false } } });
+const { values: a } = parseArgs({ options: { db: { type: "string" }, since: { type: "string" }, id: { type: "string" }, tag: { type: "string" }, write: { type: "boolean", default: false } } });
 const fail = (msg) => {
   console.error(msg);
   process.exit(2);
@@ -40,5 +40,6 @@ const out = {
 console.log(JSON.stringify(out, null, 2));
 if (a.write) {
   mkdirSync(at("evidence/live/"), { recursive: true });
-  writeFileSync(at(`evidence/live/${since.toISOString().slice(0, 10).replace(/-/g, "")}-escalation.json`), JSON.stringify(out, null, 2) + "\n");
+  const tag = a.tag ? `-${a.tag.replace(/[^a-z0-9-]/gi, "")}` : ""; // a second run on the same day keeps the first file (D74)
+  writeFileSync(at(`evidence/live/${since.toISOString().slice(0, 10).replace(/-/g, "")}-escalation${tag}.json`), JSON.stringify(out, null, 2) + "\n");
 }

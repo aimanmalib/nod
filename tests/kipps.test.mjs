@@ -55,6 +55,16 @@ test("W1 / D54: the pasted instructions open with the {{phone_number}} line and 
   assert.match(rule1, /Never ask a guest to write in another language/);
 });
 
+test("W3e retry / D74: rule 2 says only this turn's function results count and no web address is made up", () => {
+  // 19 Dec: in a long chat the agent copied earlier replies ("I've asked the duty manager", three decision links that do not
+  // exist) without calling any function; the server log holds no call for that window (evidence/live/20261219-w3e-attempt.json).
+  const agent = read("kipps/agent.md");
+  const rule2 = agent.slice(agent.indexOf("\n---\n") + 5).match(/^2\. .*$/m)[0];
+  assert.match(rule2, /only a result returned in this turn counts, never an earlier message of the chat/);
+  assert.match(rule2, /call the function again/);
+  assert.match(rule2, /Never write a web address unless it came, character for character, from a function result in this turn/);
+});
+
 test("functions.json matches the server and config/escalation.json", () => {
   const spec = json("kipps/functions.json");
   const served = [...read("src/kipps/functions/index.ts").matchAll(/^\s+(\w+): \w+,$/gm)].map((m) => m[1]);

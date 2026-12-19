@@ -26,6 +26,8 @@ offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the sui
    messages, so a reply time is read while it is still there, and each later read keeps the times an earlier one found (D55).
 4. After message lr-06, open the decision link the agent sent and approve, then ask the bot about the request (for example "Any news
    on my late checkout?") before lr-07: that is when the guest gets the answer (the line falls in lr-06's window and does not change its score). `live:escalation` times these steps.
+   Run this step in a new conversation: in a long chat the agent once copied earlier answers and links without calling any
+   function (D74). A second escalation on the same day is read with `--tag <name>` so the first file stays.
 5. Message lr-20 asks for a person: the agent hands the chat over and stops replying. That is the expected end.
 6. Record the chat screen (it feeds the video) and read the credit balance again.
 

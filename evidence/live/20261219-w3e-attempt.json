@@ -1,0 +1,25 @@
+{
+  "question": "In the third short live run (one escalation end to end, 19 December), did the Kipps agent call Nod's functions?",
+  "measured_at": "2026-12-19T12:30:29Z",
+  "window": {
+    "from": "2026-12-19T11:52:41Z",
+    "to": "2026-12-19T11:56:03Z"
+  },
+  "messages_sent": 2,
+  "messages_planned": 3,
+  "agent_replies": 2,
+  "server": {
+    "function_calls": 0,
+    "events": 0,
+    "requests_opened": 0
+  },
+  "last_function_call_before": "2026-12-19T04:14:46.588Z",
+  "reply_claimed_manager_asked": true,
+  "decision_links_in_reply": 3,
+  "decision_links_real": 0,
+  "chat": "same WhatsApp chat as the second run (8.5 hours earlier); the conversation had not ended (End Conversation After Inactivity = 1440 min)",
+  "outcome": "failed: no request was opened, so there was nothing to approve and the follow-up message was not sent",
+  "fix": "rule 2 of kipps/agent.md: only a function result returned in this turn counts, and no web address may be written unless a function result gave it (D74)",
+  "source": "server database copy (function_calls, events, escalations) for the window; reply wording and link count from the stand-in's screenshot of the chat (not kept in the repo: it shows the chat)",
+  "note": "No guest text beyond what is described, no number and no link is kept. The hotel and stay are fictional."
+}
