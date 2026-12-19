@@ -1,6 +1,6 @@
 {
   "question": "In the fifth try at one full escalation on WhatsApp (19 December), with manager_cards added fresh in the dashboard, did the manager's inbox call reach the server?",
-  "measured_at": "2026-12-19T16:50:00Z",
+  "measured_at": "2026-12-19T16:24:00Z",
   "window": {
     "from": "2026-12-19T16:08:08Z",
     "to": "2026-12-19T16:13:43Z"
