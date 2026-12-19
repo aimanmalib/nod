@@ -18,8 +18,8 @@ Timings add up to 3:00. Speak to the slide; the words below are a guide, not a s
 Before speaking, check the slide numbers against the current [docs/deck.pdf](deck.pdf): if a later live run or template
 review changed the evidence, the deck is rebuilt and these lines follow it, never the other way round.
 
-A 30-second opening clip (the night problem and what Nod does) can be cut from the start of the demo video if the session
-allows a clip instead of slide 2.
+A 38-second opening clip (the real WhatsApp chat, the request sent to the duty manager, and the name card) can be cut from the
+start of the demo video if the session allows a clip instead of slide 2.
 
 ## If a live demo is possible
 

@@ -1,13 +1,13 @@
 {
- "_nota": "Narration. sari = caption on screen, baca = text read (optional). Every claim traces to a file: suite numbers = evidence/suite/offline-202612180033.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; first live run = evidence/live/20261218-windows.md; approved templates = evidence/templates.json, the test send = evidence/templates/send-20261218.json; returning guest read = evidence/spikes/S9-contact-read.json; human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen, manager inbox and fast clock = config/nod.json fix_check, reopen, manager_inbox, fast_clock; timers and action limit = tests/unit/sla.test.ts, fixcheck.test.ts, csat.test.ts restart cases + config/nod.json rate_limits; taught answers = src/learn + the /board/learned page; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the stage is a replay of the server's states.",
+ "_nota": "Narration. sari = caption on screen, baca = text read (optional). Every claim traces to a file: suite numbers = evidence/suite/offline-202612180033.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; second live run = evidence/live/20261219.json (chat crops: video/chat.json); approved templates = evidence/templates.json, the test send = evidence/templates/send-20261218.json; returning guest read = evidence/spikes/S9-contact-read.json; human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen, manager inbox and fast clock = config/nod.json fix_check, reopen, manager_inbox, fast_clock; timers and action limit = tests/unit/sla.test.ts, fixcheck.test.ts, csat.test.ts restart cases + config/nod.json rate_limits; taught answers = src/learn + the /board/learned page; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the stage is a replay of the server's states.",
  "baris": [
   {
    "id": "buka",
-   "sari": "Eleven at night. The air conditioning in room 104 is broken, and the guest asks for another room. The person who can say yes is off shift."
+   "sari": "A real WhatsApp chat with the Nod Desk agent on Kipps, from the second test run. The guest writes in Hindi, Hinglish and Malay, and the agent answers in the same language. A late checkout inside the rules is settled on the spot."
   },
   {
    "id": "nod",
-   "sari": "Nod checks the booking and the hotel's rules, then asks the duty manager one question on one card. One tap, and the guest has the answer in their own language."
+   "sari": "Keeping the room until two is outside the hotel's rules. So the agent tells the guest the duty manager has been asked, and Nod puts that one question on one card. On the demo site, one tap approves it."
   },
   {
    "id": "nama",
@@ -98,7 +98,7 @@
   },
   {
    "id": "jujur",
-   "sari": "What is not live yet is written down. In the first WhatsApp run, twelve of twenty test messages called the right function, and none reached a manager. The voice call stays off without a voice number."
+   "sari": "What is not live yet is written down. In the second WhatsApp run, eighteen of twenty test messages called the right function, and three of the five planned escalations reached the manager. The voice call stays off without a voice number."
   },
   {
    "id": "juri",

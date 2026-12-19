@@ -1376,3 +1376,23 @@ median reply time (13.5 s) stays in `evidence/` and D65 only: it covers 5 of 20 
 `npm run submission:snapshot` within limits; `gilap readme` passes.
 
 **Undo.** Revert this commit and run `pakej dek` again.
+
+## D67. The video opens on the real WhatsApp chat of the second live run (19 December 2026)
+
+**Context.** The cut from D60 opens on the stage replay and its limits line quotes the first run (12 of 20, none of 5
+escalations). The second run (D64) left WhatsApp Web captures of the real chat, but each capture also shows the tester's own
+chat list, other contacts and the bot number in the chat header.
+
+**Decision.** The opening (`buka`, `nod`) and limits (`jujur`) scenes show crops of the chat pane only (`video/chat.json`,
+`scripts/video-chat-crop.py`): Hindi, Hinglish and Malay messages answered in the same language, a late checkout settled, a
+request sent up to the duty manager, one Hindi request that got an error reply, and the last messages. The captures stay out of
+git. The manager card is still shown on the demo site and the narration says so: no manager decision was made from a phone in
+the run. The limits line quotes run 2 (18 of 20, 3 of the 5 planned escalations). Only these three lines are voiced again; every product screen is shot again from the hosted 0.2.21, so the limits table on
+screen matches the narration. The opening now runs 28 s before the name card, so the stand-alone opening is 38 s, not 30 s. The reply time is not narrated (5 of
+20 timed).
+
+**Check.** No crop shows a phone number, a chat list or a name other than the hotel's; `pakej video bina --semak-sahaja` passes;
+`pakej video akhir` and `ukur` pass on the new render; length stays under 5:00.
+
+**Undo.** Revert this commit; `video/index.tmpl`, `skrip.json` and `filem.json` go back to the D60 cut and the three old lines
+are voiced again by `pakej video suara`.

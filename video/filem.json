@@ -1,6 +1,6 @@
 {
  "_nota": "Film values (method v2): total length, start second of each voice line, caption limits, template text. Start = previous line end + 0.9 s + a hold after the name card, architecture, card, flow and suite scenes; the first 30 s (to the name card) stand alone. Rebuild with the video engine (pakej video bina).",
- "tempoh": 262.79,
+ "tempoh": 272.55,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -14,103 +14,103 @@
   },
   {
    "id": "nod",
-   "mula": 9.96
+   "mula": 14.11
   },
   {
    "id": "nama",
-   "mula": 20.23
+   "mula": 27.98
   },
   {
    "id": "masalah",
-   "mula": 30.52
+   "mula": 38.27
   },
   {
    "id": "kipps",
-   "mula": 43.54
+   "mula": 51.29
   },
   {
    "id": "kontak",
-   "mula": 54.2
+   "mula": 61.95
   },
   {
    "id": "kenal",
-   "mula": 61.75
+   "mula": 69.5
   },
   {
    "id": "manusia",
-   "mula": 71.47
+   "mula": 79.22
   },
   {
    "id": "seni",
-   "mula": 79.25
+   "mula": 87.0
   },
   {
    "id": "tahan",
-   "mula": 92.97
+   "mula": 100.72
   },
   {
    "id": "cuba",
-   "mula": 102.46
+   "mula": 110.21
   },
   {
    "id": "auto",
-   "mula": 111.32
+   "mula": 119.07
   },
   {
    "id": "bahasa",
-   "mula": 117.17
+   "mula": 124.92
   },
   {
    "id": "susul",
-   "mula": 126.97
+   "mula": 134.72
   },
   {
    "id": "semak",
-   "mula": 138.28
+   "mula": 146.03
   },
   {
    "id": "templat",
-   "mula": 150.8
+   "mula": 158.55
   },
   {
    "id": "aliran",
-   "mula": 162.54
+   "mula": 170.29
   },
   {
    "id": "simpan",
-   "mula": 172.14
+   "mula": 179.89
   },
   {
    "id": "tarik",
-   "mula": 181.55
+   "mula": 189.3
   },
   {
    "id": "papan",
-   "mula": 189.96
+   "mula": 197.71
   },
   {
    "id": "ajar",
-   "mula": 200.61
+   "mula": 208.36
   },
   {
    "id": "wajib",
-   "mula": 210.8
+   "mula": 218.55
   },
   {
    "id": "suite",
-   "mula": 220.43
+   "mula": 228.18
   },
   {
    "id": "jujur",
-   "mula": 231.7
+   "mula": 239.45
   },
   {
    "id": "juri",
-   "mula": 244.16
+   "mula": 253.92
   },
   {
    "id": "tutup",
-   "mula": 254.5
+   "mula": 264.26
   }
  ],
  "teks": {
@@ -118,7 +118,7 @@
   "slogan": "A WhatsApp front desk for small hotels that asks the manager only for the one yes.",
   "url": "nod.sasateguh.com",
   "acara": "Kipps.AI Developer Hackathon Season 2 · Track 02 Support",
-  "ulang": "Replay of the server's states. The hotel, guests and bookings are fictional.",
+  "ulang": "Real WhatsApp chat from a test run. The hotel, guests and bookings are fictional.",
   "label_ai": ""
  }
 }

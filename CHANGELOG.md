@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- Demo video: the opening and the limits scene show the real WhatsApp chat from the second live run (chat pane only), and the
+  limits line quotes that run: 18 of 20 right calls, 3 of the 5 planned escalations reached the manager (D67).
+
 ## [0.2.21] - 2026-12-19
 
 ### Changed

@@ -1,0 +1,50 @@
+{
+  "_nota": "Crops of the real WhatsApp chat from the second live run (19 Dec 2026), for the video. Source frames are the run's WhatsApp Web captures (kept outside git: they show the tester's own chat list). Each crop keeps only the chat pane: no header (it holds the bot number), no chat list, no input bar. box = [left, top, right, bottom] in source pixels; Run: python3 scripts/video-chat-crop.py <frames dir>.",
+  "out": "video/work/ui",
+  "crops": [
+    {
+      "name": "wa-a",
+      "frame": "lr-06.png",
+      "box": [
+        514,
+        192,
+        1500,
+        1242
+      ],
+      "shows": "lr-03 Hindi breakfast answer, lr-04 Hinglish AC room move"
+    },
+    {
+      "name": "wa-b",
+      "frame": "lr-06.png",
+      "box": [
+        514,
+        1205,
+        1500,
+        2209
+      ],
+      "shows": "lr-05 Malay late checkout settled, lr-06 English escalation"
+    },
+    {
+      "name": "wa-c",
+      "frame": "lr-16.png",
+      "box": [
+        512,
+        1190,
+        1500,
+        2262
+      ],
+      "shows": "lr-15 Hindi reply failed, lr-16 Malay night pickup escalated"
+    },
+    {
+      "name": "wa-d",
+      "frame": "lr-20.png",
+      "box": [
+        1494,
+        1290,
+        4302,
+        2490
+      ],
+      "shows": "lr-17 to lr-20"
+    }
+  ]
+}
