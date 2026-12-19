@@ -32,6 +32,7 @@
     "live:read": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/live-run-read.mjs",
     "s1:read": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/s1-read.mjs",
     "video:thumbnail": "node scripts/video-thumbnail.mjs",
+    "video:srt": "node scripts/video-srt.mjs",
     "submission:snapshot": "node scripts/submission-snapshot.mjs"
   },
   "dependencies": {

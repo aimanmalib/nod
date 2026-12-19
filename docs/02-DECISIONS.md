@@ -1428,3 +1428,19 @@ is trimmed. This is release 1.0.0 (tag `v1.0.0`), deployed to the hosted demo.
 `semak_hantar` video checks pass (length, loudness, peak, engine hash).
 
 **Undo.** Set `kit.config.json video` back to ""; the site hides both links again. Deploy rollback: `bash deploy/deploy.sh --rollback`.
+
+## D70. Subtitles file next to the demo video (19 December 2026)
+
+**Context.** The demo video has burned-in English captions, but no subtitle track or `.srt` file. Players, YouTube's
+caption upload and screen readers cannot use captions that are only pixels, and the submission check warns about it.
+
+**Decision.** `npm run video:srt` writes `video/demo.srt` from the caption clips of the rendered composition
+(`video/index.html`): the same 133 cues, words and seconds as the picture, so the file cannot drift from the video that
+was published. The logic is `src/video/captions.ts` (read-only parse + SubRip writer); the script refuses a cue that ends
+after the video. The `.srt` is tracked; the mp4 stays out of git. Uploading it to the YouTube video is a channel-owner step,
+not part of this change.
+
+**Check.** `tests/unit/video-captions.test.ts` (order, entity decoding, skipped clips, SubRip timestamps); the generated
+file has 133 cues inside the 272.55 s composition.
+
+**Undo.** Delete `video/demo.srt`, the script, the module and the npm entry; the video itself is unchanged.
