@@ -29,7 +29,8 @@ offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the sui
    Run this step in a new conversation: in a long chat the agent once copied earlier answers and links without calling any
    function (D74). A second escalation on the same day is read with `--tag <name>` so the first file stays.
    Marking the chat resolved in the Kipps inbox does not start a new conversation (19 Dec). The request expires after about
-   3 minutes on the judge-mode fast clock: send «cards» and approve within that time.
+   3 minutes on the judge-mode fast clock: approve within that time. In judge mode the agent's answer to lr-06 ends with the
+   decision link (D78); «cards» is only needed when that line is missing.
 5. Message lr-20 asks for a person: the agent hands the chat over and stops replying. That is the expected end.
 6. Record the chat screen (it feeds the video) and read the credit balance again.
 

@@ -1,0 +1,30 @@
+{
+  "question": "In the fifth try at one full escalation on WhatsApp (19 December), with manager_cards added fresh in the dashboard, did the manager's inbox call reach the server?",
+  "measured_at": "2026-12-19T16:50:00Z",
+  "window": {
+    "from": "2026-12-19T16:08:08Z",
+    "to": "2026-12-19T16:13:43Z"
+  },
+  "before_the_try": "the stand-in added manager_cards as a new function in the dashboard (URL = request_action's with only the last part changed, method POST, no header, phone optional), reopened it after a reload and found it equal to kipps/functions.json; the instructions of commit a3d5838 were saved and shown active; automatic response on; the Kipps API listed no missing function",
+  "instructions": "D77's rule 11 (manager_cards first and only action for «cards»)",
+  "messages_sent": 3,
+  "messages_planned": 4,
+  "server": {
+    "function_calls": 0,
+    "requests_opened": 0,
+    "events": 0,
+    "refused_calls_logged": 0,
+    "other_method_calls_logged": "1, the stand-in's own GET from outside at 16:13:34Z (route_from_outside)",
+    "last_function_call_before": "2026-12-19T15:38:56Z (an internal probe after the deploy)"
+  },
+  "judge_mode_reply": "a judge-mode greeting naming the stay from the fourth try, with no function line in the Kipps inbox and no call on the server",
+  "late_checkout_call_in_kipps_inbox": "request_action Failed; parameters sent in full, phone included; response: «Could not reach the external service right now, please try again in a moment.» The same function reached the server at 15:03Z in the fourth try.",
+  "cards_reply": "«Sorry, I couldn't retrieve your pending requests right now», with no function line in the Kipps inbox: manager_cards was not called",
+  "cards_reply_decision_links": 0,
+  "route_from_outside": "a GET on the function path from outside after the try answered 405 in 0.17 s and left the new log line (16:13:34Z)",
+  "outcome": "not complete: no call of any function reached the server during the try, including request_action, which Kipps had delivered an hour earlier; there was nothing to approve and the follow-up message was not sent",
+  "reading": "the failure is not tied to one function or one stored URL: the same request_action URL worked at 15:03Z and failed at 16:09Z, with the route answering from outside. A second function call for the link (manager_inbox in tries 3 and 4, manager_cards in try 5) has never reached the server from Kipps",
+  "fix": "in judge mode the reply of request_action now ends with the decision link, and rule 5 tells the agent to send that line unchanged, so the judge, who plays the duty manager, can approve without a second function call (D78)",
+  "source": "server database copy (function_calls, events, escalations) and the container log for the window; reply wording and the inbox lines from the stand-in's report and screenshots of the chat and the Kipps inbox (not kept in the repo: they show the chat)",
+  "note": "No guest text beyond what is described, no number and no link is kept. The hotel and stay are fictional (judge mode, fast clock)."
+}

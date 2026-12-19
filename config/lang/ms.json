@@ -73,7 +73,8 @@
   "answer": { "none": "Saya belum tahu jawapannya, jadi saya akan bertanya kepada pengurus." },
   "judge": {
     "intro": "Mod juri dihidupkan. Tempahan kotak pasir anda ialah {code}, nama akhir {last_name}, bilik {room}, dan penyaman udaranya rosak. Cuba salah satu daripada ini:",
-    "auto_intro": "Mod juri: sembang ini kini ada tempahan kotak pasir, tempahan {code}, nama akhir {last_name}, bilik {room}."
+    "auto_intro": "Mod juri: sembang ini kini ada tempahan kotak pasir, tempahan {code}, nama akhir {last_name}, bilik {room}.",
+    "decide_here": "Dalam mod juri anda ialah pengurus bertugas: buka {link} untuk meluluskan, menukar atau mengambil alih permintaan ini."
   },
   "csat": { "thanks": "Terima kasih, penilaian anda telah disimpan.", "ask_again": "Sila balas dengan satu nombor dari 1 (lemah) hingga 5 (sangat baik)." },
   "fix_check": { "thanks": "Gembira ia sudah berfungsi. Terima kasih kerana memberitahu kami.", "reopened": "Maaf, ia masih belum betul. Saya telah menghantarnya semula kepada pengurus bertugas sebagai segera, dan kami akan memaklumkan anda di sini tidak lama lagi.", "ask_again": "Sila tekan Yes jika ia sudah berfungsi, atau No jika belum." }

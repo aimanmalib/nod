@@ -146,6 +146,8 @@ describe("judge_mode and check_status", () => {
     const r = await run(ctx, "request_action", { type: "refund", booking_code: code, amount: "2500", currency: "INR", reason: "tour cancelled", ask_en: "Refund the cancelled tour" });
     expect(r.body).toMatchObject({ result: "sent_to_manager", handover: false });
     expect(String(r.body.decision_link)).toContain(`${ENV.NOD_PUBLIC_URL}${ctx.nod.links.path}`);
+    // D78: the reply the agent sends carries the link, so the judge can decide without a second function call.
+    expect(String(r.body.reply).split("\n").at(-1)).toBe(fill(ctx.langs.en.judge.decide_here, { link: String(r.body.decision_link) }));
     expect(r.later).toBeUndefined();
     expect(ctx.store.get(String(r.body.escalation_id))?.fast_clock).toBe(ctx.nod.judge.fast_clock);
     expect(calls).toHaveLength(0);

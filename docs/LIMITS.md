@@ -80,7 +80,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager
   (`/api/health` `managers: 1`) and `manager_inbox` is on the live agent (`evidence/templates.json`), but no manager has used
   it from WhatsApp yet: neither run has a `manager_inbox` call.
-- **The full loop on WhatsApp: four attempts, not complete.** On 19 December a third short run (a late-checkout ask, then «cards»
+- **The full loop on WhatsApp: five attempts, not complete.** On 19 December a third short run (a late-checkout ask, then «cards»
   from the manager's phone, in the same chat as run 2) got two replies and no function call: the server holds no call,
   event or request for that window ([reading](../evidence/live/20261219-w3e-attempt.json)). The agent said the duty manager
   had been asked and listed three decision links that do not exist, copied from earlier in the chat. With no request there
@@ -101,8 +101,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   `request_action` and reached the duty manager, and «cards» called `manager_inbox`, which Kipps again marked failed with
   nothing reaching the server ([reading](../evidence/live/20261219-w3e4-attempt.json),
   [steps](../evidence/live/20261219-escalation-w3e4.json)). The inbox is now also served as `manager_cards`, a function
-  entered fresh with `phone` optional like the ones Kipps delivers, and rule 11 names it (D77). Approval from WhatsApp is not
-  yet shown.
+  entered fresh with `phone` optional like the ones Kipps delivers, and rule 11 names it (D77). On the fifth attempt no call
+  reached the server at all: Kipps marked `request_action` failed with the same message, though the same URL had worked an
+  hour earlier, and «cards» called no function ([reading](../evidence/live/20261219-w3e5-attempt.json)). In judge mode the
+  `request_action` reply now ends with the decision link, so the judge approves without a second call (D78). Approval from
+  WhatsApp is not yet shown.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.

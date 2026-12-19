@@ -1578,3 +1578,27 @@ is a stand-in dashboard session: add `manager_cards`, paste the instructions, re
 
 **Undo.** Point rule 11 back at `manager_inbox`, drop the alias, its `kipps/functions.json` entry and the other-method
 handlers; the evidence files and LIMITS lines stay.
+
+## D78. In judge mode the request's reply carries the decision link (19 December 2026)
+
+**Context.** The fifth try at the full escalation on WhatsApp (plan row W3e) ran with `manager_cards` added fresh in the
+dashboard. No call of any function reached the server during the try: Kipps marked `request_action` failed («Could not reach
+the external service right now») although the same stored URL had reached the server at 15:03 UTC, an hour earlier, and the
+route answered from outside right after (`evidence/live/20261219-w3e5-attempt.json`). Across tries 3 to 5 the second call
+that fetches the link (`manager_inbox`, then `manager_cards`) never reached the server, while `request_action` has arrived in
+every run but this one. The server already returned `decision_link` to the judge's chat in judge mode, and the card ladder skips
+the judge's chat on the ground that «the judge already has the link in the chat», but the agent's reply never contained it: the
+link was a separate field that rule 5 did not mention.
+
+**Decision.** In judge mode the `reply` of `request_action` ends with one line from the guest's language file
+(`judge.decide_here`, four languages) holding the decision link. Rule 5 of `kipps/agent.md` tells the agent to send that last
+line unchanged; rule 2 already allows a web address that comes from this turn's function result. The escalation then needs one
+delivered call instead of two. «cards» and `manager_cards` stay for a manager outside judge mode. The rule count stays twelve.
+The sixth try is a stand-in session: paste the instructions, then lr-01, lr-06, open the link from the reply, approve, ask about
+the request.
+
+**Check.** `tests/unit/kipps-functions.test.ts` (the judge's reply ends with the filled `decide_here` line) and
+`tests/kipps.test.mjs` "W3e retry 6 / D78" (rule 5); both fail on the old code.
+
+**Undo.** Drop the line from the reply, `judge.decide_here` from the four language files and the schema, and the rule 5
+clause; the evidence file and LIMITS lines stay.

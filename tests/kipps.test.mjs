@@ -77,6 +77,15 @@ test("W3e retry 5 / D77: rule 11 calls manager_cards, a name Kipps has never sto
   assert.match(read("src/kipps/functions/index.ts"), /^\s+manager_cards: managerInbox,$/m);
 });
 
+test("W3e retry 6 / D78: rule 5 passes on the decision link that request_action's reply ends with in judge mode", () => {
+  // 19 Dec, try 5: Kipps delivered no function call at all, and in tries 3 to 5 the second call for the link (manager_inbox,
+  // manager_cards) never reached the route (evidence/live/20261219-w3e5-attempt.json). request_action, the function Kipps has
+  // delivered, now carries the link in judge mode; rule 5 tells the agent to send it.
+  const agent = read("kipps/agent.md");
+  const rule5 = agent.slice(agent.indexOf("\n---\n") + 5).match(/^5\. .*$/m)[0];
+  assert.match(rule5, /when its `reply` ends with a decision link \(judge mode: the guest also plays the duty manager\) send that last line unchanged, link included/);
+});
+
 test("W3e retry 2 / D75: rule 11 makes the inbox function the first and only action for «cards»", () => {
   // 19 Dec, second try: lr-06 called request_action for real, but «cards» was answered with a list made from the chat and no
   // manager_inbox call, so no decision link came back (evidence/live/20261219-escalation-w3e2.json, function_calls: one row).

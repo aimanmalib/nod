@@ -69,6 +69,9 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
   const nobody = !judge && !primary;
   if (nobody) ctx.log.append({ kind: "kipps.handover", booking_code: code, ref: esc.id, data: { reason: "no_manager", step: FIRST } });
   const guestStep = ladderFor(d.priority, ctx.nod.sla).find((s) => s.action === "update_guest");
+  const said = a.reply({ etaMin: guestStep?.at_min, escalationId: esc.id });
+  // Judge mode: the judge plays the duty manager, so the reply itself carries the decision link. A second function call for the
+  // link (manager_cards) is not needed; Kipps failed to deliver it in three live tries (D78).
   const body = {
     result: d.hint,
     escalation_id: esc.id,
@@ -80,7 +83,7 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
     eta_min: guestStep?.at_min ?? null,
     handover: d.assign_human_now || nobody,
     ...(judge ? { decision_link: link } : {}),
-    reply: a.reply({ etaMin: guestStep?.at_min, escalationId: esc.id }),
+    reply: judge ? `${said}\n${fill(a.t.judge.decide_here, { link })}` : said,
   };
   // The card first, then the guest's contact carries the open request (D-N17).
   const save = contactsOn(ctx, ctx.phones.get(esc.id));

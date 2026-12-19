@@ -276,7 +276,7 @@ export const guestLangSchema = z.object({
   done: z.partialRecord(escalationType, text),
   lookup: z.object({ found: text, not_found: text }),
   answer: z.object({ none: text }),
-  judge: z.object({ intro: text, auto_intro: text }),
+  judge: z.object({ intro: text, auto_intro: text, decide_here: text }),
   /** record_csat: thanks for the 1–5 answer, or ask again when it was not one number from 1 to 5. */
   csat: z.object({ thanks: text, ask_again: text }),
   /** record_fix_check: the answer to «Is it working now?»; `reopened` when No sends the request back to a manager. */
