@@ -1739,3 +1739,23 @@ watch goes on (red on the old script and the old config). A dry run with the hos
 **Undo.** Set `watch_until` back to `2026-12-29T00:00:00+05:30` and `cron_ends` to `2026-12-31`; the new `phase` then
 behaves as before (watch, idle, purge, done).
 
+
+## D85. Voice: both remaining routes measured once; the switch stays off (19 December 2026)
+**Context.** The voice bonus needs a Kipps voice call. On 18 December the bought-number route answered 400 and the workflow
+webhook answered "phone is required" (D56). Two routes were left: the corrected webhook body and `/speech/phone-call/`, the
+path the official n8n node uses. KJ27 allows the switch `sla.voice_enabled` on only while a call is tried, and off again in
+the same slice unless a real phone rang.
+
+**Decision.** One POST on each route, through the credit guard, to the duty manager on the server's list
+(`npm run kipps:voice -- --call --routes=flow_webhook,phone_call --tag=x6`, `evidence/voice/20261219-x6.json`). The webhook
+answered 200 "accepted" and took the manager in as the flow's contact, but the flow stays "Not Started": after the call step
+was given the voice agent (`npm run kipps:flow`), Kipps' check now names the one missing piece, a phone number of the call
+step's own. `/speech/phone-call/` answered 400 "Error creating phone call". No phone rang, so the switch was never turned on
+and no deploy was made. The record now separates `accepted` (a 2xx from any route) from `placed` (a 2xx from a phone route);
+the script's first output had called the webhook's 200 "placed". A dashboard web call was not made: `voice_decision` answers
+only while the switch is on (G-v), so it would have heard "the voice step is off". Buying a voice number stays the owner's.
+
+**Check.** `tests/unit/voice.test.ts` "X6": every `evidence/voice/*.json` says `placed` only when a phone route answered 2xx
+(red on the script's first output), and no record carries a number.
+
+**Undo.** `git revert` the commit; the 19 December record stays as a measurement.

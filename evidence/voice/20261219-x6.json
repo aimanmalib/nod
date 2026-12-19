@@ -1,0 +1,55 @@
+{
+  "measured_at": "2026-12-19T20:42:12.646Z",
+  "source": "npm run kipps:voice -- --call --routes=flow_webhook,phone_call --tag=x6: one POST per route with the org's own API key; numbers, ids and the key are not recorded",
+  "voice_agent": "Nod Duty Call (Kipps Voice Agent, Free plan, no phone number bought)",
+  "to": "primary duty manager in the server's manager list (number not recorded)",
+  "test_request": "x6test",
+  "script_words": 54,
+  "attempts": [
+    {
+      "route": "flow_webhook",
+      "at": "2026-12-19T20:42:12.424Z",
+      "path_in_schema": true,
+      "http": 200,
+      "ms": 1621,
+      "fields": [
+        "status",
+        "contact_id",
+        "campaign_id"
+      ],
+      "values": {
+        "status": "accepted"
+      }
+    },
+    {
+      "route": "phone_call",
+      "at": "2026-12-19T20:42:12.645Z",
+      "path_in_schema": false,
+      "http": 400,
+      "ms": 220,
+      "fields": [
+        "detail"
+      ],
+      "values": {
+        "detail": "Error creating phone call"
+      }
+    }
+  ],
+  "accepted": true,
+  "placed": false,
+  "placed_note": "The workflow webhook took the manager in as the flow's contact (HTTP 200, status accepted); that is not a call. The flow did not run: the campaign stayed Not Started, and Kipps' own check says the call step needs a phone number of its own (evidence/flow/nod-manager-no-answer.json, read 2026-12-19T20:43Z). /speech/phone-call/ answered HTTP 400. No phone rang.",
+  "balance_before": {
+    "credits": 930.6,
+    "at": "2026-12-19T04:16Z",
+    "source": "dashboard"
+  },
+  "credits": null,
+  "credits_note": "The wallet path answers 404 to the API key. No call was made, so no call credit is expected; the dashboard wallet is the reading.",
+  "flow_after": {
+    "read_at": "2026-12-19T20:44Z",
+    "http": 200,
+    "campaign_status": "Not Started",
+    "leads_count": 1,
+    "source": "GET /campaign/campaigns/<campaign>/ with the org's own API key, read once after the POST (this field was added to the script after the run; later runs write it themselves)"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "read_at": "2026-12-17T23:33:47.161Z",
+  "read_at": "2026-12-19T20:43:35.251Z",
   "source": "Kipps workflow builder API with the org's own API key: campaigns, workflow/check, campaign PATCH and GET",
   "flow_file": "kipps/flows/nod-manager-no-answer.json",
   "campaign": {
@@ -16,7 +16,7 @@
       {
         "step": "nod_call",
         "severity": "incomplete",
-        "message": "Choose a voice agent in the \"Voice call to the manager\" step."
+        "message": "Choose a phone number in the \"Voice call to the manager\" step. The selected voice agent has no phone number of its own."
       }
     ]
   },
@@ -56,7 +56,7 @@
           "delayMinutes": 5
         },
         "ids_set": {
-          "agentId": false,
+          "agentId": true,
           "campaignUuid": true,
           "webhookSecret": true
         }
@@ -83,11 +83,13 @@
   "ladder_link": {
     "route": "flow_webhook",
     "campaign_id_in_config": true,
-    "route_chosen": "phone_call"
+    "route_chosen": "flow_webhook"
   },
   "credits_spent": 0,
   "run": {
-    "measured": false,
-    "why": "The campaign was not started and its webhook was not called. A run needs a voice agent in the call step (can_start) and an approved reminder template."
+    "measured": true,
+    "at": "2026-12-19T20:42Z",
+    "result": "The webhook was called once with a body carrying phone: HTTP 200, status accepted, the manager became the campaign's one lead; the campaign stayed Not Started, so neither the reminder nor the call was sent (evidence/voice/20261219-x6.json).",
+    "why": "The call step now names the voice agent; Kipps' check still says it cannot start until the step has a phone number of its own, and none is bought."
   }
 }

@@ -6,6 +6,8 @@
 // filled with a fictional test request. Writes evidence/voice/<YYYYMMDD>.json: route, HTTP status, the answer's field
 // names and status-like values, never the number, the key or ids. The spend is read in the dashboard (the wallet path
 // answers 404 to the API key, docs/LIMITS.md), so `credits` stays null here.
+// `--routes a,b` (X6) posts once on each named route in that order instead of the configured route + fallback, and
+// `--tag x` writes evidence/voice/<YYYYMMDD>-x.json with the test request id "<x>test".
 // Environment: KIPPS_API_KEY (state/kipps.env).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 
@@ -58,8 +60,15 @@ if (!bot || v.voicebot_id !== bot.id) {
   process.exit(1);
 }
 
+const arg = (name) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+const tag = arg("tag");
+const named = arg("routes")?.split(",").filter(Boolean);
+if (named?.some((r) => !v.routes[r])) {
+  console.error(`Unknown route in --routes; known: ${Object.keys(v.routes).join(", ")}.`);
+  process.exit(1);
+}
 const day = new Date().toISOString().slice(0, 10).replace(/-/g, "");
-const file = `evidence/voice/${day}.json`;
+const file = `evidence/voice/${day}${tag ? `-${tag}` : ""}.json`;
 if (existsSync(at(file)) && read(file).attempts?.length) {
   console.error(`${file} already records a call today; no second call.`);
   process.exit(1);
@@ -80,7 +89,7 @@ if (!m?.phone) {
   process.exit(1);
 }
 
-const test = { id: "w8test", need: "room change (test call)", guest: "Test guest", room: "104", ask: "a quieter room", tried: "earplugs offered", policy: "a free change needs a manager", suggested: "move to room 208 tonight" };
+const test = { id: `${tag ?? "w8"}test`, need: "room change (test call)", guest: "Test guest", room: "104", ask: "a quieter room", tried: "earplugs offered", policy: "a free change needs a manager", suggested: "move to room 208 tonight" };
 const script = fill(v.script, { ...test, manager: m.name });
 const vars = { voicebot: v.voicebot_id, campaign: v.campaign_id, to: m.phone, manager: m.name, room: v.room.replace("{id}", test.id), ref: test.id, script };
 
@@ -91,22 +100,32 @@ async function attempt(route) {
   attempts.push({ route, at: new Date().toISOString(), path_in_schema: route === "flow_webhook", ...describeAnswer(res) });
   return res.status;
 }
-const first = await attempt(v.route);
-if (first >= 400 && first < 500 && v.route !== "flow_webhook") await attempt("flow_webhook");
+if (named) for (const route of named) await attempt(route);
+else {
+  const first = await attempt(v.route);
+  if (first >= 400 && first < 500 && v.route !== "flow_webhook") await attempt("flow_webhook");
+}
 
 const out = {
   measured_at: new Date().toISOString(),
-  source: "npm run kipps:voice -- --call: one POST per route with the org's own API key; numbers, ids and the key are not recorded",
+  source: `npm run kipps:voice -- --call${named ? ` --routes=${named.join(",")}` : ""}${tag ? ` --tag=${tag}` : ""}: one POST per route with the org's own API key; numbers, ids and the key are not recorded`,
   voice_agent: "Nod Duty Call (Kipps Voice Agent, Free plan, no phone number bought)",
   to: "primary duty manager in the server's manager list (number not recorded)",
   test_request: test.id,
   script_words: script.split(/\s+/).length,
   attempts,
-  placed: attempts.some((a) => a.http >= 200 && a.http < 300),
+  // A 2xx from the workflow webhook means Kipps took the contact into the flow, not that a phone rang: the flow's own
+  // check decides whether it can run (evidence/flow/nod-manager-no-answer.json), so only a speech route's 2xx counts as placed.
+  accepted: attempts.some((a) => a.http >= 200 && a.http < 300),
+  placed: attempts.some((a) => a.http >= 200 && a.http < 300 && a.route !== "flow_webhook"),
   balance_before: { credits: last.balance, at: last.at, source: last.source },
   credits: null,
   credits_note: "The wallet path answers 404 to the API key; the spend is read in the dashboard (Call Logs, wallet).",
 };
+if (attempts.some((a) => a.route === "flow_webhook" && a.http >= 200 && a.http < 300)) {
+  const c = await kipps("GET", `/campaign/campaigns/${v.campaign_id}/`);
+  out.flow_after = { read_at: new Date().toISOString(), http: c.status, campaign_status: c.json?.campaign_status ?? null, leads_count: c.json?.leads_count ?? null };
+}
 mkdirSync(at("evidence/voice"), { recursive: true });
 writeFileSync(at(file), JSON.stringify(out, null, 2) + "\n");
-console.log(JSON.stringify({ file, placed: out.placed, attempts: attempts.map((a) => `${a.route}:${a.http}`) }));
+console.log(JSON.stringify({ file, accepted: out.accepted, placed: out.placed, attempts: attempts.map((a) => `${a.route}:${a.http}`) }));

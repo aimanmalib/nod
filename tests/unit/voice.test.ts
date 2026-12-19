@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
 import type { NodConfig } from "@/src/config/schema";
 import { optionsFor } from "@/src/escalation/decide";
 import { ladderFor } from "@/src/escalation/sla";
@@ -246,5 +247,19 @@ describe("voice routes as Kipps answered them (W8, measured 18 Dec 2026, evidenc
   test("the shipped route is not sip_call: it needs a did_number (a bought number), and none is bought", () => {
     expect(v.route).not.toBe("sip_call");
     expect(settings.nod.sla.voice_enabled).toBe(false);
+  });
+});
+
+describe("voice records say a call was placed only when a phone route took it (X6, evidence/voice/20261219-x6.json)", () => {
+  const dir = "evidence/voice";
+  const records = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => ({ f, r: JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) }));
+  test("a 2xx from the workflow webhook alone is accepted, not placed", () => {
+    for (const { f, r } of records) {
+      const phone2xx = r.attempts.some((a: { route: string; http: number }) => a.route !== "flow_webhook" && a.http >= 200 && a.http < 300);
+      expect(r.placed, f).toBe(phone2xx);
+    }
+  });
+  test("no record carries a phone number", () => {
+    for (const { f, r } of records) expect(JSON.stringify(r), f).not.toMatch(/\+\d[\d\s-]{7,}\d|\d{10,}/);
   });
 });

@@ -99,7 +99,7 @@
       "routes": {
         "phone_call": {
           "path": "/speech/phone-call/",
-          "source": "official n8n-nodes-kipps 1.1.0 node; not in the published API schema",
+          "source": "official n8n-nodes-kipps 1.1.0 node; not in the published API schema. Measured 19 Dec 2026 (evidence/voice/20261219-x6.json): HTTP 400 'Error creating phone call'",
           "body": { "voicebot": "{voicebot}", "to_phone_number": "{to}", "room_name": "{room}", "call_origin": "outbound", "call_end_status": "started" }
         },
         "sip_call": {
@@ -109,7 +109,7 @@
         },
         "flow_webhook": {
           "path": "/campaign/webhook/{campaign}/inbound/",
-          "source": "published API schema: workflow builder API/Webhook trigger, body = one contact object; the workflow's voice-call node phones the contact. Measured 18 Dec 2026 (evidence/voice/20261218.json): HTTP 400 'phone is required' to a body with phone_number alone, so the body carries phone",
+          "source": "published API schema: workflow builder API/Webhook trigger, body = one contact object; the workflow's voice-call node phones the contact. Measured 18 Dec 2026 (evidence/voice/20261218.json): HTTP 400 'phone is required' to a body with phone_number alone, so the body carries phone; with phone, 19 Dec 2026 (evidence/voice/20261219-x6.json): HTTP 200 accepted, the manager became the flow's contact, and the flow did not run because its call step has no phone number",
           "body": { "phone": "{to}", "phone_number": "{to}", "first_name": "{manager}", "custom_fields": { "nod_ref": "{ref}", "nod_call_script": "{script}" } }
         }
       },

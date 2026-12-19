@@ -179,7 +179,7 @@ Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platf
 | Contacts saved 24 times from a real WhatsApp chat ([events](evidence/live/20261219-events.json)) | `guest_context` not yet called from a chat |
 | Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Rating question approved, sent once to the duty manager, not yet to a guest |
 | n8n flow file checked against the published node packages | Not run inside an n8n instance |
-| Voice call to the duty manager and its `voice_decision` function, tested against a fake Kipps | Off: no voice number; both call routes refused once ([record](evidence/voice/20261218.json)) |
+| Voice call to the duty manager and its `voice_decision` function, tested against a fake Kipps | Off: no voice number; no phone has rung ([18 Dec](evidence/voice/20261218.json), [19 Dec](evidence/voice/20261219-x6.json)) |
 | Website pages replay the server's states, and say so on screen | Not a live chat: the Kipps chat API serves web chatbots only (`evidence/spikes/S6-v2.json`) |
 
 The full list, with what lifts each limit, is [`docs/LIMITS.md`](docs/LIMITS.md).

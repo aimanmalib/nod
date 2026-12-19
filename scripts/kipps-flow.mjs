@@ -60,7 +60,7 @@ const out = {
   saved: saved ? { matches_flow_file: sameJson(saved, workflow), ...describeWorkflow(saved) } : null,
   ladder_link: { route: "flow_webhook", campaign_id_in_config: cfg.voice.campaign_id === uuid, route_chosen: cfg.voice.route },
   credits_spent: 0,
-  run: { measured: false, why: "The campaign was not started and its webhook was not called. A run needs a voice agent in the call step (can_start) and an approved reminder template." },
+  run: { measured: false, why: "This script never starts the campaign or posts to its webhook; the one webhook call is recorded in evidence/voice/20261219-x6.json. A run needs can_start: a phone number in the call step." },
 };
 mkdirSync(at("evidence/flow"), { recursive: true });
 writeFileSync(at(`evidence/flow/${flow.name}.json`), JSON.stringify(out, null, 2) + "\n");

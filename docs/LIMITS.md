@@ -155,7 +155,15 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   route, to the duty manager on the server's list: `/speech/outbound-sip-call/` answered HTTP 400 "voicebot_id,
   end_user_number, and did_number are required" (`did_number` is a number bought in Kipps; none is), and the workflow webhook
   answered HTTP 400 "phone is required" (the body sent `phone_number`). Config now names the keys Kipps asked for and the
-  route is `flow_webhook`; the corrected body has not been sent, so the switch stays off. `/speech/phone-call/` was not tried.
+  route is `flow_webhook`.
+- **Measured again 19 December (`npm run kipps:voice -- --call --routes=flow_webhook,phone_call --tag=x6`,
+  `evidence/voice/20261219-x6.json`): still no phone rang.** The workflow webhook, now with `phone`, answered HTTP 200
+  "accepted" and the manager became the flow's one contact; the flow did not run, because the campaign stays "Not Started"
+  until its call step has a phone number (below). `/speech/phone-call/`, the official n8n node's path, answered HTTP 400
+  "Error creating phone call". So `sla.voice_enabled` stays `false`: switching it on would only repeat these two answers.
+- **Lifting it** needs a Kipps voice number in the call step, which is a purchase (the owner's decision, not made). No web
+  test call from the dashboard was recorded: `voice_decision` is served only while the switch is on, so such a call would be
+  answered "the voice step is off".
 - **The script reaches Kipps only on the workflow route** (as a contact custom field); on the speech routes the body has no
   measured field for call context, so the voice agent's own prompt must ask for the request until one is measured.
 
@@ -165,16 +173,18 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   API / Webhook trigger, a WhatsApp reminder template to the manager, then a voice agent call after a delay. Kipps' own
   check (`workflow/check`) says it can be saved, and the graph read back matches the file
   (`evidence/flow/nod-manager-no-answer.json`). The ladder's `flow_webhook` voice route points at this flow.
-- **What does not, yet.** The check says it cannot start: the call step has no voice number (above). Its webhook was called
-  once on 18 December and answered HTTP 400 "phone is required" (`evidence/voice/20261218.json`), so no message was sent by it.
+- **What does not, yet.** The check (read 19 December, after the call step was given the voice agent) says it cannot start:
+  "Choose a phone number in the "Voice call to the manager" step. The selected voice agent has no phone number of its own."
+  Its webhook answered HTTP 400 "phone is required" on 18 December (`evidence/voice/20261218.json`) and HTTP 200 "accepted"
+  on 19 December (`evidence/voice/20261219-x6.json`); the campaign stayed "Not Started", so no message or call was sent.
 - **No "no reply" ending.** A WhatsApp step ends as sent, delivered, replied or failed; the call follows delivered or failed
   after the delay, so a manager who answers within it may still be called. Nod's own ladder only triggers the flow once the
   manager has been silent through the earlier steps.
 - **Template parameters.** The reminder template's variables are not mapped inside the flow; how the builder fills them from
-  the posted contact has never been seen: the one trigger sent was refused (`evidence/voice/20261218.json`). The template itself, `nod_manager_card_short_en`, is approved (reading of
+  the posted contact has never been seen: the trigger was refused once and accepted once, and the flow never ran. The template itself, `nod_manager_card_short_en`, is approved (reading of
   19 December, `evidence/templates.json`).
 - **Kipps answers HTTP 500, not 400,** to a campaign goal over 50 characters (measured 17 Dec); the flow file keeps the limit.
-- **Lifting it.** A voice agent in the call step, then one run through the webhook with credits read before and after.
+- **Lifting it.** A phone number in the call step, then one run through the webhook with credits read before and after.
 
 ## The /try page: a walkthrough, not a live chat
 
