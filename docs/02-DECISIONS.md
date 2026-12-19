@@ -1338,3 +1338,24 @@ sends, and the one full escalation (W3e) was not completed (no approval in the r
 `since` and source.
 
 **Undo.** Delete the four `20261219` files and restore `evidence/spikes/S1.json` from git; the first run's files are unchanged.
+
+## D65. The second live run's reply times are read from Kipps' last 10 lines (19 December 2026)
+
+Supersedes: D64's sentence «no reply text or time was kept».
+
+**Context.** D64 generated `evidence/live/20261219.json` without the guest's number, so Kipps was not read and every first reply
+time was empty. Kipps returns only the last 10 lines of a chat, and the next planned guest line (the W3e follow-up) would push
+this run's lines out.
+
+**Decision.** `live:read` was run again at 04:57 UTC with the same `since`, send log and credit readings, this time with the
+guest's number (from the host's state, never written) and the salt: the conversation was found and truncated, and the last five
+messages (lr-16 to lr-20) got first reply times, median 13.5 s from the send-log time to the agent's first line. The other 15
+rows stay empty; they are not filled from the guest side's polling log, which waited in 10-second steps and stopped seeing new
+lines after lr-08. Call counts, escalations and credits are unchanged (18 of 20, 3 + 1 of 5, 35.1). The same read showed every one
+of the five replies in the guest's language; lr-20 (Hindi in Latin letters) was answered in Devanagari. That is noted for the
+Indian-language row, not stored, because the reader keeps no text. `docs/LIMITS.md` now says the run's guest and duty manager were
+the same phone.
+
+**Check.** `evidence/live/20261219.json` `guest` is a salted hash, `reads` one GET 200, `median_first_reply_s` 13.5.
+
+**Undo.** Restore `evidence/live/20261219.json` from D64's commit; nothing else reads the reply times.

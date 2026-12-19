@@ -88,7 +88,8 @@ hand-read table `evidence/live/20261218-windows.md`; the monitor opened no reque
 The second run (19 Dec 2026, 03:15-04:15 UTC) was read the same way from its send log (`evidence/live/20261219-sends.json`):
 18 of 20 right calls, 3 of the 5 planned escalations reached the duty manager plus 1 unplanned (`evidence/live/20261219.json`),
 and 17 of 21 calls carried the sender's number (`evidence/spikes/S1.json`). The guest side did not run the read-back every four
-sends, so no reply time was kept (`median_first_reply_s` is empty). Step 4 was not done (no approval), so the escalation file
+sends; a read after the run (04:57 UTC, before any later line) still found the last 10 lines, so reply times exist for lr-16 to
+lr-20 only (median 13.5 s, `conversation_truncated: true`). Step 4 was not done (no approval), so the escalation file
 `evidence/live/20261219-escalation.json` stops at «sent» (`complete: false`).
 
 ## Voice note

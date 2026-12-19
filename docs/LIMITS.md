@@ -35,8 +35,12 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   second run shows whether such a reply comes from a call that reached Nod. `server_ms` in the read-back counts answers over the
   5-second limit Kipps sets.
 - **Second run (19 December).** All 21 calls were timed: median 12 ms, slowest 166 ms, none over 5 seconds
-  (`evidence/live/20261219.json`). Reply texts were not read back during that run, so whether a «trouble» reply came back is
-  not known; lr-15 is the one message with no function call.
+  (`evidence/live/20261219.json`). Kipps returns only the last 10 lines of a chat and the read-back was run after the sends,
+  so reply times exist for the last five messages only (lr-16 to lr-20, median 13.5 s from send to first reply); whether a
+  «trouble» reply came back earlier in the run is not known. lr-15 is the one message with no function call.
+- **One phone played guest and manager.** The second run's guest messages came from the number listed as the duty manager
+  (`evidence/spikes/S1.json` counts the sender as `manager`). «Reached the manager» means the request was sent to that list,
+  so it was tested with the same phone that asked; a separate manager phone has not been tried.
 
 ## Monitor: judge chats are matched by time, not by number
 
