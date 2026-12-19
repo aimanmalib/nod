@@ -1714,3 +1714,28 @@ card at full opacity on Chromium 1440, the guest's words and the card on WebKit 
 build: 2 bubbles + card in the server HTML on desktop.
 
 **Undo.** Remove `firstPaint` from `data/demo.json` (the run then starts unstarted, as before) or set it to an earlier step.
+
+## D84. The demo is watched through 4 January; the judge-text purge keeps its 30 December date (19 December 2026)
+
+Menindih: D59 (only `watch_until` and the order of the two dates).
+
+**Context.** Results are announced on 23 December and a demo day may follow; a check of the submission material asks that no
+date in tracked config ends before 3 January 2027. The hourly host monitor watched the demo until 29 December and had to stop
+before `purge_at`, because it purged and removed its own cron line in one step. The purge date, 30 December, is a promise
+the site makes to judges (`config/nod.json judge_data_delete_on`, PRD §5.11) and does not move.
+
+**Decision.** `config/monitor.json watch_until` is 4 January 00:00 IST (`watch_days_after_results` 11 after `results_on`).
+`scripts/monitor.mjs` purges once on `purge_at` whether or not the watch is still on, keeps watching after the purge, and
+removes its cron line only when both are over (`phase` gains `end`). The cron line's end tag moves to `TAMAT:2027-01-05`
+(`cron_ends` in the config). The public text is also brought to the evidence: 12 template files, 8 submitted and approved;
+ten functions on the live agent, five delivered from a chat so far (`evidence/live/20261219-function-reach.json`); Send
+WhatsApp Notification is on the agent; two form sentences that no WhatsApp run has shown («cards» returns the waiting
+requests, the guest learns the answer when writing again) are removed until a run shows them (KJ30).
+
+**Check.** `tests/monitor.test.mjs`: the purge day equals `judge_data_delete_on`, both dates fall before the cron end tag,
+`watch_until` is on or after 4 January, the phase order in both date orders, and a purge that leaves the cron line while the
+watch goes on (red on the old script and the old config). A dry run with the host's `/usr/bin/node` v18 logged health 1.0.4.
+
+**Undo.** Set `watch_until` back to `2026-12-29T00:00:00+05:30` and `cron_ends` to `2026-12-31`; the new `phase` then
+behaves as before (watch, idle, purge, done).
+

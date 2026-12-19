@@ -5,9 +5,11 @@
 //                      waiting requests; no secrets, no numbers); alert once when it fails alert_after_failures times in a row
 //                      and once when it answers again. Then GET the Kipps template list with the key from state/kipps.env:
 //                      404 means the rented WhatsApp number is no longer connected; alert once, and once when it is back.
-//   from purge_at:     POST <url>/api/admin/purge with NOD_ADMIN_TOKEN from state/nod.env (wipes guest and judge text), then
-//                      remove its own cron line (the line carrying cron_marker). A failed purge alerts and is retried next hour.
-//   in between:        nothing.
+//   from purge_at:     POST <url>/api/admin/purge with NOD_ADMIN_TOKEN from state/nod.env (wipes guest and judge text) once;
+//                      a failed purge alerts and is retried next hour. The purge date does not wait for the watch: when
+//                      purge_at comes first, the watch goes on after it (D84).
+//   once both are over: remove its own cron line (the line carrying cron_marker). Between watch_until and a later
+//                      purge_at: nothing.
 // Overrides for tests and dry runs: MONITOR_NOW (ISO time), MONITOR_ROOT (folder holding config/ and state/), NOTIFY_CMD
 // (default ~/bin/notify.sh), MONITOR_CRONTAB (crontab binary, default "crontab").
 import { spawnSync } from "node:child_process";
@@ -18,9 +20,10 @@ import { fileURLToPath } from "node:url";
 
 /** What this run does at `now`. */
 export function phase(now, cfg, state) {
+  if (now >= Date.parse(cfg.purge_at) && !state.purged_at) return "purge";
   if (now < Date.parse(cfg.watch_until)) return "watch";
   if (now < Date.parse(cfg.purge_at)) return "idle";
-  return state.purged_at ? "done" : "purge";
+  return state.cron_removed_at ? "done" : "end";
 }
 
 /** Fold one result into the stored state under `<prefix>fails` / `<prefix>down`; `alert` is "down", "up" or null. */
@@ -152,6 +155,15 @@ export async function run({ root, now, fetcher = fetch, notify, crontab }) {
     }
     return line;
   }
+  const removeCron = (s) => {
+    const current = crontab.read();
+    const next = current === null ? null : withoutMarker(current, cfg.cron_marker);
+    const removed = next !== null && crontab.write(next);
+    logLine({ kind: "cron_removed", ok: removed });
+    saveState({ ...s, cron_removed_at: new Date(now).toISOString() });
+    return removed;
+  };
+  if (what === "end") return removeCron(state), null;
   if (what !== "purge") return null;
 
   const token = parseEnv(existsSync(join(root, cfg.secrets)) ? readFileSync(join(root, cfg.secrets), "utf8") : "").NOD_ADMIN_TOKEN;
@@ -176,12 +188,10 @@ export async function run({ root, now, fetcher = fetch, notify, crontab }) {
     notify(fill(cfg.alerts.purge_failed, line), "warn");
     return line;
   }
-  saveState({ ...state, purged_at: new Date(now).toISOString() });
-  const current = crontab.read();
-  const next = current === null ? null : withoutMarker(current, cfg.cron_marker);
-  const removed = next !== null && crontab.write(next);
-  logLine({ kind: "cron_removed", ok: removed });
-  notify(fill(cfg.alerts.purged, line), "info");
+  const purged = { ...state, purged_at: new Date(now).toISOString() };
+  saveState(purged);
+  if (now >= Date.parse(cfg.watch_until)) removeCron(purged);
+  notify(fill(cfg.alerts.purged, { ...line, until: cfg.watch_until }), "info");
   return line;
 }
 

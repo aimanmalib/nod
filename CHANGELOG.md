@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Changed
+- The hourly demo watch runs until 4 January; the judge-text purge stays on 30 December and no longer ends the watch (D84).
+- README, form draft and talk script give one sourced count each: 12 template files with 8 submitted and approved, ten
+  functions on the live agent with five delivered from a chat so far, Send WhatsApp Notification on the agent. Two form
+  sentences no WhatsApp run has shown yet were removed. README screenshots retaken from the hosted demo at 1.0.4.
 - README screenshots retaken from the hosted demo at 1.0.3 (light and dark); the stage now shows templates as live.
 - The live agent now holds ten API functions (`manager_cards` added; reading of 19 December 16:56 UTC). The README, form
   draft, deck, talk script and home page say ten, the architecture picture lists `manager_cards`, and a test ties every such

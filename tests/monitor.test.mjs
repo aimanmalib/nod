@@ -10,9 +10,12 @@ import { fill, nextState, parseEnv, phase, run, withoutMarker } from "../scripts
 
 const repo = join(fileURLToPath(import.meta.url), "..", "..");
 const cfg = JSON.parse(readFileSync(join(repo, "config/monitor.json"), "utf8"));
+const nod = JSON.parse(readFileSync(join(repo, "config/nod.json"), "utf8"));
 const before = (iso, mins) => Date.parse(iso) - mins * 60_000;
 const after = (iso, mins) => Date.parse(iso) + mins * 60_000;
 const MARK = cfg.cron_marker;
+// A time inside the watch and before the purge, whichever of the two dates comes first.
+const watchAt = (mins) => Math.min(Date.parse(cfg.watch_until), Date.parse(cfg.purge_at)) - mins * 60_000;
 
 function sandbox() {
   const root = mkdtempSync(join(tmpdir(), "nod-monitor-"));
@@ -33,9 +36,12 @@ function sandbox() {
   return { root, sent, calls, go, reply, lines, tab: () => tab, done: () => rmSync(root, { recursive: true, force: true }) };
 }
 
-test("config dates are ordered and the cron line ends after the purge", () => {
-  assert.ok(Date.parse(cfg.watch_until) < Date.parse(cfg.purge_at));
-  assert.ok(Date.parse(cfg.purge_at) < Date.parse("2026-12-31T23:59:59+08:00"), "TAMAT:2026-12-31 on the cron line");
+test("config dates: the purge keeps its promised day, and the cron line outlives both dates", () => {
+  const ends = Date.parse(`${cfg.cron_ends}T23:59:59+08:00`);
+  assert.equal(cfg.purge_at.slice(0, 10), nod.judge_data_delete_on, "purge_at is the deletion day the site promises");
+  assert.ok(Date.parse(cfg.watch_until) < ends, `TAMAT:${cfg.cron_ends} on the cron line`);
+  assert.ok(Date.parse(cfg.purge_at) < ends, `TAMAT:${cfg.cron_ends} on the cron line`);
+  assert.ok(Date.parse(cfg.watch_until) >= Date.parse("2027-01-04T00:00:00+05:30"), "watched through results and demo days");
   assert.ok(cfg.alert_after_failures >= 1);
   for (const k of ["down", "up", "purge_failed", "purged"]) assert.equal(typeof cfg.alerts[k], "string", k);
 });
@@ -47,11 +53,18 @@ test("the watch runs past the results day, not up to it", () => {
   assert.ok(Date.parse(cfg.watch_until) >= results + margin, "watch_until covers the days after the results");
 });
 
-test("phase: watch, idle, purge, done", () => {
-  assert.equal(phase(before(cfg.watch_until, 1), cfg, {}), "watch");
-  assert.equal(phase(after(cfg.watch_until, 1), cfg, {}), "idle");
-  assert.equal(phase(after(cfg.purge_at, 1), cfg, {}), "purge");
-  assert.equal(phase(after(cfg.purge_at, 1), cfg, { purged_at: "x" }), "done");
+test("phase: watch, idle, purge, end, done — in both date orders", () => {
+  const early = { watch_until: "2026-12-29T00:00:00+05:30", purge_at: "2026-12-30T00:00:00+05:30" };
+  assert.equal(phase(before(early.watch_until, 1), early, {}), "watch");
+  assert.equal(phase(after(early.watch_until, 1), early, {}), "idle");
+  assert.equal(phase(after(early.purge_at, 1), early, {}), "purge");
+  assert.equal(phase(after(early.purge_at, 1), early, { purged_at: "x" }), "end");
+  assert.equal(phase(after(early.purge_at, 1), early, { purged_at: "x", cron_removed_at: "y" }), "done");
+  const late = { watch_until: "2027-01-04T00:00:00+05:30", purge_at: "2026-12-30T00:00:00+05:30" };
+  assert.equal(phase(before(late.purge_at, 1), late, {}), "watch");
+  assert.equal(phase(after(late.purge_at, 1), late, {}), "purge", "the purge does not wait for the watch");
+  assert.equal(phase(after(late.purge_at, 1), late, { purged_at: "x" }), "watch", "the watch goes on after the purge");
+  assert.equal(phase(after(late.watch_until, 1), late, { purged_at: "x" }), "end");
 });
 
 test("nextState alerts once on the way down and once on the way up", () => {
@@ -76,7 +89,7 @@ test("helpers: fill, parseEnv, withoutMarker", () => {
 test("watch: a healthy answer is logged without secrets and nobody is told", async () => {
   const s = sandbox();
   try {
-    const line = await s.go(before(cfg.watch_until, 60), s.reply(200, { ok: true, version: "0.2.5", kipps: { balance: 812, auth: "Api-Key" }, waiting: 1, managers: 0 }));
+    const line = await s.go(watchAt(60), s.reply(200, { ok: true, version: "0.2.5", kipps: { balance: 812, auth: "Api-Key" }, waiting: 1, managers: 0 }));
     assert.equal(line.ok, true);
     assert.deepEqual(Object.keys(s.lines()[0]).sort(), ["balance", "http", "kind", "ms", "ok", "t", "version", "waiting"]);
     assert.equal(s.lines()[0].balance, 812);
@@ -92,7 +105,7 @@ test("watch: a healthy answer is logged without secrets and nobody is told", asy
 test("watch: one warn after N failures in a row, one info on recovery", async () => {
   const s = sandbox();
   try {
-    const t = before(cfg.watch_until, 900);
+    const t = watchAt(900);
     for (let i = 0; i < cfg.alert_after_failures + 1; i++) await s.go(t + i * 3_600_000, s.reply(503, { ok: false }));
     assert.equal(s.sent.length, 1);
     assert.equal(s.sent[0][0], "warn");
@@ -109,17 +122,20 @@ test("watch: one warn after N failures in a row, one info on recovery", async ()
   }
 });
 
-test("idle between watch_until and purge_at: no request, no log", async () => {
+test("idle: nothing is asked between the end of the watch and a later purge", async () => {
   const s = sandbox();
   try {
-    assert.equal(await s.go(after(cfg.watch_until, 60), s.reply(200, { ok: true })), null);
-    assert.equal(s.calls.length, 0);
+    const t = Date.parse(cfg.watch_until) < Date.parse(cfg.purge_at) ? after(cfg.watch_until, 60) : null;
+    if (t !== null) {
+      assert.equal(await s.go(t, s.reply(200, { ok: true })), null);
+      assert.equal(s.calls.length, 0);
+    }
   } finally {
     s.done();
   }
 });
 
-test("purge: posts with the admin token, then removes only its own cron line, once", async () => {
+test("purge: posts with the admin token on its day, the watch goes on, then only its own cron line goes, once", async () => {
   const s = sandbox();
   try {
     mkdirSync(join(s.root, "state"), { recursive: true });
@@ -127,11 +143,21 @@ test("purge: posts with the admin token, then removes only its own cron line, on
     const line = await s.go(after(cfg.purge_at, 5), s.reply(200, { ok: true, escalations: 3, followups: 2, learned: 1 }));
     assert.equal(line.ok, true);
     assert.deepEqual(s.calls[0], { url: "https://nod.sasateguh.com/api/admin/purge", method: "POST", auth: "Bearer tok-for-tests" });
+    assert.match(s.sent.at(-1)[1], /3 requests, 2 follow-ups, 1 taught/);
+    const watchLeft = Date.parse(cfg.watch_until) > after(cfg.purge_at, 65);
+    if (watchLeft) {
+      assert.ok(s.tab().includes(MARK), "the cron line stays while the demo is still watched");
+      const h = await s.go(after(cfg.purge_at, 65), s.reply(200, { ok: true, version: "1.0.4" }));
+      assert.equal(h.kind, "health");
+      assert.equal(s.calls.filter((c) => c.method === "POST").length, 1, "purged once");
+    }
+    const end = Math.max(after(cfg.watch_until, 5), after(cfg.purge_at, 125));
+    assert.equal(await s.go(end, s.reply(200, { ok: true })), null);
     assert.equal(s.tab(), "0 1 * * * other job\n");
     assert.equal(s.lines().at(-1).kind, "cron_removed");
-    assert.match(s.sent.at(-1)[1], /3 requests, 2 follow-ups, 1 taught/);
-    assert.equal(await s.go(after(cfg.purge_at, 65), s.reply(200, { ok: true })), null, "done: never again");
-    assert.equal(s.calls.length, 1);
+    const calls = s.calls.length;
+    assert.equal(await s.go(end + 3_600_000, s.reply(200, { ok: true })), null, "done: never again");
+    assert.equal(s.calls.length, calls);
     assert.ok(!readFileSync(join(s.root, cfg.log), "utf8").includes("tok-for-tests"));
   } finally {
     s.done();
@@ -176,7 +202,7 @@ function waSandbox() {
 test("whatsapp: a 404 warns once, stays quiet while lost, tells once when it is back; nothing secret is logged", async () => {
   const s = waSandbox();
   try {
-    const t = before(cfg.watch_until, 900);
+    const t = watchAt(900);
     const wa = [200, 404, 404, 200];
     for (let i = 0; i < 4; i++) await s.go(t + i * 3_600_000, s.route(wa));
     assert.deepEqual(s.sent.map((x) => x[0]), ["warn", "info"]);
@@ -199,7 +225,7 @@ test("whatsapp: a 404 warns once, stays quiet while lost, tells once when it is 
 test("whatsapp: 401, 500 or no answer is logged as unknown and neither alerts nor clears a lost number", async () => {
   const s = waSandbox();
   try {
-    const t = before(cfg.watch_until, 900);
+    const t = watchAt(900);
     const wa = [401, 500, "throw", 404, "throw", 401];
     for (let i = 0, n = wa.length; i < n; i++) await s.go(t + i * 3_600_000, s.route(wa));
     assert.deepEqual(s.sent.map((x) => x[0]), ["warn"], "only the 404 alerts");
@@ -215,7 +241,7 @@ test("whatsapp: 401, 500 or no answer is logged as unknown and neither alerts no
 test("whatsapp: without a Kipps key on the host nothing is asked", async () => {
   const s = sandbox();
   try {
-    const line = await s.go(before(cfg.watch_until, 60), s.reply(200, { ok: true }));
+    const line = await s.go(watchAt(60), s.reply(200, { ok: true }));
     assert.equal(s.calls.length, 1);
     assert.equal(line.wa, undefined);
   } finally {

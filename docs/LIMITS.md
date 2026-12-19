@@ -18,8 +18,10 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   fictional contact was moved through it in our own org (`evidence/contacts/live-20261217-stage.json`).
 - **The agent reads the contact back** (D38). `guest_context(phone)` answers the saved room, language and stage, never the
   booking code; measured live on a fictional contact, saved then read back, and an unsaved number read as new
-  (`evidence/spikes/S9-contact-read.json`). Not yet measured in a WhatsApp chat: the function is on the live agent
-  (`evidence/templates.json`), but neither live run called it (`evidence/live/20261218.json`, `evidence/live/20261219.json`).
+  (`evidence/spikes/S9-contact-read.json`). In a WhatsApp chat it has never run: the function is on the live agent
+  (`evidence/templates.json`), but neither live run called it (`evidence/live/20261218.json`, `evidence/live/20261219.json`),
+  and Kipps had delivered no `guest_context` call to the server by 19 December
+  (`evidence/live/20261219-function-reach.json`).
   The built-in Manage Contact «Allowed Fields for AI» is a dashboard setting not yet tried; the docs we read show no way to
   put a contact field into the agent's instructions; Find Contact by Field stays off, because one value the guest gives
   returns every field of the contact.
@@ -78,7 +80,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   waiting for a decision in the same chat, each with a decision link signed for them: the function `manager_inbox` (D36).
   It needs no approved template and no message the manager did not start. Anyone else gets `not_manager` and nothing about
   other guests. Tested against a fake Kipps (`tests/unit/manager-inbox.test.ts`).
-- **What is not measured.** It works only if the sender's number reaches the function (spike S1). In the first live run
+- **What the live runs show.** It works only if the sender's number reaches the function (spike S1). In the first live run
   (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager
   (`/api/health` `managers: 1`) and `manager_inbox` is on the live agent (`evidence/templates.json`), but no manager has used
@@ -169,7 +171,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   after the delay, so a manager who answers within it may still be called. Nod's own ladder only triggers the flow once the
   manager has been silent through the earlier steps.
 - **Template parameters.** The reminder template's variables are not mapped inside the flow; how the builder fills them from
-  the posted contact is not measured. The template itself, `nod_manager_card_short_en`, is approved (reading of
+  the posted contact has never been seen: the one trigger sent was refused (`evidence/voice/20261218.json`). The template itself, `nod_manager_card_short_en`, is approved (reading of
   19 December, `evidence/templates.json`).
 - **Kipps answers HTTP 500, not 400,** to a campaign goal over 50 characters (measured 17 Dec); the flow file keeps the limit.
 - **Lifting it.** A voice agent in the call step, then one run through the webhook with credits read before and after.
