@@ -67,9 +67,9 @@ The guest side writes plain time lines (`<ISO> <id> hantar|balas …`) while it 
 start> > evidence/live/<YYYYMMDD>-sends.json` turns them into the send log: the first `hantar` time of each planned id at or after
 `--since`, checked against the plan (exit 1 names every problem). Checks: `tests/unit/live-sends-log.test.ts`.
 
-The guest side's time log of 18 Dec 2026 holds a send time for all 20 messages (D50, amendment). Until
-`evidence/live/20261218.json` is regenerated from it, that file saw 4 of the 20 messages and the score of that run is the hand-read
-table `evidence/live/20261218-windows.md`.
+The guest side's time log of 18 Dec 2026 holds a send time for all 20 messages (D50, amendment). `evidence/live/20261218.json` is
+generated from that send log (`evidence/live/20261218-sends.json`): 12 of 20 right calls and 0 of 5 escalations, the same as the
+hand-read table `evidence/live/20261218-windows.md`.
 
 ## Voice note
 
