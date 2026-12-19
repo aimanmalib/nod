@@ -56,6 +56,8 @@ export const nodSchema = z.object({
     no_suggestion: z.string().min(1),
     /** The guest slot of a safety or "a person, please" card when the guest gave no booking: these never wait for a name. */
     unknown_guest: z.string().min(1),
+    // A request handed to a person at once (safety, a request for a person) is never held back to ask for the room (X3a).
+    unknown_room: z.string().min(1),
     /** G-p: the same card with quick-reply buttons (Meta allows up to 3, each ≤ 20 characters). */
     button_template: id,
     buttons: z.array(z.string().min(1).max(20)).min(1).max(3),
@@ -224,7 +226,9 @@ export const escalationSchema = z.object({
   types: z.record(
     escalationType,
     z.object({
-      required: z.array(id).min(1),
+      required: z.array(id),
+      // Fields taken from the guest's own words when the agent leaves them empty, so the desk never asks for them (X3a).
+      fill_from_text: z.array(id).optional(),
       priority,
       raise: z.object({ to: priority, field: id, in: z.array(id).min(1) }).optional(),
       auto: z.string().min(1).nullable(),
@@ -232,6 +236,9 @@ export const escalationSchema = z.object({
       offers: z.array(id),
       decline_reasons: z.array(id),
       on_expire: expireOutcome,
+    }).refine((t) => t.required.length > 0 || t.assign_human_now === true, {
+      message: "a type with no required fields must hand the guest to a person at once (assign_human_now: true)",
+      path: ["required"],
     }),
   ),
 });

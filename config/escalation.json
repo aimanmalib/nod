@@ -53,7 +53,8 @@
       "on_expire": "stay_open_with_person"
     },
     "human_request": {
-      "required": ["reason"],
+      "required": [],
+      "fill_from_text": ["reason"],
       "priority": "P1",
       "auto": null,
       "assign_human_now": true,

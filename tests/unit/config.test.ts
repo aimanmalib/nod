@@ -28,10 +28,10 @@ describe("config/ as shipped", () => {
     expect(() => parseConfig(rawConfig())).not.toThrow();
   });
 
-  it("every escalation type has required fields and a priority", () => {
+  it("every escalation type has required fields, or hands the guest to a person at once, and a priority", () => {
     for (const type of escalationTypes) {
       const t = settings.escalation.types[type];
-      expect(t.required.length, type).toBeGreaterThan(0);
+      if (t.required.length === 0) expect(t.assign_human_now, type).toBe(true);
       expect(settings.escalation.priorities, type).toContain(t.priority);
     }
   });
@@ -64,6 +64,11 @@ describe("the loader refuses broken config", () => {
   it("a missing required-field list", () => {
     const p = problems(broken((r: Obj) => delete r.escalation.types.late_checkout.required));
     expect(p).toMatch(/escalation\.json: types\.late_checkout\.required/);
+  });
+
+  it("a type with no required fields that does not hand the guest to a person", () => {
+    const p = problems(broken((r: Obj) => (r.escalation.types.late_checkout.required = [])));
+    expect(p).toMatch(/types\.late_checkout\.required/);
   });
 
   it("an escalation type that is missing", () => {

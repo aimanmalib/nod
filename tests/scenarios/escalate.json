@@ -36,6 +36,9 @@
     {"id": "esc-human-hinglish", "lang": "hi-Latn", "guest": "Manager se baat karao please", "steps": [
       {"fn": "request_action", "in": {"type": "human_request", "reason": "asked for the manager", "ask_en": "Wants to talk to the manager", "tried": "none", "booking_code": "NOD-0003"}, "expect": {"result": "handover", "handover": true}}
     ] },
+    {"id": "esc-human-noreason-hinglish", "lang": "hi-Latn", "guest": "Manager se baat karao please", "steps": [
+      {"fn": "request_action", "in": {"type": "human_request", "ask_en": "Wants to talk to the manager", "tried": "none"}, "expect": {"result": "handover", "handover": true}}
+    ] },
     {"id": "esc-question-new", "lang": "en", "guest": "Is there a gym I can use?", "steps": [
       {"fn": "answer_lookup", "in": {"question_en": "Is there a gym I can use?"}, "expect": {"found": false, "next": "request_action"}},
       {"fn": "request_action", "in": {"type": "unknown_question", "booking_code": "NOD-0001", "question_en": "Is there a gym I can use?", "topic": "gym", "ask_en": "Is there a gym I can use?", "tried": "checked the FAQ"}, "expect": {"result": "sent_to_manager"}}

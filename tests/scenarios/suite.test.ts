@@ -7,7 +7,7 @@ import { FILES, report, runScenario, type Category, type Outcome } from "./run";
 // The gate runs this with `npm run suite` (100 % must pass). `npm run suite:evidence` also writes
 // evidence/suite/offline-<YYYYMMDDHHMM>.json, the only source for suite numbers in the README, video and deck.
 
-const SIZE: Record<Category, number> = { escalate: 16, resolve: 20, needs_info: 4, teach: 4, followup: 2 };
+const SIZE: Record<Category, number> = { escalate: 17, resolve: 20, needs_info: 4, teach: 4, followup: 2 };
 const TOTAL = Object.values(SIZE).reduce((a, b) => a + b, 0);
 const LANGS = ["en", "hi", "hi-Latn", "ms"];
 // Tamil (ta, D27) is the second Indian language: two scenarios that reach a manager and two the desk settles alone.
@@ -17,10 +17,10 @@ const ONLY: Partial<Record<Category, string[]>> = { followup: ["en", "hi"] };
 const outcomes: Outcome[] = [];
 
 describe("scenario set", () => {
-  test("46 scenarios: 16 escalate · 20 resolve · 4 needs info · 4 teach once · 2 follow-ups that reopen; unique ids; EN, HI, Hinglish and MS in the first four, Tamil in escalate and resolve", () => {
+  test("47 scenarios: 17 escalate · 20 resolve · 4 needs info · 4 teach once · 2 follow-ups that reopen; unique ids; EN, HI, Hinglish and MS in the first four, Tamil in escalate and resolve", () => {
     const all = FILES.flatMap((f) => f.scenarios.map((s) => ({ ...s, category: f.category as Category })));
     expect(all).toHaveLength(TOTAL);
-    expect(TOTAL).toBe(46);
+    expect(TOTAL).toBe(47);
     for (const c of Object.keys(SIZE) as Category[]) {
       const these = all.filter((s) => s.category === c);
       expect(these, c).toHaveLength(SIZE[c]);

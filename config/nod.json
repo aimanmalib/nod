@@ -29,6 +29,7 @@
     "max_words": 60,
     "no_suggestion": "none, choose on the page",
     "unknown_guest": "not identified yet",
+    "unknown_room": "not given yet",
     "button_template": "nod_manager_card_btn_en",
     "buttons": ["Approve", "Change", "Take over"],
     "sample": ["P2, room move", "Judge", "204", "move from room 204, the AC is broken", "same-type room: none clean", "An upgrade needs the duty manager", "free upgrade to Deluxe", "https://nod.sasateguh.com/d/sample"],

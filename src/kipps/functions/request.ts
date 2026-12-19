@@ -27,6 +27,16 @@ export function fieldsOf(input: Input): Fields {
   return f;
 }
 
+/** Fields the type takes from the guest's own words when the agent left them empty (config `fill_from_text`, X3a): a guest who
+ * asks for a person is handed over, not asked why. The agent's English summary stands in when the guest's words are missing. */
+export function fillFromText(ctx: Ctx, type: EscalationType, f: Fields, input: Input): Fields {
+  const words = text(input.guest_text) || text(input.ask_en);
+  if (!words) return f;
+  for (const name of ctx.policy.escalation.types[type].fill_from_text ?? [])
+    if (f[name] === undefined || f[name] === null || String(f[name]).trim() === "") f[name] = words;
+  return f;
+}
+
 /** The guest's language: what the agent passed, else the booking's, else the fallback file. */
 export function guestLang(ctx: Ctx, input: Input, code: string | undefined) {
   return text(input.lang) || text(input.guest_lang) || (code && ctx.pms.booking(code)?.lang) || ctx.nod.kipps.template_lang_fallback;
@@ -36,7 +46,7 @@ export const requestAction: Fn = (ctx, input) => {
   const type = text(input.type);
   const types = Object.keys(ctx.policy.escalation.types);
   if (!types.includes(type)) return bad("unknown_type", `type must be one of: ${types.join(", ")}`);
-  const req: Request = { type: type as EscalationType, fields: fieldsOf(input) };
+  const req: Request = { type: type as EscalationType, fields: fillFromText(ctx, type as EscalationType, fieldsOf(input), input) };
   let code = text(req.fields.booking_code) || undefined;
   // No booking code but the sender's number: in judge mode by phone the sender gets a sandbox stay instead of «booking code?» (D49).
   const phone = text(input.phone);

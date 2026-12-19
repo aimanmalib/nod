@@ -55,7 +55,9 @@ describe("completeness", () => {
   it("every type's required list comes from config/escalation.json", () => {
     for (const type of escalationTypes) {
       const d = decide({ type, fields: {} }, facts(), quiet, cfg);
-      expect(d.kind === "needs_info" && d.missing, type).toEqual(cfg.escalation.types[type].required);
+      const required = cfg.escalation.types[type].required;
+      if (required.length === 0) expect(d.kind, type).not.toBe("needs_info");
+      else expect(d.kind === "needs_info" && d.missing, type).toEqual(required);
     }
   });
 });

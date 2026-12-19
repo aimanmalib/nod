@@ -35,7 +35,7 @@ export function cardInput(ctx: Ctx, esc: Escalation, link: string): CardInput {
     // A request the guest sent back (src/followup/reopen.ts, D34) says so in the card's first slot.
     need: esc.fields.reopened_from ? fill(ctx.nod.reopen.need, { need: needLabel(esc.priority, esc.type) }) : needLabel(esc.priority, esc.type),
     guest: b ? `${b.last_name} (${b.code})` : str(esc.fields.guest_name) || (urgent ? ctx.nod.card.unknown_guest : ""),
-    room: b?.room ?? str(esc.fields.room ?? esc.fields.location),
+    room: b?.room ?? (str(esc.fields.room ?? esc.fields.location) || (urgent ? ctx.nod.card.unknown_room : "")),
     ask: esc.ask_en || esc.guest_text || (urgent ? str(esc.fields.issue ?? esc.fields.reason) : ""),
     tried: esc.tried || (memo.reason ? words(memo.reason) : ""),
     policy: str(memo.policy),
