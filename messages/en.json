@@ -115,6 +115,7 @@
     "lead": "Pick one. If it needs a manager, you play the manager too.",
     "replayNote": "A walkthrough of the states Nod's server goes through, not a live chat. It does not reach the Kipps agent: the Kipps chat API serves web chatbots only, and Nod's agent is a WhatsApp agent.",
     "pick": "What does the guest write?",
+    "pickLang": "The guest writes in",
     "optionManager": "Needs a manager. You decide.",
     "optionAuto": "Inside the hotel's rules.",
     "optionSilent": "Needs a manager, and nobody answers.",

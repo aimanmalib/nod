@@ -14,7 +14,8 @@ export function Segmented({
   legend: string;
   name: string;
   value: string;
-  options: { value: string; label: string }[];
+  /** `lang` marks a label written in another language (a language's own name, say). */
+  options: { value: string; label: string; lang?: string }[];
   onChange: (value: string) => void;
   className?: string;
 }) {
@@ -32,7 +33,7 @@ export function Segmented({
               onChange={() => onChange(option.value)}
               className="peer sr-only"
             />
-            <span className="flex min-h-touch items-center rounded-lg px-4 text-sm font-semibold peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring">
+            <span lang={option.lang} className="flex min-h-touch items-center rounded-lg px-4 text-sm font-semibold peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring">
               {option.label}
             </span>
           </label>

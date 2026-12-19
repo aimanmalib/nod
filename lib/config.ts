@@ -34,7 +34,11 @@ export type Scenario = Path & {
   ack?: string;
   reply: Partial<Record<Outcome, string>>;
   card?: Card;
+  /** The same request written in other languages; the guest is answered in the language they wrote in. */
+  variants?: Variant[];
 };
+/** One language of a scenario. `name` is the language's own name; missing words fall back to the scenario's. */
+export type Variant = { lang: string; name: string; ask?: string; ack?: string; reply?: Scenario["reply"] };
 export type BoardRow = { code: string; guest: string; room: string; status: Outcome };
 export type StatusRow = { id: string; state: "live" | "ready" | "tested" | "waiting" | "off" | "mock" | "scripted" };
 export type Lane = "whatsapp" | "kipps" | "server";
@@ -61,3 +65,10 @@ export const demo = raw as {
 };
 
 export const scenarioById = (id: string) => demo.scenarios.find((s) => s.id === id) ?? demo.scenarios[0];
+
+/** The scenario as written in `lang` (one of its variants); any other language leaves it as it is. */
+export function scenarioIn(scenario: Scenario, lang?: string): Scenario {
+  const v = scenario.variants?.find((x) => x.lang === lang);
+  if (!v) return scenario;
+  return { ...scenario, lang: v.lang, ask: v.ask ?? scenario.ask, ack: v.ack ?? scenario.ack, reply: v.reply ?? scenario.reply };
+}

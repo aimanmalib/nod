@@ -21,9 +21,42 @@
       "ask": "AC kharab hai, room badal do",
       "ack": "Maaf kijiye. Standard room abhi khaali nahi hai, isliye manager se pooch rahe hain.",
       "reply": {
-        "approved": "The manager approved it: you are moving to Deluxe room 203 at the same price, the key is at the desk.",
-        "declined": "The manager could not move you: no other room is free tonight, a technician is coming to fix the AC in room 104."
+        "approved": "Manager ne approve kar diya: aap usi price par Deluxe room 203 mein shift ho rahe hain, nayi chaabi desk par hai.",
+        "declined": "Manager aapko shift nahi kar paaye: aaj raat koi aur room khaali nahi hai, room 104 ka AC theek karne technician aa raha hai."
       },
+      "variants": [
+        { "lang": "hi-Latn", "name": "Hinglish" },
+        {
+          "lang": "hi",
+          "name": "हिन्दी",
+          "ask": "एसी ख़राब है, कमरा बदल दीजिए",
+          "ack": "माफ़ कीजिए. अभी कोई स्टैंडर्ड कमरा खाली नहीं है, इसलिए मैनेजर से पूछ रहे हैं.",
+          "reply": {
+            "approved": "मैनेजर ने मंज़ूरी दे दी है: आप उसी कीमत पर डीलक्स कमरा 203 में जा रहे हैं, नई चाबी डेस्क पर है.",
+            "declined": "मैनेजर इसके लिए सहमत नहीं हो सके: आज रात कोई और कमरा खाली नहीं है, कमरा 104 का एसी ठीक करने एक तकनीशियन आ रहा है."
+          }
+        },
+        {
+          "lang": "ta",
+          "name": "தமிழ்",
+          "ask": "ஏசி வேலை செய்யவில்லை, அறையை மாற்றுங்கள்",
+          "ack": "மன்னிக்கவும். இப்போது ஸ்டாண்டர்ட் அறை எதுவும் காலியாக இல்லை, அதனால் மேலாளரிடம் கேட்கிறோம்.",
+          "reply": {
+            "approved": "மேலாளர் இதற்கு ஒப்புதல் அளித்துள்ளார்: அதே விலையில் டீலக்ஸ் அறை 203-க்கு மாறுகிறீர்கள்; உங்கள் புதிய சாவி வரவேற்பு மேசையில் உள்ளது.",
+            "declined": "மேலாளரால் இதற்கு ஒப்புக்கொள்ள முடியவில்லை: இன்றிரவு வேறு அறை எதுவும் காலியாக இல்லை; அறை 104-இன் ஏசியைச் சரிசெய்ய ஒரு தொழில்நுட்பர் வருகிறார்."
+          }
+        },
+        {
+          "lang": "ms",
+          "name": "Bahasa Melayu",
+          "ask": "Penghawa dingin rosak, tolong tukar bilik saya",
+          "ack": "Maaf. Tiada bilik Standard yang kosong sekarang, jadi kami bertanya kepada pengurus bertugas.",
+          "reply": {
+            "approved": "Pengurus meluluskannya: anda berpindah ke bilik Deluxe 203 pada harga yang sama; kunci baharu ada di kaunter.",
+            "declined": "Pengurus tidak dapat bersetuju: tiada bilik lain yang kosong malam ini; juruteknik akan membaiki penghawa dingin di bilik 104."
+          }
+        }
+      ],
       "card": {
         "asks": "Change room, the AC in 104 is broken",
         "tried": "No clean Standard room is free tonight",

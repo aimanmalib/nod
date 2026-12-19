@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { demo } from "@/lib/config";
+import { demo, scenarioById, scenarioIn } from "@/lib/config";
 import { minuteAfter } from "@/lib/clock";
 import { DECISION_STEP, outcome, simAt, type Decision } from "@/lib/machine";
 import { useRun } from "@/lib/run";
 import { useT } from "@/components/kit/providers";
 import { PhoneFrame } from "@/components/kit/device";
 import { Stamp } from "@/components/kit/stamp";
+import { Segmented } from "@/components/kit/segmented";
 import { Stepper } from "@/components/kit/stepper";
 import { Button } from "@/components/ui/button";
 import { DecisionCard, GuestScreen, replyText } from "@/components/product/screens";
@@ -20,7 +21,10 @@ import { DecisionCard, GuestScreen, replyText } from "@/components/product/scree
 export function TryFlow() {
   const { t } = useT();
   const [scenarioId, setScenarioId] = useState(demo.scenarios[0].id);
-  const { state, scenario, dispatch, held } = useRun(scenarioId, DECISION_STEP);
+  // The language the guest writes in, for a scenario that has more than one; the guest is answered in it.
+  const [lang, setLang] = useState<string>();
+  const { state, scenario, dispatch, held } = useRun(scenarioId, DECISION_STEP, lang);
+  const variants = scenarioById(scenarioId).variants;
   const heading = useRef<HTMLHeadingElement>(null);
 
   const result = outcome(state, scenario);
@@ -63,7 +67,7 @@ export function TryFlow() {
             </p>
           )}
           {reply && (
-            <blockquote lang={result === "open" ? scenario.lang : "en"} data-testid="reply" className="mt-4 max-w-prose rounded-xl rounded-bl-sm bg-secondary px-4 py-3 text-lg">
+            <blockquote lang={scenario.lang} data-testid="reply" className="mt-4 max-w-prose rounded-xl rounded-bl-sm bg-secondary px-4 py-3 text-lg">
               {reply}
             </blockquote>
           )}
@@ -85,13 +89,23 @@ export function TryFlow() {
                       className="mt-1 size-5 shrink-0 accent-foreground outline-none"
                     />
                     <span className="min-w-0">
-                      <span lang={s.lang} className="block text-lg font-semibold">{s.ask}</span>
+                      <span lang={scenarioIn(s, lang).lang} className="block text-lg font-semibold">{scenarioIn(s, lang).ask}</span>
                       <span className="mt-0.5 block text-sm text-muted-foreground">{notes[s.id]}</span>
                     </span>
                   </label>
                 ))}
               </div>
             </fieldset>
+            {variants && (
+              <Segmented
+                legend={t("try.pickLang")}
+                name="guest-lang"
+                value={scenario.lang}
+                onChange={setLang}
+                options={variants.map((v) => ({ value: v.lang, label: v.name, lang: v.lang }))}
+                className="mt-6"
+              />
+            )}
             <Button type="submit" size="lg" className="mt-6">
               {t("try.submit")}
             </Button>

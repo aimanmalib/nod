@@ -69,3 +69,24 @@ test("no page calls the product unfinished", () => {
     assert.doesNotMatch(text, /work in progress|not built yet|masih dibina|belum dibina|build week/i, file);
   }
 });
+
+// A guest is answered in the language and script they wrote in, never in English by default (X10).
+test("demo.json: every guest-facing line is in the guest's own language and script", () => {
+  const demo = JSON.parse(readFileSync(new URL("../data/demo.json", import.meta.url), "utf8"));
+  const scripts = {
+    hi: /^[\u0900-\u097F\d\s.,:;!?'"-]+$/u,
+    ta: /^[\u0B80-\u0BFF\d\s.,:;!?'"-]+$/u,
+    "hi-Latn": /^[A-Za-z\d\s.,:;!?'"₹-]+$/,
+  };
+  // words only Hinglish or Malay uses: an English reply on these languages has none of them
+  const marks = { "hi-Latn": /\b(hai|hain|kar|ka|ki|ko|ne|aap|nahi|mein)\b/, ms: /\b(anda|bilik|tiada|pengurus|ada|yang)\b/ };
+  const lines = (lang, v) => [v.ask, v.ack, ...Object.values(v.reply ?? {})].filter(Boolean).map((text) => [lang, text]);
+  const all = demo.scenarios.flatMap((s) => [...lines(s.lang, s), ...(s.variants ?? []).flatMap((v) => lines(v.lang, v))]);
+  const variants = demo.scenarios.flatMap((s) => s.variants ?? []);
+  for (const lang of ["hi-Latn", "hi", "ta", "ms"]) assert.ok(variants.some((v) => v.lang === lang), `a /try variant in ${lang}`);
+  for (const [lang, text] of all) {
+    if (scripts[lang]) assert.match(text, scripts[lang], `${lang} in its own script: ${text}`);
+    if (marks[lang]) assert.match(text, marks[lang], `${lang}, not English: ${text}`);
+  }
+  for (const s of demo.scenarios) for (const v of s.variants ?? []) for (const k of Object.keys(s.reply)) assert.ok((v.reply ?? s.reply)[k], `${s.id}/${v.lang}: reply for ${k}`);
+});

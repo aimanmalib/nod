@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useReducer } from "react";
-import { demo, scenarioById } from "@/lib/config";
+import { demo, scenarioById, scenarioIn } from "@/lib/config";
 import { idle, reduce, type RunAction, type RunState } from "@/lib/machine";
 
-/** Plays one scenario against the clock. `holdAt` names a step that waits for a person instead of the timer. */
-export function useRun(scenarioId: string, holdAt?: string) {
-  const scenario = scenarioById(scenarioId);
+/** Plays one scenario against the clock. `holdAt` names a step that waits for a person instead of the timer; `lang` picks one of its variants. */
+export function useRun(scenarioId: string, holdAt?: string, lang?: string) {
+  const scenario = scenarioIn(scenarioById(scenarioId), lang);
   const [state, dispatch] = useReducer((s: RunState, a: RunAction) => reduce(s, a, scenario), idle);
   const stepId = state.phase === "running" ? scenario.steps[state.step] : undefined;
   const held = stepId !== undefined && stepId === holdAt;

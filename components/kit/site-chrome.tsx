@@ -22,7 +22,7 @@ export async function NoticeBar() {
   ].filter((link) => link.href);
   return (
     <div className="bg-ink text-ink-foreground">
-      <p className="mx-auto max-w-content px-5 py-2.5 text-sm sm:px-8" data-testid="notice">
+      <p className="mx-auto max-w-content px-5 py-2 text-xs sm:px-8 sm:py-2.5 sm:text-sm" data-testid="notice">
         {t("notice.text")}
         {links.map((link) => (
           <a key={link.label} href={link.href} className="ml-3 font-semibold whitespace-nowrap underline underline-offset-4">

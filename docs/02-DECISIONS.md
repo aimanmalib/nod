@@ -1672,3 +1672,25 @@ video still show 46 until X8 / X4 regenerate them.
 `tests/unit/config.test.ts`, `tests/unit/policy-gates.test.ts`.
 
 **Undo.** `human_request.required` back to `["reason"]` and drop `fill_from_text`; `card.unknown_room` is then unused.
+
+## D82. `/try` answers the guest in the language they wrote in; the agent keeps the guest's script (19 December 2026)
+
+**Context.** On `/try` the message «AC kharab hai, room badal do» got its approve or decline answer in English, and only
+Hinglish and Malay messages existed; in the second live run 2 of 5 Hinglish messages got a reply in another script
+(`docs/LIMITS.md`).
+
+**Decision.** The manager scenario in `data/demo.json` answers in Hinglish (Latin letters) and carries `variants`: Hindi
+(Devanagari), Tamil and Malay, each with its own message, acknowledgement and answers, worded like `config/lang/<code>.json`.
+`/try` shows a «The guest writes in» picker (the kit's `Segmented`, each name in its own language and `lang`) when the chosen
+message has variants; the message, the chat bubbles and the answer follow it and carry the guest's `lang`, never `en` by
+default. The manager card stays English (it is an English template). `kipps/agent.md` rule 1 gets three short examples of
+keeping the guest's script, and the `message_hint` line says a Hinglish guest gets the hint in Latin letters. Tamil notices
+stay drafts (the Kipps template form offers English and Hindi only, KJ11): one line in `docs/LIMITS.md`. The event strip
+above the header is one size smaller on phones, so «Send a guest message» is again on the first iPhone 13 screen (it had
+wrapped to three lines since the demo video link was added).
+
+**Check.** `tests/machine.test.mjs` (every guest line in its language's script; Hinglish and Malay carry words English does
+not; fails on the old data), `tests/e2e/judge-path.spec.ts` (one approve run per language on WebKit iPhone 13 and Chromium).
+
+**Undo.** Drop `variants` and the picker; the other scenarios are untouched. The rule-1 examples reach the live agent only
+when the instructions are pasted again (X1b).

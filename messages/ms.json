@@ -115,6 +115,7 @@
     "lead": "Pilih satu. Kalau ia perlukan pengurus, anda juga jadi pengurusnya.",
     "replayNote": "Ini lakonan semula keadaan yang dilalui pelayan Nod, bukan sembang langsung. Ia tidak sampai kepada ejen Kipps: API sembang Kipps hanya melayan chatbot web, dan ejen Nod ialah ejen WhatsApp.",
     "pick": "Apa yang tetamu tulis?",
+    "pickLang": "Tetamu menulis dalam",
     "optionManager": "Perlukan pengurus. Anda putuskan.",
     "optionAuto": "Dalam peraturan hotel.",
     "optionSilent": "Perlukan pengurus, dan tiada sesiapa menjawab.",

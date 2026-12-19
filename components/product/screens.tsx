@@ -55,7 +55,7 @@ export function GuestScreen({ run, scenario }: ScreenProps) {
         {result === "idle" && <p className="m-auto text-center text-sm text-muted-foreground">{t("guest.empty")}</p>}
         {result !== "idle" && <Bubble own lang={scenario.lang}>{scenario.ask}</Bubble>}
         {scenario.ack && reached(run, scenario, "checked") && <Bubble lang={scenario.lang}>{scenario.ack}</Bubble>}
-        {reply && <Bubble lang={result === "open" ? scenario.lang : "en"}>{reply}</Bubble>}
+        {reply && <Bubble lang={scenario.lang}>{reply}</Bubble>}
       </div>
     </div>
   );

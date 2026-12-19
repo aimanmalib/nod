@@ -60,6 +60,28 @@ test("judge path: the guest asks, the visitor plays the manager, the guest is to
   log.expectClean();
 });
 
+test("judge path: the guest is answered in the language they wrote in, one run per language", async ({ page }) => {
+  const log = watch(page);
+  await page.goto("/try");
+  const manager = story("manager");
+  for (const v of manager.variants) {
+    const ask = v.ask ?? manager.ask;
+    const reply = (v.reply ?? manager.reply).approved;
+    // the picker is native radios drawn as a segmented control: tap the visible language name
+    await page.locator("label").filter({ has: page.getByRole("radio", { name: v.name, exact: true }) }).click();
+    await expect(page.getByRole("radio", { name: v.name, exact: true })).toBeChecked();
+    // the message in the list follows the language picked
+    await page.getByRole("radio", { name: ask }).check();
+    await page.getByRole("button", { name: en.try.submit }).click();
+    await page.getByRole("button", { name: en.manager.approve }).click();
+    const answer = page.getByTestId("reply");
+    await expect(answer).toHaveText(reply);
+    await expect(answer).toHaveAttribute("lang", v.lang);
+    await page.getByRole("button", { name: en.try.again }).click();
+  }
+  log.expectClean();
+});
+
 test("judge path: inside the rules nobody is asked; with no answer the request stays open", async ({ page }) => {
   const log = watch(page);
   await page.goto("/try");

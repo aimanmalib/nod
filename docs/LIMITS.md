@@ -58,6 +58,9 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   no transcript (0 of the planned words came back as text), and Nod's server received no function call
   (`evidence/live/voice-note-20261219.json`). So a guest who speaks rather than types is asked to type; with voice messages
   configured, the agent has not been tried.
+- **Tamil notices: drafted, not submitted.** The Kipps template form offers English and Hindi only, so the Tamil notices
+  stay drafts in `config/lang/ta.json` (`config/nod.json` `draft_langs`); a Tamil guest's notice goes out on the English
+  template, and inside the chat the agent answers in Tamil (`kipps/agent.md` rule 1).
 
 ## Monitor: judge chats are matched by time, not by number
 
@@ -175,6 +178,9 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 
 - **What it is.** `/try` and `/stage` play the states Nod's server goes through for three guest messages; the visitor plays
   the manager. Each page says so on screen.
+- **Languages on `/try`.** The message that needs a manager can be sent in Hinglish, Hindi, Tamil or Malay, and the guest
+  is answered in that language and script; the words are fictional, in `data/demo.json`. The manager's card stays English,
+  as the WhatsApp template is.
 - **Why not live.** The Kipps conversation API (`/v2/kipps/conversation/`, the official n8n node's chat path) opens
   conversations for web chatbots only. Called with the Nod Desk WhatsApp agent it answers 400 "object does not exist", and
   the organisation has no web chatbot (`evidence/spikes/S6-v2.json`, 0 credits).
