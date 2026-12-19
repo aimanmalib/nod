@@ -11,6 +11,8 @@
 // conversation, so the windows come from the log and Kipps is read only for reply times. With --sends and no KIPPS_API_KEY or
 // NOD_LIVE_GUEST, Kipps is not read at all and first reply times stay empty. A later read of the same run (same --since) keeps the
 // reply times an earlier one found (keepReplies, src/live/score.ts); `server_ms` is how fast Nod answered (src/live/timing.ts, D55).
+// escalations.monitor counts the requests the server-side monitor opened in the run (watch_seen), by why; reached_manager = agent +
+// monitor; the agent's score is unchanged (src/live/monitor.ts, D62).
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
@@ -19,6 +21,7 @@ import { messageFields, pickConversation } from "../src/live/conversation.ts";
 import { checkPlan, keepReplies, scoreRun } from "../src/live/score.ts";
 import { summariseTiming } from "../src/live/timing.ts";
 import { linesFromSends, parseSends } from "../src/live/sends.ts";
+import { monitorRows, withMonitor } from "../src/live/monitor.ts";
 import { scoreVoiceNote } from "../src/live/voice-note.ts";
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
@@ -87,6 +90,7 @@ const hasMs = db.prepare("PRAGMA table_info(function_calls)").all().some((c) => 
 const calls = db
   .prepare(`SELECT at, fn, status, result, booking_code${hasMs ? ", ms" : ""} FROM function_calls WHERE at >= ? ORDER BY id`)
   .all(since.toISOString());
+const watched = monitorRows(db, since.toISOString(), a.until ? new Date(a.until).toISOString() : undefined);
 db.close();
 
 const num = (v) => (v === undefined ? null : Number.isFinite(Number(v)) ? Number(v) : fail(`not a number: ${v}`));
@@ -113,7 +117,8 @@ if (a["voice-note"]) {
   }
   process.exit(0);
 }
-const score = scoreRun(plan, lines, calls, a.until ? new Date(a.until).toISOString() : undefined);
+// The monitor's requests are counted beside the agent's, never in functions_correct (src/live/monitor.ts, D62).
+const score = withMonitor(scoreRun(plan, lines, calls, a.until ? new Date(a.until).toISOString() : undefined), watched);
 const fresh = {
   question: "In a live WhatsApp run of the 20 planned guest messages, how often did the Kipps agent call the expected Nod function?",
   measured_at: new Date().toISOString(),

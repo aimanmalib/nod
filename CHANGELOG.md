@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `live:read` counts the requests the server-side monitor opened in a live run beside the agent's escalations
+  (`escalations.monitor`, `monitor_by_why`, `reached_manager`); the agent's score is unchanged (D62).
+
 ## [0.2.20] - 2026-12-19
 
 ### Added

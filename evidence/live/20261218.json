@@ -1,6 +1,6 @@
 {
   "question": "In a live WhatsApp run of the 20 planned guest messages, how often did the Kipps agent call the expected Nod function?",
-  "measured_at": "2026-12-19T01:31:30.351Z",
+  "measured_at": "2026-12-19T02:00:20.014Z",
   "since": "2026-12-18T09:09:56.000Z",
   "guest": null,
   "reads": [],
@@ -36,7 +36,10 @@
   "escalations": {
     "planned": 5,
     "live": 0,
-    "extra": 0
+    "extra": 0,
+    "monitor": 0,
+    "monitor_by_why": {},
+    "reached_manager": 0
   },
   "messages": [
     {

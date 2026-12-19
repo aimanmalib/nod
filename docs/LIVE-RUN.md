@@ -44,7 +44,9 @@ The reader (`scripts/live-run-read.mjs`, scoring in `src/live/`) reads the conve
 call (function name, status, result word, booking code; no guest text). For each message it takes the calls between that guest line
 and the next one, and the first agent line after it. It writes `evidence/live/<YYYYMMDD>.json`: per message the expected and called
 functions, the first reply time and whether it reached the manager; in total the correct calls out of 20, the median first reply,
-escalations against the plan, and credits. `server_ms` is how fast Nod answered the calls of the run: median, p95, maximum and the count
+escalations against the plan, and credits. `escalations.live` is the agent's own; `escalations.monitor` counts the requests the
+server-side monitor opened for messages in the run (`watch_seen`, by `why` in `monitor_by_why`) and `reached_manager` is both
+(D62); the monitor never changes `functions_correct`. `server_ms` is how fast Nod answered the calls of the run: median, p95, maximum and the count
 over `function_ms_limit` (5000 ms, the limit Kipps sets for function answers). Every authorised call is in the log, an unknown
 function name or a body that is not JSON too, and a call with a wrong URL key is one line in the container log (D55). The guest number is stored only as a salted sha256; no message text from Kipps is kept.
 
@@ -69,7 +71,7 @@ start> > evidence/live/<YYYYMMDD>-sends.json` turns them into the send log: the 
 
 The guest side's time log of 18 Dec 2026 holds a send time for all 20 messages (D50, amendment). `evidence/live/20261218.json` is
 generated from that send log (`evidence/live/20261218-sends.json`): 12 of 20 right calls and 0 of 5 escalations, the same as the
-hand-read table `evidence/live/20261218-windows.md`.
+hand-read table `evidence/live/20261218-windows.md`; the monitor opened no request in that run (`monitor` 0).
 
 ## Voice note
 

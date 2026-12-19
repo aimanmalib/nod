@@ -1282,3 +1282,20 @@ escalations are its own rows in `watch_seen`.
 **Undo.** `config/nod.json` `watch.offer_reply: []` and `watch.stuck_needs_info: false` (or `judge.by_phone: false`, which also
 stops the links), then deploy; or `bash deploy/deploy.sh --rollback` to 0.2.19. The agent rules go back by choosing the Kipps
 version of 18 December, 05:34:31 PM in the Versions menu.
+
+## D62. The live-run reader counts the monitor's escalations beside the agent's (19 December 2026)
+
+**Context.** Since D51 and D61 a request can reach the duty manager two ways in a live run: the agent calls `request_action`, or
+the server-side monitor opens one for a message the agent missed (`watch_seen`, one row per judged guest message with its `why`
+and the request id). `live:read` counted only the first, so a run where the monitor carried the requests would still read
+«0 of 5 escalations».
+
+**Decision.** `live:read` (`src/live/monitor.ts`) reads `watch_seen` rows whose message time is in the run (`--since`, and
+`--until` when given) and adds to `escalations`: `monitor` (rows with a request id; a row whose request could not be opened is not
+counted), `monitor_by_why` (the same rows by `why`) and `reached_manager` = `live` + `monitor`. `functions_correct`, `rate` and
+`live` stay the agent's own score. A database from before the monitor (no `watch_seen` table) gives `monitor` 0.
+`evidence/live/20261218.json` was regenerated with the same arguments: only the three new fields appear (monitor 0, reached 0).
+
+**Check.** `tests/unit/live-monitor.test.ts` (fails when monitor rows are added to `functions_correct`).
+
+**Undo.** Remove the `withMonitor` call in `scripts/live-run-read.mjs`; the agent score is unchanged either way.
