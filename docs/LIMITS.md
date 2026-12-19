@@ -18,7 +18,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   fictional contact was moved through it in our own org (`evidence/contacts/live-20261217-stage.json`).
 - **The agent reads the contact back** (D38). `guest_context(phone)` answers the saved room, language and stage, never the
   booking code; measured live on a fictional contact, saved then read back, and an unsaved number read as new
-  (`evidence/spikes/S9-contact-read.json`). Not yet measured in a WhatsApp chat: the function is not yet on the live agent.
+  (`evidence/spikes/S9-contact-read.json`). Not yet measured in a WhatsApp chat: the function is on the live agent
+  (`evidence/templates.json`), but neither live run called it (`evidence/live/20261218.json`, `evidence/live/20261219.json`).
   The built-in Manage Contact «Allowed Fields for AI» is a dashboard setting not yet tried; the docs we read show no way to
   put a contact field into the agent's instructions; Find Contact by Field stays off, because one value the guest gives
   returns every field of the contact.

@@ -81,3 +81,15 @@ test("the committed reading covers every template file and every ungated functio
   // never shows a template the server still sends as recategorised.
   expect(reading.templates_recategorised).toEqual([]);
 });
+
+test("no doc says a function is missing from the live agent once the committed reading has it", () => {
+  const present: string[] = JSON.parse(readFileSync("evidence/templates.json", "utf8")).functions_present;
+  const missing = /not (yet )?on the live agent/i;
+  for (const doc of ["README.md", "docs/LIMITS.md", "docs/submission/FORM.md"]) {
+    // One bullet or paragraph at a time: the function name and the claim are often lines apart.
+    for (const block of readFileSync(doc, "utf8").split(/\n(?=\s*- |#|\n)/)) {
+      if (!missing.test(block)) continue;
+      expect(present.filter((name) => block.includes(name)), `${doc}: ${block.slice(0, 80)}`).toEqual([]);
+    }
+  }
+});

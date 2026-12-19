@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - `video/demo.srt`: subtitles for the demo video, generated from the same caption clips as the burned-in captions (`npm run video:srt`, D70).
 
+### Fixed
+- `docs/LIMITS.md` no longer says `guest_context` is missing from the live agent: the committed reading lists it, and neither live run called it. A unit test now fails when a doc calls a function in that reading missing.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added
