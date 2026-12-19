@@ -9,15 +9,22 @@ const digest = (s: string) => createHash("sha256").update(s).digest();
 
 export const sameSecret = (given: string, want: string) => timingSafeEqual(digest(given), digest(want));
 
-export function authorized(pathSecret: string, headerKey: string | null, env: NodeJS.ProcessEnv = process.env): boolean {
+/** Which part of a function call failed the check; null = authorised. Names only, never a value (D79). */
+export type Refusal = "no_secret_set" | "path_secret" | "x_nod_key_missing" | "x_nod_key_wrong";
+
+export function refusal(pathSecret: string, headerKey: string | null, env: NodeJS.ProcessEnv = process.env): Refusal | null {
   const want = env.NOD_FN_SECRET;
-  if (!want || want.length < MIN) return false;
+  if (!want || want.length < MIN) return "no_secret_set";
   const pathOk = sameSecret(pathSecret, want);
   const key = env.NOD_FN_KEY;
-  if (key && headerKey === null) return false;
-  const headerOk = headerKey === null || sameSecret(headerKey, key || want);
-  return pathOk && headerOk;
+  if (!pathOk) return "path_secret";
+  if (key && headerKey === null) return "x_nod_key_missing";
+  if (headerKey !== null && !sameSecret(headerKey, key || want)) return "x_nod_key_wrong";
+  return null;
 }
+
+export const authorized = (pathSecret: string, headerKey: string | null, env: NodeJS.ProcessEnv = process.env): boolean =>
+  refusal(pathSecret, headerKey, env) === null;
 
 /** The owner's actions from /board (revoke a learned answer): `Authorization: Bearer <NOD_ADMIN_TOKEN>`. No token set = nobody. */
 export function adminAuthorized(header: string | null, env: NodeJS.ProcessEnv = process.env): boolean {

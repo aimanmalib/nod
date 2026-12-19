@@ -1602,3 +1602,20 @@ the request.
 
 **Undo.** Drop the line from the reply, `judge.decide_here` from the four language files and the schema, and the rule 5
 clause; the evidence file and LIMITS lines stay.
+
+## D79. A refused function call names the part that failed (19 December 2026)
+
+**Context.** In the sixth try (`docs/LIMITS.md`, D78) two calls the agent made never showed in the server log, and the only
+line a refusal left was «wrong secret or key»: an old URL, a missing `X-Nod-Key` header and a stranger knocking all looked the
+same.
+
+**Decision.** `refusal()` in `src/kipps/auth.ts` returns which part failed (`path_secret`, `x_nod_key_missing`,
+`x_nod_key_wrong`, `no_secret_set`); `authorized()` is now `refusal() === null`, same rules as before. The route writes one line
+from `src/kipps/refused-log.ts`: the reason, the function name, the user agent cut to 60 characters with every configured secret
+removed and phone-shaped runs masked, and the names of the body's top-level keys (as in D55 `request_keys`). Never a secret
+value, never a body value. The answer stays 404.
+
+**Check.** `tests/unit/kipps-refused.test.ts` (three refusals, a passing call, and no secret, value or number in the line);
+it fails on the old code, which has no `refusal` export.
+
+**Undo.** Put back the single «wrong secret or key» line in the route; `authorized()` keeps working either way.

@@ -1,7 +1,8 @@
 import { after, NextResponse } from "next/server";
-import { authorized } from "@/src/kipps/auth";
+import { refusal } from "@/src/kipps/auth";
 import { nodContext } from "@/src/kipps/desk";
 import { runFunction } from "@/src/kipps/functions";
+import { refusedLine } from "@/src/kipps/refused-log";
 
 // POST /api/kipps/<secret>/<function>: the API functions of the Kipps agent (PRD §5.2). A wrong secret answers 404 like an
 // unknown path. Query parameters and headers go along so the sender's number can be found where Kipps puts it (D53).
@@ -17,9 +18,11 @@ const json = (status: number, body: Record<string, unknown>) =>
 
 export async function POST(req: Request, { params }: Params) {
   const { secret, fn } = await params;
-  if (!authorized(secret, req.headers.get("x-nod-key"))) {
-    // One log line, no secret and no body: a call with a wrong URL or key is otherwise invisible in a live run (D55).
-    console.warn(`nod: function call refused (wrong secret or key): ${/^[A-Za-z0-9_-]{1,40}$/.test(fn) ? fn : "?"}`);
+  const why = refusal(secret, req.headers.get("x-nod-key"));
+  if (why) {
+    // One log line naming the failed part, a short user agent and the body's key names; no secret, no values (D55, D79).
+    const keys: unknown = await req.json().catch(() => null);
+    console.warn(refusedLine(fn, why, req.headers.get("user-agent"), keys));
     return json(404, { ok: false, error: "not_found" });
   }
   // A body that is not JSON goes to the runner as null: it answers bad_json (400) and records the call (D55).
