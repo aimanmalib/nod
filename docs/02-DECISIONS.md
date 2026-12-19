@@ -1236,3 +1236,22 @@ line reads the file on each run, so no deploy is needed.
 old file), still before `purge_at`, and the existing phase tests pass with the new dates.
 
 **Undo.** Set `watch_until` back to `2026-12-23T23:59:00+05:30`.
+
+## D60. The demo video is refreshed from the hosted 0.2.19 before the second WhatsApp run (19 December 2026)
+
+**Context.** The 4:07 cut (D46) was rendered on 18 December before the agent first answered on WhatsApp, before Meta approved
+four templates and before the 0.2.18 and 0.2.19 screens. The plan wants the final video built around a real WhatsApp chat from
+the second live run, which has not happened yet, and keeps a cut-off of 21:00 MYT on 19 December for a fallback cut.
+
+**Decision.** Rebuild the fallback now so the cut-off has an up-to-date film to fall back on: every product screen is shot
+again from the hosted 0.2.19 (`scripts/video-shots.mjs`), the limits line states the first live run as measured (12 of 20 right
+calls, none of 5 escalations reached a manager; `evidence/live/20261218-windows.md`), and one new line with a card shows the four
+templates Meta approved out of eight and the one test send (`evidence/templates.json`, `evidence/templates/send-20261218.json`).
+Only those two lines are voiced again; the other 24 keep their audio. The real WhatsApp chat, the YouTube upload and the `v1.0.0`
+tag stay with the rest of the video row; when the second run's recording exists, its scenes replace `buka` and `nod` as
+`docs/submission/VIDEO-SCRIPT.md` describes.
+
+**Check.** `pakej video bina --semak-sahaja` passes; the rendered file is measured by `pakej video akhir` and `ukur`
+(length ≤ 300 s, −16 LUFS, peak, picture and sound lengths) into `video/JANA.json`.
+
+**Undo.** `git revert` of this change restores the 4:07 script and timings; the 4:07 mp4 was not uploaded anywhere.

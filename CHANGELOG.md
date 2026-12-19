@@ -9,6 +9,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- The demo video is rebuilt at 4:23 from the hosted 0.2.19 screens: the limits line gives the first WhatsApp run as
+  measured, and a new line shows the four templates Meta approved and the one test send (D60).
 - The hourly demo watch now runs until 29 December (five days past the announced results) instead of stopping on the
   results day; the judge-text purge on 30 December is unchanged (D59).
 - README pictures shot again from the hosted 0.2.19 in light and dark; a reader in GitHub's dark theme gets the dark pair.

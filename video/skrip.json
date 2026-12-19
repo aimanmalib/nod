@@ -1,5 +1,5 @@
 {
- "_nota": "Narration. sari = caption on screen, baca = text read (optional). Every claim traces to a file: suite numbers = evidence/suite/offline-202612180033.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; returning guest read = evidence/spikes/S9-contact-read.json; human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen, manager inbox and fast clock = config/nod.json fix_check, reopen, manager_inbox, fast_clock; timers and action limit = tests/unit/sla.test.ts, fixcheck.test.ts, csat.test.ts restart cases + config/nod.json rate_limits; taught answers = src/learn + the /board/learned page; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the stage is a replay of the server's states.",
+ "_nota": "Narration. sari = caption on screen, baca = text read (optional). Every claim traces to a file: suite numbers = evidence/suite/offline-202612180033.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; first live run = evidence/live/20261218-windows.md; approved templates = evidence/templates.json, the test send = evidence/templates/send-20261218.json; returning guest read = evidence/spikes/S9-contact-read.json; human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen, manager inbox and fast clock = config/nod.json fix_check, reopen, manager_inbox, fast_clock; timers and action limit = tests/unit/sla.test.ts, fixcheck.test.ts, csat.test.ts restart cases + config/nod.json rate_limits; taught answers = src/learn + the /board/learned page; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the stage is a replay of the server's states.",
  "baris": [
   {
    "id": "buka",
@@ -63,6 +63,10 @@
    "sari": "Thirty minutes after an approved room move or repair, Nod asks the guest whether it works now. A no, or a rating of two or less, reopens the request, and the new card shows the first attempt."
   },
   {
+   "id": "templat",
+   "sari": "The rating and fix-check messages are WhatsApp templates that Meta has approved, in English and Hindi. One rating request went out through the live Kipps account as a test."
+  },
+  {
    "id": "aliran",
    "sari": "The same ladder is saved as a flow in the Kipps flow builder, and exported as an n8n workflow that uses the Kipps node.",
    "baca": "The same ladder is saved as a flow in the Kipps flow builder, and exported as an n-eight-n workflow that uses the Kipps node."
@@ -94,7 +98,7 @@
   },
   {
    "id": "jujur",
-   "sari": "What is not live yet is written down: the voice call stays off without a voice number. The limits are listed in the repository."
+   "sari": "What is not live yet is written down. In the first WhatsApp run, twelve of twenty test messages called the right function, and none reached a manager. The voice call stays off without a voice number."
   },
   {
    "id": "juri",

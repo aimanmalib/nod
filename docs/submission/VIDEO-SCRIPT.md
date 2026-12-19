@@ -1,6 +1,7 @@
 # Video script
 
-Length 4:07.2 (limit 5:00). Built with `video/` (see [D45](../02-DECISIONS.md) and [D46](../02-DECISIONS.md)); the mp4 is not in git.
+Length 4:22.8 (limit 5:00). Built with `video/` (see [D45](../02-DECISIONS.md), [D46](../02-DECISIONS.md) and [D60](../02-DECISIONS.md)); the mp4 is not in git.
+The product screens were shot from the hosted 0.2.19.
 Every frame is a real screen: the hosted product, the Kipps dashboard (URLs masked) or a diagram in `docs/img`. The stage is a replay
 of the server's states and says so on screen; the hotel, guests and bookings are fictional. The first 30 seconds stand alone.
 
@@ -21,16 +22,17 @@ of the server's states and says so on screen; the hotel, guests and bookings are
 | 1:57.2 | `/try`: a Malay refund request waiting for the manager | Guests write in Hindi, Hinglish, English, Malay or Tamil, and the agent answers in the same language. Here a Malay refund request has gone to the manager. | `evidence/suite/offline-202612180033.json` |
 | 2:07.0 | Home page, Follow-up ladder | If the manager stays silent, the follow-up ladder runs: a reminder at five minutes, the backup manager at ten, and the rule's fallback at thirty. Then the guest is asked for a rating. | `config/nod.json` `sla.ladder`, `tests/unit/sla.test.ts`, `tests/unit/csat.test.ts` |
 | 2:18.3 | Home page, idea-sheet list: event-based follow-ups | Thirty minutes after an approved room move or repair, Nod asks the guest whether it works now. A no, or a rating of two or less, reopens the request, and the new card shows the first attempt. | `config/nod.json` `fix_check`, `reopen`; `tests/unit/fixcheck.test.ts` |
-| 2:30.8 | Kipps flow `nod-manager-no-answer`, then the n8n canvas | The same ladder is saved as a flow in the Kipps flow builder, and exported as an n8n workflow that uses the Kipps node. | `evidence/flow/nod-manager-no-answer.json`, `n8n/` |
-| 2:40.4 | Home page, Save: the guest's Kipps contact fields | Every guest is saved as a Kipps contact with seven custom fields and a stage. That write was made on the live Kipps account, for a fictional guest. | `evidence/contacts/live-20261217.json`, `evidence/contacts/live-20261217-stage.json` |
-| 2:49.8 | Kipps dashboard: `manager_inbox` function | A manager on the list can also message the bot and ask for cards. Nod sends back every request waiting for them, each with its decision link. | `config/nod.json` `manager_inbox`, `kipps/functions.json` |
-| 2:58.2 | `/board`, then `/settings` | The front desk board shows what waits for a manager and what was decided. Every rule lives in a config file, so the hotel changes a rule without touching code. | `config/`, `/settings` |
-| 3:08.9 | `/board/learned`: taught answers | When a manager answers a new question and keeps it for future guests, the agent reuses that answer. The hotel can undo any taught answer here. | `src/learn/`, `messages/en.json` `learned` |
-| 3:19.1 | Home page, "Every submission must show" | The site lists the five things the Kipps idea sheet asks every entry to show, how real each one is today, and the file that proves it. | `data/demo.json` `mustShow` |
-| 3:28.7 | 46 / 46 with the five languages, 16 of 16 escalations | All 46 offline guest scenarios pass, in English, Hindi, Hinglish, Malay and Tamil. All 16 that must reach a manager do. | `evidence/suite/offline-202612180033.json` |
-| 3:40.0 | Home page, "How Nod uses Kipps, and what is live" | What is not live yet is written down: the voice call stays off without a voice number. The limits are listed in the repository. | `docs/LIMITS.md` |
-| 3:48.6 | `/try`: send a guest message | To try it, open the site, send a guest message and play the manager. In judge mode the ladder runs on a fast clock: one minute takes six seconds. | `config/nod.json` `fast_clock` |
-| 3:58.9 | End card: logo, URL, event and track | Nod. Try it at nod.sasateguh.com. | — |
+| 2:30.8 | Card: 4 / 8 templates approved by Meta, the four names | The rating and fix-check messages are WhatsApp templates that Meta has approved, in English and Hindi. One rating request went out through the live Kipps account as a test. | `evidence/templates.json`, `evidence/templates/send-20261218.json` |
+| 2:42.5 | Kipps flow `nod-manager-no-answer`, then the n8n canvas | The same ladder is saved as a flow in the Kipps flow builder, and exported as an n8n workflow that uses the Kipps node. | `evidence/flow/nod-manager-no-answer.json`, `n8n/` |
+| 2:52.1 | Home page, Save: the guest's Kipps contact fields | Every guest is saved as a Kipps contact with seven custom fields and a stage. That write was made on the live Kipps account, for a fictional guest. | `evidence/contacts/live-20261217.json`, `evidence/contacts/live-20261217-stage.json` |
+| 3:01.6 | Kipps dashboard: `manager_inbox` function | A manager on the list can also message the bot and ask for cards. Nod sends back every request waiting for them, each with its decision link. | `config/nod.json` `manager_inbox`, `kipps/functions.json` |
+| 3:10.0 | `/board`, then `/settings` | The front desk board shows what waits for a manager and what was decided. Every rule lives in a config file, so the hotel changes a rule without touching code. | `config/`, `/settings` |
+| 3:20.6 | `/board/learned`: taught answers | When a manager answers a new question and keeps it for future guests, the agent reuses that answer. The hotel can undo any taught answer here. | `src/learn/`, `messages/en.json` `learned` |
+| 3:30.8 | Home page, "Every submission must show" | The site lists the five things the Kipps idea sheet asks every entry to show, how real each one is today, and the file that proves it. | `data/demo.json` `mustShow` |
+| 3:40.4 | 46 / 46 with the five languages, 16 of 16 escalations | All 46 offline guest scenarios pass, in English, Hindi, Hinglish, Malay and Tamil. All 16 that must reach a manager do. | `evidence/suite/offline-202612180033.json` |
+| 3:51.7 | Home page, "How Nod uses Kipps, and what is live" | What is not live yet is written down. In the first WhatsApp run, twelve of twenty test messages called the right function, and none reached a manager. The voice call stays off without a voice number. | `evidence/live/20261218-windows.md`, `docs/LIMITS.md` |
+| 4:04.2 | `/try`: send a guest message | To try it, open the site, send a guest message and play the manager. In judge mode the ladder runs on a fast clock: one minute takes six seconds. | `config/nod.json` `fast_clock` |
+| 4:14.5 | End card: logo, URL, event and track | Nod. Try it at nod.sasateguh.com. | — |
 
 ## After the live WhatsApp run
 

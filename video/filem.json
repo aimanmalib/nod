@@ -1,6 +1,6 @@
 {
  "_nota": "Film values (method v2): total length, start second of each voice line, caption limits, template text. Start = previous line end + 0.9 s + a hold after the name card, architecture, card, flow and suite scenes; the first 30 s (to the name card) stand alone. Rebuild with the video engine (pakej video bina).",
- "tempoh": 247.21,
+ "tempoh": 262.79,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -69,44 +69,48 @@
    "mula": 138.28
   },
   {
-   "id": "aliran",
+   "id": "templat",
    "mula": 150.8
   },
   {
+   "id": "aliran",
+   "mula": 162.54
+  },
+  {
    "id": "simpan",
-   "mula": 160.4
+   "mula": 172.14
   },
   {
    "id": "tarik",
-   "mula": 169.81
+   "mula": 181.55
   },
   {
    "id": "papan",
-   "mula": 178.22
+   "mula": 189.96
   },
   {
    "id": "ajar",
-   "mula": 188.87
+   "mula": 200.61
   },
   {
    "id": "wajib",
-   "mula": 199.06
+   "mula": 210.8
   },
   {
    "id": "suite",
-   "mula": 208.69
+   "mula": 220.43
   },
   {
    "id": "jujur",
-   "mula": 219.96
+   "mula": 231.7
   },
   {
    "id": "juri",
-   "mula": 228.58
+   "mula": 244.16
   },
   {
    "id": "tutup",
-   "mula": 238.92
+   "mula": 254.5
   }
  ],
  "teks": {
