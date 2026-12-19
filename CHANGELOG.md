@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- README screenshots retaken from the hosted demo at 1.0.3 (light and dark); the stage now shows templates as live.
+
 ## [1.0.3] - 2026-12-19
 
 ### Fixed
