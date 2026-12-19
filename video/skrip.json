@@ -77,7 +77,7 @@
   },
   {
    "id": "tarik",
-   "sari": "A manager on the list can also message the bot and ask for cards. Nod sends back every request waiting for them, each with its decision link."
+   "sari": "The agent also carries a manager inbox function that lists every request still waiting for a manager, each with its decision link. No WhatsApp chat has called it yet."
   },
   {
    "id": "papan",

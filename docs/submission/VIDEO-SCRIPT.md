@@ -7,6 +7,9 @@ chat of the second live run on 19 December (chat pane only: no number, no chat l
 on screen that the chat is real and the hotel, guests and bookings are fictional. The first 38 seconds, to the end of the name
 card, stand alone.
 
+The 3:09.3 line is the narration for the next render. The cut uploaded now still describes that function as something a manager can
+reach by message, which no WhatsApp run has shown; the next render replaces it, together with `video/demo.srt`.
+
 | Starts | Screen | Narration | Proof |
 |---|---|---|---|
 | 0:00.5 | Real WhatsApp chat, second test run (chat pane only): Hindi, Hinglish, Malay; late checkout settled | A real WhatsApp chat with the Nod Desk agent on Kipps, from the second test run. The guest writes in Hindi, Hinglish and Malay, and the agent answers in the same language. A late checkout inside the rules is settled on the spot. | `evidence/live/20261219.json` lr-03 to lr-05, `video/chat.json` |
@@ -27,7 +30,7 @@ card, stand alone.
 | 2:38.6 | Card: 4 / 8 templates approved by Meta, the four names | The rating and fix-check messages are WhatsApp templates that Meta has approved, in English and Hindi. One rating request went out through the live Kipps account as a test. | `evidence/templates.json`, `evidence/templates/send-20261218.json` |
 | 2:50.3 | Kipps flow `nod-manager-no-answer`, then the n8n canvas | The same ladder is saved as a flow in the Kipps flow builder, and exported as an n8n workflow that uses the Kipps node. | `evidence/flow/nod-manager-no-answer.json`, `n8n/` |
 | 2:59.9 | Home page, Save: the guest's Kipps contact fields | Every guest is saved as a Kipps contact with seven custom fields and a stage. That write was made on the live Kipps account, for a fictional guest. | `evidence/contacts/live-20261217.json`, `evidence/contacts/live-20261217-stage.json` |
-| 3:09.3 | Kipps dashboard: `manager_inbox` function | A manager on the list can also message the bot and ask for cards. Nod sends back every request waiting for them, each with its decision link. | `config/nod.json` `manager_inbox`, `kipps/functions.json` |
+| 3:09.3 | Kipps dashboard: `manager_inbox` function | The agent also carries a manager inbox function that lists every request still waiting for a manager, each with its decision link. No WhatsApp chat has called it yet. | `config/nod.json` `manager_inbox`, `kipps/functions.json`, `evidence/live/20261219-function-reach.json` (0 calls) |
 | 3:17.7 | `/board`, then `/settings` | The front desk board shows what waits for a manager and what was decided. Every rule lives in a config file, so the hotel changes a rule without touching code. | `config/`, `/settings` |
 | 3:28.4 | `/board/learned`: taught answers | When a manager answers a new question and keeps it for future guests, the agent reuses that answer. The hotel can undo any taught answer here. | `src/learn/`, `messages/en.json` `learned` |
 | 3:38.6 | Home page, "Every submission must show" | The site lists the five things the Kipps idea sheet asks every entry to show, how real each one is today, and the file that proves it. | `data/demo.json` `mustShow` |
