@@ -7,9 +7,10 @@ chat of the second live run on 19 December (chat pane only: no number, no chat l
 on screen that the chat is real and the hotel, guests and bookings are fictional. The first 38 seconds, to the end of the name
 card, stand alone.
 
-This cut is the second version ([D86](../02-DECISIONS.md)). Until it is uploaded, the README and the form link the first
-version (4:32.6), whose 3:09 line describes the manager inbox as something a manager can reach by message; no WhatsApp run has
-shown that.
+This cut is the second version ([D86](../02-DECISIONS.md)), unlisted on YouTube at https://youtu.be/KEORZb2CeD0 (3:52). The
+README, the form and the home page's judge steps link it ([D87](../02-DECISIONS.md)). The first version (4:32.6) stays unlisted
+as the older cut and is linked from nowhere: its 3:09 line describes the manager inbox as something a manager can reach by
+message, and no WhatsApp run has shown that.
 
 
 | Starts | Screen | Narration | Proof |

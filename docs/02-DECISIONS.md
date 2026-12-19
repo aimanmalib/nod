@@ -1777,3 +1777,16 @@ the cut says nothing about them. `tests/video-cut.test.mjs` holds the length to 
 
 **Undo.** `git revert` the commit and render again; the first cut is still on YouTube and stays the linked one until the new
 upload replaces it in `kit.config.json`, the README and the form.
+
+## D87. Every video link points to the second cut; the first stays unlisted (19 December 2026)
+**Context.** The second cut (3:51.8, D86) is uploaded unlisted at https://youtu.be/KEORZb2CeD0. The README header, its
+thumbnail link, the form sheet (`docs/submission/FORM.md`) and `kit.config.json` `video` (read by the home page's judge steps)
+still linked the first cut, https://youtu.be/gO8YlHDz_EE (4:32.6), whose 3:09 line says a manager can ask the bot for cards;
+`manager_inbox` has 0 calls from any WhatsApp chat (`evidence/live/20261219-function-reach.json`, commit `07bc946`).
+
+**Decision.** Those four places link the second cut and the README label says 3 min 52 s. The first cut is not deleted or made
+private: it stays unlisted as the older version, linked from nowhere in the repository. Historical records keep what was true
+when written: the 1.0.0 changelog line, D69 and the earlier `evidence/submission/*.json` snapshots are not rewritten; a new
+snapshot records the second link.
+
+**Undo.** `git revert` the commit; the first cut is still reachable at its link.
