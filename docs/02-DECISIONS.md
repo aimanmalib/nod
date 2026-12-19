@@ -1488,7 +1488,7 @@ counted from rows, the unsent voice note stated in LIMITS).
 ## D73. The Hindi voice note is a stock text-to-speech clip kept in the repo (19 December 2026)
 
 **Context.** D72 recorded the voice note as not sent because the build session could not reach the host's text-to-speech key.
-That key is now readable, and the plan (KJ21) asks for one Hindi clip in a neutral voice, not the owner's and not a clone.
+That key is now readable, and the plan (KJ21) asks for one Hindi clip in a neutral voice, not the owner's and not a copy of anyone's voice.
 
 **Decision.** `demo/voice-note/vn-01.ogg` (Opus, 2.5 s) says `config/live-run.json` `voice_note.text` in a premade stock voice.
 `evidence/live/voice-note-clip.json` records its hash, voice, model and a speech-to-text round trip (same words; «4» came back

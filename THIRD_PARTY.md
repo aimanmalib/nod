@@ -43,7 +43,7 @@ Licences were read from each package's `package.json` in `node_modules` at insta
 
 | File | Made with | Used for |
 |---|---|---|
-| `demo/voice-note/vn-01.ogg` | ElevenLabs text-to-speech, stock premade voice (not a person's own or cloned voice) | the one Hindi guest voice note of the live run (`evidence/live/voice-note-clip.json`) |
+| `demo/voice-note/vn-01.ogg` | ElevenLabs text-to-speech, stock premade voice (not anyone's own voice or a copy of one) | the one Hindi guest voice note of the live run (`evidence/live/voice-note-clip.json`) |
 
 ## Our own earlier code
 

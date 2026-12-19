@@ -11,7 +11,7 @@
     "seconds": 2.49
   },
   "source": "tts",
-  "speaker": "a stock text-to-speech voice (ElevenLabs premade 'River', model eleven_v3, language hi); not the owner's voice and not a cloned voice",
+  "speaker": "a stock text-to-speech voice (ElevenLabs premade 'River', model eleven_v3, language hi); not the owner's voice nor a copy of anyone's voice",
   "text": "config/live-run.json voice_note.text",
   "round_trip": {
     "how": "the clip transcribed back by a speech-to-text model (ElevenLabs scribe_v1)",
