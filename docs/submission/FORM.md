@@ -20,27 +20,27 @@ After each change, `npm run submission:snapshot` records the answers, the files'
 <!-- problem start -->
 Room 12 of a small heritage hotel in Udaipur. It is 11 at night and the AC has stopped. The guest writes on WhatsApp: "AC kharab hai, room badal do." The night staff can't move a guest to a better room or give money back. Only the manager can say yes to that, and the manager is asleep. So the guest waits, and the hotel hears about it the next morning in a review.
 
-Most guest messages are easier. Checkout time or the Wi-Fi password can be answered straight from the house rules, at any hour, in the guest's own language. The hard part is the few requests that really need the manager. A bot that sends everything to the manager wakes them up for nothing. A bot that sends nothing leaves the guest stuck.
+Most guest messages are easy. Checkout time and the Wi-Fi password are already in the house rules, so they can be answered at any hour in the guest's own language. The hard part is the few requests that need the manager's yes, like a room move or a refund. Send all of them up and the manager is woken for nothing. Send none and the guest is stuck until morning.
 
-I built Nod for that night. It settles on WhatsApp what the house rules already allow. It asks the manager only for the one yes, with the whole conversation attached. The guest is kept told while they wait. The hotel in my demo is fictional. The Kipps agent and the WhatsApp number behind it are real.
+I built Nod for that night. It settles on WhatsApp what the house rules already allow. For the rest it asks the duty manager one question on one card, with what the guest asked and the rule that stops the front desk. The guest is told that the manager has been asked and roughly how long it will take. The hotel in my demo is fictional. The Kipps agent and the WhatsApp number behind it are real.
 <!-- problem end -->
 
 ## How you used Kipps
 
 <!-- kipps start -->
-Nod runs on a Kipps WhatsApp agent called Nod Desk, connected to a real WhatsApp Business number. The agent talks to guests in their language. It never makes up a policy. It calls my server through 10 API functions, and the server answers from the hotel's rules.
+Nod runs on a Kipps WhatsApp agent called Nod Desk, connected to a real WhatsApp Business number. The agent talks to guests in their language and never makes up a policy. Whenever an answer depends on the booking or the rules, it calls an API function on my server, and the server answers from the hotel's rules in config files.
 
-Save. When a guest gives a booking code, lookup_booking finds the stay and my server writes the guest to Kipps Contacts through the Contacts API. Each guest gets seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage field moves on every step, from new to waiting_manager to decided to closed.
+Save. When a guest gives a booking code, lookup_booking finds the stay and my server writes the guest to Kipps Contacts through the Contacts API. Each guest gets seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage moves on every step, from new to waiting_manager to decided to closed.
 
-Action. request_action sends the request to a rules engine on my server. The engine either settles it from the rules or sends it up. When a detail is missing, it asks for it first. In my offline suite of 47 guest conversations in English, Hindi, Hinglish, Malay and Tamil, it got all 47 right. All 17 that had to reach a manager did, and none of the others went up by mistake.
+Action. request_action sends the request to a rules engine on my server. The engine either settles it from the rules or sends it up. When a detail is missing, it asks for it first. In my offline suite of 47 guest conversations in English, Hindi, Hinglish, Malay and Tamil, all 47 come out right. All 17 that must reach a manager do, and none of the others go up by mistake.
 
-Escalation. The duty manager gets a card with the guest's own words, the room, what the rules allow and the choices. One tap on a signed, one-time link decides it. If nobody answers, the server works down a ladder. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked and the guest gets an update. At 30 the request closes.
+Escalation. The duty manager gets a WhatsApp message with a signed link that works once. It opens one card with what the guest asked, what was tried, the rule and a suggested answer, and one tap decides it. Meta approved that message as a template. If nobody answers, the server works down a ladder. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked and the guest gets an update. At 30 the request closes.
 
-Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change or repair, the guest is asked if it fixed the problem. A "no" reopens the request with the manager.
+Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change or a repair, the guest is asked if it fixed the problem, and a "no" reopens the request.
 
-Kipps parts in use: the WhatsApp agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and WhatsApp templates. Meta has approved all eight of my templates, the manager card included, and Kipps accepted one card sent to the duty manager. The follow-up ladder also ships as an n8n workflow built on the official Kipps node.
+Kipps parts in use: the WhatsApp agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and eight WhatsApp templates that Meta approved. The follow-up ladder also ships as an n8n workflow on the official Kipps node. I wrote down the 14 platform issues I hit, each with steps, in docs/KIPPS-FEEDBACK.md.
 
-On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 18 of them, and 3 of the 5 requests that needed a manager reached one.
+On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 18 of them, and 3 of the 5 requests that needed a manager reached one. You can walk through one request at nod.sasateguh.com/try, playing both the guest and the manager.
 <!-- kipps end -->
 
 ## Where each claim is backed
@@ -54,6 +54,9 @@ On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The age
 | 47 of 47 offline, five languages; 17 of 17 escalated; 0 wrong | `evidence/suite/offline-202612191819.json` |
 | Ladder at 5, 10 and 30 minutes | `config/nod.json` (`sla.ladder`), `src/escalation/` |
 | Rating 10 minutes after close; fix check 30 minutes after a room change or repair; a "no" reopens | `config/nod.json` (`csat`, `fix_check`), `src/csat/`, `src/fixcheck/` |
-| All eight templates approved; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |
+| Eight templates approved, the manager card (`nod_manager_card_btn_en`, `nod_manager_card_short_en`) among them; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |
 | n8n workflow on the official Kipps node | `n8n/nod-follow-up.json`, `evidence/n8n/node-types.json` |
 | Second live run, 19 December: 18 of 20 right function calls; 3 of 5 requests that needed a manager reached one | `evidence/live/20261219.json`, `evidence/live/20261219-sends.json`, `docs/LIMITS.md` |
+| Signed link that works once; card with the guest's words, what was tried, the rule and a suggested answer | `src/escalation/card.ts`, `src/escalation/links.ts` |
+| 14 platform issues written down with steps | `docs/KIPPS-FEEDBACK.md` |
+| Walk-through of one request as guest and manager | `app/(site)/try/page.tsx`, `tests/e2e/judge-path.spec.ts` |
