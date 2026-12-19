@@ -1464,3 +1464,22 @@ one card accepted by Kipps, none pushed by a live request yet.
 slots; red on the previous script).
 
 **Undo.** Revert the script change; the evidence files stay (they record what happened).
+
+## D72. Hindi and Hinglish replies of the second live run are labelled from its screen captures (19 December 2026)
+
+**Context.** The plan asks whether the agent answers Hindi and Hinglish guests in their language on real WhatsApp. The
+read-back of the second run (`evidence/live/20261219.json`) keeps no reply text, and Kipps returns only the last 10 lines of a
+chat, so the replies cannot be read again from the API. The run's WhatsApp Web screen captures (one per message, kept outside
+git because they show the tester's chat list) do show every reply. The planned Hindi voice note was not sent: no
+text-to-speech tool on the build machine, WhatsApp Web records only from a microphone, and the owner's voice is not used.
+
+**Decision.** `evidence/live/20261219-languages.json` keeps one label row per Hindi and Hinglish message (reply language,
+script, kind), read by eye from the captures, with totals counted from the rows; no reply text. Result: 10 of 10 answered in
+Hindi; Hindi 5 of 5 in Devanagari; Hinglish 3 Latin, 1 mixed, 1 Devanagari. The voice note is recorded as not sent, and
+`docs/LIMITS.md` says its understanding is untested. The LIMITS line that said no «trouble» reply was known in run 2 now names
+lr-15's error line, seen in the captures.
+
+**Check.** `tests/unit/live-languages.test.ts` (rows match the plan and the run read-back, labels from closed sets, totals
+counted from rows, the unsent voice note stated in LIMITS).
+
+**Undo.** Delete the evidence file and its test, and revert the LIMITS section.

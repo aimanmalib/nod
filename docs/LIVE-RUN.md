@@ -94,6 +94,9 @@ lr-20 only (median 13.5 s, `conversation_truncated: true`). Step 4 was not done 
 
 ## Voice note
 
+Not sent in the second run (19 Dec 2026): see `docs/LIMITS.md` and `evidence/live/20261219-languages.json`, which also
+labels the reply language of every Hindi and Hinglish message.
+
 Guests on WhatsApp often speak rather than type. Between lr-19 and lr-20 the guest sends one voice note in Hindi saying the line in
 `config/live-run.json` `voice_note` (suite scenario `esc-late-1600`, so the agent should call `request_action` and the request
 reaches the duty manager). Spoken by a person or made with text-to-speech; the read-back records which. Note the UTC time just

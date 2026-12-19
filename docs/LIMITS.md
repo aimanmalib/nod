@@ -37,11 +37,22 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   5-second limit Kipps sets.
 - **Second run (19 December).** All 21 calls were timed: median 12 ms, slowest 166 ms, none over 5 seconds
   (`evidence/live/20261219.json`). Kipps returns only the last 10 lines of a chat and the read-back was run after the sends,
-  so reply times exist for the last five messages only (lr-16 to lr-20, median 13.5 s from send to first reply); whether a
-  «trouble» reply came back earlier in the run is not known. lr-15 is the one message with no function call.
+  so reply times exist for the last five messages only (lr-16 to lr-20, median 13.5 s from send to first reply). The run's
+  screen captures show one such reply: lr-15, the one message with no function call, got the agent's «cannot connect» line
+  (in Hindi; `evidence/live/20261219-languages.json`).
 - **One phone played guest and manager.** The second run's guest messages came from the number listed as the duty manager
   (`evidence/spikes/S1.json` counts the sender as `manager`). «Reached the manager» means the request was sent to that list,
   so it was tested with the same phone that asked; a separate manager phone has not been tried.
+
+## Hindi and Hinglish on the live chat: answered in Hindi; no voice note sent
+
+- **What was measured.** In the second run, all 10 Hindi and Hinglish messages were answered in Hindi
+  (`evidence/live/20261219-languages.json`, labels read from the run's screen captures; no reply text kept). The 5 Hindi
+  messages got Devanagari replies. Of the 5 Hinglish (Latin-letter) messages, 3 got Latin-letter replies, 1 a reply mixing both
+  scripts and 1 (lr-20) a Devanagari reply: the agent does not always keep the guest's script.
+- **Voice note: not sent.** The plan has one Hindi voice note (`config/live-run.json` `voice_note`). It was not sent in the run:
+  the build machine has no text-to-speech tool, WhatsApp Web records only from a microphone, and the owner's voice is not used.
+  Whether the agent understands a guest's voice note is untested.
 
 ## Monitor: judge chats are matched by time, not by number
 

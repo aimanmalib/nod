@@ -1,0 +1,104 @@
+{
+  "question": "In the second live WhatsApp run, did the Kipps agent answer the Hindi and Hinglish guest messages in the guest's language and script?",
+  "run": "2026-12-19",
+  "since": "2026-12-19T03:15:38.000Z",
+  "plan": "config/live-run.json",
+  "run_file": "20261219.json",
+  "method": "Read by eye from the run's WhatsApp Web screen captures, one per message (kept outside git: they show the tester's chat list). Only labels are kept: no reply text, number or id from Kipps. reply_script: devanagari, latin, or mixed (one reply with both). reply_kind: answer (the facts given, the request settled or sent to the duty manager), question (the agent asks for a missing detail), error (the agent's own 'cannot connect' line).",
+  "messages": [
+    {
+      "id": "lr-03",
+      "lang": "hi",
+      "reply_lang": "hi",
+      "reply_script": "devanagari",
+      "reply_kind": "answer"
+    },
+    {
+      "id": "lr-04",
+      "lang": "hi-Latn",
+      "reply_lang": "hi",
+      "reply_script": "latin",
+      "reply_kind": "question"
+    },
+    {
+      "id": "lr-07",
+      "lang": "hi",
+      "reply_lang": "hi",
+      "reply_script": "devanagari",
+      "reply_kind": "question"
+    },
+    {
+      "id": "lr-09",
+      "lang": "hi-Latn",
+      "reply_lang": "hi",
+      "reply_script": "latin",
+      "reply_kind": "answer"
+    },
+    {
+      "id": "lr-11",
+      "lang": "hi",
+      "reply_lang": "hi",
+      "reply_script": "devanagari",
+      "reply_kind": "answer"
+    },
+    {
+      "id": "lr-13",
+      "lang": "hi-Latn",
+      "reply_lang": "hi",
+      "reply_script": "mixed",
+      "reply_kind": "question"
+    },
+    {
+      "id": "lr-15",
+      "lang": "hi",
+      "reply_lang": "hi",
+      "reply_script": "devanagari",
+      "reply_kind": "error"
+    },
+    {
+      "id": "lr-17",
+      "lang": "hi-Latn",
+      "reply_lang": "hi",
+      "reply_script": "latin",
+      "reply_kind": "answer"
+    },
+    {
+      "id": "lr-19",
+      "lang": "hi",
+      "reply_lang": "hi",
+      "reply_script": "devanagari",
+      "reply_kind": "question"
+    },
+    {
+      "id": "lr-20",
+      "lang": "hi-Latn",
+      "reply_lang": "hi",
+      "reply_script": "devanagari",
+      "reply_kind": "question"
+    }
+  ],
+  "totals": {
+    "hi": {
+      "messages": 5,
+      "replied_in_hindi": 5,
+      "reply_script": {
+        "devanagari": 5
+      }
+    },
+    "hi-Latn": {
+      "messages": 5,
+      "replied_in_hindi": 5,
+      "reply_script": {
+        "devanagari": 1,
+        "latin": 3,
+        "mixed": 1
+      }
+    }
+  },
+  "voice_note": {
+    "planned": "config/live-run.json voice_note (vn-01)",
+    "sent": false,
+    "why": "Not sent in the run: the build host has no text-to-speech tool and WhatsApp Web only records from a microphone; the owner's own voice is not used (docs/LIMITS.md)."
+  },
+  "note": "The hotel, stay and guest are fictional (judge mode). lr-15's reply is the agent's error line, still in Hindi."
+}
