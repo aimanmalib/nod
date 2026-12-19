@@ -304,6 +304,26 @@
       ]
     },
     {
+      "name": "manager_cards",
+      "gate": null,
+      "description": "Decision cards waiting for the duty manager, for a manager who writes to the bot (the same answer as manager_inbox, under a new name). Only numbers on the hotel's manager list get cards; anyone else gets not_manager and is served as a guest.",
+      "parameters": [
+        {
+          "name": "phone",
+          "type": "string",
+          "required": false,
+          "description": "The sender's WhatsApp number in this chat ({{phone_number}} in the instructions), with country code."
+        }
+      ],
+      "returns": [
+        "result (listed, none, not_manager, no_phone)",
+        "count",
+        "total",
+        "escalation_ids",
+        "reply"
+      ]
+    },
+    {
       "name": "manager_reply",
       "gate": "G-p",
       "description": "A duty manager's button reply to a decision card (Approve, Change, Take over). Added only when gate G-p opens.",

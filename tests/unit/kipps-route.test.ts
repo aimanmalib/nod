@@ -42,6 +42,27 @@ describe("route", () => {
     expect((await route.POST(req, { params: Promise.resolve({ secret: ENV.NOD_FN_SECRET!, fn: "judge_mode" }) })).status).toBe(400);
   });
 
+  test("a method other than POST answers 405 and leaves one log line naming the method and function (D77)", async () => {
+    const lines: string[] = [];
+    const warn = console.warn;
+    console.warn = (m: unknown) => void lines.push(String(m));
+    try {
+      const res = await route.GET(new Request("https://nod.invalid/api/kipps/x/manager_cards"), { params: Promise.resolve({ secret: ENV.NOD_FN_SECRET!, fn: "manager_cards" }) });
+      expect(res.status).toBe(405);
+      expect(res.headers.get("allow")).toBe("POST");
+    } finally {
+      console.warn = warn;
+    }
+    expect(lines).toEqual(["nod: function call with method GET (only POST is served): manager_cards"]);
+    expect(lines.join("")).not.toContain(ENV.NOD_FN_SECRET!);
+  });
+
+  test("manager_cards answers like manager_inbox: no listed manager here, so an unknown number is served as a guest", async () => {
+    const r = await call("manager_cards", { phone: ["+91", "90000", "00042"].join(" ") });
+    expect(r.status).toBe(200);
+    expect(r.body.result).toBe((await call("manager_inbox", { phone: ["+91", "90000", "00042"].join(" ") })).body.result);
+  });
+
   test("/api/health: 200, the desk reads its data, no secret in the answer", async () => {
     const res = health.GET();
     const body = await res.json();

@@ -1,0 +1,55 @@
+{
+  "question": "In the live run, how long did one request take from the guest's ask to the manager's decision and the answer back to the guest?",
+  "measured_at": "2026-12-19T15:32:44.852Z",
+  "since": "2026-12-19T15:02:03.000Z",
+  "request": {
+    "id": "esc_ejjpiocnlfloenlp",
+    "type": "late_checkout",
+    "priority": "P2",
+    "state": "expired",
+    "outcome": "decline_with_luggage_hold"
+  },
+  "steps": [
+    {
+      "step": "asked",
+      "at": "2026-12-19T15:03:43.561Z",
+      "after_ask_s": 0
+    },
+    {
+      "step": "opened",
+      "at": "2026-12-19T15:03:43.551Z",
+      "after_ask_s": 0
+    },
+    {
+      "step": "sent",
+      "at": "2026-12-19T15:03:43.558Z",
+      "after_ask_s": 0
+    },
+    {
+      "step": "inbox",
+      "at": null,
+      "after_ask_s": null
+    },
+    {
+      "step": "decided",
+      "at": null,
+      "after_ask_s": null
+    },
+    {
+      "step": "executed",
+      "at": null,
+      "after_ask_s": null
+    },
+    {
+      "step": "guest_answered",
+      "at": null,
+      "after_ask_s": null
+    }
+  ],
+  "complete": false,
+  "missing": [
+    "decided",
+    "guest_answered"
+  ],
+  "note": "Times are from the server's event log and function_calls; no guest text, number or decision link is kept. The hotel and stay are fictional (judge mode)."
+}

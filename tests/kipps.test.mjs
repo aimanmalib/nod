@@ -34,7 +34,7 @@ test("agent.md has rules 1 to 12, each naming the functions it needs", () => {
   const agent = read("kipps/agent.md");
   const rules = [...agent.matchAll(/^(\d+)\. /gm)].map((m) => Number(m[1]));
   assert.deepEqual(rules, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-  for (const name of ["lookup_booking", "answer_lookup", "request_action", "judge_mode", "manager_inbox", "guest_context", "Assign to Human Agent", "auto_done", "eta_min", "message_hint"])
+  for (const name of ["lookup_booking", "answer_lookup", "request_action", "judge_mode", "manager_cards", "guest_context", "Assign to Human Agent", "auto_done", "eta_min", "message_hint"])
     assert.ok(agent.includes(name), name);
   assert.match(agent, /End Conversation After Inactivity = 1440/);
 });
@@ -43,7 +43,8 @@ test("W1 / D54: the pasted instructions open with the {{phone_number}} line and 
   const agent = read("kipps/agent.md");
   const pasted = agent.slice(agent.indexOf("\n---\n") + 5).trim();
   assert.equal(pasted.split("\n")[0], "The guest's WhatsApp number is {{phone_number}}. Pass it as `phone` in every function call. Never ask the guest for their number.");
-  const withPhone = json("kipps/functions.json").functions.filter((f) => f.parameters.some((p) => p.name === "phone"));
+  // manager_inbox stays served but the agent is no longer pointed at it (D77): manager_cards takes its place in the instructions.
+  const withPhone = json("kipps/functions.json").functions.filter((f) => f.name !== "manager_inbox" && f.parameters.some((p) => p.name === "phone"));
   const howTo = pasted.split("\n").filter((l) => l.startsWith("- `phone`") || l.startsWith("  ")).join(" ");
   assert.match(howTo, /`phone`: \{\{phone_number\}\}/);
   for (const f of withPhone) {
@@ -65,12 +66,23 @@ test("W3e retry / D74: rule 2 says only this turn's function results count and n
   assert.match(rule2, /Never write a web address unless it came, character for character, from a function result in this turn/);
 });
 
-test("W3e retry 2 / D75: rule 11 makes manager_inbox the first and only action for «cards»", () => {
+test("W3e retry 5 / D77: rule 11 calls manager_cards, a name Kipps has never stored, and manager_inbox is named nowhere", () => {
+  // 19 Dec, tries 3 and 4: the agent called manager_inbox, the Kipps inbox marked it failed, and nothing reached the route, even
+  // with its URL copied from request_action's (evidence/live/20261219-w3e4-attempt.json). The same answer is served as manager_cards.
+  const agent = read("kipps/agent.md");
+  assert.ok(!agent.includes("manager_inbox"), "the agent is no longer pointed at manager_inbox");
+  const spec = json("kipps/functions.json").functions.find((f) => f.name === "manager_cards");
+  assert.ok(spec && spec.gate === null, "manager_cards is an ungated function");
+  assert.deepEqual(spec.parameters.map((p) => [p.name, p.required]), [["phone", false]], "phone is optional, like the functions Kipps delivers");
+  assert.match(read("src/kipps/functions/index.ts"), /^\s+manager_cards: managerInbox,$/m);
+});
+
+test("W3e retry 2 / D75: rule 11 makes the inbox function the first and only action for «cards»", () => {
   // 19 Dec, second try: lr-06 called request_action for real, but «cards» was answered with a list made from the chat and no
   // manager_inbox call, so no decision link came back (evidence/live/20261219-escalation-w3e2.json, function_calls: one row).
   const agent = read("kipps/agent.md");
   const rule11 = agent.slice(agent.indexOf("\n---\n") + 5).match(/^11\. .*$/m)[0];
-  assert.match(rule11, /your first and only action is to call `manager_inbox` with `phone`, before any other answer/);
+  assert.match(rule11, /your first and only action is to call `manager_cards` with `phone`, before any other answer/);
   assert.match(rule11, /even when the chat already shows requests/);
   assert.match(rule11, /Never list requests or write decision links yourself/);
   assert.match(rule11, /On `listed` or `none` send its `reply` unchanged, links included/);
@@ -84,7 +96,7 @@ test("functions.json matches the server and config/escalation.json", () => {
   const gated = [...read("src/kipps/functions/index.ts").matchAll(/GATED: Record<string, Fn> = \{([^}]*)\}/g)].flatMap((m) => [...m[1].matchAll(/(\w+):/g)].map((x) => x[1]));
   assert.deepEqual(gated, ["voice_decision"], "the gated functions served are the voice decision only");
   for (const g of gated) assert.equal(spec.functions.find((f) => f.name === g)?.gate, "G-v", g);
-  assert.equal(spec.functions.length, 11);
+  assert.equal(spec.functions.length, 12);
   const types = json("config/escalation.json").types;
   const ra = spec.functions.find((f) => f.name === "request_action");
   assert.deepEqual(ra.parameters.find((p) => p.name === "type").enum, Object.keys(types));

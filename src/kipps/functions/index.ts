@@ -25,6 +25,8 @@ export const FUNCTIONS: Record<string, Fn> = {
   record_csat: recordCsat,
   record_fix_check: recordFixCheck,
   manager_inbox: managerInbox,
+  // The same inbox under a name Kipps has never stored: four tries never got manager_inbox past Kipps to this route (D77).
+  manager_cards: managerInbox,
   guest_context: guestContext,
 };
 

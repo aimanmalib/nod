@@ -221,7 +221,8 @@
       {
         "step": "inbox",
         "fn": [
-          "manager_inbox"
+          "manager_inbox",
+          "manager_cards"
         ],
         "after": "sent",
         "any_booking": true,

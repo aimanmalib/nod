@@ -60,7 +60,7 @@ function name or a body that is not JSON too, and a call with a wrong URL key is
 ### One escalation, step by step
 
 `live:escalation` follows one request (the first opened in the run, or `--id`) through the steps in `config/live-run.json`
-`escalation.steps`: asked, opened, sent to the duty manager, the manager's card list read (`manager_inbox`, only when a manager
+`escalation.steps`: asked, opened, sent to the duty manager, the manager's card list read (`manager_inbox` or `manager_cards`, only when a manager
 asks the bot for it), decided, executed, and the guest answered: the first `check_status` or `guest_context` call for that stay
 after the decision. The guest gets the answer from the agent as soon as they write again; Nod sends nothing on its own in a judge
 chat. Times come from the event log and `function_calls` of the same database copy, with seconds after the ask. It writes
@@ -71,7 +71,9 @@ chat. Times come from the event log and `function_calls` of the same database co
 A call the Kipps inbox marks failed while the server has no row for it never reached our route: a wrong path secret still
 reaches it and is logged (D55). `live:reach` lists every function of `kipps/functions.json` with its recorded calls before
 `--until`; a function on the live agent with none has never been delivered. Its saved URL is then entered again in the
-dashboard, copied from a function that does arrive (`kipps/APPLY.md` step 5, D76).
+dashboard, copied from a function that does arrive (`kipps/APPLY.md` step 5, D76). When that fails too (attempt 4:
+`manager_inbox` still failed with a matching URL), the answer moves to a function name Kipps has never stored
+(`manager_cards`, D77); a call with a method other than POST now leaves a log line (`function call with method …`).
 Checks: `src/live/escalation.ts`, `tests/unit/live-escalation.test.ts`.
 
 ### The send log

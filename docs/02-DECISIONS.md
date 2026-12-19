@@ -1553,3 +1553,28 @@ the route is shown working, and moving the inbox onto another function would cha
 **Check.** `tests/unit/live-reach.test.ts`.
 
 **Undo.** Remove the reader, its npm script and the APPLY sub-step; the evidence files and LIMITS lines stay.
+
+## D77. The manager's inbox moves to a new function name, manager_cards (19 December 2026)
+
+Menindih: D76 (its «No server change» sentence).
+
+**Context.** The fourth try (plan row W3e) ran after the stand-in checked the four never-delivered functions against
+`request_action`'s URL: all four already matched and were saved again. `judge_mode` and `request_action` arrived and the
+request reached the duty manager; «cards» called `manager_inbox`, which the Kipps inbox marked failed («Could not reach the
+external service right now») while the server got no row and no log line (`evidence/live/20261219-w3e4-attempt.json`). The
+same URL, re-entered, fails again, and the Kipps API key cannot read the saved URLs (the action detail answers 401). The
+functions Kipps does deliver all take `phone` as optional; `manager_inbox` and `guest_context` require it. Next.js answers a
+method the route does not export with 405 and no log, so a function stored with another method would also look like a call
+that never arrived.
+
+**Decision.** The same inbox answer is served under a second name, `manager_cards`, entered fresh in the dashboard with
+`phone` optional (the server already answers `no_phone` when it is missing). Rule 11 and the phone list of `kipps/agent.md`
+name `manager_cards`; `manager_inbox` stays served for an older dashboard copy but the agent is no longer pointed at it. The
+function route answers any method other than POST with 405 and one log line (method and function name only). The fifth try
+is a stand-in dashboard session: add `manager_cards`, paste the instructions, repeat the four-message run.
+
+**Check.** `tests/kipps.test.mjs` (rule 11 names `manager_cards`, no `manager_inbox` in the instructions),
+`tests/unit/kipps-route.test.ts` (405 with a log line; `manager_cards` answers like `manager_inbox`).
+
+**Undo.** Point rule 11 back at `manager_inbox`, drop the alias, its `kipps/functions.json` entry and the other-method
+handlers; the evidence files and LIMITS lines stay.

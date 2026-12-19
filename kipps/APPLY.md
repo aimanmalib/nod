@@ -27,7 +27,7 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
    `udaipur`). Remove any older copy. Screenshot: `04-knowledge`.
 5. Open **Function Call** and add one **API Function** for each entry of `kipps/functions.json` whose `gate` is `null`
    (`lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`, `record_fix_check`,
-   `manager_inbox`, `guest_context`):
+   `manager_inbox`, `manager_cards`, `guest_context`):
    1. Name and description: copied from the file.
    2. Method `POST`; URL = the file's `url` with `{NOD_FN_SECRET}` replaced by the secret, followed by the function name.
    3. Parameters: one per entry of `parameters`, with its name, type, description and required flag. For `type`, list the
@@ -36,6 +36,8 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
    5. When a function was added later, open `request_action` (Kipps delivers it), copy its whole URL and paste it into the
       new function with only the last part changed to the new name; save and reopen to compare. Do this again for any
       function that `npm run live:reach` lists as never reached (D76).
+   6. `manager_cards` is added as a new function (Add Function, not an edit of `manager_inbox`), URL from `request_action`'s
+      as in 5, its one parameter `phone` with **Required** set to No. Leave `manager_inbox` in place (D77).
    Screenshot each function with the URL covered: `05-<function name>`.
 6. Turn on the built-in functions **Assign to Human Agent** (assignee: the owner's Kipps account), **Send WhatsApp
    Notification** (template `nod_manager_card_short_en`, number list: the duty managers only) and **Tag Contact**. Screenshot:

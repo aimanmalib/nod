@@ -35,3 +35,15 @@ export async function POST(req: Request, { params }: Params) {
   if (r.later) after(r.later);
   return json(r.status, r.body);
 }
+
+// Any other method answers 405 with one log line (method and function name only): Next.js would otherwise answer 405 without a
+// trace, and a function stored with the wrong method in the Kipps dashboard would look like a call that never arrived (D77).
+async function wrongMethod(req: Request, { params }: Params) {
+  const { fn } = await params;
+  console.warn(`nod: function call with method ${req.method} (only POST is served): ${/^[A-Za-z0-9_-]{1,40}$/.test(fn) ? fn : "?"}`);
+  return NextResponse.json({ ok: false, error: "method_not_allowed" }, { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
+}
+export const GET = wrongMethod;
+export const PUT = wrongMethod;
+export const PATCH = wrongMethod;
+export const DELETE = wrongMethod;

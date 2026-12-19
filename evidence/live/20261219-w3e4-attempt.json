@@ -1,0 +1,35 @@
+{
+  "question": "In the fourth try at one full escalation on WhatsApp (19 December), after the four never-delivered function URLs were entered again, did manager_inbox reach the server?",
+  "measured_at": "2026-12-19T15:32:44Z",
+  "window": {
+    "from": "2026-12-19T15:02:03Z",
+    "to": "2026-12-19T15:07:06Z"
+  },
+  "before_the_try": "the stand-in opened request_action in the dashboard, copied its whole URL and checked check_status, record_fix_check, manager_inbox and guest_context against it with only the last part changed (method POST); all four already matched and were saved again, then reopened and compared (kipps/APPLY.md step 5.5, D76)",
+  "instructions": "D75's rule 11 unchanged (manager_inbox first and only action for «cards»)",
+  "messages_sent": 3,
+  "messages_planned": 4,
+  "server": {
+    "function_calls": 2,
+    "function_calls_by_name": { "judge_mode": 1, "request_action": 1, "manager_inbox": 0 },
+    "requests_opened": 1,
+    "refused_calls_logged": 0,
+    "other_method_calls": "not visible then: the route served POST only, and Next.js answers other methods 405 without a log line (logged from D77 on)"
+  },
+  "judge_mode_reply": "a fresh fictional stay, function answered 200",
+  "late_checkout_called_request_action": true,
+  "late_checkout_reply": "«I have asked the duty manager. You should hear back within 10 minutes.»",
+  "request": { "type": "late_checkout", "state": "expired", "outcome": "decline_with_luggage_hold" },
+  "steps_file": "evidence/live/20261219-escalation-w3e4.json",
+  "cards_reply_called_manager_inbox": true,
+  "cards_call_in_kipps_inbox": "manager_inbox Failed; parameters sent: phone (the chat's number); response: «Could not reach the external service right now, please try again in a moment.»",
+  "cards_call_reached_server": false,
+  "cards_reply": "«Sorry, I couldn't retrieve your pending requests right now», with no link",
+  "cards_reply_decision_links": 0,
+  "outcome": "not complete: request_action arrived and the request reached the duty manager, but manager_inbox failed inside Kipps for the second time with an identical URL, so there was nothing to approve; the follow-up message was not sent",
+  "earlier_log_line": "the container log holds one refused call for manager_inbox (wrong secret or key) at 14:42:21Z, before this try and after the attempt-3 route probe; its sender is not known and nothing arrived during the try",
+  "url_reading": "the Kipps API key reads the agent's function names and parameters but not the saved URLs (the action detail endpoint answers 401 without a dashboard login), so the comparison rests on the stand-in's dashboard check",
+  "fix": "the same inbox answer is served under a new function name, manager_cards, added fresh in the dashboard with phone optional like the functions Kipps does deliver; rule 11 names manager_cards; any method other than POST is now logged (D77)",
+  "source": "server database copy (function_calls, events) and the container log for the window; reply wording and the inbox line from the stand-in's screenshots of the chat and the Kipps inbox (not kept in the repo: they show the chat)",
+  "note": "No guest text beyond what is described, no number and no link is kept. The hotel and stay are fictional (judge mode, fast clock)."
+}
