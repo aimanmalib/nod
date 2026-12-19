@@ -13,6 +13,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   draft, deck, talk script and home page say ten, the architecture picture lists `manager_cards`, and a test ties every such
   count and name to `evidence/templates.json`.
 
+## [1.0.4] - 2026-12-19
+
+### Added
+- A refused Kipps function call is logged with the part that failed (path secret, `X-Nod-Key` missing or wrong), a user
+  agent cut to 60 characters and the body's key names; no secret and no body value is written (D79).
+- After a manager decides, the guest's next `request_action` or `answer_lookup` for that booking carries the decision in
+  the guest's language, once; the live reader counts it as answered only when the reply names the same request (D80).
+
+### Changed
+- A guest who asks for a person is handed over without being asked why: `human_request` requires no field and its reason
+  is filled from the guest's words; the offline suite has 47 scenarios, 17 of them must escalate (D81).
+- `/try` answers the guest in the language the manager message was written in (Hinglish, Hindi, Tamil, Malay), and the
+  agent rules show how to keep the guest's script (D82).
+- The hero phone on the home page is full on first paint; only the steps after the manager's card animate (D83).
+
 ## [1.0.3] - 2026-12-19
 
 ### Fixed
