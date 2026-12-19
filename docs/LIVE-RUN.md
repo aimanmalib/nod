@@ -99,7 +99,8 @@ labels the reply language of every Hindi and Hinglish message.
 
 Guests on WhatsApp often speak rather than type. Between lr-19 and lr-20 the guest sends one voice note in Hindi saying the line in
 `config/live-run.json` `voice_note` (suite scenario `esc-late-1600`, so the agent should call `request_action` and the request
-reaches the duty manager). Spoken by a person or made with text-to-speech; the read-back records which. Note the UTC time just
+reaches the duty manager). Spoken by a person or made with text-to-speech (the clip `demo/voice-note/vn-01.ogg`, record
+`evidence/live/voice-note-clip.json`); the read-back records which. Note the UTC time just
 before sending it, then read it back with the same database copy:
 
 ```bash

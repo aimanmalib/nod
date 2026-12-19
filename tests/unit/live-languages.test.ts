@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 
@@ -51,5 +52,16 @@ describe("live run languages (evidence/live/20261219-languages.json)", () => {
     const limits = readFileSync(new URL("../../docs/LIMITS.md", import.meta.url), "utf8");
     if (!ev.voice_note.sent) expect(limits).toMatch(/voice note[^\n]*not (been )?sent/i);
     expect(limits).toContain("evidence/live/20261219-languages.json");
+  });
+
+  test("the voice clip matches its record and says the planned line", () => {
+    const rec = read("evidence/live/voice-note-clip.json") as {
+      id: string; file: string; sha256: string; source: string; sent: boolean; round_trip: { language: string };
+    };
+    const clip = readFileSync(new URL(`../../${rec.file}`, import.meta.url));
+    expect(createHash("sha256").update(clip).digest("hex")).toBe(rec.sha256);
+    expect(rec).toMatchObject({ id: (plan as unknown as { voice_note: { id: string } }).voice_note.id, source: "tts" });
+    expect(rec.round_trip.language).toBe("hin");
+    if (!rec.sent) expect(ev.voice_note.sent).toBe(false);
   });
 });

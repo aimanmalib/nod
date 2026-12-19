@@ -1484,3 +1484,18 @@ lr-15's error line, seen in the captures.
 counted from rows, the unsent voice note stated in LIMITS).
 
 **Undo.** Delete the evidence file and its test, and revert the LIMITS section.
+
+## D73. The Hindi voice note is a stock text-to-speech clip kept in the repo (19 December 2026)
+
+**Context.** D72 recorded the voice note as not sent because the build session could not reach the host's text-to-speech key.
+That key is now readable, and the plan (KJ21) asks for one Hindi clip in a neutral voice, not the owner's and not a clone.
+
+**Decision.** `demo/voice-note/vn-01.ogg` (Opus, 2.5 s) says `config/live-run.json` `voice_note.text` in a premade stock voice.
+`evidence/live/voice-note-clip.json` records its hash, voice, model and a speech-to-text round trip (same words; «4» came back
+as «04:00»). It is sent once as an audio attachment from the tester's WhatsApp chat, then read back with
+`npm run live:read -- --voice-note --voice-source tts`. Until then `sent` stays false and LIMITS says not sent.
+Menindih: the «not readable» reason in D72 (its result rows stand).
+
+**Check.** `tests/unit/live-languages.test.ts` "the voice clip matches its record" (hash of the committed file).
+
+**Undo.** Delete the clip and its record; LIMITS falls back to D72's wording.

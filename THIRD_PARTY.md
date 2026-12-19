@@ -39,6 +39,12 @@ Licences were read from each package's `package.json` in `node_modules` at insta
 | n8n-nodes-kipps | 1.1.0 | MIT | node type `n8n-nodes-kipps.kippsAi` and credential `kippsAiApi` named in `n8n/nod-follow-up.json` |
 | n8n-nodes-base | 3.6.4 | n8n Sustainable Use License | core node types named in `n8n/nod-follow-up.json`; the user's own n8n provides them |
 
+## Generated audio
+
+| File | Made with | Used for |
+|---|---|---|
+| `demo/voice-note/vn-01.ogg` | ElevenLabs text-to-speech, stock premade voice (not a person's own or cloned voice) | the one Hindi guest voice note of the live run (`evidence/live/voice-note-clip.json`) |
+
 ## Our own earlier code
 
 The page scaffold is our own starter code, written before build week and copied in on 16 December 2026: design tokens,

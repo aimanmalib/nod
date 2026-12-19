@@ -1,0 +1,25 @@
+{
+  "id": "vn-01",
+  "made": "2026-12-19T12:23Z",
+  "file": "demo/voice-note/vn-01.ogg",
+  "sha256": "dfd73bffc5343d24d94f0603faab9bb82c5cdfeb22d8e58f2dfcd612bc102425",
+  "audio": {
+    "codec": "opus",
+    "container": "ogg",
+    "channels": 1,
+    "sample_rate": 48000,
+    "seconds": 2.49
+  },
+  "source": "tts",
+  "speaker": "a stock text-to-speech voice (ElevenLabs premade 'River', model eleven_v3, language hi); not the owner's voice and not a cloned voice",
+  "text": "config/live-run.json voice_note.text",
+  "round_trip": {
+    "how": "the clip transcribed back by a speech-to-text model (ElevenLabs scribe_v1)",
+    "language": "hin",
+    "text": "क्या मैं कल शाम 04:00 बजे तक कमरा रख सकता हूँ?",
+    "same_as_planned_except": "'4' came back as '04:00'"
+  },
+  "sent": false,
+  "status": "Made, not yet sent. It is to be attached once as audio in the tester's WhatsApp chat with the bot, then read back with npm run live:read -- --voice-note --voice-source tts (docs/LIVE-RUN.md).",
+  "note": "The guest and the request are fictional (judge mode)."
+}

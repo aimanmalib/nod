@@ -50,9 +50,10 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (`evidence/live/20261219-languages.json`, labels read from the run's screen captures; no reply text kept). The 5 Hindi
   messages got Devanagari replies. Of the 5 Hinglish (Latin-letter) messages, 3 got Latin-letter replies, 1 a reply mixing both
   scripts and 1 (lr-20) a Devanagari reply: the agent does not always keep the guest's script.
-- **Voice note: not sent.** The plan has one Hindi voice note (`config/live-run.json` `voice_note`). It was not sent in the run:
-  no audio clip was made or sent in run 2. The host's text-to-speech service is not open to the sandboxed build session (its key
-  is outside the project), WhatsApp Web records only from a microphone, and the owner's voice is not used.
+- **Voice note: not sent.** The plan has one Hindi voice note (`config/live-run.json` `voice_note`). No clip existed in
+  run 2, and WhatsApp Web records only from a microphone; the owner's voice is not used. On 19 December one clip was made with
+  a stock text-to-speech voice (`demo/voice-note/vn-01.ogg`, `evidence/live/voice-note-clip.json`; a speech-to-text check
+  read it back as the planned line). It waits to be attached once as audio in the tester's chat.
   Whether the agent understands a guest's voice note is untested.
 
 ## Monitor: judge chats are matched by time, not by number
