@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+- `docs/LIMITS.md` no longer says the workflow flow's reminder template (`nod_manager_card_short_en`) is unapproved: the
+  committed template reading of 19 December lists it as approved. A unit test now fails when a doc calls the flow's
+  template unapproved while that reading approves it.
+
 ## [1.0.1] - 2026-12-19
 
 ### Added

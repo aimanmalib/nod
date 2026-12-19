@@ -93,3 +93,19 @@ test("no doc says a function is missing from the live agent once the committed r
     }
   }
 });
+
+test("no doc says the flow's reminder template is unapproved once the committed reading approves it", () => {
+  const reading = JSON.parse(readFileSync("evidence/templates.json", "utf8"));
+  const status = new Map<string, string>(reading.templates.map((t: { name: string; status: string }) => [t.name, t.status]));
+  const flows = readdirSync("kipps/flows").filter((f) => f.endsWith(".json"));
+  const names = flows.flatMap((f) => [...readFileSync(`kipps/flows/${f}`, "utf8").matchAll(/"templateName":\s*"([^"]+)"/g)].map((m) => m[1]));
+  expect(names.length).toBeGreaterThan(0);
+  const approved = names.every((n) => status.get(n) === "APPROVED");
+  const unapproved = /(not|n't) (yet )?approved|approved yet|awaiting approval/i;
+  for (const doc of ["README.md", "docs/LIMITS.md", "docs/submission/FORM.md"]) {
+    for (const block of readFileSync(doc, "utf8").split(/\n(?=\s*- |#|\n)/)) {
+      const aboutFlow = /reminder template/i.test(block) || names.some((n) => block.includes(n));
+      if (approved && aboutFlow) expect(unapproved.test(block), `${doc}: ${block.slice(0, 80)}`).toBe(false);
+    }
+  }
+});

@@ -151,10 +151,10 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   after the delay, so a manager who answers within it may still be called. Nod's own ladder only triggers the flow once the
   manager has been silent through the earlier steps.
 - **Template parameters.** The reminder template's variables are not mapped inside the flow; how the builder fills them from
-  the posted contact is not measured. The template is not approved yet either.
+  the posted contact is not measured. The template itself, `nod_manager_card_short_en`, is approved (reading of
+  19 December, `evidence/templates.json`).
 - **Kipps answers HTTP 500, not 400,** to a campaign goal over 50 characters (measured 17 Dec); the flow file keeps the limit.
-- **Lifting it.** A voice agent in the call step, an approved reminder template, then one run through the webhook with
-  credits read before and after.
+- **Lifting it.** A voice agent in the call step, then one run through the webhook with credits read before and after.
 
 ## The /try page: a walkthrough, not a live chat
 
