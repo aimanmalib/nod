@@ -42,7 +42,7 @@ Two minutes, nothing to install:
 
 To run the whole server on your machine: `bash demo/run.sh` (Docker only; [Run it](#run-it)).
 
-WhatsApp number connected ([reading](evidence/whatsapp.json)); live run: 12 of 20 right calls, 0 of 5 escalations ([read from the send log](evidence/live/20261218.json), [table](evidence/live/20261218-windows.md), [Limits](#limits)).
+WhatsApp number connected ([reading](evidence/whatsapp.json)); second live run (19 Dec): 18 of 20 right calls, 3 of 5 escalations reached the manager ([run](evidence/live/20261219.json), [Limits](#limits)).
 
 ## The problem
 
@@ -172,9 +172,9 @@ Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platf
 
 | Works today | Not yet |
 |---|---|
-| Kipps agent `Nod Desk` applied with nine API functions; hosted server answers them | Live run: 12 of 20 right calls, 0 of 5 escalations; cause fixed ([D49](docs/02-DECISIONS.md)), rerun pending |
+| Kipps agent `Nod Desk` with nine API functions; second live run: 18 of 20 right calls ([run](evidence/live/20261219.json)) | 2 of 5 escalations missed, 1 sent up that did not need to; no manager decision yet made from a phone |
 | WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Card and guest notice templates in review, so cards cannot be pushed to a phone yet |
-| Contacts written live with a fictional number | Contacts not yet written from a guest's chat |
+| Contacts saved 24 times from a real WhatsApp chat ([events](evidence/live/20261219-events.json)) | `guest_context` not yet called from a chat |
 | Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Rating question approved, sent once to the duty manager, not yet to a guest |
 | n8n flow file checked against the published node packages | Not run inside an n8n instance |
 | Voice call to the duty manager and its `voice_decision` function, tested against a fake Kipps | Off: no voice number; both call routes refused once ([record](evidence/voice/20261218.json)) |

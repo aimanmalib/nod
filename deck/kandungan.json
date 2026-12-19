@@ -106,7 +106,7 @@
       ],
       "had": [
         "Rating and fix-check templates approved; manager card templates still in Meta's review",
-        "Live run: 12 of 20 right calls, 0 of 5 escalations (fixed, rerun pending)",
+        "Second live run: 18 of 20 right calls, 3 of 5 escalations reached the manager",
         "Voice call to the manager built and tested, switched off"
       ],
       "langkah": [

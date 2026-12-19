@@ -1359,3 +1359,20 @@ the same phone.
 **Check.** `evidence/live/20261219.json` `guest` is a salted hash, `reads` one GET 200, `median_first_reply_s` 13.5.
 
 **Undo.** Restore `evidence/live/20261219.json` from D64's commit; nothing else reads the reply times.
+
+## D66. Public text follows the second live run (19 December 2026)
+
+**Context.** README, the form draft, slide 6, the talk script and the home page still gave the first run (12 of 20 right
+calls, 0 of 5 escalations, rerun pending). The second run is measured (D64, D65).
+
+**Decision.** Every public line that quoted run 1 now quotes run 2 from `evidence/live/20261219.json`: 18 of 20 right calls,
+3 of the 5 requests that needed a manager reached one. The form's last paragraph is the version with these numbers (430 words,
+limit 450). The README limits table says what is still short (2 escalations missed, 1 sent up that did not need to, no manager
+decision from a phone) and that Contacts were saved 24 times from a real chat (`evidence/live/20261219-events.json`), where it
+used to say not yet. The home page also says nine functions (`evidence/templates.json` `functions_present`), not five. The
+median reply time (13.5 s) stays in `evidence/` and D65 only: it covers 5 of 20 replies and the README is at its word limit.
+
+**Check.** No README, form, deck, talk or home page line says «rerun pending» or «12 of 20» as the current run;
+`npm run submission:snapshot` within limits; `gilap readme` passes.
+
+**Undo.** Revert this commit and run `pakej dek` again.

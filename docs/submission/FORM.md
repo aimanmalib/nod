@@ -40,7 +40,7 @@ Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating qu
 
 Kipps parts in use: the WhatsApp agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and WhatsApp templates. Meta has approved four of my eight templates: the rating and fix-check questions in English and Hindi. The manager card is still in review, so for now a manager who writes "cards" to the bot gets the waiting requests with their links. The follow-up ladder also ships as an n8n workflow built on the official Kipps node.
 
-On 18 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 12 of them. What went wrong in that run, and what I changed, is written up in the repository's Limits page.
+On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 18 of them, and 3 of the 5 requests that needed a manager reached one.
 <!-- kipps end -->
 
 ## Where each claim is backed
@@ -57,4 +57,4 @@ On 18 December I sent 20 scripted guest messages to the bot on WhatsApp. The age
 | Four of eight templates approved (rating and fix check, English and Hindi) | `evidence/templates.json`, one approved send in `evidence/templates/send-20261218.json` |
 | "cards" returns the waiting requests (tested offline, not yet from a phone) | `tests/unit/manager-inbox.test.ts`, `docs/LIMITS.md` |
 | n8n workflow on the official Kipps node | `n8n/nod-follow-up.json`, `evidence/n8n/node-types.json` |
-| Live run: 12 of 20 right function calls | `evidence/live/20261218-windows.md`, `docs/LIMITS.md` |
+| Second live run, 19 December: 18 of 20 right function calls; 3 of 5 requests that needed a manager reached one | `evidence/live/20261219.json`, `evidence/live/20261219-sends.json`, `docs/LIMITS.md` |
