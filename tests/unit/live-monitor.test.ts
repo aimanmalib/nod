@@ -3,8 +3,8 @@ import { DatabaseSync } from "node:sqlite";
 import { describe, expect, test } from "vitest";
 import type { FunctionCall } from "@/src/live/calls";
 import type { ChatLine } from "@/src/live/conversation";
-import { monitorRows, withMonitor } from "@/src/live/monitor";
-import { scoreRun, type LivePlan } from "@/src/live/score";
+import { monitorRows } from "@/src/live/monitor";
+import { scoreRun, withMonitor, type LivePlan } from "@/src/live/score";
 import { deskCtx } from "./kipps-fixture";
 
 // L3 (D62): the live-run reader counts the requests the server-side monitor opened (watch_seen) beside the agent's own

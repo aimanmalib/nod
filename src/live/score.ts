@@ -122,6 +122,26 @@ export function scoreRun(plan: LivePlan, lines: ChatLine[], calls: FunctionCall[
   };
 }
 
+// The server-side monitor (src/watch, D51, D61) opens requests of its own. They are counted beside the agent's escalations, never
+// in functions_correct, rate or escalations.live: `monitor` is the watch_seen rows of the run that carry a request id (by `why`),
+// and reached_manager is agent plus monitor (L3, D62). The rows are read from a copy of the database by src/live/monitor.ts.
+
+export type MonitorRow = { at: string; why: string; escalation_id: string | null };
+
+export type MonitorEscalations = RunScore["escalations"] & { monitor: number; monitor_by_why: Record<string, number>; reached_manager: number };
+
+/** The run's escalations with the monitor's requests beside the agent's: counted by why, and the sum that reached the manager. */
+export function withMonitor<T extends RunScore>(score: T, rows: MonitorRow[]): Omit<T, "escalations"> & { escalations: MonitorEscalations } {
+  const opened = rows.filter((r) => typeof r.escalation_id === "string" && r.escalation_id !== "");
+  const by: Record<string, number> = {};
+  for (const r of opened) by[r.why] = (by[r.why] ?? 0) + 1;
+  const monitor_by_why = Object.fromEntries(Object.entries(by).sort(([a], [b]) => a.localeCompare(b)));
+  return {
+    ...score,
+    escalations: { ...score.escalations, monitor: opened.length, monitor_by_why, reached_manager: score.escalations.live + opened.length },
+  };
+}
+
 // Kipps returns only the last 10 messages of a WhatsApp conversation, so a reply time can be read only while its message is still
 // among them. docs/LIVE-RUN.md reads the run back after every 4 sends; each read keeps the reply times an earlier read of the same
 // run already found (same `since`) and the later read has lost (W3a, D55). Calls always come from Nod's own log, so only reply

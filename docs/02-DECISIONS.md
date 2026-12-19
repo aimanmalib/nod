@@ -1299,3 +1299,6 @@ counted), `monitor_by_why` (the same rows by `why`) and `reached_manager` = `liv
 **Check.** `tests/unit/live-monitor.test.ts` (fails when monitor rows are added to `functions_correct`).
 
 **Undo.** Remove the `withMonitor` call in `scripts/live-run-read.mjs`; the agent score is unchanged either way.
+
+**Amendment.** The count (`withMonitor`, `MonitorRow`) lives in `src/live/score.ts`, next to the agent score it is reported
+beside, as the L3 plan row names; `src/live/monitor.ts` only reads the `watch_seen` rows. Output is unchanged (the 18 Dec run reads monitor 0 again).
