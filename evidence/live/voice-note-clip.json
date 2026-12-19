@@ -20,6 +20,12 @@
     "same_as_planned_except": "'4' came back as '04:00'"
   },
   "sent": true,
-  "status": "Sent once on 19 Dec 2026 at 12:34Z, attached as audio in the tester's WhatsApp chat with the bot; read back with npm run live:read -- --voice-note --voice-source tts into evidence/live/voice-note-20261219.json (not understood: the voice-message setting is off).",
+  "status": "Sent once on 19 Dec 2026 at 12:34Z, attached as audio in the tester's WhatsApp chat with the bot; read back with npm run live:read -- --voice-note --voice-source tts into evidence/live/voice-note-20261219.json (not understood: Kipps replied that voice messages are not configured; see reply).",
+  "reply": {
+    "read_from": "the screen capture of the tester's WhatsApp chat taken after sending (kept outside git: it shows the chat list)",
+    "kind": "platform",
+    "first_reply_s": 3,
+    "text": "Sorry, voice messages are not properly configured. Please send a text message instead."
+  },
   "note": "The guest and the request are fictional (judge mode)."
 }

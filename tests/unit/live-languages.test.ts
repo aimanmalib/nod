@@ -64,6 +64,26 @@ describe("live run languages (evidence/live/20261219-languages.json)", () => {
     if (!back.called.length) expect(limits).toMatch(/no function call/i);
   });
 
+  test("docs/LIMITS.md Hindi section: every bullet on its own line, no spliced or left-over sentence", () => {
+    const limits = readFileSync(new URL("../../docs/LIMITS.md", import.meta.url), "utf8");
+    const start = limits.indexOf("## Hindi and Hinglish");
+    const section = limits.slice(start, limits.indexOf("\n## ", start + 1));
+    expect(start).toBeGreaterThan(-1);
+    for (const line of section.split("\n")) {
+      expect(line.indexOf("- **"), line).toBeLessThanOrEqual(0);
+      expect(line.replace(/`[^`]*`/g, ""), line).not.toMatch(/\.[a-z]/);
+    }
+  });
+
+  test("a reply line quoted in docs/LIMITS.md for the voice note is the one recorded from the capture", () => {
+    const limits = readFileSync(new URL("../../docs/LIMITS.md", import.meta.url), "utf8").replace(/\n\s*/g, " ");
+    const rec = read("evidence/live/voice-note-clip.json") as { sent: boolean; reply?: { kind: string; text: string } };
+    if (!rec.sent) return;
+    expect(rec.reply?.kind).toBe("platform");
+    const quoted = limits.match(/platform line, "([^"]+)"/);
+    expect(quoted?.[1]).toBe(rec.reply?.text);
+  });
+
   test("the voice clip matches its record and says the planned line", () => {
     const rec = read("evidence/live/voice-note-clip.json") as {
       id: string; file: string; sha256: string; source: string; sent: boolean; round_trip: { language: string };

@@ -49,13 +49,15 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **What was measured.** In the second run, all 10 Hindi and Hinglish messages were answered in Hindi
   (`evidence/live/20261219-languages.json`, labels read from the run's screen captures; no reply text kept). The 5 Hindi
   messages got Devanagari replies. Of the 5 Hinglish (Latin-letter) messages, 3 got Latin-letter replies, 1 a reply mixing both
-  scripts and 1 (lr-20) a Devanagari reply: the agent does not always keep the gues- **Voice note: sent once, not understood.** On 19 December one Hindi clip made with a stock text-to-speech voice
+  scripts and 1 (lr-20) a Devanagari reply: the agent does not always keep the guest's script.
+- **Voice note: sent once, not understood.** On 19 December one Hindi clip made with a stock text-to-speech voice
   (`demo/voice-note/vn-01.ogg`, `evidence/live/voice-note-clip.json`; a speech-to-text check read it back as the planned
   line in `config/live-run.json` `voice_note`) was attached once as audio in the tester's chat; the owner's voice is not used.
   The reply came in 3 seconds and was a platform line, "Sorry, voice messages are not properly configured. Please send a
-  text message instead." Kipps stored no transcript (0 of the planned words came back as text), and Nod's server received
-  no function call (`evidence/live/voice-note-20261219.json`). The org's voice-message setting is off; a guest who speaks
-  rather than types is asked to type. With the setting on, the agent has not been tried.is untested.
+  text message instead." (read from the chat's screen capture; `evidence/live/voice-note-clip.json` `reply`). Kipps stored
+  no transcript (0 of the planned words came back as text), and Nod's server received no function call
+  (`evidence/live/voice-note-20261219.json`). So a guest who speaks rather than types is asked to type; with voice messages
+  configured, the agent has not been tried.
 
 ## Monitor: judge chats are matched by time, not by number
 
