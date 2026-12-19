@@ -9,16 +9,22 @@ Timings add up to 3:00. Speak to the slide; the words below are a guide, not a s
 | Time | Slide | What to say |
 |---|---|---|
 | 0:00–0:20 | 1. Nod | "Nod is a WhatsApp front desk for small hotels. It acts inside the hotel's own rules, and asks the manager only when one yes is needed. The hotel and its guests are fictional; the Kipps agent and the server are real." |
-| 0:20–0:50 | 2. The night without Nod | "11 at night, the air conditioning is broken, the guest wants another room. The person on the phone can't say yes, the manager is asleep, and the guest waits with no answer. With Nod, the rules settle what they can, and the manager gets one clear question for the rest." |
-| 0:50–1:30 | 3. Save, action, follow-up | "The Kipps agent talks; my server decides. Save: the booking lookup stores the guest as a Kipps contact. Action: the policy engine either acts, or sends the duty manager one card with a signed link. Follow-up: nobody waits in silence. A reminder at 5 minutes, the backup manager and a guest update at 10, the fallback at 30, then one satisfaction question." |
-| 1:30–2:05 | 4. How Nod uses Kipps | "Inside Kipps: the agent Nod Desk, whose rules live as files in the repo; API functions that call the server; Assign to Human Agent and Tag Contact; Contacts with custom fields; send-template for every message the server sends. The same ladder is also exported as an n8n flow." |
-| 2:05–2:35 | 5. Escalation, measured offline | "Forty guest conversations in four languages, run against a fake Kipps: all pass, every one that needs a manager reaches one, and none that doesn't is escalated." |
-| 2:35–3:00 | 6. Honest limits | "What isn't live yet: the templates still need approval before the card reaches a phone, and no guest chat on WhatsApp has been measured. You can try the whole flow now at nod.sasateguh.com/stage. Thank you." |
+| 0:20–0:50 | 2. The night without Nod | "11 at night, the air conditioning is broken, the guest wants another room. The person on the phone can't say yes, the manager is off shift, and the guest waits in silence. With Nod, the rules settle what they already allow, and the duty manager gets one clear question for the rest." |
+| 0:50–1:30 | 3. Save, action, follow-up | "The Kipps agent talks; my server decides, with no language model on it. Save: the booking lookup stores the guest as a Kipps contact with seven custom fields. Action: the policy engine either acts, or sends the duty manager one card with a signed decision link. Follow-up: a reminder at 5 minutes, the backup manager and a guest update at 10, the fallback at 30, then a 1 to 5 satisfaction question." |
+| 1:30–2:05 | 4. How Nod uses Kipps | "Inside Kipps: the agent Nod Desk, whose rules live as files in the repo; nine API functions that call the server; Assign to Human Agent and Tag Contact; Contacts with custom fields, written live; send-template for the messages the server sends. The same ladder is also exported as an n8n flow." |
+| 2:05–2:35 | 5. Escalation, measured offline | "46 of 46 guest scenarios pass against a fake Kipps, in English, Hindi, Hinglish, Malay and Tamil. All 16 that need a manager reach one, and none that doesn't is escalated." |
+| 2:35–3:00 | 6. Honest limits | "What isn't live yet: the rating and fix-check templates are approved, the manager card templates are still in Meta's review. The first WhatsApp run got 12 of 20 calls right and 0 of 5 escalations; the cause is fixed and the rerun is pending. You can try the whole flow now at nod.sasateguh.com. Thank you." |
+
+Before speaking, check the slide numbers against the current [docs/deck.pdf](deck.pdf): if a later live run or template
+review changed the evidence, the deck is rebuilt and these lines follow it, never the other way round.
+
+A 30-second opening clip (the night problem and what Nod does) can be cut from the start of the demo video if the session
+allows a clip instead of slide 2.
 
 ## If a live demo is possible
 
-Open [nod.sasateguh.com/stage](https://nod.sasateguh.com/stage) and press **Play** (about a minute); it replays the server's states
-and says so on screen. For questions about a specific rule, open `/settings`: every rule, minute and message shown there is a file in
+Open [nod.sasateguh.com/try](https://nod.sasateguh.com/try), pick a guest message, send it, then play the manager: approve or
+decline. As a fallback, [/stage](https://nod.sasateguh.com/stage) replays the server's states (about a minute) and says so on screen. For questions about a specific rule, open `/settings`: every rule, minute and message shown there is a file in
 `config/`.
 
 ## Likely questions
