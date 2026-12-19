@@ -85,6 +85,12 @@ The guest side's time log of 18 Dec 2026 holds a send time for all 20 messages (
 generated from that send log (`evidence/live/20261218-sends.json`): 12 of 20 right calls and 0 of 5 escalations, the same as the
 hand-read table `evidence/live/20261218-windows.md`; the monitor opened no request in that run (`monitor` 0).
 
+The second run (19 Dec 2026, 03:15-04:15 UTC) was read the same way from its send log (`evidence/live/20261219-sends.json`):
+18 of 20 right calls, 3 of the 5 planned escalations reached the duty manager plus 1 unplanned (`evidence/live/20261219.json`),
+and 17 of 21 calls carried the sender's number (`evidence/spikes/S1.json`). The guest side did not run the read-back every four
+sends, so no reply time was kept (`median_first_reply_s` is empty). Step 4 was not done (no approval), so the escalation file
+`evidence/live/20261219-escalation.json` stops at «sent» (`complete: false`).
+
 ## Voice note
 
 Guests on WhatsApp often speak rather than type. Between lr-19 and lr-20 the guest sends one voice note in Hindi saying the line in

@@ -10,9 +10,9 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (`evidence/contacts/live-20261217.json`). `config/nod.json` `kipps.contacts.enabled` is `true`. The agent can also tag with
   the built-in Tag Contact function, using the `contact_tag` that `check_status` returns (D-N15).
 - **The number comes from the agent.** Without `phone` in the function call nothing is saved (`kipps.contact_skipped`
-  `no_contact`); after a restart the server no longer knows open requests' numbers (D-N11). No real guest chat has been shown
-  to save a contact yet: in the one live run (`evidence/live/20261218-windows.md`) every request stopped at `needs_info`
-  because no booking code existed (fixed in D49; rerun pending).
+  `no_contact`); after a restart the server no longer knows open requests' numbers (D-N11). In the second live run (19 December,
+  a real WhatsApp chat) the server saved the contact 24 times (`kipps.contact_saved`, `evidence/live/20261219-events.json`); in
+  the first run every request had stopped at `needs_info` because no booking code existed (fixed in D49).
 - **Stage and assignee, written once live** (D32, D33). A seventh field, `stage` (single select), follows the request
   (new → waiting_manager → decided → closed), and the contact gets an org member as assignee while a manager is asked. One
   fictional contact was moved through it in our own org (`evidence/contacts/live-20261217-stage.json`).
@@ -34,6 +34,9 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **Since D55.** Every authorised call is a row with its answer time in milliseconds, and a refused call is one log line, so the
   second run shows whether such a reply comes from a call that reached Nod. `server_ms` in the read-back counts answers over the
   5-second limit Kipps sets.
+- **Second run (19 December).** All 21 calls were timed: median 12 ms, slowest 166 ms, none over 5 seconds
+  (`evidence/live/20261219.json`). Reply texts were not read back during that run, so whether a «trouble» reply came back is
+  not known; lr-15 is the one message with no function call.
 
 ## Monitor: judge chats are matched by time, not by number
 
@@ -51,11 +54,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   waiting for a decision in the same chat, each with a decision link signed for them: the function `manager_inbox` (D36).
   It needs no approved template and no message the manager did not start. Anyone else gets `not_manager` and nothing about
   other guests. Tested against a fake Kipps (`tests/unit/manager-inbox.test.ts`).
-- **What is not measured.** It works only if the sender's number reaches the function (spike S1). Measured on the live run
-  of 18 December: 0 of 13 calls carried it (`evidence/spikes/S1.json`): the agent left `phone` empty on every
-  call. From 0.2.16 the server also takes the number from a header, query parameter or body key the platform adds, and
-  records where it came from (D53); the second live run measures that. The host now has one manager (`/api/health` `managers: 1`, 0.2.15) and `manager_inbox`
-  is on the live agent (`evidence/templates.json`), but no manager has used it from WhatsApp yet.
+- **What is not measured.** It works only if the sender's number reaches the function (spike S1). In the first live run
+  (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
+  parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager
+  (`/api/health` `managers: 1`) and `manager_inbox` is on the live agent (`evidence/templates.json`), but no manager has used
+  it from WhatsApp yet: neither run has a `manager_inbox` call.
 - **The pushed card.** `send-template` to a manager and the built-in Send WhatsApp Notification both need an approved card
   template; none of the card templates is approved yet (`evidence/templates.json`), so neither has been measured. Until then the pull path and the
   link in judge mode are how a decision is taken.

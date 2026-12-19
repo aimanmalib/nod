@@ -2,32 +2,50 @@
   "spike": "S1",
   "question": "Does the sender's WhatsApp number reach Nod's API functions when the Kipps agent calls them (the agent fills `phone` from the chat)?",
   "method": "Every function call stores only the class of the number it carried (function_calls.sender: none, manager or other; migration 9) and, from 0.2.16, where it came from (sender_from) and the names of the request's keys (request_keys; migration 11, D53). `npm run s1:read -- --db <copy of nod.db> --since <start> --write` counts them. No number is kept.",
-  "measured_at": "2026-12-18T12:37:48.554Z",
-  "since": "2026-12-18T09:05:00.000Z",
+  "measured_at": "2026-12-19T04:31:01.867Z",
+  "since": "2026-12-19T03:15:38.000Z",
   "status": "measured",
-  "passed": false,
+  "passed": true,
   "credits_spent": 0,
   "found": {
-    "calls": 13,
-    "with_phone": 0,
-    "manager": 0,
+    "calls": 21,
+    "with_phone": 17,
+    "manager": 17,
     "by_fn": {
+      "judge_mode": {
+        "calls": 1,
+        "with_phone": 1
+      },
       "answer_lookup": {
-        "calls": 3,
+        "calls": 4,
         "with_phone": 0
       },
       "request_action": {
-        "calls": 10,
-        "with_phone": 0
+        "calls": 14,
+        "with_phone": 14
+      },
+      "lookup_booking": {
+        "calls": 2,
+        "with_phone": 2
       }
     },
     "by_source": {
-      "unknown": 13
+      "param": 17,
+      "none": 4
     },
-    "passed": false
+    "passed": true
   },
   "if_failed": "manager_inbox answers no_phone and cards stay on the signed decision link the agent gives in the chat (judge mode) and on /board.",
-  "run": "Live run of 18 Dec 2026, 09:09-09:42 UTC (evidence/live/20261218-windows.md): the 13 function calls of that run, the only calls since migration 9.",
-  "finding": "0 of 13 calls carried a number in `phone`: the model does not see the sender's number, so it cannot fill the parameter. Kipps documents that a function 'uses the phone number of the active WhatsApp session' by default without saying where in the request; the server of that run kept no record of other keys or headers (by_source unknown).",
-  "next": "0.2.16 (D53) takes the number from a header, query parameter or body key whose name matches config/nod.json kipps.session_phone.key_pattern and records where it came from; the second live run re-measures S1 with by_source filled."
+  "run": "Second live run, 19 Dec 2026, 03:15-04:15 UTC (evidence/live/20261219.json, send log evidence/live/20261219-sends.json): the 21 function calls of that run. The first run (18 Dec, 13 calls, 0 with a number) is described in D53.",
+  "finding": "17 of 21 calls carried the sender's number in `phone`, all from the parameter (by_source param 17): every call to a function that has a `phone` parameter (judge_mode, lookup_booking, request_action). The 4 without are answer_lookup, which has no `phone` parameter. The `{{phone_number}}` line in the agent instructions (D54) is what changed between the runs; no number came from a header or platform key.",
+  "next": "manager_inbox and guest_context can now be reached from a real chat; neither was called in this run. The server-side key path (D53) stays as the second route.",
+  "server_ms": {
+    "calls": 21,
+    "timed": 21,
+    "median_ms": 12,
+    "p95_ms": 34,
+    "max_ms": 166,
+    "limit_ms": 5000,
+    "over_limit": 0
+  }
 }

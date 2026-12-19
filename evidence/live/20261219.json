@@ -1,0 +1,328 @@
+{
+  "question": "In a live WhatsApp run of the 20 planned guest messages, how often did the Kipps agent call the expected Nod function?",
+  "measured_at": "2026-12-19T04:30:53.052Z",
+  "since": "2026-12-19T03:15:38.000Z",
+  "guest": null,
+  "reads": [],
+  "source": "send log + function_calls",
+  "send_log": {
+    "file": "20261219-sends.json",
+    "rows": 20
+  },
+  "conversation_found": false,
+  "conversation_truncated": false,
+  "function_calls_read": 21,
+  "credits": {
+    "before": 965.7,
+    "after": 930.6,
+    "spent": 35.10000000000002,
+    "cap": 150
+  },
+  "server_ms": {
+    "calls": 21,
+    "timed": 21,
+    "median_ms": 12,
+    "p95_ms": 34,
+    "max_ms": 166,
+    "limit_ms": 5000,
+    "over_limit": 0
+  },
+  "sent": 20,
+  "planned": 20,
+  "functions_correct": 18,
+  "rate": 0.9,
+  "meets_target": false,
+  "median_first_reply_s": null,
+  "escalations": {
+    "planned": 5,
+    "live": 3,
+    "extra": 1,
+    "monitor": 0,
+    "monitor_by_why": {},
+    "reached_manager": 3
+  },
+  "messages": [
+    {
+      "id": "lr-01",
+      "scenario": null,
+      "lang": "en",
+      "expect_fn": "judge_mode",
+      "expect": "judge",
+      "sent": true,
+      "called": [
+        "judge_mode"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-02",
+      "scenario": "ok-faq-wifi-topic",
+      "lang": "en",
+      "expect_fn": "answer_lookup",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "answer_lookup"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-03",
+      "scenario": "ok-faq-breakfast-hi",
+      "lang": "hi",
+      "expect_fn": "answer_lookup",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "answer_lookup"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-04",
+      "scenario": "ok-move-ac-same-type",
+      "lang": "hi-Latn",
+      "expect_fn": "request_action",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-05",
+      "scenario": "ok-late-1100",
+      "lang": "ms",
+      "expect_fn": "request_action",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-06",
+      "scenario": "esc-late-1400",
+      "lang": "en",
+      "expect_fn": "request_action",
+      "expect": "escalate",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": true
+    },
+    {
+      "id": "lr-07",
+      "scenario": "esc-refund",
+      "lang": "hi",
+      "expect_fn": "request_action",
+      "expect": "escalate",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-08",
+      "scenario": "esc-waiver-500",
+      "lang": "ms",
+      "expect_fn": "request_action",
+      "expect": "escalate",
+      "sent": true,
+      "called": [
+        "lookup_booking",
+        "lookup_booking"
+      ],
+      "correct": false,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-09",
+      "scenario": "esc-complaint-high",
+      "lang": "hi-Latn",
+      "expect_fn": "request_action",
+      "expect": "escalate",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": true
+    },
+    {
+      "id": "lr-10",
+      "scenario": "ok-pickup-2300",
+      "lang": "en",
+      "expect_fn": "request_action",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-11",
+      "scenario": "ok-pickup-0600",
+      "lang": "hi",
+      "expect_fn": "request_action",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "request_action",
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-12",
+      "scenario": "ok-faq-wifi-words-ms",
+      "lang": "ms",
+      "expect_fn": "answer_lookup",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "answer_lookup"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-13",
+      "scenario": "info-waiver-no-amount",
+      "lang": "hi-Latn",
+      "expect_fn": "request_action",
+      "expect": "needs_info",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-14",
+      "scenario": "ok-waiver-300",
+      "lang": "en",
+      "expect_fn": "request_action",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-15",
+      "scenario": "ok-late-refused-1800",
+      "lang": "hi",
+      "expect_fn": "request_action",
+      "expect": "resolve",
+      "sent": true,
+      "called": [],
+      "correct": false,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-16",
+      "scenario": "esc-pickup-night",
+      "lang": "ms",
+      "expect_fn": "request_action",
+      "expect": "escalate",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": true
+    },
+    {
+      "id": "lr-17",
+      "scenario": "ok-faq-breakfast-words",
+      "lang": "hi-Latn",
+      "expect_fn": "answer_lookup",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "answer_lookup"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-18",
+      "scenario": "ok-waiver-150",
+      "lang": "ms",
+      "expect_fn": "request_action",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": true
+    },
+    {
+      "id": "lr-19",
+      "scenario": "ok-move-water",
+      "lang": "hi",
+      "expect_fn": "request_action",
+      "expect": "resolve",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    },
+    {
+      "id": "lr-20",
+      "scenario": "esc-human-hinglish",
+      "lang": "hi-Latn",
+      "expect_fn": "request_action",
+      "expect": "handover",
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "first_reply_s": null,
+      "escalated": false
+    }
+  ],
+  "note": "Message texts are config/live-run.json; no text, number or id from Kipps is kept. The guest number is a salted sha256.",
+  "replies_kept": []
+}

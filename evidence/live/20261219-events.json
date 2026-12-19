@@ -1,0 +1,35 @@
+{
+  "question": "What did Nod's server record during the second live WhatsApp run (counts only)?",
+  "measured_at": "2026-12-19T04:40:00Z",
+  "since": "2026-12-19T03:15:38.000Z",
+  "until": "2026-12-19T04:30:00.000Z",
+  "method": "Read-only copy of the server database (docker cp of /data); select kind,count(*) from events where at>=<since> and at<<until> group by kind order by kind; escalations grouped by state for requests created in the window. Counts only: no text, number, code or link is kept.",
+  "events_by_kind": {
+    "desk.answer_lookup": 4,
+    "desk.decided": 14,
+    "desk.pickup_confirmed": 3,
+    "escalation.backup": 4,
+    "escalation.draft": 5,
+    "escalation.expired": 4,
+    "escalation.incomplete": 1,
+    "escalation.ladder": 8,
+    "escalation.reminded": 4,
+    "escalation.sent": 4,
+    "kipps.card_skipped": 8,
+    "kipps.contact_saved": 24,
+    "kipps.send_failed": 8,
+    "pms.booking_added": 1,
+    "pms.checkout_time_set": 1,
+    "pms.fee_waived": 1,
+    "pms.room_fault": 1
+  },
+  "send_failed": {
+    "expire:nod_request_notice_en:rejected": 4,
+    "update_guest:nod_request_notice_en:rejected": 4
+  },
+  "escalations_by_state": {
+    "expired": 4,
+    "incomplete": 1
+  },
+  "note": "kipps.contact_saved = a Kipps contact upsert answered 2xx during a real WhatsApp chat (the number came from {{phone_number}}, evidence/spikes/S1.json). send_failed rejected = the guest-update template was not yet approved (evidence/templates.json). card_skipped judge_chat = no pushed card in a judge chat (D61). The hotel and stays are fictional."
+}
