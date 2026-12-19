@@ -24,7 +24,8 @@ offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the sui
    down the UTC time of each send in the send log `evidence/live/<YYYYMMDD>-sends.json` (ids and times only, see below).
    After every 4 sends (lr-04, lr-08, lr-12, lr-16, lr-20), run the read-back below with `--write`: Kipps keeps only the last 10
    messages, so a reply time is read while it is still there, and each later read keeps the times an earlier one found (D55).
-4. After message lr-06, open the decision link the agent sent and approve. The guest update that follows belongs to the run.
+4. After message lr-06, open the decision link the agent sent and approve, then ask the bot about the request (for example "Any news
+   on my late checkout?") before lr-07: that is when the guest gets the answer (the line falls in lr-06's window and does not change its score). `live:escalation` times these steps.
 5. Message lr-20 asks for a person: the agent hands the chat over and stops replying. That is the expected end.
 6. Record the chat screen (it feeds the video) and read the credit balance again.
 
@@ -36,6 +37,7 @@ set -a; . state/kipps.env; . state/nod.env; set +a
 NOD_LIVE_GUEST='<the guest chat number>' npm run live:read -- --since <start, UTC> --db "$D/nod.db" \
   --sends evidence/live/<YYYYMMDD>-sends.json --credits-before <balance> --credits-after <balance> --write
 npm run s1:read -- --db "$D/nod.db" --since <start, UTC> --write   # spike S1: did the sender's number reach the functions, and from where (D53)?
+npm run live:escalation -- --db "$D/nod.db" --since <start, UTC> --write   # step 4: the one escalation, step by step (D63)
 rm -rf "$D"
 ```
 
@@ -49,6 +51,16 @@ server-side monitor opened for messages in the run (`watch_seen`, by `why` in `m
 (D62); the monitor never changes `functions_correct`. `server_ms` is how fast Nod answered the calls of the run: median, p95, maximum and the count
 over `function_ms_limit` (5000 ms, the limit Kipps sets for function answers). Every authorised call is in the log, an unknown
 function name or a body that is not JSON too, and a call with a wrong URL key is one line in the container log (D55). The guest number is stored only as a salted sha256; no message text from Kipps is kept.
+
+### One escalation, step by step
+
+`live:escalation` follows one request (the first opened in the run, or `--id`) through the steps in `config/live-run.json`
+`escalation.steps`: asked, opened, sent to the duty manager, the manager's card list read (`manager_inbox`, only when a manager
+asks the bot for it), decided, executed, and the guest answered: the first `check_status` or `guest_context` call for that stay
+after the decision. The guest gets the answer from the agent as soon as they write again; Nod sends nothing on its own in a judge
+chat. Times come from the event log and `function_calls` of the same database copy, with seconds after the ask. It writes
+`evidence/live/<YYYYMMDD>-escalation.json` with `complete` and the `missing` required steps; no text, number or decision link.
+Checks: `src/live/escalation.ts`, `tests/unit/live-escalation.test.ts`.
 
 ### The send log
 

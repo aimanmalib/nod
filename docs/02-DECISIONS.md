@@ -1302,3 +1302,21 @@ counted), `monitor_by_why` (the same rows by `why`) and `reached_manager` = `liv
 
 **Amendment.** The count (`withMonitor`, `MonitorRow`) lives in `src/live/score.ts`, next to the agent score it is reported
 beside, as the L3 plan row names; `src/live/monitor.ts` only reads the `watch_seen` rows. Output is unchanged (the 18 Dec run reads monitor 0 again).
+
+## D63. One escalation of the live run is timed step by step from the server's own records (19 December 2026)
+
+**Context.** The plan's W3e asks for one full escalation on real WhatsApp with the time of each step in
+`evidence/live/<date>-escalation.json`. `live:read` scores the 20 messages but never follows a request past «sent to the duty
+manager», and Kipps keeps only the last 10 chat lines, so the times cannot come from the chat.
+
+**Decision.** `npm run live:escalation` (`src/live/escalation.ts`) reads a copy of the database only: the request (the first opened
+since `--since`, or `--id`), its event rows by `ref`, and `function_calls`. Each step in `config/live-run.json` `escalation.steps`
+is the first matching row after the request opened (less `window_slack_s`) and after the step it names in `after`; the guest's
+answer is the first `check_status` or `guest_context` for the stay after the decision, because a judge chat gets the answer when
+the guest writes again. `complete` and `missing` name the required steps; no text, number or link is kept. The live-run page step 4
+now asks for one follow-up line after approving lr-06; it falls inside lr-06's window, where the score only asks whether the
+expected function was among the calls.
+
+**Check.** `tests/unit/live-escalation.test.ts` runs the real path (request_action, decision by link, check_status) and reads it back.
+
+**Undo.** Remove the script, the module and the `escalation` block; `live:read` does not use them.
