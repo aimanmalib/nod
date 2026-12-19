@@ -11,6 +11,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Demo video: the opening and the limits scene show the real WhatsApp chat from the second live run (chat pane only), and the
   limits line quotes that run: 18 of 20 right calls, 3 of the 5 planned escalations reached the manager (D67).
+- Demo video labels: the "real WhatsApp chat" badge shows only while a chat crop is on screen (opening and limits scene); the
+  demo-site card after it is labelled as a replay of a sample request, and the name card says only that the data is fictional (D68).
 
 ## [0.2.21] - 2026-12-19
 

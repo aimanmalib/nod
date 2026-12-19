@@ -1396,3 +1396,19 @@ screen matches the narration. The opening now runs 28 s before the name card, so
 
 **Undo.** Revert this commit; `video/index.tmpl`, `skrip.json` and `filem.json` go back to the D60 cut and the three old lines
 are voiced again by `pakej video suara`.
+
+## D68. Video badges say which frames are the real chat (19 December 2026)
+
+**Context.** In the D67 cut the badge "Real WhatsApp chat from a test run" stayed up for the first 27.7 s and also sat on the
+name card. From 18.4 s the screen is the demo site (a sample room-change card and its guest view), not the chat, so the badge
+called a staged replay real. The narration there is about the late checkout sent up in the chat; the site has no such card.
+The limits scene showed two more chat crops with no badge, and the top-right badge covered the site's EN/BM toggle.
+
+**Decision.** The real-chat badge (`filem.json teks.ulang`) runs only while a chat crop is the top frame: 0 to 18.43 s and
+239.15 to 248.8 s. The two demo-site shots get their own badge, centred under the site header: "Demo site replay with a sample
+request (a room change). Fictional hotel and guests." (`teks.pentas`). The name card says only that the hotel, guests and
+bookings are fictional (`teks.fiksyen`). Narration and timing are unchanged, so no line is voiced again.
+`tests/video-chat.test.mjs` reads the template and fails when a real-chat badge outlasts the chat frames or a chat stretch has
+no badge.
+
+**Undo.** Revert this commit; the D67 badge comes back.

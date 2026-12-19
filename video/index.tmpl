@@ -40,6 +40,8 @@
       .cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; z-index: 50; }
       .cap span { display: inline-block; font: 600 40px/1.25 var(--fon-teks); color: #fff; background: rgba(10,12,15,.84); padding: 8px 22px 10px; border-radius: 10px; max-width: 1600px; }
       .tanda { position: absolute; right: 36px; top: 64px; z-index: 40; font: 500 22px/1 var(--fon-mono); color: #fff; background: rgba(10,12,15,.78); padding: 10px 16px; border-radius: 8px; }
+      .tanda.tengah { right: auto; left: 50%; translate: -50% 0; top: 168px; white-space: nowrap; } /* demo-site shots: clear of the site's EN/BM toggle and header */
+      .tanda.atas { top: 24px; } /* wide chat crop: above its frame */
     </style>
   </head>
   <body>
@@ -54,7 +56,7 @@
         <img id="nod-2" class="shot" src="work/ui/try-a-decided.png" alt="" style="opacity:0;transform-origin:50% 80%" />
         </div>
         <div id="s-nama" class="clip scene card" data-start="27.68" data-duration="10.29" data-track-index="1" data-track-kind="graphics">
-          <img class="logo" id="nama-logo" src="work/ui/logo.svg" alt="" /><div id="nama-tajuk" class="tajuk">{{tajuk}}</div><div id="nama-slogan" class="slogan">{{slogan}}</div><div id="nama-url" class="url">{{url}}</div><div class="halus">{{ulang}}</div>
+          <img class="logo" id="nama-logo" src="work/ui/logo.svg" alt="" /><div id="nama-tajuk" class="tajuk">{{tajuk}}</div><div id="nama-slogan" class="slogan">{{slogan}}</div><div id="nama-url" class="url">{{url}}</div><div class="halus">{{fiksyen}}</div>
         </div>
         <div id="s-masalah" class="clip scene dark" data-start="37.97" data-duration="13.02" data-track-index="1" data-track-kind="graphics">
         <img id="masalah-0" class="shot" src="work/ui/home.png" alt="" style="opacity:1;transform-origin:30% 40%" />
@@ -131,7 +133,9 @@
         <div id="s-tutup" class="clip scene card" data-start="263.96" data-duration="8.59" data-track-index="1" data-track-kind="graphics">
           <img class="logo" id="tutup-logo" src="work/ui/logo.svg" alt="" /><div id="tutup-tajuk" class="tajuk">{{tajuk}}</div><div id="tutup-url" class="url">{{url}}</div><div class="halus">{{acara}}</div>
         </div>
-      <div id="tanda-ulang" class="clip tanda" data-start="0" data-duration="27.68" data-track-index="5">{{ulang}}</div>
+      <div id="tanda-ulang" class="clip tanda" data-start="0" data-duration="18.43" data-track-index="5">{{ulang}}</div>
+      <div id="tanda-pentas" class="clip tanda tengah" data-start="18.43" data-duration="9.25" data-track-index="5">{{pentas}}</div>
+      <div id="tanda-jujur" class="clip tanda tengah atas" data-start="239.15" data-duration="9.65" data-track-index="5">{{ulang}}</div>
       <div id="captions" data-track-kind="captions">
         <!--SARI-->
       </div>
