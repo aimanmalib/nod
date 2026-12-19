@@ -32,7 +32,7 @@ Nod runs on a Kipps WhatsApp agent called Nod Desk, connected to a real WhatsApp
 
 Save. When a guest gives a booking code, lookup_booking finds the stay and my server writes the guest to Kipps Contacts through the Contacts API. Each guest gets seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage field moves on every step, from new to waiting_manager to decided to closed.
 
-Action. request_action sends the request to a rules engine on my server. The engine either settles it from the rules or sends it up. When a detail is missing, it asks for it first. In my offline suite of 46 guest conversations in English, Hindi, Hinglish, Malay and Tamil, it got all 46 right. All 16 that had to reach a manager did, and none of the others went up by mistake.
+Action. request_action sends the request to a rules engine on my server. The engine either settles it from the rules or sends it up. When a detail is missing, it asks for it first. In my offline suite of 47 guest conversations in English, Hindi, Hinglish, Malay and Tamil, it got all 47 right. All 17 that had to reach a manager did, and none of the others went up by mistake.
 
 Escalation. The duty manager gets a card with the guest's own words, the room, what the rules allow and the choices. One tap on a signed, one-time link decides it. The guest gets the answer from the agent as soon as they write again. If nobody answers, the server works down a ladder. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked and the guest gets an update. At 30 the request closes.
 
@@ -51,7 +51,7 @@ On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The age
 | 10 API functions on the live agent; Assign to Human Agent and Tag Contact | `evidence/templates.json` (`functions_present`, `built_in`), `kipps/functions.json` |
 | Knowledge Base with the house rules | `evidence/kipps-apply/README.md` (step 4), `kipps/knowledge/` |
 | Seven custom fields and an outcome tag; stage moves new → waiting_manager → decided → closed | `config/nod.json` (`kipps.contacts.fields`), `evidence/contacts/live-20261217.json`, `evidence/contacts/live-20261217-stage.json` |
-| 46 of 46 offline, five languages; 16 of 16 escalated; 0 wrong | `evidence/suite/offline-202612180033.json` |
+| 47 of 47 offline, five languages; 17 of 17 escalated; 0 wrong | `evidence/suite/offline-202612191819.json` |
 | Ladder at 5, 10 and 30 minutes | `config/nod.json` (`sla.ladder`), `src/escalation/` |
 | Rating 10 minutes after close; fix check 30 minutes after a room change or repair; a "no" reopens | `config/nod.json` (`csat`, `fix_check`), `src/csat/`, `src/fixcheck/` |
 | All eight templates approved; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |

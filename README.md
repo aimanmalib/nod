@@ -2,13 +2,13 @@
 
 <h1 align="center">Nod</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/track-02%20Support%3A%20resolution%20%2B%20escalation-181818" alt="Track 02 Support"> <img src="https://img.shields.io/badge/offline%20suite-46%20of%2046-ff2f00" alt="Offline suite 46 of 46"> <img src="https://img.shields.io/badge/licence-proprietary%2C%20judging%20grant-181818" alt="Licence: proprietary with a judging grant"></p>
+<p align="center"><img src="https://img.shields.io/badge/track-02%20Support%3A%20resolution%20%2B%20escalation-181818" alt="Track 02 Support"> <img src="https://img.shields.io/badge/offline%20suite-47%20of%2047-ff2f00" alt="Offline suite 47 of 47"> <img src="https://img.shields.io/badge/licence-proprietary%2C%20judging%20grant-181818" alt="Licence: proprietary with a judging grant"></p>
 
 <p align="center"><b>A WhatsApp front desk for small hotels that acts inside the house rules and asks the manager only for the one yes.</b><br>
 <a href="https://youtu.be/gO8YlHDz_EE"><b>▶︎ Demo video, 4 min 33 s</b></a> · <a href="https://nod.sasateguh.com"><b>Live demo</b></a> · <a href="https://nod.sasateguh.com/stage">All three screens</a> · <a href="#judges-quick-start">Judges: quick start</a> · <a href="docs/deck.pdf">Pitch deck (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-All 46 offline guest scenarios pass in English, Hindi, Hinglish, Malay and Tamil, and all 16 that must reach a manager do.
+All 47 offline guest scenarios pass in English, Hindi, Hinglish, Malay and Tamil, and all 17 that must reach a manager do.
 
 <p align="center"><a href="https://youtu.be/gO8YlHDz_EE"><img src="video/thumbnail.jpg" width="560" alt="Nod demo video"></a></p>
 
@@ -25,7 +25,7 @@ What the Kipps idea sheet asks every entry to show. "Live" = done on the real Ki
 | The idea sheet asks for | What Nod does | State | Proof |
 |---|---|---|---|
 | A contact created or updated in Kipps, with tags or custom fields | Saves the guest with seven custom fields and a tag, updates it on every status change | Live, once, fictional guest | [`evidence/contacts/live-20261217.json`](evidence/contacts/live-20261217.json) |
-| At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Offline, 46 of 46 | [`evidence/suite/offline-202612180033.json`](evidence/suite/offline-202612180033.json) |
+| At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Offline, 47 of 47 | [`evidence/suite/offline-202612191819.json`](evidence/suite/offline-202612191819.json) |
 | At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts) |
 | A stage change on the contact | Single-select `stage` follows the request (new, waiting_manager, decided, closed) | Live, once | [`evidence/contacts/live-20261217-stage.json`](evidence/contacts/live-20261217-stage.json) |
 | Bonus: voice fallback when there's no WhatsApp reply | A Kipps voice call to a silent manager | Offline; off, no voice number | [`voice.test.ts`](tests/unit/voice.test.ts), [flow](evidence/flow/nod-manager-no-answer.json) |
@@ -150,22 +150,22 @@ Every environment variable is listed, without values, in [.env.example](.env.exa
 ## Tests and evidence
 
 ```bash
-bash scripts/gate.sh   # unit tests, the 46 guest scenarios, type check, production build
+bash scripts/gate.sh   # unit tests, the 47 guest scenarios, type check, production build
 npm run suite          # the scenarios alone; suite:evidence also writes evidence/suite/
 npm run e2e            # WebKit on iPhone 13 and Chromium at 1440 px (needs a build)
 ```
 
-The offline suite plays 46 guest conversations against a fake Kipps
-([evidence/suite/offline-202612180033.json](evidence/suite/offline-202612180033.json)):
+The offline suite plays 47 guest conversations against a fake Kipps
+([evidence/suite/offline-202612191819.json](evidence/suite/offline-202612191819.json)):
 
 | Group | Passed |
 |---|---|
-| Must escalate to the manager | 16 of 16 |
+| Must escalate to the manager | 17 of 17 |
 | Settled by the rules | 20 of 20 |
 | Needs more information first | 4 of 4 |
 | Teaches a new answer | 4 of 4 |
 | Wrong escalations | 0 |
-| Languages | English 13, Hindi 11, Hinglish 8, Malay 10, Tamil 4 |
+| Languages | English 13, Hindi 11, Hinglish 9, Malay 10, Tamil 4 |
 
 Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platform problems we met:
 [docs/KIPPS-FEEDBACK.md](docs/KIPPS-FEEDBACK.md).

@@ -1645,3 +1645,30 @@ all fail on the old code.
 
 **Undo.** Drop the three call sites of `answered.ts`, the `same_request` key and the rule 5 sentence; the column stays
 (empty).
+
+## D81. A request for a person is handed over without a reason; three live misses get named agent rules (19 December 2026)
+
+**Context.** `human_request` required a `reason`, so «Manager se baat karao please» without one came back `needs_info` and the
+agent asked the guest why before handing over. Without a booking code the card also held the handover to ask for a room. In
+the second live run (`evidence/live/20261219.json`) three messages missed: lr-07 (Hindi refund of the last night) called
+`request_action` but got a question back (`evidence/live/20261219-languages.json` reply kind `question`), lr-08 (Malay waiver of
+500) called `lookup_booking` twice and never `request_action`, lr-15 (Hindi «can I stay until 6 pm?») made no call and got the
+agent's error line.
+
+**Decision.** `config/escalation.json`: `human_request.required` is `[]` and its new key `fill_from_text: ["reason"]` takes the
+reason from the guest's words (else the agent's `ask_en`) when the agent leaves it empty; a reason the agent passes is kept.
+The loader refuses a type with no required fields unless it hands the guest to a person at once (`assign_human_now`). The card
+of such a type says `card.unknown_room` («not given yet», `config/nod.json`) when no room is known, so it is sent, not held.
+New offline scenario `esc-human-noreason-hinglish`: 47 scenarios, 17 must escalate, all pass
+(`evidence/suite/offline-202612191819.json`); README, form draft, judge guide, talk script, deck source and home page point to
+it. `kipps/agent.md`, one named rule per miss (no model on the server, D-N3): lr-07, a refund of nights is filled from the
+room's night price in the knowledge base and `reason` from the guest's words, not asked; lr-08, `lookup_booking` at most twice,
+then `request_action` with the code it has; lr-15, a question that asks for something is a request (rule 5). Rule 7: a guest
+asking for a person is handed over at once, never asked why or for a booking code first. These rules reach the live agent
+only when the instructions are pasted again (X1b / wakil step); the four repeat messages are X3b. The rendered deck and the
+video still show 46 until X8 / X4 regenerate them.
+
+**Check.** `tests/unit/human-request.test.ts` (two of four fail on the old code), `tests/scenarios/suite.test.ts`,
+`tests/unit/config.test.ts`, `tests/unit/policy-gates.test.ts`.
+
+**Undo.** `human_request.required` back to `["reason"]` and drop `fill_from_text`; `card.unknown_room` is then unused.

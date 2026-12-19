@@ -4,7 +4,7 @@
   "label": "Kipps.AI Developer Hackathon Season 2",
   "sumber": [
     "README.md",
-    "evidence/suite/offline-202612180033.json",
+    "evidence/suite/offline-202612191819.json",
     "evidence/templates.json",
     "evidence/whatsapp.json",
     "evidence/contacts/live-20261217.json"
@@ -80,11 +80,11 @@
       "kriteria": "Escalation design",
       "angka": [
         {
-          "nilai": "46 of 46",
+          "nilai": "47 of 47",
           "label": "guest scenarios pass against a fake Kipps"
         },
         {
-          "nilai": "16 of 16",
+          "nilai": "17 of 17",
           "label": "scenarios that need a manager reach one"
         },
         {
@@ -93,7 +93,7 @@
         }
       ],
       "kaki": [
-        "English, Hindi, Hinglish, Malay and Tamil. Source: evidence/suite/offline-202612180033.json"
+        "English, Hindi, Hinglish, Malay and Tamil. Source: evidence/suite/offline-202612191819.json"
       ]
     },
     {

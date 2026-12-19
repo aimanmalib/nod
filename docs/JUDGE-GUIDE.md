@@ -26,7 +26,7 @@ The pages above replay the states the server goes through. They are a labelled w
 | Problem clarity | One problem: a guest request that needs one yes from a person who is not there. README «The problem». | `README.md` |
 | Workflow depth and logic | Ten request types, each with required fields, an automatic rule, offers and a fallback; a state machine with deadlines in SQLite; a follow-up ladder; a satisfaction question after close and a «working now?» check after a fix; a No or a low rating reopens the request. | `config/escalation.json`, `src/policy/`, `src/escalation/`, `src/csat/` |
 | WhatsApp-native experience | Guests and managers never leave WhatsApp. The guest is answered in their language (English, Hindi, Hinglish, Malay, Tamil); the manager gets one card and decides with one tap. | `kipps/agent.md`, `kipps/templates/`, `config/lang/` |
-| Technical feasibility | One container, SQLite, no language model on the server; the Kipps agent applied; Contacts written live; 46 offline scenarios pass. | `evidence/kipps-apply/README.md`, `evidence/contacts/`, `evidence/suite/` |
+| Technical feasibility | One container, SQLite, no language model on the server; the Kipps agent applied; Contacts written live; 47 offline scenarios pass. | `evidence/kipps-apply/README.md`, `evidence/contacts/`, `evidence/suite/` |
 | Escalation design | Escalate on rules, not on mood: safety words and «I want a person» go to a human at once; everything else only when the rules cannot decide. The card says what was asked, what was tried, the rule and a suggestion. No one waits in silence. | `src/escalation/brief.ts`, `src/escalation/card.ts`, `config/nod.json` `sla` |
 | Voice (bonus) | On the follow-up ladder the server calls the duty manager through the Kipps Voice Agent and records the spoken decision (`voice_decision`); the n8n flow has the same call. Tested against a fake Kipps; switched off, as no voice number has been bought. | `src/kipps/voice.ts`, `src/kipps/functions/voice.ts`, `tests/unit/voice.test.ts`, `config/nod.json` `sla.voice_enabled` |
 
@@ -50,7 +50,7 @@ The parameters of every function are in `kipps/functions.json`, which is also wh
 
 | Claim | Source | Re-run |
 |---|---|---|
-| 46 of 46 offline scenarios, 16 of 16 escalations, 0 wrong escalations | `evidence/suite/offline-202612180033.json` | `npm run suite:evidence` |
+| 47 of 47 offline scenarios, 17 of 17 escalations, 0 wrong escalations | `evidence/suite/offline-202612191819.json` | `npm run suite:evidence` |
 | Contacts written live: six custom fields, one fictional contact created then updated | `evidence/contacts/live-20261217.json` | needs a Kipps key (`npm run kipps:contacts-live`) |
 | Kipps host and auth style | `evidence/spikes/S0.json`, `docs/P0.md` | needs a Kipps key |
 | n8n node types exist in the published packages | `evidence/n8n/node-types.json` | `npm test` |
