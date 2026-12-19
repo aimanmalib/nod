@@ -12,7 +12,7 @@ After each change, `npm run submission:snapshot` records the answers, the files'
 | Current Semester? (If already graduated, put N/A) | From the registration record (kept outside this repository) |
 | Problem | [Problem](#problem) below |
 | How you used Kipps to solve the problem | [How you used Kipps](#how-you-used-kipps) below |
-| Youtube Video link (max 5 minutes) | Added when the walkthrough video is published |
+| Youtube Video link (max 5 minutes) | https://youtu.be/gO8YlHDz_EE (4:33, unlisted) |
 | Public Github Repo link | This repository's GitHub address, once it is public |
 
 ## Problem

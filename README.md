@@ -5,10 +5,12 @@
 <p align="center"><img src="https://img.shields.io/badge/track-02%20Support%3A%20resolution%20%2B%20escalation-181818" alt="Track 02 Support"> <img src="https://img.shields.io/badge/offline%20suite-46%20of%2046-ff2f00" alt="Offline suite 46 of 46"> <img src="https://img.shields.io/badge/licence-proprietary%2C%20judging%20grant-181818" alt="Licence: proprietary with a judging grant"></p>
 
 <p align="center"><b>A WhatsApp front desk for small hotels that acts inside the house rules and asks the manager only for the one yes.</b><br>
-<a href="https://nod.sasateguh.com"><b>Live demo</b></a> · <a href="https://nod.sasateguh.com/stage">All three screens</a> · <a href="#judges-quick-start">Judges: quick start</a> · <a href="docs/deck.pdf">Pitch deck (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a><br>
+<a href="https://youtu.be/gO8YlHDz_EE"><b>▶︎ Demo video, 4 min 33 s</b></a> · <a href="https://nod.sasateguh.com"><b>Live demo</b></a> · <a href="https://nod.sasateguh.com/stage">All three screens</a> · <a href="#judges-quick-start">Judges: quick start</a> · <a href="docs/deck.pdf">Pitch deck (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 All 46 offline guest scenarios pass in English, Hindi, Hinglish, Malay and Tamil, and all 16 that must reach a manager do.
+
+<p align="center"><a href="https://youtu.be/gO8YlHDz_EE"><img src="video/thumbnail.jpg" width="560" alt="Nod demo video"></a></p>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-desktop-dark.png"><img src="docs/images/screenshot-desktop.png" width="640" alt="Nod stage: the guest's WhatsApp, the manager's decision card with a YES stamp, and the front desk board"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-mobile-dark.png"><img src="docs/images/screenshot-mobile.png" width="180" alt="Nod on iPhone: the manager's decision card with Approve and Decline"></picture></p>
 
@@ -51,9 +53,9 @@ holding the phone cannot give a free upgrade; the manager who can is off shift. 
 the wait rather than the room. Goodwill is lost in these gaps: questions with written answers nobody looks up, and requests
 that need one yes from one person who is not there.
 
-A chatbot alone makes this worse. It either refuses everything it is unsure about, or it promises things the hotel never
-agreed to. What the hotel needs is a front desk that knows its rules, acts inside them, and when a person must decide, puts one
-clear question in front of the right person and carries out the answer.
+A chatbot alone makes this worse: it refuses whatever it is unsure of, or promises what the hotel never agreed to.
+The hotel needs a front desk that knows its rules, acts inside them, and when a person must decide, puts one
+clear question to the right person and carries out the answer.
 
 ## What Nod does
 
@@ -66,9 +68,9 @@ decides. Every request goes through three steps:
 | `ACTION` | `request_action` runs the request through the policy engine. Inside the rules (check-out moved to 12:00 when the hotel is not full, an airport pickup inside the window, a small fee waived once per stay) Nod acts and says what it did. Outside them, the duty manager gets one WhatsApp card: who asks, what they want, what was tried, which rule applies, and a suggestion. One tap on a signed page decides; the server carries it out and tells the guest in their language. | API Functions, `send-template`, Assign to Human Agent | `src/policy/`, `src/escalation/`, `app/d/` |
 | `FOLLOW-UP` | If the manager does not answer, a ladder reminds them at 5 minutes, pages the backup and updates the guest at 10, and at 30 applies the fallback the rule names and tells the guest. A closed request gets one question: how was it, 1 to 5? | `send-template`, API Functions (`record_csat`), n8n | `src/escalation/sla.ts`, `src/csat/`, `n8n/` |
 
-The ladder minutes, the rules, the prices and every sentence the server sends are data in `config/`, not code.
+Ladder minutes, rules, prices and every sentence the server sends are data in `config/`, not code.
 
-<p align="center"><img src="docs/img/architecture.png" width="820" alt="Architecture: guest and manager on WhatsApp, the Kipps agent and its API functions, the Nod server with policy engine, state machine and follow-up ladder, and an optional n8n flow"></p>
+<p align="center"><img src="docs/img/architecture.png" width="820" alt="Architecture: guest and manager on WhatsApp, the Kipps agent and its functions, the Nod server (policy engine, state machine, follow-up ladder), optional n8n"></p>
 
 ## How Nod uses Kipps
 

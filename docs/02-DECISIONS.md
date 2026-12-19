@@ -1412,3 +1412,19 @@ bookings are fictional (`teks.fiksyen`). Narration and timing are unchanged, so 
 no badge.
 
 **Undo.** Revert this commit; the D67 badge comes back.
+
+## D69. Version 1.0.0: the published video is linked everywhere a judge starts (19 December 2026)
+
+**Context.** The demo video (`video/demo.mp4`, 272.6 s, sha256 `ef02b050…`) is now an unlisted YouTube video. The README
+header, the home page and the form draft still said the video was to come.
+
+**Decision.** `kit.config.json video` holds the YouTube address, so the existing judge step and notice-bar link on the site
+appear (no new UI). The README header line starts with "▶︎ Demo video, 4 min 33 s", with the video thumbnail
+(`video/thumbnail.jpg`) under the opening sentence; the form draft's video field holds the address. To stay inside the
+README word budget, two sentences in "The problem" and one under "What Nod does" are shorter and the architecture alt text
+is trimmed. This is release 1.0.0 (tag `v1.0.0`), deployed to the hosted demo.
+
+**Check.** `gilap readme` passes; the house header check (video link with a length, PDF link in the first 25 lines) passes;
+`semak_hantar` video checks pass (length, loudness, peak, engine hash).
+
+**Undo.** Set `kit.config.json video` back to ""; the site hides both links again. Deploy rollback: `bash deploy/deploy.sh --rollback`.

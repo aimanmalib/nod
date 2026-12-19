@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-19
+
+### Added
+
+- The demo video (4 min 33 s, unlisted on YouTube) is linked from the README header, the home page's judge steps and
+  notice bar (`kit.config.json video`) and the form draft (D69).
+
 ### Changed
 
 - Demo video: the opening and the limits scene show the real WhatsApp chat from the second live run (chat pane only), and the
