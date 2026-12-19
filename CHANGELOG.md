@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-19
+
+### Fixed
+- Judge mode: the reply of `request_action` now ends with the decision link in the guest's language, and rule 5 of the agent
+  passes that line on. The judge plays the duty manager and can approve without a second function call, which Kipps failed to
+  deliver in three WhatsApp tries (D78).
+
 ## [1.0.2] - 2026-12-19
 
 ### Added
