@@ -109,3 +109,26 @@ test("no doc says the flow's reminder template is unapproved once the committed 
     }
   }
 });
+
+test("every public count of the agent's functions equals the committed reading, and the pictures name each one", () => {
+  const present: string[] = JSON.parse(readFileSync("evidence/templates.json", "utf8")).functions_present;
+  const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  const ms = ["sifar", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "lapan", "sembilan", "sepuluh", "sebelas", "dua belas"];
+  const asNumber = (w: string, list: string[]) => (/^\d+$/.test(w) ? Number(w) : list.indexOf(w.toLowerCase()));
+  const counts: [string, number][] = [];
+  for (const doc of ["README.md", "docs/submission/FORM.md", "docs/PRESENTATION.md", "deck/kandungan.json"]) {
+    for (const m of readFileSync(doc, "utf8").matchAll(/\b(\w+) API functions\b|\bAll (\w+) on the live agent\b/gi)) counts.push([`${doc}: ${m[0]}`, asNumber(m[1] ?? m[2], words)]);
+  }
+  const en = JSON.parse(readFileSync("messages/en.json", "utf8")).build.functionsNote.match(/^(\w+) functions are set on the agent/);
+  const my = JSON.parse(readFileSync("messages/ms.json", "utf8")).build.functionsNote.match(/^(\w+) fungsi dipasang/);
+  counts.push(["messages/en.json build.functionsNote", asNumber(en[1], words)], ["messages/ms.json build.functionsNote", asNumber(my[1], ms)]);
+  expect(counts.length).toBeGreaterThanOrEqual(7);
+  for (const [where, n] of counts) expect(n, where).toBe(present.length);
+  // The README's Kipps table and the architecture picture list the functions by name.
+  const readmeRow = readFileSync("README.md", "utf8").split("\n").find((l) => l.startsWith("| API Functions |") && l.includes("live agent"))!;
+  const svg = readFileSync("docs/img/architecture.svg", "utf8");
+  for (const name of present) {
+    expect(readmeRow, `README row lacks ${name}`).toContain(`\`${name}\``);
+    expect(svg, `architecture.svg lacks ${name}`).toContain(`>${name}<`);
+  }
+});

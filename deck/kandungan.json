@@ -67,7 +67,7 @@
       "kriteria": "Kipps usage",
       "poin": [
         "Agent Nod Desk, rules kept as files in the repo",
-        "Nine API functions call the Nod server",
+        "Ten API functions call the Nod server",
         "Assign to Human Agent and Tag Contact",
         "Contacts with custom fields, written live",
         "send-template, and the ladder as an n8n flow"

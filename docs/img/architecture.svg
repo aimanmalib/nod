@@ -61,7 +61,7 @@
   <text x="390" y="372" class="m">guest_context</text><text x="545" y="372" class="m">judge_mode</text>
   <text x="390" y="390" class="m">record_csat</text><text x="545" y="390" class="m">record_fix_check</text>
   <text x="390" y="408" class="m">manager_inbox</text><text x="545" y="408" class="m">manager_reply</text>
-  <text x="390" y="426" class="m">voice_decision</text>
+  <text x="390" y="426" class="m">voice_decision</text><text x="545" y="426" class="m">manager_cards</text>
   <text x="390" y="444" class="s">built-in: Assign to Human Agent, Tag Contact</text>
 
   <rect x="372" y="464" width="336" height="166" rx="12" class="box"/>

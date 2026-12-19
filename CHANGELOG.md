@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 - README screenshots retaken from the hosted demo at 1.0.3 (light and dark); the stage now shows templates as live.
+- The live agent now holds ten API functions (`manager_cards` added; reading of 19 December 16:56 UTC). The README, form
+  draft, deck, talk script and home page say ten, the architecture picture lists `manager_cards`, and a test ties every such
+  count and name to `evidence/templates.json`.
 
 ## [1.0.3] - 2026-12-19
 

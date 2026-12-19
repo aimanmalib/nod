@@ -28,7 +28,7 @@ I built Nod for that night. It settles on WhatsApp what the house rules already 
 ## How you used Kipps
 
 <!-- kipps start -->
-Nod runs on a Kipps WhatsApp agent called Nod Desk, connected to a real WhatsApp Business number. The agent talks to guests in their language. It never makes up a policy. It calls my server through 9 API functions, and the server answers from the hotel's rules.
+Nod runs on a Kipps WhatsApp agent called Nod Desk, connected to a real WhatsApp Business number. The agent talks to guests in their language. It never makes up a policy. It calls my server through 10 API functions, and the server answers from the hotel's rules.
 
 Save. When a guest gives a booking code, lookup_booking finds the stay and my server writes the guest to Kipps Contacts through the Contacts API. Each guest gets seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage field moves on every step, from new to waiting_manager to decided to closed.
 
@@ -48,7 +48,7 @@ On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The age
 | Claim | File |
 |---|---|
 | Kipps agent on a real WhatsApp number | `evidence/whatsapp.json`, `evidence/templates.json` (`number_on_agent`) |
-| 9 API functions on the live agent; Assign to Human Agent and Tag Contact | `evidence/templates.json` (`functions_present`, `built_in`), `kipps/functions.json` |
+| 10 API functions on the live agent; Assign to Human Agent and Tag Contact | `evidence/templates.json` (`functions_present`, `built_in`), `kipps/functions.json` |
 | Knowledge Base with the house rules | `evidence/kipps-apply/README.md` (step 4), `kipps/knowledge/` |
 | Seven custom fields and an outcome tag; stage moves new → waiting_manager → decided → closed | `config/nod.json` (`kipps.contacts.fields`), `evidence/contacts/live-20261217.json`, `evidence/contacts/live-20261217-stage.json` |
 | 46 of 46 offline, five languages; 16 of 16 escalated; 0 wrong | `evidence/suite/offline-202612180033.json` |
