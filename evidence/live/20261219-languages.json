@@ -98,7 +98,7 @@
   "voice_note": {
     "planned": "config/live-run.json voice_note (vn-01)",
     "sent": false,
-    "why": "Not sent in the run: the build host has no text-to-speech tool and WhatsApp Web only records from a microphone; the owner's own voice is not used (docs/LIMITS.md)."
+    "why": "Not sent in run 2: no clip was made. The host's text-to-speech key is outside the project and not readable by the sandboxed build session; WhatsApp Web only records from a microphone; the owner's own voice is not used (docs/LIMITS.md)."
   },
   "note": "The hotel, stay and guest are fictional (judge mode). lr-15's reply is the agent's error line, still in Hindi."
 }

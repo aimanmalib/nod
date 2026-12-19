@@ -51,7 +51,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   messages got Devanagari replies. Of the 5 Hinglish (Latin-letter) messages, 3 got Latin-letter replies, 1 a reply mixing both
   scripts and 1 (lr-20) a Devanagari reply: the agent does not always keep the guest's script.
 - **Voice note: not sent.** The plan has one Hindi voice note (`config/live-run.json` `voice_note`). It was not sent in the run:
-  the build machine has no text-to-speech tool, WhatsApp Web records only from a microphone, and the owner's voice is not used.
+  no audio clip was made or sent in run 2. The host's text-to-speech service is not open to the sandboxed build session (its key
+  is outside the project), WhatsApp Web records only from a microphone, and the owner's voice is not used.
   Whether the agent understands a guest's voice note is untested.
 
 ## Monitor: judge chats are matched by time, not by number

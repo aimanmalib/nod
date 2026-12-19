@@ -1470,8 +1470,9 @@ slots; red on the previous script).
 **Context.** The plan asks whether the agent answers Hindi and Hinglish guests in their language on real WhatsApp. The
 read-back of the second run (`evidence/live/20261219.json`) keeps no reply text, and Kipps returns only the last 10 lines of a
 chat, so the replies cannot be read again from the API. The run's WhatsApp Web screen captures (one per message, kept outside
-git because they show the tester's chat list) do show every reply. The planned Hindi voice note was not sent: no
-text-to-speech tool on the build machine, WhatsApp Web records only from a microphone, and the owner's voice is not used.
+git because they show the tester's chat list) do show every reply. The planned Hindi voice note was not sent: no clip was
+made or sent in run 2. The host has a text-to-speech service, but its key is outside this project and the sandboxed build
+session cannot read it; WhatsApp Web records only from a microphone, and the owner's voice is not used.
 
 **Decision.** `evidence/live/20261219-languages.json` keeps one label row per Hindi and Hinglish message (reply language,
 script, kind), read by eye from the captures, with totals counted from the rows; no reply text. Result: 10 of 10 answered in
