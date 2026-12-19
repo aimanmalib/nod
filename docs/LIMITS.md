@@ -53,7 +53,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   turns all of it off. The escalations the monitor opens are counted apart from the agent's calls; the agent's score does not
   change.
 
-## Manager cards: the pull path is built, no card has reached a phone yet
+## Manager cards: approved, one sent by hand, none yet from a live request
 
 - **What works.** A manager on the list (`NOD_MANAGERS` or `state/managers.json`, D-N11) who writes «cards» (or «pending», «inbox») to the bot gets every request
   waiting for a decision in the same chat, each with a decision link signed for them: the function `manager_inbox` (D36).
@@ -64,9 +64,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager
   (`/api/health` `managers: 1`) and `manager_inbox` is on the live agent (`evidence/templates.json`), but no manager has used
   it from WhatsApp yet: neither run has a `manager_inbox` call.
-- **The pushed card.** `send-template` to a manager and the built-in Send WhatsApp Notification both need an approved card
-  template; none of the card templates is approved yet (`evidence/templates.json`), so neither has been measured. Until then the pull path and the
-  link in judge mode are how a decision is taken.
+- **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
+  `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
+  Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.
+  No card has yet been pushed by a live request, and the built-in Send WhatsApp Notification has not been measured. The
+  guest notice `nod_request_notice_en/hi` is approved too and has not been sent yet.
 
 ## Satisfaction question: built and tested, not yet sent to a real guest
 

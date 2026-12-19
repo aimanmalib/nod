@@ -38,7 +38,7 @@ Escalation. The duty manager gets a card with the guest's own words, the room, w
 
 Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change or repair, the guest is asked if it fixed the problem. A "no" reopens the request with the manager.
 
-Kipps parts in use: the WhatsApp agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and WhatsApp templates. Meta has approved four of my eight templates: the rating and fix-check questions in English and Hindi. The manager card is still in review, so for now a manager who writes "cards" to the bot gets the waiting requests with their links. The follow-up ladder also ships as an n8n workflow built on the official Kipps node.
+Kipps parts in use: the WhatsApp agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and WhatsApp templates. Meta has approved all eight of my templates, the manager card included, and Kipps accepted one card sent to the duty manager. A manager who writes "cards" to the bot also gets the waiting requests with their links. The follow-up ladder also ships as an n8n workflow built on the official Kipps node.
 
 On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 18 of them, and 3 of the 5 requests that needed a manager reached one.
 <!-- kipps end -->
@@ -54,7 +54,7 @@ On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The age
 | 46 of 46 offline, five languages; 16 of 16 escalated; 0 wrong | `evidence/suite/offline-202612180033.json` |
 | Ladder at 5, 10 and 30 minutes | `config/nod.json` (`sla.ladder`), `src/escalation/` |
 | Rating 10 minutes after close; fix check 30 minutes after a room change or repair; a "no" reopens | `config/nod.json` (`csat`, `fix_check`), `src/csat/`, `src/fixcheck/` |
-| Four of eight templates approved (rating and fix check, English and Hindi) | `evidence/templates.json`, one approved send in `evidence/templates/send-20261218.json` |
+| All eight templates approved; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |
 | "cards" returns the waiting requests (tested offline, not yet from a phone) | `tests/unit/manager-inbox.test.ts`, `docs/LIMITS.md` |
 | n8n workflow on the official Kipps node | `n8n/nod-follow-up.json`, `evidence/n8n/node-types.json` |
 | Second live run, 19 December: 18 of 20 right function calls; 3 of 5 requests that needed a manager reached one | `evidence/live/20261219.json`, `evidence/live/20261219-sends.json`, `docs/LIMITS.md` |

@@ -1,6 +1,6 @@
 {
   "question": "Does the Kipps dashboard hold the templates, functions and built-ins that kipps/ defines (kipps/APPLY.md steps 5-7)?",
-  "measured_at": "2026-12-18T22:28:31.967Z",
+  "measured_at": "2026-12-19T11:33:42.844Z",
   "credits_spent": 0,
   "reads": [
     {
@@ -58,7 +58,7 @@
       "name": "nod_manager_card_btn_en",
       "language": "en",
       "category": "UTILITY",
-      "status": "PENDING",
+      "status": "APPROVED",
       "live_language": "en",
       "live_category": "UTILITY"
     },
@@ -66,7 +66,7 @@
       "name": "nod_manager_card_short_en",
       "language": "en",
       "category": "UTILITY",
-      "status": "PENDING",
+      "status": "APPROVED",
       "live_language": "en",
       "live_category": "UTILITY"
     },
@@ -74,7 +74,7 @@
       "name": "nod_request_notice_en",
       "language": "en",
       "category": "UTILITY",
-      "status": "PENDING",
+      "status": "APPROVED",
       "live_language": "en",
       "live_category": "UTILITY"
     },
@@ -82,13 +82,13 @@
       "name": "nod_request_notice_hi",
       "language": "hi",
       "category": "UTILITY",
-      "status": "PENDING",
+      "status": "APPROVED",
       "live_language": "hi",
       "live_category": "UTILITY"
     }
   ],
   "templates_submitted": 8,
-  "templates_approved": 4,
+  "templates_approved": 8,
   "templates_unknown": [
     "nod_guest_update_en",
     "nod_guest_update_hi",
@@ -118,8 +118,10 @@
     },
     {
       "label": "Send WhatsApp Notification",
-      "present": false,
-      "names": []
+      "present": true,
+      "names": [
+        "send_manager_card_notification"
+      ]
     },
     {
       "label": "Tag Contact",
@@ -129,6 +131,6 @@
       ]
     }
   ],
-  "ready_for_live_test": false,
+  "ready_for_live_test": true,
   "note": "Only names, languages, categories and review states are recorded. The answers also carry the number, ids, function URLs with the path secret and access tokens; none of it is kept."
 }

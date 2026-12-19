@@ -543,7 +543,7 @@
     "contacts": "Contacts",
     "contactsNote": "Tujuh medan tersuai bagi setiap tetamu, satu daripadanya peringkat. Ditulis ke Kipps dari sembang WhatsApp sebenar: 24 simpanan dalam larian hidup kedua.",
     "templates": "Templat mesej",
-    "templatesNote": "WhatsApp meluluskan soalan penilaian dan semakan pembaikan dalam bahasa Inggeris dan Hindi, dan satu soalan penilaian dihantar kepada pengurus bertugas. Kad pengurus dan kemas kini tetamu diuji dengan Kipps tiruan dan masih menunggu kelulusan WhatsApp.",
+    "templatesNote": "WhatsApp meluluskan kesemua lapan templat: kad pengurus, kemas kini tetamu, serta soalan penilaian dan semakan pembaikan dalam bahasa Inggeris dan Hindi. Kipps menerima satu kad dan satu soalan penilaian yang dihantar kepada pengurus bertugas; belum ada permintaan sebenar yang menolak kad.",
     "voice": "Voice Agent",
     "voiceNote": "Panggilan kepada pengurus bila kad tidak dijawab. Sudah dibina dan diuji; dimatikan kerana nombor suara belum dibeli.",
     "n8n": "Aliran n8n",

@@ -543,7 +543,7 @@
     "contacts": "Contacts",
     "contactsNote": "Seven custom fields per guest, one of them a stage. Written to Kipps from a real WhatsApp chat: 24 saves in the second live run.",
     "templates": "Message templates",
-    "templatesNote": "WhatsApp approved the rating and fix-check questions in English and Hindi, and one rating question was sent to the duty manager. The manager's card and the guest updates are tested against a fake Kipps and still wait for WhatsApp's approval.",
+    "templatesNote": "WhatsApp approved all eight templates: the manager's card, the guest update, and the rating and fix-check questions in English and Hindi. Kipps accepted one card and one rating question sent to the duty manager; no live request has pushed a card yet.",
     "voice": "Voice Agent",
     "voiceNote": "A call to the manager when the card stays unanswered. Built and tested; switched off because no voice number has been bought.",
     "n8n": "n8n flow",

@@ -98,7 +98,7 @@
     { "id": "agent", "state": "ready" },
     { "id": "functions", "state": "live" },
     { "id": "contacts", "state": "live" },
-    { "id": "templates", "state": "waiting" },
+    { "id": "templates", "state": "live" },
     { "id": "voice", "state": "off" },
     { "id": "n8n", "state": "tested" },
     { "id": "bookings", "state": "mock" },

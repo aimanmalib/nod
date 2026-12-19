@@ -62,6 +62,12 @@
       "use": "live run",
       "credits": 35.1,
       "what": "Second live WhatsApp run: 20 guest messages to our own bot, agent replies and 21 function calls (D64)"
+    },
+    {
+      "at": "2026-12-19T11:33Z",
+      "use": "development",
+      "credits": null,
+      "what": "W5: one POST send-template nod_manager_card_short_en (sample slots) to the duty manager test number, answered 200 (evidence/templates/send-20261219.json); spend read in the dashboard, the wallet path answers 404 to the key"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "measured_at": "2026-12-19T11:33:46.790Z",
+  "source": "npm run kipps:template-send: one POST send-template with the org's own API key and the server's body shape; numbers, ids and the key are not recorded",
+  "to": "primary duty manager in the server's manager list (number not recorded)",
+  "credit_use": "development",
+  "sends": [
+    {
+      "template": "nod_manager_card_short_en",
+      "test_request": "card.sample",
+      "at": "2026-12-19T11:33:46.790Z",
+      "http": 200,
+      "ms": 3466,
+      "fields": [
+        "result"
+      ],
+      "values": {}
+    }
+  ],
+  "accepted": true,
+  "delivered": null,
+  "delivered_note": "Kipps answering 2xx means it accepted the send; delivery to the phone is read on the handset or in the dashboard and recorded separately.",
+  "balance_before": {
+    "credits": 930.6,
+    "at": "2026-12-19T04:16Z",
+    "source": "dashboard"
+  }
+}

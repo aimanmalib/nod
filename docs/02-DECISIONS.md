@@ -1444,3 +1444,23 @@ not part of this change.
 file has 133 cues inside the 272.55 s composition.
 
 **Undo.** Delete `video/demo.srt`, the script, the module and the npm entry; the video itself is unchanged.
+
+## D71. The approved manager card is proven with one send to the duty manager (19 December 2026)
+
+**Context.** The template reading of 19 December 11:33 UTC (`evidence/templates.json`) shows all eight submitted templates
+APPROVED, the short manager card, the card with quick replies and the guest notice included. The server already sends
+`card.template` (`nod_manager_card_short_en`) when `request_action` escalates and the guest notice on the ladder's
+`update_guest` step, so nothing has to be switched on in config. What was missing is one real card send through Kipps with
+the server's body. The quick-reply card stays unused: a tapped «Approve» reaches the agent as plain text with no request
+attached, while the link in the short card is signed for one request and one manager.
+
+**Decision.** Extends D57. `npm run kipps:template-send -- <template>` may also send `card.template`, filled with the short
+card's slots from `card.sample` (its link opens the sample decision page), once per template per day, to the primary
+manager in the server's list. The day's evidence file keeps every send. One card was sent: HTTP 200
+(`evidence/templates/send-20261219.json`). Texts that said the card was in Meta's review now say what was measured: approved,
+one card accepted by Kipps, none pushed by a live request yet.
+
+**Check.** `tests/unit/template-send.test.ts` (the card is sendable only when approved, once a day, with the short card's
+slots; red on the previous script).
+
+**Undo.** Revert the script change; the evidence files stay (they record what happened).

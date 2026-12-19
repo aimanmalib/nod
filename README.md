@@ -79,9 +79,9 @@ Ladder minutes, rules, prices and every sentence the server sends are data in `c
 | WhatsApp agent | `Nod Desk`: twelve rules (`kipps/agent.md`) and a hotel knowledge base generated from config (`kipps/knowledge/`). Replies in the guest's language; never claims an action that a function result did not confirm. | Applied in the Kipps dashboard, read back field by field ([record](evidence/kipps-apply/README.md)) |
 | API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`, `record_fix_check`, `manager_inbox`, `guest_context` (`kipps/functions.json`), served at `POST /api/kipps/<secret>/<function>`. | All nine on the live agent ([reading](evidence/templates.json)), answering on the hosted server |
 | Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | Both on the live agent; Send WhatsApp Notification not yet |
-| Message templates | Nine templates in `kipps/templates/`: three manager cards, guest status, satisfaction question and fix check in English and Hindi. | Four of eight approved: rating and fix check, English and Hindi; cards and guest notice pending ([reading](evidence/templates.json)) |
+| Message templates | Nine templates in `kipps/templates/`: three manager cards, guest status, satisfaction question and fix check in English and Hindi. | All eight approved ([reading](evidence/templates.json)) |
 | Contacts API | One contact per guest number, seven custom fields, an outcome tag, updated on every status change. | Written live once with a fictional number ([evidence](evidence/contacts/live-20261217.json)) |
-| `send-template` | The server sends cards, reminders, guest updates and the satisfaction question through Kipps. | Fake Kipps; one live rating send accepted ([record](evidence/templates/send-20261218.json)) |
+| `send-template` | The server sends cards, reminders, guest updates and the satisfaction question through Kipps. | Fake Kipps; one live rating and one live card send accepted ([rating](evidence/templates/send-20261218.json), [card](evidence/templates/send-20261219.json)) |
 | n8n | `n8n/nod-follow-up.json` sends the follow-up ladder from n8n instead of the server's timer. | Checked by tests, not run inside n8n |
 | Workflow builder | Flow `nod-manager-no-answer`: webhook trigger, reminder template, voice call ([file](kipps/flows/nod-manager-no-answer.json)). | Saved in Kipps ([check](evidence/flow/nod-manager-no-answer.json)); one trigger refused ([record](evidence/voice/20261218.json)) |
 
@@ -175,7 +175,7 @@ Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platf
 | Works today | Not yet |
 |---|---|
 | Kipps agent `Nod Desk` with nine API functions; second live run: 18 of 20 right calls ([run](evidence/live/20261219.json)) | 2 of 5 escalations missed, 1 sent up that did not need to; no manager decision yet made from a phone |
-| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Card and guest notice templates in review, so cards cannot be pushed to a phone yet |
+| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Card and guest notice approved; one card sent to the duty manager, none yet from a live request |
 | Contacts saved 24 times from a real WhatsApp chat ([events](evidence/live/20261219-events.json)) | `guest_context` not yet called from a chat |
 | Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Rating question approved, sent once to the duty manager, not yet to a guest |
 | n8n flow file checked against the published node packages | Not run inside an n8n instance |

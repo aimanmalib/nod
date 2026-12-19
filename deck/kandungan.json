@@ -102,17 +102,17 @@
       "jalan": [
         "Kipps agent applied; the hosted server answers its functions",
         "WhatsApp number connected to the agent",
-        "Card, decision page and ladder tested against a fake Kipps; one approved rating message sent"
+        "All eight templates approved; one card and one rating message accepted by Kipps"
       ],
       "had": [
-        "Rating and fix-check templates approved; manager card templates still in Meta's review",
+        "No card pushed by a live request yet; no manager decision made from a phone",
         "Second live run: 18 of 20 right calls, 3 of 5 escalations reached the manager",
         "Voice call to the manager built and tested, switched off"
       ],
       "langkah": [
         {
-          "nama": "Card templates approved",
-          "buka": "The manager card and guest updates reach real phones."
+          "nama": "Cards from live requests",
+          "buka": "A real request pushes the card and the manager decides from the phone."
         },
         {
           "nama": "Measure live chats",
