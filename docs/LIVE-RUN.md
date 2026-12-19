@@ -28,6 +28,8 @@ offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the sui
    on my late checkout?") before lr-07: that is when the guest gets the answer (the line falls in lr-06's window and does not change its score). `live:escalation` times these steps.
    Run this step in a new conversation: in a long chat the agent once copied earlier answers and links without calling any
    function (D74). A second escalation on the same day is read with `--tag <name>` so the first file stays.
+   Marking the chat resolved in the Kipps inbox does not start a new conversation (19 Dec). The request expires after about
+   3 minutes on the judge-mode fast clock: send «cards» and approve within that time.
 5. Message lr-20 asks for a person: the agent hands the chat over and stops replying. That is the expected end.
 6. Record the chat screen (it feeds the video) and read the credit balance again.
 
@@ -93,6 +95,8 @@ and 17 of 21 calls carried the sender's number (`evidence/spikes/S1.json`). The 
 sends; a read after the run (04:57 UTC, before any later line) still found the last 10 lines, so reply times exist for lr-16 to
 lr-20 only (median 13.5 s, `conversation_truncated: true`). Step 4 was not done (no approval), so the escalation file
 `evidence/live/20261219-escalation.json` stops at «sent» (`complete: false`).
+A second try at step 4 the same day (`--tag w3e2`) opened a real request, but «cards» called no function, so
+`evidence/live/20261219-escalation-w3e2.json` also stops at «sent» and the request expired (D75).
 
 ## Voice note
 

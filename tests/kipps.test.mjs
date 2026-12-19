@@ -65,6 +65,17 @@ test("W3e retry / D74: rule 2 says only this turn's function results count and n
   assert.match(rule2, /Never write a web address unless it came, character for character, from a function result in this turn/);
 });
 
+test("W3e retry 2 / D75: rule 11 makes manager_inbox the first and only action for «cards»", () => {
+  // 19 Dec, second try: lr-06 called request_action for real, but «cards» was answered with a list made from the chat and no
+  // manager_inbox call, so no decision link came back (evidence/live/20261219-escalation-w3e2.json, function_calls: one row).
+  const agent = read("kipps/agent.md");
+  const rule11 = agent.slice(agent.indexOf("\n---\n") + 5).match(/^11\. .*$/m)[0];
+  assert.match(rule11, /your first and only action is to call `manager_inbox` with `phone`, before any other answer/);
+  assert.match(rule11, /even when the chat already shows requests/);
+  assert.match(rule11, /Never list requests or write decision links yourself/);
+  assert.match(rule11, /On `listed` or `none` send its `reply` unchanged, links included/);
+});
+
 test("functions.json matches the server and config/escalation.json", () => {
   const spec = json("kipps/functions.json");
   const served = [...read("src/kipps/functions/index.ts").matchAll(/^\s+(\w+): \w+,$/gm)].map((m) => m[1]);

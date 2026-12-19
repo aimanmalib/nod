@@ -1516,3 +1516,20 @@ starts a new one, so earlier replies are not in the model's context. LIMITS stat
 **Check.** `tests/kipps.test.mjs` "W3e retry / D74" (fails on the old rule 2).
 
 **Undo.** Revert rule 2 and its test; the evidence file and the LIMITS lines stay (they describe what happened).
+
+## D75. «cards» must call manager_inbox first, like «judge mode» (19 December 2026)
+
+**Context.** The second try at the full escalation on WhatsApp (plan row W3e) ran with D74's rule 2 saved on the agent. The
+guest's late-checkout ask called `request_action` and the request went to the duty manager at once; the server log holds that
+one call. The manager's «cards» was answered with three lines written from earlier messages of the chat, no link and no
+`manager_inbox` call, so there was nothing to approve; on the judge-mode fast clock the request ran out to its default outcome
+(`evidence/live/20261219-w3e2-attempt.json`, `evidence/live/20261219-escalation-w3e2.json`). Marking the chat resolved in the
+Kipps inbox did not start a new conversation. Rule 9 («judge mode» → first and only action) has been followed in both runs.
+
+**Decision.** Rule 11 of `kipps/agent.md` uses rule 9's form: for «cards» the first and only action is `manager_inbox`, before
+any other answer, even when the chat already shows requests; the agent never lists requests or writes decision links itself.
+The rule count stays twelve. LIMITS says two attempts, not complete; LIVE-RUN step 4 notes the inbox and the fast-clock expiry.
+
+**Check.** `tests/kipps.test.mjs` "W3e retry 2 / D75" (fails on the old rule 11).
+
+**Undo.** Revert rule 11 and its test; the evidence files and LIMITS lines stay (they describe what happened).
