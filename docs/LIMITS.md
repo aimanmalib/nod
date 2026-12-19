@@ -44,17 +44,18 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (`evidence/spikes/S1.json` counts the sender as `manager`). «Reached the manager» means the request was sent to that list,
   so it was tested with the same phone that asked; a separate manager phone has not been tried.
 
-## Hindi and Hinglish on the live chat: answered in Hindi; no voice note sent
+## Hindi and Hinglish on the live chat: answered in Hindi; a voice note is not understood
 
 - **What was measured.** In the second run, all 10 Hindi and Hinglish messages were answered in Hindi
   (`evidence/live/20261219-languages.json`, labels read from the run's screen captures; no reply text kept). The 5 Hindi
   messages got Devanagari replies. Of the 5 Hinglish (Latin-letter) messages, 3 got Latin-letter replies, 1 a reply mixing both
-  scripts and 1 (lr-20) a Devanagari reply: the agent does not always keep the guest's script.
-- **Voice note: not sent.** The plan has one Hindi voice note (`config/live-run.json` `voice_note`). No clip existed in
-  run 2, and WhatsApp Web records only from a microphone; the owner's voice is not used. On 19 December one clip was made with
-  a stock text-to-speech voice (`demo/voice-note/vn-01.ogg`, `evidence/live/voice-note-clip.json`; a speech-to-text check
-  read it back as the planned line). It waits to be attached once as audio in the tester's chat.
-  Whether the agent understands a guest's voice note is untested.
+  scripts and 1 (lr-20) a Devanagari reply: the agent does not always keep the gues- **Voice note: sent once, not understood.** On 19 December one Hindi clip made with a stock text-to-speech voice
+  (`demo/voice-note/vn-01.ogg`, `evidence/live/voice-note-clip.json`; a speech-to-text check read it back as the planned
+  line in `config/live-run.json` `voice_note`) was attached once as audio in the tester's chat; the owner's voice is not used.
+  The reply came in 3 seconds and was a platform line, "Sorry, voice messages are not properly configured. Please send a
+  text message instead." Kipps stored no transcript (0 of the planned words came back as text), and Nod's server received
+  no function call (`evidence/live/voice-note-20261219.json`). The org's voice-message setting is off; a guest who speaks
+  rather than types is asked to type. With the setting on, the agent has not been tried.is untested.
 
 ## Monitor: judge chats are matched by time, not by number
 

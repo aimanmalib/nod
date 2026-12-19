@@ -48,10 +48,20 @@ describe("live run languages (evidence/live/20261219-languages.json)", () => {
     }
   });
 
-  test("an unsent voice note is stated in docs/LIMITS.md", () => {
+  test("the voice-note outcome is stated in docs/LIMITS.md: unsent, or its read-back", () => {
     const limits = readFileSync(new URL("../../docs/LIMITS.md", import.meta.url), "utf8");
-    if (!ev.voice_note.sent) expect(limits).toMatch(/voice note[^\n]*not (been )?sent/i);
     expect(limits).toContain("evidence/live/20261219-languages.json");
+    const clip = read("evidence/live/voice-note-clip.json") as { sent: boolean };
+    if (!clip.sent) {
+      expect(limits).toMatch(/voice note[^\n]*not (been )?sent/i);
+      return;
+    }
+    const back = read("evidence/live/voice-note-20261219.json") as { sent: boolean; content: string; called: string[]; correct: boolean };
+    expect(back.sent).toBe(true);
+    expect(limits).toContain("evidence/live/voice-note-20261219.json");
+    if (!back.correct) expect(limits).toMatch(/voice note[^\n]*not understood/i);
+    if (back.content !== "transcript") expect(limits).toMatch(/no transcript/i);
+    if (!back.called.length) expect(limits).toMatch(/no function call/i);
   });
 
   test("the voice clip matches its record and says the planned line", () => {

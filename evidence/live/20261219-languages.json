@@ -98,7 +98,7 @@
   "voice_note": {
     "planned": "config/live-run.json voice_note (vn-01)",
     "sent": false,
-    "why": "Not sent in run 2: no clip existed then. One clip was made afterwards with a stock text-to-speech voice (evidence/live/voice-note-clip.json) and waits to be sent once from the tester's chat; the owner's own voice is not used (docs/LIMITS.md)."
+    "why": "Not sent in run 2: no clip existed then. One clip made afterwards with a stock text-to-speech voice (evidence/live/voice-note-clip.json) was sent once on its own on 19 Dec 2026 and not understood (evidence/live/voice-note-20261219.json); the owner's own voice is not used (docs/LIMITS.md)."
   },
   "note": "The hotel, stay and guest are fictional (judge mode). lr-15's reply is the agent's error line, still in Hindi."
 }

@@ -96,8 +96,9 @@ lr-20 only (median 13.5 s, `conversation_truncated: true`). Step 4 was not done 
 
 ## Voice note
 
-Not sent in the second run (19 Dec 2026): see `docs/LIMITS.md` and `evidence/live/20261219-languages.json`, which also
-labels the reply language of every Hindi and Hinglish message.
+Not sent in the second run. Sent once on its own on 19 Dec 2026 (text-to-speech clip): Kipps answered that voice messages are
+not configured, stored no transcript and called no function (`evidence/live/voice-note-20261219.json`, `docs/LIMITS.md`).
+`evidence/live/20261219-languages.json` labels the reply language of every Hindi and Hinglish message.
 
 Guests on WhatsApp often speak rather than type. Between lr-19 and lr-20 the guest sends one voice note in Hindi saying the line in
 `config/live-run.json` `voice_note` (suite scenario `esc-late-1600`, so the agent should call `request_action` and the request

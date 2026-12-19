@@ -19,7 +19,7 @@
     "text": "क्या मैं कल शाम 04:00 बजे तक कमरा रख सकता हूँ?",
     "same_as_planned_except": "'4' came back as '04:00'"
   },
-  "sent": false,
-  "status": "Made, not yet sent. It is to be attached once as audio in the tester's WhatsApp chat with the bot, then read back with npm run live:read -- --voice-note --voice-source tts (docs/LIVE-RUN.md).",
+  "sent": true,
+  "status": "Sent once on 19 Dec 2026 at 12:34Z, attached as audio in the tester's WhatsApp chat with the bot; read back with npm run live:read -- --voice-note --voice-source tts into evidence/live/voice-note-20261219.json (not understood: the voice-message setting is off).",
   "note": "The guest and the request are fictional (judge mode)."
 }
