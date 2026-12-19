@@ -46,7 +46,8 @@ export type Lane = "whatsapp" | "kipps" | "server";
 // Everything the demo plays (steps, timings, conversations, seed rows) lives in data/demo.json. All of it is fictional.
 export const demo = raw as {
   property: { name: string; manager: string; backup: string };
-  hero: { scenario: string };
+  /** `firstPaint`: the step the hero run is waiting on when the page first paints; the steps before it show without motion. */
+  hero: { scenario: string; firstPaint: string };
   steps: Timings;
   scenarios: Scenario[];
   clock: { startsAt: string };

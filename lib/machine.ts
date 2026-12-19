@@ -11,6 +11,12 @@ export type RunAction = { type: "play" | "next" | "reset" | "tick" | "finish" } 
 export const DECISION_STEP = "decided";
 export const idle: RunState = { phase: "idle", step: -1, auto: false, runId: 0, decision: "approved" };
 
+/** A run waiting on step `id`: every step before it is complete, nothing plays until "play". Unknown id = not started. */
+export function at(path: Path, id: string): RunState {
+  const step = path.steps.indexOf(id);
+  return step < 0 ? idle : { ...idle, phase: "running", step };
+}
+
 /** Complete the step in progress. A request that stays open ends ON its last step: nothing was finished. */
 export function advance(state: RunState, path: Path): RunState {
   if (state.phase !== "running") return state;

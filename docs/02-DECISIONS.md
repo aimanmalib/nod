@@ -1694,3 +1694,23 @@ not; fails on the old data), `tests/e2e/judge-path.spec.ts` (one approve run per
 
 **Undo.** Drop `variants` and the picker; the other scenarios are untouched. The rule-1 examples reach the live agent only
 when the instructions are pasted again (X1b).
+
+## D83. The hero frame is full on first paint (19 December 2026)
+
+**Context.** On a laptop the phone on `/` painted empty: the server HTML drew every chat bubble and the manager card at
+opacity 0 (their entrance animation), and the run started from its first step 700 ms after load, so a judge saw one bubble
+in a mostly empty phone. Measured on the live site before the change: 0 bubbles and no card in the server HTML, 1 bubble
+150 ms after load (desktop 1440).
+
+**Decision.** The hero run starts waiting on the step `demo.hero.firstPaint` (`data/demo.json`, now `decided`): the guest's
+message, the agent's answer and the manager's card are in the server HTML at full opacity. Bubbles and the card sit inside
+`AnimatePresence initial={false}`, so what is there when the screen mounts is drawn in place and only what arrives later
+(the stamp, the guest's answer, everything on "Play again") moves. Autoplay continues from that step instead of restarting;
+"Play again" still plays from the start. Reduced motion still jumps to the end state. No filter or backdrop-filter moves.
+
+**Check.** `tests/unit/hero-first-paint.test.ts` (the first-paint step is past the card being sent; play continues, replay
+restarts), `tests/e2e/judge-path.spec.ts` «first paint, before any script runs» (JavaScript off: two guest bubbles and the
+card at full opacity on Chromium 1440, the guest's words and the card on WebKit iPhone 13). After the change, on a local
+build: 2 bubbles + card in the server HTML on desktop.
+
+**Undo.** Remove `firstPaint` from `data/demo.json` (the run then starts unstarted, as before) or set it to an earlier step.

@@ -155,6 +155,27 @@ test("reduced motion: the hero shows the end state without playing", async ({ pa
   await expect(page.locator(`main [data-autoplay=off] [data-outcome=${heroOutcome}]:visible`).first()).toBeVisible();
 });
 
+test.describe("first paint, before any script runs", () => {
+  test.use({ javaScriptEnabled: false });
+  // The server HTML is what a judge sees first. The frame must already hold the guest's message, the agent's answer
+  // (laptop) and the manager's card, drawn at full opacity: not empty, not waiting for an entrance animation.
+  test("the hero frame is full", async ({ page }) => {
+    await page.goto("/");
+    const frame = page.locator("main [role=img]:visible").first();
+    const opaque = (sel: string) =>
+      frame.locator(sel).evaluateAll((els) =>
+        els.filter((el) => {
+          let o = 1;
+          for (let e: Element | null = el; e && e !== document.body; e = e.parentElement) o *= Number(getComputedStyle(e).opacity);
+          return o > 0.9 && el.getBoundingClientRect().height > 0;
+        }).length,
+      );
+    const laptop = page.viewportSize()!.width >= 1024;
+    expect(await opaque("p[lang]"), "guest bubbles drawn on first paint").toBeGreaterThanOrEqual(laptop ? 2 : 1);
+    expect(await opaque("[data-outcome=waiting]"), "the manager's card drawn on first paint").toBeGreaterThanOrEqual(1);
+  });
+});
+
 test("full motion: the hero plays the run (autoplay is on)", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("main [data-autoplay=on]:visible").first()).toBeVisible();

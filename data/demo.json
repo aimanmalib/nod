@@ -1,6 +1,6 @@
 {
   "property": { "name": "Nod Demo Haveli", "manager": "Meera", "backup": "Arjun" },
-  "hero": { "scenario": "manager" },
+  "hero": { "scenario": "manager", "firstPaint": "decided" },
   "steps": {
     "asked": { "ms": 900, "simSeconds": 2 },
     "checked": { "ms": 1300, "simSeconds": 1 },

@@ -25,6 +25,8 @@ const numeral = (value: number) => String(Math.round(value));
 /** What the guest reads once the run has ended. */
 export const replyText = (result: Outcome, scenario: Scenario) => scenario.reply[result];
 
+// Inside <AnimatePresence initial={false}>: a bubble already there when the screen mounts (server HTML too) is drawn in place,
+// only the ones that arrive afterwards slide in.
 function Bubble({ own = false, lang, children }: { own?: boolean; lang: string; children: ReactNode }) {
   return (
     <motion.p
@@ -53,9 +55,11 @@ export function GuestScreen({ run, scenario }: ScreenProps) {
       </p>
       <div className="flex min-h-0 flex-1 flex-col justify-end gap-2 overflow-hidden pt-2 @3xs:justify-start @3xs:pt-3">
         {result === "idle" && <p className="m-auto text-center text-sm text-muted-foreground">{t("guest.empty")}</p>}
-        {result !== "idle" && <Bubble own lang={scenario.lang}>{scenario.ask}</Bubble>}
-        {scenario.ack && reached(run, scenario, "checked") && <Bubble lang={scenario.lang}>{scenario.ack}</Bubble>}
-        {reply && <Bubble lang={scenario.lang}>{reply}</Bubble>}
+        <AnimatePresence initial={false}>
+          {result !== "idle" && <Bubble key="ask" own lang={scenario.lang}>{scenario.ask}</Bubble>}
+          {scenario.ack && reached(run, scenario, "checked") && <Bubble key="ack" lang={scenario.lang}>{scenario.ack}</Bubble>}
+          {reply && <Bubble key={`reply-${result}`} lang={scenario.lang}>{reply}</Bubble>}
+        </AnimatePresence>
       </div>
     </div>
   );

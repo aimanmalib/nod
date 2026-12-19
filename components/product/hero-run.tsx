@@ -1,10 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { RotateCcw } from "lucide-react";
 import { demo } from "@/lib/config";
-import { idle, outcome, reached } from "@/lib/machine";
+import { outcome, reached } from "@/lib/machine";
 import { useRun } from "@/lib/run";
 import { useT } from "@/components/kit/providers";
 import { PhoneFrame } from "@/components/kit/device";
@@ -22,11 +22,14 @@ const useHero = () => {
 };
 
 const AUTOPLAY_DELAY_MS = 700;
-const waiting = { ...idle, phase: "running" as const, step: 0 };
 
-/** One run shared by the phone, the card and the rail. It plays once on load: the single unprompted motion on the page. */
+/**
+ * One run shared by the phone, the card and the rail. The first paint (server HTML too) already shows the run waiting on
+ * `demo.hero.firstPaint`: the guest's message, the agent's answer and the manager's card, without motion. From there it plays
+ * once on load, the single unprompted motion on the page; "Replay" plays it from the start.
+ */
 export function HeroRun({ children }: { children: ReactNode }) {
-  const run = useRun(demo.hero.scenario);
+  const run = useRun(demo.hero.scenario, undefined, undefined, demo.hero.firstPaint);
   const reduce = useReducedMotion();
   const [skipped, setSkipped] = useState(false);
   const { dispatch } = run;
@@ -46,25 +49,27 @@ export function HeroRun({ children }: { children: ReactNode }) {
 export function HeroPhone() {
   const { state, scenario, dispatch, skipped } = useHero();
   const { t } = useT();
-  // Before the first tick the server-rendered phone already shows the guest's message, never an empty screen.
-  const shown = state.phase === "idle" ? waiting : state;
   return (
     <div className="flex flex-col items-end max-lg:hidden" data-autoplay={skipped ? "off" : "on"}>
       <div role="img" aria-label={t("hero.frameLabel")} className="relative w-full">
         <div aria-hidden="true">
           <PhoneFrame className="ml-auto w-70">
-            <GuestScreen run={shown} scenario={scenario} />
+            <GuestScreen run={state} scenario={scenario} />
           </PhoneFrame>
-          {reached(shown, scenario, "sent") && (
-            <motion.div
-              initial={{ opacity: 0, y: 48, rotate: 0 }}
-              animate={{ opacity: 1, y: 0, rotate: -3 }}
-              transition={{ type: "spring", stiffness: 210, damping: 22 }}
-              className="absolute -bottom-4 left-4 w-64 @container"
-            >
-              <DecisionCard run={shown} scenario={scenario} rows={["asks", "suggested"]} />
-            </motion.div>
-          )}
+          {/* initial={false}: a card already there on first paint is drawn in place; one that arrives on replay slides in */}
+          <AnimatePresence initial={false}>
+            {reached(state, scenario, "sent") && (
+              <motion.div
+                key="card"
+                initial={{ opacity: 0, y: 48, rotate: 0 }}
+                animate={{ opacity: 1, y: 0, rotate: -3 }}
+                transition={{ type: "spring", stiffness: 210, damping: 22 }}
+                className="absolute -bottom-4 left-4 w-64 @container"
+              >
+                <DecisionCard run={state} scenario={scenario} rows={["asks", "suggested"]} />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
       <Button
@@ -88,17 +93,16 @@ export function HeroPhone() {
 export function HeroCard() {
   const { state, scenario, skipped } = useHero();
   const { t } = useT();
-  const shown = state.phase === "idle" ? waiting : state;
   return (
     <div role="img" aria-label={t("hero.frameLabel")} className="lg:hidden" data-autoplay={skipped ? "off" : "on"}>
-      <div aria-hidden="true" className="grid grid-cols-2 items-start gap-x-3 gap-y-1" data-outcome={outcome(shown, scenario)}>
+      <div aria-hidden="true" className="grid grid-cols-2 items-start gap-x-3 gap-y-1" data-outcome={outcome(state, scenario)}>
         <p className="text-xs font-semibold">{t("hero.cardGuest")}</p>
         <p className="text-xs font-semibold">{t("hero.cardManager")}</p>
         <p lang={scenario.lang} className="rounded-xl rounded-bl-sm bg-accent px-3 py-2.5 font-medium">
           {scenario.ask}
         </p>
         <div className="@container">
-          <DecisionCard run={shown} scenario={scenario} rows={["suggested"]} />
+          <DecisionCard run={state} scenario={scenario} rows={["suggested"]} />
         </div>
       </div>
     </div>
