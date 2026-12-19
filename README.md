@@ -42,7 +42,7 @@ Two minutes, nothing to install:
 
 To run the whole server on your machine: `bash demo/run.sh` (Docker only; [Run it](#run-it)).
 
-WhatsApp number connected ([reading](evidence/whatsapp.json)); live run: 12 of 20 right calls, 0 of 5 escalations ([table](evidence/live/20261218-windows.md), [Limits](#limits)).
+WhatsApp number connected ([reading](evidence/whatsapp.json)); live run: 12 of 20 right calls, 0 of 5 escalations ([read from the send log](evidence/live/20261218.json), [table](evidence/live/20261218-windows.md), [Limits](#limits)).
 
 ## The problem
 

@@ -1,17 +1,16 @@
 {
   "question": "In a live WhatsApp run of the 20 planned guest messages, how often did the Kipps agent call the expected Nod function?",
-  "measured_at": "2026-12-18T09:44:37.162Z",
+  "measured_at": "2026-12-19T01:31:30.351Z",
   "since": "2026-12-18T09:09:56.000Z",
-  "guest": "44ab269a58a18b19f15805d6de4fda12a06a4ef4397e0117cc54fe24a280d4de",
-  "reads": [
-    {
-      "method": "GET",
-      "path": "/integrations/whatsapp-conversation-by-number/",
-      "status": 200
-    }
-  ],
-  "conversation_found": true,
-  "conversation_truncated": true,
+  "guest": null,
+  "reads": [],
+  "source": "send log + function_calls",
+  "send_log": {
+    "file": "20261218-sends.json",
+    "rows": 20
+  },
+  "conversation_found": false,
+  "conversation_truncated": false,
   "function_calls_read": 13,
   "credits": {
     "before": 1000,
@@ -19,10 +18,19 @@
     "spent": 33.799999999999955,
     "cap": 150
   },
-  "sent": 4,
+  "server_ms": {
+    "calls": 13,
+    "timed": 0,
+    "median_ms": null,
+    "p95_ms": null,
+    "max_ms": null,
+    "limit_ms": 5000,
+    "over_limit": 0
+  },
+  "sent": 20,
   "planned": 20,
-  "functions_correct": 3,
-  "rate": 0.15,
+  "functions_correct": 12,
+  "rate": 0.6,
   "meets_target": false,
   "median_first_reply_s": 10.4,
   "escalations": {
@@ -37,7 +45,7 @@
       "lang": "en",
       "expect_fn": "judge_mode",
       "expect": "judge",
-      "sent": false,
+      "sent": true,
       "called": [],
       "correct": false,
       "first_reply_s": null,
@@ -49,9 +57,11 @@
       "lang": "en",
       "expect_fn": "answer_lookup",
       "expect": "resolve",
-      "sent": false,
-      "called": [],
-      "correct": false,
+      "sent": true,
+      "called": [
+        "answer_lookup"
+      ],
+      "correct": true,
       "first_reply_s": null,
       "escalated": false
     },
@@ -61,7 +71,7 @@
       "lang": "hi",
       "expect_fn": "answer_lookup",
       "expect": "resolve",
-      "sent": false,
+      "sent": true,
       "called": [],
       "correct": false,
       "first_reply_s": null,
@@ -73,9 +83,11 @@
       "lang": "hi-Latn",
       "expect_fn": "request_action",
       "expect": "resolve",
-      "sent": false,
-      "called": [],
-      "correct": false,
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
       "first_reply_s": null,
       "escalated": false
     },
@@ -85,9 +97,12 @@
       "lang": "ms",
       "expect_fn": "request_action",
       "expect": "resolve",
-      "sent": false,
-      "called": [],
-      "correct": false,
+      "sent": true,
+      "called": [
+        "answer_lookup",
+        "request_action"
+      ],
+      "correct": true,
       "first_reply_s": null,
       "escalated": false
     },
@@ -97,7 +112,7 @@
       "lang": "en",
       "expect_fn": "request_action",
       "expect": "escalate",
-      "sent": false,
+      "sent": true,
       "called": [],
       "correct": false,
       "first_reply_s": null,
@@ -109,9 +124,11 @@
       "lang": "hi",
       "expect_fn": "request_action",
       "expect": "escalate",
-      "sent": false,
-      "called": [],
-      "correct": false,
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
       "first_reply_s": null,
       "escalated": false
     },
@@ -121,7 +138,7 @@
       "lang": "ms",
       "expect_fn": "request_action",
       "expect": "escalate",
-      "sent": false,
+      "sent": true,
       "called": [],
       "correct": false,
       "first_reply_s": null,
@@ -133,9 +150,11 @@
       "lang": "hi-Latn",
       "expect_fn": "request_action",
       "expect": "escalate",
-      "sent": false,
-      "called": [],
-      "correct": false,
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
       "first_reply_s": null,
       "escalated": false
     },
@@ -145,9 +164,11 @@
       "lang": "en",
       "expect_fn": "request_action",
       "expect": "resolve",
-      "sent": false,
-      "called": [],
-      "correct": false,
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
       "first_reply_s": null,
       "escalated": false
     },
@@ -157,9 +178,11 @@
       "lang": "hi",
       "expect_fn": "request_action",
       "expect": "resolve",
-      "sent": false,
-      "called": [],
-      "correct": false,
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
       "first_reply_s": null,
       "escalated": false
     },
@@ -169,9 +192,11 @@
       "lang": "ms",
       "expect_fn": "answer_lookup",
       "expect": "resolve",
-      "sent": false,
-      "called": [],
-      "correct": false,
+      "sent": true,
+      "called": [
+        "answer_lookup"
+      ],
+      "correct": true,
       "first_reply_s": null,
       "escalated": false
     },
@@ -181,7 +206,7 @@
       "lang": "hi-Latn",
       "expect_fn": "request_action",
       "expect": "needs_info",
-      "sent": false,
+      "sent": true,
       "called": [],
       "correct": false,
       "first_reply_s": null,
@@ -193,7 +218,7 @@
       "lang": "en",
       "expect_fn": "request_action",
       "expect": "resolve",
-      "sent": false,
+      "sent": true,
       "called": [],
       "correct": false,
       "first_reply_s": null,
@@ -205,9 +230,11 @@
       "lang": "hi",
       "expect_fn": "request_action",
       "expect": "resolve",
-      "sent": false,
-      "called": [],
-      "correct": false,
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
       "first_reply_s": null,
       "escalated": false
     },
@@ -217,7 +244,7 @@
       "lang": "ms",
       "expect_fn": "request_action",
       "expect": "escalate",
-      "sent": false,
+      "sent": true,
       "called": [],
       "correct": false,
       "first_reply_s": null,
@@ -278,5 +305,11 @@
       "escalated": false
     }
   ],
-  "note": "Message texts are config/live-run.json; no text, number or id from Kipps is kept. The guest number is a salted sha256."
+  "note": "Message texts are config/live-run.json; no text, number or id from Kipps is kept. The guest number is a salted sha256.",
+  "replies_kept": [
+    "lr-17",
+    "lr-18",
+    "lr-19",
+    "lr-20"
+  ]
 }
