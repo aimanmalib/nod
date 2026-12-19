@@ -82,6 +82,21 @@ describe("live:escalation timeline", () => {
     expect(t.steps.find((s) => s.step === "guest_answered")!.at).toBeNull();
   });
 
+  test("a status check before the decision does not count: ask → check (+10 s) → decided (+30 s) → check (+60 s) answers at 90 s", async () => {
+    const d = deskCtx();
+    const id = await ask(d);
+    d.clock.t += 10_000;
+    expect((await runFunction(d.ctx, "check_status", { booking_code: "NOD-0001", phone: GUEST })).status).toBe(200);
+    d.clock.t += 20_000;
+    await decide(d, id);
+    d.clock.t += 60_000;
+    expect((await runFunction(d.ctx, "check_status", { booking_code: "NOD-0001", phone: GUEST })).status).toBe(200);
+
+    const by = Object.fromEntries(read(d, id).steps.map((s) => [s.step, s.after_ask_s]));
+    expect(by.decided).toBe(30);
+    expect(by.guest_answered).toBe(90);
+  });
+
   test("no request since the start: none to follow", () => {
     expect(pickRequest(deskCtx().ctx.db, SINCE)).toBeNull();
   });
