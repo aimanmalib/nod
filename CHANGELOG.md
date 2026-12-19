@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.21] - 2026-12-19
+
+### Changed
+
+- Home page, README, form draft, deck and talk script quote the second live WhatsApp run (18 of 20 right calls, 3 of 5
+  escalations reached the manager, Contacts saved from a real chat) and nine agent functions (D66).
+
 ### Added
 
 - `live:read` counts the requests the server-side monitor opened in a live run beside the agent's escalations
