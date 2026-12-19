@@ -1,0 +1,94 @@
+{
+  "question": "Which of the agent's API functions has Kipps ever delivered to the server?",
+  "measured_at": "2026-12-19T14:35:57.858Z",
+  "until": "2026-12-19T13:46:35.000Z",
+  "functions": [
+    {
+      "fn": "lookup_booking",
+      "calls": 2,
+      "first_at": "2026-12-19T03:21:19.892Z",
+      "last_at": "2026-12-19T03:21:21.388Z",
+      "statuses": [
+        400
+      ]
+    },
+    {
+      "fn": "answer_lookup",
+      "calls": 7,
+      "first_at": "2026-12-18T09:11:11.675Z",
+      "last_at": "2026-12-19T03:49:51.321Z",
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "fn": "request_action",
+      "calls": 25,
+      "first_at": "2026-12-18T09:12:49.047Z",
+      "last_at": "2026-12-19T12:51:16.527Z",
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "fn": "check_status",
+      "calls": 0,
+      "first_at": null,
+      "last_at": null,
+      "statuses": []
+    },
+    {
+      "fn": "judge_mode",
+      "calls": 1,
+      "first_at": "2026-12-19T03:16:01.336Z",
+      "last_at": "2026-12-19T03:16:01.336Z",
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "fn": "record_csat",
+      "calls": 2,
+      "first_at": "2026-12-17T17:45:02.661Z",
+      "last_at": "2026-12-17T17:45:02.790Z",
+      "statuses": [
+        400
+      ]
+    },
+    {
+      "fn": "record_fix_check",
+      "calls": 0,
+      "first_at": null,
+      "last_at": null,
+      "statuses": []
+    },
+    {
+      "fn": "manager_inbox",
+      "calls": 0,
+      "first_at": null,
+      "last_at": null,
+      "statuses": []
+    },
+    {
+      "fn": "guest_context",
+      "calls": 0,
+      "first_at": null,
+      "last_at": null,
+      "statuses": []
+    }
+  ],
+  "reached": [
+    "lookup_booking",
+    "answer_lookup",
+    "request_action",
+    "judge_mode",
+    "record_csat"
+  ],
+  "never_reached": [
+    "check_status",
+    "record_fix_check",
+    "manager_inbox",
+    "guest_context"
+  ],
+  "note": "Counted from the server's function_calls table; every call that reaches the function route is recorded, and a wrong path secret is logged. A function with no row has never reached the server. Names, times and status codes only."
+}

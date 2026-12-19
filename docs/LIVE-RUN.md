@@ -42,6 +42,7 @@ NOD_LIVE_GUEST='<the guest chat number>' npm run live:read -- --since <start, UT
   --sends evidence/live/<YYYYMMDD>-sends.json --credits-before <balance> --credits-after <balance> --write
 npm run s1:read -- --db "$D/nod.db" --since <start, UTC> --write   # spike S1: did the sender's number reach the functions, and from where (D53)?
 npm run live:escalation -- --db "$D/nod.db" --since <start, UTC> --write   # step 4: the one escalation, step by step (D63)
+npm run live:reach -- --db "$D/nod.db" --until <end, UTC> --write          # which functions Kipps has ever delivered (D76)
 rm -rf "$D"
 ```
 
@@ -64,6 +65,13 @@ asks the bot for it), decided, executed, and the guest answered: the first `chec
 after the decision. The guest gets the answer from the agent as soon as they write again; Nod sends nothing on its own in a judge
 chat. Times come from the event log and `function_calls` of the same database copy, with seconds after the ask. It writes
 `evidence/live/<YYYYMMDD>-escalation.json` with `complete` and the `missing` required steps; no text, number or decision link.
+
+### Functions that never arrive
+
+A call the Kipps inbox marks failed while the server has no row for it never reached our route: a wrong path secret still
+reaches it and is logged (D55). `live:reach` lists every function of `kipps/functions.json` with its recorded calls before
+`--until`; a function on the live agent with none has never been delivered. Its saved URL is then entered again in the
+dashboard, copied from a function that does arrive (`kipps/APPLY.md` step 5, D76).
 Checks: `src/live/escalation.ts`, `tests/unit/live-escalation.test.ts`.
 
 ### The send log

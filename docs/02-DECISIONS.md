@@ -1533,3 +1533,23 @@ The rule count stays twelve. LIMITS says two attempts, not complete; LIVE-RUN st
 **Check.** `tests/kipps.test.mjs` "W3e retry 2 / D75" (fails on the old rule 11).
 
 **Undo.** Revert rule 11 and its test; the evidence files and LIMITS lines stay (they describe what happened).
+
+## D76. Functions Kipps never delivers are re-entered from the one it does (19 December 2026)
+
+**Context.** The third try at the full escalation on WhatsApp (plan row W3e) ran with D75's rule 11 saved. The agent followed it:
+«cards» called `manager_inbox`, and the Kipps inbox marked that call failed. The server has no row for it and no refused-call
+log line, so it never reached our route (a wrong path secret still reaches it and is logged, D55). The same path answered 200
+from outside through the public address after the try (`evidence/live/20261219-route-probe.json`). Counting the server's
+`function_calls` up to the end of the try, Kipps has delivered five of the nine functions and never `check_status`,
+`record_fix_check`, `manager_inbox` or `guest_context` (`evidence/live/20261219-function-reach.json`). The Kipps API returns the
+function names and parameters but not the saved URLs, so the saved URL cannot be compared from here.
+
+**Decision.** A read-only reader, `npm run live:reach` (`src/live/reach.ts`), lists every ungated function with its recorded
+calls before a cut-off. `kipps/APPLY.md` step 5 gains one sub-step: a function added later takes `request_action`'s whole URL,
+copied from the dashboard, with only the last part changed; functions that `live:reach` lists as never reached are re-entered the
+same way. The fourth try is a stand-in dashboard session: re-enter the four URLs, then repeat the short run. No server change:
+the route is shown working, and moving the inbox onto another function would change what the agent is told for no measured gain.
+
+**Check.** `tests/unit/live-reach.test.ts`.
+
+**Undo.** Remove the reader, its npm script and the APPLY sub-step; the evidence files and LIMITS lines stay.

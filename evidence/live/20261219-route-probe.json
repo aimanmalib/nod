@@ -1,0 +1,13 @@
+{
+  "question": "Does the server's function route answer manager_inbox and guest_context when they are called through the public address?",
+  "measured_at": "2026-12-19T14:34:22Z",
+  "how": "POST with an empty JSON body to the public function path (https, the live host, the path secret from the server's own environment), sent from inside the server container so the call goes out and comes back through the CDN and the reverse proxy. The empty body carries no number, so the answer is no_phone and nothing is read about anyone.",
+  "calls": [
+    { "fn": "manager_inbox", "status": 200, "result": "no_phone", "ms": 506, "recorded_at": "2026-12-19T14:34:22.603Z" },
+    { "fn": "guest_context", "status": 200, "result": "no_phone", "ms": 69, "recorded_at": "2026-12-19T14:34:22.682Z" },
+    { "fn": "check_status", "status": 400, "result": "missing_parameters", "ms": 113, "recorded_at": "2026-12-19T14:34:22.741Z" }
+  ],
+  "local_calls": "the same two functions called on the container's own port at 14:34:18Z answered 200 no_phone",
+  "finding": "the route works for these functions from outside; every call is recorded in function_calls, so the attempt-3 call marked failed by Kipps never arrived",
+  "note": "These five diagnostic rows are after the reach file's cut-off (13:46:35Z) and are not counted there."
+}

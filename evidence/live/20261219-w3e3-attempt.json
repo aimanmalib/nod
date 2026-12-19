@@ -1,0 +1,33 @@
+{
+  "question": "In the third try at one full escalation on WhatsApp (19 December), did the Kipps agent call Nod's functions?",
+  "measured_at": "2026-12-19T14:35:57Z",
+  "window": {
+    "from": "2026-12-19T13:33:49Z",
+    "to": "2026-12-19T13:46:35Z"
+  },
+  "instructions": "rule 11 of D75 saved on the agent before the try (dashboard version active 2026-12-19 13:32:41 UTC)",
+  "new_conversation": false,
+  "messages_sent": 2,
+  "messages_planned": 3,
+  "agent_replies": 2,
+  "server": {
+    "function_calls": 0,
+    "function_calls_by_name": { "request_action": 0, "manager_inbox": 0 },
+    "requests_opened": 0,
+    "refused_calls_logged": 0
+  },
+  "late_checkout_reply_called_a_function": false,
+  "late_checkout_reply": "«I have already requested late checkout…», written from the chat's history; the Kipps inbox shows no function line for it",
+  "cards_reply_called_manager_inbox": true,
+  "cards_call_in_kipps_inbox": "manager_inbox Failed",
+  "cards_call_reached_server": false,
+  "cards_reply": "«Sorry, I couldn't retrieve your pending requests right now», with no link",
+  "cards_reply_decision_links": 0,
+  "outcome": "not complete: the agent followed rule 11 and called manager_inbox, but Kipps marked the call failed and no request reached the server, so there was nothing to approve and the follow-up message was not sent",
+  "reach_file": "evidence/live/20261219-function-reach.json",
+  "route_check": "after the try, the same function path answered 200 from outside the host through the public address (see the route probe file)",
+  "route_probe_file": "evidence/live/20261219-route-probe.json",
+  "fix": "the function URLs of the four functions Kipps has never delivered are entered again in the dashboard, copied from request_action's URL with the last part changed (kipps/APPLY.md step 5, D76)",
+  "source": "server database copy (function_calls, events) and the container log for the window; reply wording and the inbox line from the stand-in's screenshots of the chat and the Kipps inbox (not kept in the repo: they show the chat)",
+  "note": "No guest text beyond what is described, no number and no link is kept. The hotel and stay are fictional (judge mode, fast clock)."
+}
