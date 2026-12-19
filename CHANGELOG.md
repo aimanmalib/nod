@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-19
+
+### Added
+- `manager_cards`: the manager's waiting decision cards under a new function name, with `phone` optional. In two WhatsApp
+  tries Kipps marked `manager_inbox` failed without reaching the server; rule 11 of the agent now names `manager_cards`
+  (D77).
+- The function route answers any method other than POST with 405 and one log line naming the method and function.
+
 ### Fixed
 - `docs/LIMITS.md` no longer says the workflow flow's reminder template (`nod_manager_card_short_en`) is unapproved: the
   committed template reading of 19 December lists it as approved. A unit test now fails when a doc calls the flow's
