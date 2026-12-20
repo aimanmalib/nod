@@ -259,7 +259,9 @@ export const budgetSchema = z.object({
     video_recording: credits,
     slack: credits,
   }),
-  judge_reserve: credits.min(300, "the judge reserve is at least 300 credits"),
+  judge_reserve: credits.min(200, "the judge reserve is at least 200 credits"),
+  /** Monthly credit price of the one voice number, read on the dashboard (evidence/spikes/S8-price.json); needed for a reserve under 300. */
+  voice_number_credits_per_month: credits.optional(),
   judge_reserve_locked_until: z.iso.datetime({ offset: true }),
   guard: z.object({
     margin_above_reserve: credits,

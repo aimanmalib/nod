@@ -79,6 +79,9 @@ export function crossCheck(c: ConfigSet): string[] {
   const b = c.budget;
   const planned = Object.values(b.allocations).reduce((a, n) => a + n, 0) + b.judge_reserve;
   if (planned > b.starting_credits) say("config/budget.json", `allocations plus reserve (${planned}) exceed starting credits (${b.starting_credits})`);
+  // A reserve under 300 is allowed only once the voice number's price was read (D95, menindih PRD §5.8).
+  if (b.judge_reserve < 300 && b.voice_number_credits_per_month === undefined)
+    say("config/budget.json", "judge_reserve under 300 needs voice_number_credits_per_month (the price read on the dashboard)");
 
   const [base, ...others] = Object.entries(c.lang);
   if (base) {

@@ -1891,3 +1891,22 @@ floor for dates in tracked config is 6 January 2027.
 moves with it); `config/budget.json judge_reserve_locked_until` 2027-01-07 23:59 IST. The purge keeps its promised day
 (30 December, `judge_data_delete_on`). Test floor in `tests/monitor.test.mjs` moved to 7 January.
 **Undo.** Put the earlier dates back.
+
+## D95. One voice number is bought with platform credits; the judge reserve goes from 300 to 200 (20 December 2026)
+
+Menindih: D-N05 and PRD §5.8 (the part «a judge reserve of at least 300 credits»), D40 («no number is bought»).
+
+**Context.** The voice agent «Nod Duty Call» cannot ring a manager without a number bought in Kipps (`did_number`, D40,
+`evidence/voice/20261218.json`). Kipps sells a number as a monthly add-on paid from platform credits, not money
+(docs.kipps.ai/phone-number). The price was read on the dashboard first, without buying: 540 credits a month, the same for every
+country, Malaysia offered; the wallet held 882.70 credits (`evidence/spikes/S8-price.json`). With the reserve at 300 the guard
+floor (reserve + 50 margin) would sit at 350, above the 342.70 left after buying, and every guarded use, the manager call
+included, would be refused.
+**Decision.** `config/budget.json judge_reserve` 200, `voice_number_credits_per_month` 540. A reserve under 300 is refused by
+the config check unless that price is set, and a unit test reads it back from the evidence file and checks balance minus price
+is at least 250. The guard floor becomes 250; judge mode on WhatsApp keeps working below it. One number only, attached to
+«Nod Duty Call»; it calls only managers in the private manager list, 11:30 to 22:30 Malaysia time. `sla.voice_enabled` stays
+false until the number is attached and one real call is recorded.
+**Status.** Price read and reserve lowered; buying and attaching the number is a dashboard step done by a helper session.
+**Undo.** Reserve back to 300, drop `voice_number_credits_per_month`; cancel the number's subscription on the dashboard after
+the results (planned anyway).

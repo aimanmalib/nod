@@ -1,0 +1,20 @@
+{
+  "spike": "S8",
+  "measured_at": "2026-12-20T07:44Z",
+  "question": "Monthly credit price of one Kipps voice number, the countries offered, and the wallet balance before buying.",
+  "source": "read on the Kipps dashboard by a helper session, read-only, nothing bought (Billing > Wallet > View Plan, card 'Purchase Phone Number'); the price formula was read from the dashboard's own script",
+  "monthly_credits": 540,
+  "unit": "Kipps platform credits per month (a monthly add-on subscription paid from credits, not money)",
+  "price_same_for_every_country": true,
+  "countries_offered": 52,
+  "malaysia_offered": true,
+  "india_offered": true,
+  "balance_credits": 882.7,
+  "balance_after_purchase": 342.7,
+  "rule": "buy only when balance minus price is at least 250 credits (KJ34); 342.7 >= 250, so one number may be bought",
+  "other_add_ons_read": { "additional_concurrency": 540, "whatsapp_number": 999 },
+  "full_numbers_recorded": false,
+  "next": "One number bought with credits and attached to the voice agent 'Nod Duty Call'; the subscription is cancelled after the results (Y5c).",
+  "sources": ["https://docs.kipps.ai/phone-number"],
+  "supersedes": "evidence/spikes/S8.json (16 Dec 2026: no price published)"
+}

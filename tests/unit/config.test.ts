@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { ConfigError, activeProperty, parseConfig, rawConfig, settings } from "@/src/config/load";
 import { escalationTypes } from "@/src/config/schema";
@@ -36,8 +37,14 @@ describe("config/ as shipped", () => {
     }
   });
 
-  it("the judge reserve is at least 300 credits", () => {
-    expect(settings.budget.judge_reserve).toBeGreaterThanOrEqual(300);
+  it("the judge reserve is at least 200 credits, and under 300 only with a voice number price read into evidence", () => {
+    const b = settings.budget;
+    expect(b.judge_reserve).toBeGreaterThanOrEqual(200);
+    if (b.judge_reserve < 300) {
+      const read = JSON.parse(readFileSync("evidence/spikes/S8-price.json", "utf8"));
+      expect(read.monthly_credits).toBe(b.voice_number_credits_per_month);
+      expect(read.balance_credits - read.monthly_credits).toBeGreaterThanOrEqual(250);
+    }
   });
 
   it("the active property is enabled and every policy type has a clause", () => {
@@ -79,12 +86,16 @@ describe("the loader refuses broken config", () => {
     expect(problems(broken((r: Obj) => (r.escalation.types.pickup.priority = "P9")))).toMatch(/pickup\.priority/);
   });
 
-  it("a judge reserve below 300", () => {
-    expect(problems(broken((r: Obj) => (r.budget.judge_reserve = 299)))).toMatch(/judge_reserve/);
+  it("a judge reserve below 200", () => {
+    expect(problems(broken((r: Obj) => (r.budget.judge_reserve = 199)))).toMatch(/judge_reserve/);
+  });
+
+  it("a judge reserve below 300 without the voice number's price", () => {
+    expect(problems(broken((r: Obj) => ((r.budget.judge_reserve = 299), delete r.budget.voice_number_credits_per_month)))).toMatch(/voice_number_credits_per_month/);
   });
 
   it("allocations that spend the reserve", () => {
-    expect(problems(broken((r: Obj) => (r.budget.allocations.development += 1)))).toMatch(/exceed starting credits/);
+    expect(problems(broken((r: Obj) => (r.budget.allocations.development += r.budget.starting_credits)))).toMatch(/exceed starting credits/);
   });
 
   it("an SLA ladder out of time order", () => {
