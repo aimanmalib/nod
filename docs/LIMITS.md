@@ -13,6 +13,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   `no_contact`); after a restart the server no longer knows open requests' numbers (D-N11). In the second live run (19 December,
   a real WhatsApp chat) the server saved the contact 24 times (`kipps.contact_saved`, `evidence/live/20261219-events.json`); in
   the first run every request had stopped at `needs_info` because no booking code existed (fixed in D49).
+- **Read back from Kipps around the seventh try** (D91). The same contact, read before and after through the Contacts list:
+  stage `closed` → `waiting_manager`, request status `expired` → `backup`, language `en` → `hi-Latn`, room now set, after
+  12 saves while a refund and then a human request went to the manager and the backup. It never reached `decided` or
+  `closed`: the human request expired 71 s after a deploy restarted the server, which no longer had the number, so that
+  change was skipped (`no_contact`) and no outcome tag was added (`evidence/live/20261220-contact.json`).
 - **Stage and assignee, written once live** (D32, D33). A seventh field, `stage` (single select), follows the request
   (new → waiting_manager → decided → closed), and the contact gets an org member as assignee while a manager is asked. One
   fictional contact was moved through it in our own org (`evidence/contacts/live-20261217-stage.json`).

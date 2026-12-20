@@ -216,3 +216,19 @@ test("X1 (2): the contact snapshot keeps stage, status and nod tags, never the n
   assert.match(out.contact, /^[0-9a-f]{16}$/);
   assert.deepEqual(snapshot({ results: [] }, phone, "salt"), { found: false });
 });
+
+test("X2b: the contact snapshot finds the guest again by the salted id hash an earlier reading wrote, without the number", async () => {
+  const { snapshot } = await import("../scripts/kipps-contact-snapshot.mjs");
+  const before = snapshot({ results: [{ id: 9, phone_number: ["+91", "90000", "00042"].join(""), custom_fields: { stage: "closed" }, tags: [] }] }, ["+91", "90000", "00042"].join(" "), "salt");
+  const list = [
+    { id: 7, phone_number: ["+91", "90000", "00043"].join(""), custom_fields: { stage: "new" }, tags: [] },
+    { id: 9, phone_number: ["+91", "90000", "00042"].join(""), custom_fields: { stage: "decided" }, tags: ["nod:pickup:approved"] },
+  ];
+  const after = snapshot(list, { hash: before.contact }, "salt");
+  assert.equal(after.found, true);
+  assert.equal(after.contact, before.contact);
+  assert.equal(after.fields.stage, "decided");
+  assert.deepEqual(after.nod_tags, ["nod:pickup:approved"]);
+  assert.deepEqual(snapshot(list, { hash: before.contact }, "other-salt"), { found: false });
+  assert.deepEqual(snapshot([{ phone_number: "x" }], { hash: before.contact }, "salt"), { found: false });
+});

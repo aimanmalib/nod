@@ -69,6 +69,7 @@
       "tag": "nod:{type}:{outcome}",
       "paths": { "contacts": "/api/v1/contacts/contacts/", "fields": "/api/v1/contacts/custom-fields/", "assignees": "/api/v1/contacts/contacts/assignees/" },
       "phone_query": "search",
+      "snapshot_pages_max": 10,
       "body": { "phone": "phone_number", "tags": "tags", "fields": "custom_fields", "field_name": "name", "field_type": "type", "field_options": "options", "assignee": "assignee" },
       "fields": {
         "booking_code": { "name": "booking_code", "type": "text" },

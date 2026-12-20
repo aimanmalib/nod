@@ -1835,3 +1835,16 @@ agent. Tests: `tests/unit/answered-older.test.ts` (seven cases, all red on the c
 WhatsApp: no live run after this change.
 
 **Undo.** `git revert` the commit and redeploy the previous tag (`deploy/deploy.sh --rollback`).
+
+## D91. The guest's contact is read again by its hashed id; it stopped at waiting_manager (20 December 2026)
+
+**Context.** X2b asks for the guest's Kipps contact after the live run, next to the reading taken before it (X1 (2)). That
+first reading searched by the guest's number, which is not kept where the readings are made now.
+**Decision.** `npm run kipps:contact -- --tag after --contact <hash>` pages through the plain contact list (at most
+`kipps.contacts.snapshot_pages_max` GETs) and matches the contact whose salted id hash equals the earlier reading's; the number is
+neither needed nor stored. Unit test: the hash found before finds the same contact after, and another salt finds none (red on
+the old matcher). The reading (1 GET, 0 credits) and the comparison with the server's event log are
+`evidence/live/20261220-contact-after.json` and `evidence/live/20261220-contact.json`: stage `closed` → `waiting_manager`,
+status `backup`, no new tag; the last change was skipped because the deploy at 03:04Z emptied the in-memory numbers (D-N11).
+Recorded as it is in `docs/LIMITS.md`; keeping numbers across restarts would undo D-N11 and is not done.
+**Way back.** Drop `--contact`; the phone search is unchanged.

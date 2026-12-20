@@ -20,6 +20,8 @@ export const contactsSchema = z
     /** Contacts list (GET ?<phone_query>=, POST; PATCH <id>/), custom field definitions (GET, POST), org members (GET). */
     paths: z.object({ contacts: apiPath, fields: apiPath, assignees: apiPath }),
     phone_query: z.string().min(1),
+    /** How many list pages the X2b snapshot script may read when it matches by hashed id (scripts/kipps-contact-snapshot.mjs). */
+    snapshot_pages_max: z.number().int().positive().optional(),
     /** Key names in Kipps request and answer bodies. */
     body: z.object({ phone: key, tags: key, fields: key, field_name: key, field_type: key, field_options: key, assignee: key }),
     /** Nod's values and the custom field (name and type) each is saved under in Kipps. */

@@ -4,6 +4,8 @@
 // config/nod.json kipps.contacts.fields (stage, request_status, ...; booking_code and room only as "set"/"empty"), tag names
 // starting with "nod:", and the contact's own update time when Kipps sends one. Nothing else (no name, no number, no org id).
 // Run:  set -a; . state/kipps.env; set +a; NOD_LIVE_GUEST=... NOD_LINK_SECRET=... npm run kipps:contact -- --tag before --write
+// Without the guest's number: --contact <16-hex hash from an earlier reading> pages through the plain contact list (at most
+// kipps.contacts.snapshot_pages_max GETs, following "next") and matches the contact whose salted id hash is that value.
 // --write saves evidence/live/<YYYYMMDD>-contact-<tag>.json (UTC date of the reading).
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -23,9 +25,15 @@ const hash = (salt, s) => createHash("sha256").update(`${salt}:${s}`).digest("he
 // Fields that could carry what a guest typed or which room they are in: presence only.
 const PRESENCE_ONLY = new Set(["booking_code", "room", "last_request"]);
 
+const rowsOf = (list) => (Array.isArray(list) ? list : Array.isArray(list?.results) ? list.results : []);
+
+// want = { phone } (digits match) or { hash } (salted id hash from an earlier reading); a bare string is a phone.
 export function snapshot(list, want, salt) {
-  const rows = Array.isArray(list) ? list : Array.isArray(list?.results) ? list.results : [];
-  const hit = rows.find((r) => r && typeof r[c.body.phone] === "string" && digits(r[c.body.phone]) === digits(want));
+  const w = typeof want === "string" ? { phone: want } : want;
+  const rows = rowsOf(list);
+  const hit = rows.find((r) =>
+    !r ? false : w.hash ? r.id != null && hash(salt, String(r.id)) === w.hash : typeof r[c.body.phone] === "string" && digits(r[c.body.phone]) === digits(w.phone),
+  );
   if (!hit) return { found: false };
   const custom = hit[c.body.fields] && typeof hit[c.body.fields] === "object" ? hit[c.body.fields] : {};
   const fields = {};
@@ -42,25 +50,50 @@ export function snapshot(list, want, salt) {
 
 async function main() {
   const tag = arg("--tag");
+  const byHash = arg("--contact");
   const { KIPPS_API_KEY: key, NOD_LIVE_GUEST: guest, NOD_LINK_SECRET: salt } = process.env;
   if (!tag || !/^[a-z0-9-]{1,20}$/.test(tag)) fail("--tag <before|after|...> is required (a-z, 0-9, -).");
-  if (!key || !guest || !salt) fail("KIPPS_API_KEY, NOD_LIVE_GUEST and NOD_LINK_SECRET must be set; nothing read.");
+  if (byHash !== null && !/^[0-9a-f]{16}$/.test(byHash)) fail("--contact takes the 16-hex hash an earlier reading wrote.");
+  if (byHash !== null && !(c.snapshot_pages_max > 0)) fail("config/nod.json kipps.contacts.snapshot_pages_max must be set for --contact.");
+  if (!key || !salt || (!guest && !byHash)) fail("KIPPS_API_KEY, NOD_LINK_SECRET and NOD_LIVE_GUEST (or --contact <hash>) must be set; nothing read.");
   const base = (process.env.KIPPS_BASE_URL || cfg.base_url).replace(/\/$/, "");
   const style = cfg.auth[0];
   const headers = Object.fromEntries(Object.entries(style.headers).map(([k, v]) => [k, v.replace("{key}", key).replace("{org}", process.env.KIPPS_ORG_ID ?? "")]));
-  const url = `${base}${c.paths.contacts}?${c.phone_query}=${encodeURIComponent(digits(guest))}`;
-  const res = await fetch(url, { headers, signal: AbortSignal.timeout(cfg.timeout_ms * 4) });
-  let body = null;
-  try {
-    body = await res.json();
-  } catch {}
+  const get = async (url) => {
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(cfg.timeout_ms * 4) });
+    let body = null;
+    try {
+      body = await res.json();
+    } catch {}
+    return { status: res.status, body };
+  };
+  let read;
+  let found = { found: false };
+  if (byHash) {
+    let url = `${base}${c.paths.contacts}`;
+    const statuses = [];
+    let rows = 0;
+    for (let page = 0; url && page < c.snapshot_pages_max; page++) {
+      const r = await get(url);
+      statuses.push(r.status);
+      rows += rowsOf(r.body).length;
+      found = snapshot(r.body, { hash: byHash }, salt);
+      if (found.found || r.status !== 200) break;
+      url = typeof r.body?.next === "string" && r.body.next.startsWith(base) ? r.body.next : null;
+    }
+    read = { method: "GET", path: c.paths.contacts, matched_on: "salted contact id hash", pages: statuses.length, rows_seen: rows, status: statuses.at(-1) };
+  } else {
+    const r = await get(`${base}${c.paths.contacts}?${c.phone_query}=${encodeURIComponent(digits(guest))}`);
+    read = { method: "GET", path: c.paths.contacts, query: c.phone_query, status: r.status };
+    found = snapshot(r.body, { phone: guest }, salt);
+  }
   const out = {
     measured_at: new Date().toISOString(),
     tag,
-    read: { method: "GET", path: c.paths.contacts, query: c.phone_query, status: res.status },
+    read,
     credits_spent: 0,
     guest: "live-run guest chat (number not kept)",
-    ...snapshot(body, guest, salt),
+    ...found,
   };
   console.log(JSON.stringify(out, null, 2));
   if (process.argv.includes("--write")) {

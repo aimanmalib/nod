@@ -1,0 +1,208 @@
+{
+  "question": "During the live WhatsApp run, did the guest's Kipps contact follow the request through its stages?",
+  "measured_at": "2026-12-20T03:15:29.120Z",
+  "contact": "6ce80ca6bd4cd578",
+  "same_contact": true,
+  "before": {
+    "file": "evidence/live/20261219-contact-before.json",
+    "measured_at": "2026-12-19T17:53:39.345Z",
+    "stage": "closed",
+    "request_status": "expired",
+    "nod_tags": [
+      "nod:fee_waiver:expired",
+      "nod:late_checkout:expired",
+      "nod:pickup:expired"
+    ]
+  },
+  "after": {
+    "file": "evidence/live/20261220-contact-after.json",
+    "measured_at": "2026-12-20T03:15:29.120Z",
+    "stage": "waiting_manager",
+    "request_status": "backup",
+    "nod_tags": [
+      "nod:fee_waiver:expired",
+      "nod:late_checkout:expired",
+      "nod:pickup:expired"
+    ],
+    "contact_updated_at": "2026-12-20T02:45:57.717280"
+  },
+  "changed": [
+    {
+      "field": "room",
+      "before": "empty",
+      "after": "set"
+    },
+    {
+      "field": "guest_lang",
+      "before": "en",
+      "after": "hi-Latn"
+    },
+    {
+      "field": "request_status",
+      "before": "expired",
+      "after": "backup"
+    },
+    {
+      "field": "stage",
+      "before": "closed",
+      "after": "waiting_manager"
+    }
+  ],
+  "tags_changed": false,
+  "server_writes_between_all_contacts": {
+    "kipps.contact_skipped": 7,
+    "kipps.contact_saved": 12
+  },
+  "saves_in_the_run": [
+    {
+      "at": "2026-12-20T02:27:22.348Z",
+      "request": "lookup",
+      "request_step": "lookup",
+      "fields": "booking_code,room,guest_lang,stage"
+    },
+    {
+      "at": "2026-12-20T02:27:25.603Z",
+      "request": "refund",
+      "request_step": "sent",
+      "fields": "booking_code,guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:27:57.544Z",
+      "request": "refund",
+      "request_step": "reminded",
+      "fields": "booking_code,guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:28:23.760Z",
+      "request": "refund",
+      "request_step": "ladder",
+      "fields": "booking_code,guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:28:26.888Z",
+      "request": "refund",
+      "request_step": "ladder",
+      "fields": "booking_code,guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:28:53.298Z",
+      "request": "refund",
+      "request_step": "ladder",
+      "fields": "booking_code,guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:30:25.503Z",
+      "request": "refund",
+      "request_step": "expired",
+      "fields": "booking_code,guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:35:59.478Z",
+      "request": "human_request",
+      "request_step": "sent",
+      "fields": "guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:41:00.200Z",
+      "request": "human_request",
+      "request_step": "reminded",
+      "fields": "guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:45:57.791Z",
+      "request": "human_request",
+      "request_step": "ladder",
+      "fields": "guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:46:00.938Z",
+      "request": "human_request",
+      "request_step": "ladder",
+      "fields": "guest_lang,last_request,request_status,stage"
+    },
+    {
+      "at": "2026-12-20T02:50:57.278Z",
+      "request": "human_request",
+      "request_step": "ladder",
+      "fields": "guest_lang,last_request,request_status,stage"
+    }
+  ],
+  "last_save": {
+    "at": "2026-12-20T02:50:57.278Z",
+    "ref": "esc_jpidfcmhcibbeado"
+  },
+  "request_of_last_save": {
+    "id": "esc_jpidfcmhcibbeado",
+    "steps": [
+      {
+        "at": "2026-12-20T02:35:53.455Z",
+        "step": "draft"
+      },
+      {
+        "at": "2026-12-20T02:35:53.460Z",
+        "step": "sent"
+      },
+      {
+        "at": "2026-12-20T02:40:53.989Z",
+        "step": "reminded"
+      },
+      {
+        "at": "2026-12-20T02:45:54.445Z",
+        "step": "backup"
+      },
+      {
+        "at": "2026-12-20T02:45:54.460Z",
+        "step": "ladder"
+      },
+      {
+        "at": "2026-12-20T02:50:54.079Z",
+        "step": "ladder"
+      },
+      {
+        "at": "2026-12-20T03:05:53.879Z",
+        "step": "expired"
+      }
+    ]
+  },
+  "not_saved": [
+    {
+      "at": "2026-12-19T20:06:50.820Z",
+      "ref": "esc_ogfbagklkajeedhd",
+      "reason": "no_contact"
+    },
+    {
+      "at": "2026-12-19T20:07:20.886Z",
+      "ref": "esc_ogfbagklkajeedhd",
+      "reason": "no_contact"
+    },
+    {
+      "at": "2026-12-19T20:07:20.892Z",
+      "ref": "esc_ogfbagklkajeedhd",
+      "reason": "no_contact"
+    },
+    {
+      "at": "2026-12-19T20:07:50.883Z",
+      "ref": "esc_ogfbagklkajeedhd",
+      "reason": "no_contact"
+    },
+    {
+      "at": "2026-12-19T20:09:21.012Z",
+      "ref": "esc_ogfbagklkajeedhd",
+      "reason": "no_contact"
+    },
+    {
+      "at": "2026-12-20T02:25:10.828Z",
+      "ref": "esc_koomoieogknjeobk",
+      "reason": "no_contact"
+    },
+    {
+      "at": "2026-12-20T03:05:53.891Z",
+      "ref": "esc_jpidfcmhcibbeado",
+      "reason": "no_contact"
+    }
+  ],
+  "server_restarted_at": "2026-12-20T03:04:42Z",
+  "reading": "Only the before and after values are read back from Kipps; the steps in between are the server's own saves. The contact moved from closed (an earlier run) to waiting_manager with request_status backup while the manager was asked and then the backup was called, in the guest's language hi-Latn, the room now set. It did not reach decided or closed: the request expired 71 s after the server restarted for a deploy, and the guest's number is kept only in memory (D-N11), so that last change was skipped (no_contact). No outcome tag was added: the refund request ended as stay-open (no final outcome, so no tag) and the human request expired unsaved.",
+  "credits_spent": 0,
+  "note": "Two read-only GETs of the Kipps Contacts list (before, after) and the server's event log; the contact id is a salted sha256, no number, name or guest text is kept. The hotel and stay are fictional."
+}
