@@ -7,6 +7,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-20
+
+### Changed
+- The home page's live-run notes add the four messages asked again after the fixes of D81 (4 of 4 right calls,
+  `evidence/live/20261220-rerun.json`, kept apart from the 18 of 20) and say that a live request pushed a card and the guest
+  update, accepted by Kipps with arrival not recorded (D89).
+- `live:read --tag <name>` writes a short re-run to its own evidence file (D89).
+
 ## [1.0.5] - 2026-12-19
 
 ### Changed
