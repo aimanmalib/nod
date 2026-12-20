@@ -42,6 +42,12 @@
       "balance": 877.3,
       "source": "dashboard",
       "note": "Same wallet after the eighth escalation try: 4 guest messages, AI replies and template sends (evidence/live/20261220-w3e8-attempt.json)."
+    },
+    {
+      "at": "2026-12-20T09:44Z",
+      "balance": 872.1,
+      "source": "dashboard",
+      "note": "Wallet badge read by the tester before the second voice note (evidence/live/voice-note-20261220.json), after the ninth escalation try."
     }
   ],
   "spent": [

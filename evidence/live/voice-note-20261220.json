@@ -1,0 +1,70 @@
+{
+  "question": "Did the Kipps agent understand one Hindi voice note on WhatsApp: what did Kipps store for it, and which Nod function did it call?",
+  "measured_at": "2026-12-20T11:53:23.115Z",
+  "since": "2026-12-20T09:44:39.000Z",
+  "guest": "44ab269a58a18b19f15805d6de4fda12a06a4ef4397e0117cc54fe24a280d4de",
+  "voice_source": "tts",
+  "reads": [
+    {
+      "method": "GET",
+      "path": "/integrations/whatsapp-conversation-by-number/",
+      "status": 200
+    }
+  ],
+  "conversation_found": true,
+  "id": "vn-01",
+  "scenario": "esc-late-1600",
+  "lang": "hi",
+  "expect_fn": "request_action",
+  "sent": true,
+  "content": "other_text",
+  "transcript_overlap": 0,
+  "message_fields": [
+    "additional_replies",
+    "agent",
+    "campaign",
+    "campaign_name",
+    "components",
+    "confidence_score",
+    "content",
+    "created_at",
+    "data_reference",
+    "delivered_at",
+    "delivery_status",
+    "error_message",
+    "id",
+    "images",
+    "media_data",
+    "message_id",
+    "payload",
+    "reply_type",
+    "revised_answer",
+    "role",
+    "s3_media_url",
+    "seen_at",
+    "sent_at",
+    "sent_by",
+    "user_intent",
+    "voicebot_name",
+    "whatsapp_number"
+  ],
+  "called": [],
+  "correct": false,
+  "first_reply_s": 2,
+  "reply_script": "latin",
+  "note": "The spoken line is config/live-run.json voice_note; no text, number or id from Kipps is kept, only the field names of the stored message.",
+  "kipps_setting": {
+    "voice_notes_support": true,
+    "switched_on_before": "2026-12-20T09:48Z",
+    "provider": "openai GPT 4.1 (unchanged)",
+    "own_provider_key": false,
+    "asked_for_key_or_payment": false,
+    "read_from": "tester's dashboard capture after reload (Agents > Nod Desk > AI); other switches and the agent instructions unchanged"
+  },
+  "reply": {
+    "kind": "platform",
+    "text": "Sorry, voice messages are not properly configured. Please send a text message instead.",
+    "read_from": "tester's chat capture; no 'AI' label in the Kipps inbox"
+  },
+  "first_try": "evidence/live/voice-note-20261219.json (same clip, setting off)"
+}

@@ -1923,3 +1923,13 @@ no longer matches, so «Re-Register» would presumably fail at the moment it is 
 **Status.** Two-step verification on; the PIN is the one Kipps used. Written in `docs/LIMITS.md`.
 **Undo.** Set a new PIN with `POST /<phone-number-id>` `{"pin": …}` and keep it in `state/` (0600); re-registering then has
 to be done with that PIN, not from the Kipps dashboard.
+
+## D97. Voice notes stay out of Nod's promise; no own speech-to-text key is added (20 December 2026)
+
+**Context.** The first voice note (19 December) got the platform line "voice messages are not properly configured". On 20
+December the agent's "Enable Voice notes support" switch was turned on (no key or payment asked) and the same clip was sent
+again: same line, no transcript, no function call (`evidence/live/voice-note-20261220.json`).
+**Decision.** Nod stops here. It does not add an own speech-to-text provider key (a paid credential outside the entry's
+budget) and does not claim voice notes anywhere; `docs/LIMITS.md` states both read-backs. The switch is left on, since a voice
+note costs credits only when one is sent.
+**Undo.** Turn the switch off in the Kipps dashboard (Agents > Nod Desk > AI).
