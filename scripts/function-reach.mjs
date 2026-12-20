@@ -29,7 +29,7 @@ const out = {
   measured_at: new Date().toISOString(),
   until: until.toISOString(),
   ...functionReach(expected, rows),
-  note: "Counted from the server's function_calls table; every call that reaches the function route is recorded, and a wrong path secret is logged. A function with no row has never reached the server. Names, times and status codes only.",
+  note: "Counted from the server's function_calls table; every call that reaches the function route is recorded, and a wrong path secret is logged. A function with no row has never reached the server. Counts include probes and smoke tests; last_chat_call is the last call that carried a guest or manager number, which only a Kipps chat sends. Names, times and status codes only.",
 };
 console.log(JSON.stringify(out, null, 2));
 if (a.write) {

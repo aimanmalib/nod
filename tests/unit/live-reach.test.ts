@@ -36,6 +36,22 @@ describe("function reach (live:reach)", () => {
 
   test("rows for names not in kipps/functions.json are ignored", () => {
     const r = functionReach(["a"], [{ fn: "zzz", at: "2026-12-19T00:00:00.000Z", status: 200 }]);
-    expect(r).toEqual({ functions: [{ fn: "a", calls: 0, first_at: null, last_at: null, statuses: [] }], reached: [], never_reached: ["a"] });
+    expect(r).toEqual({
+      functions: [{ fn: "a", calls: 0, first_at: null, last_at: null, statuses: [] }],
+      last_chat_call: null,
+      reached: [],
+      never_reached: ["a"],
+    });
+  });
+
+  test("the last call from a chat is the last one that carried a number; probes without one do not move it (X1)", async () => {
+    const d = deskCtx();
+    await runFunction(d.ctx, "manager_inbox", { phone: PRIMARY.phone });
+    await runFunction(d.ctx, "check_status", {});
+    const rows = reachRows(d.ctx.db, "2100-01-01T00:00:00.000Z");
+    expect(rows.map((x) => x.sender === "none")).toEqual([false, true]);
+    const r = functionReach(expected, rows);
+    expect(r.last_chat_call).toEqual({ fn: "manager_inbox", at: rows[0].at, status: 200 });
+    expect(functionReach(expected, rows.slice(1)).last_chat_call).toBeNull();
   });
 });

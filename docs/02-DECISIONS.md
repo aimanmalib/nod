@@ -1790,3 +1790,15 @@ when written: the 1.0.0 changelog line, D69 and the earlier `evidence/submission
 snapshot records the second link.
 
 **Undo.** `git revert` the commit; the first cut is still reachable at its link.
+
+## D88. The reach reading names the last call from a chat (20 December 2026)
+**Context.** Since 15:03 UTC on 19 December no call from a Kipps chat has reached the server; Kipps marks them «Could not reach
+the external service right now». The `function_calls` table also holds the builder's probes and smoke tests, so «last call»
+alone would hide the gap.
+
+**Decision.** `live:reach` adds `last_chat_call`: the last recorded call that carried a guest or manager number, which only a
+Kipps chat sends (probes and smoke tests carry none, `sender` = `none`). The reading at 00:06 UTC on 20 December
+(`evidence/live/20261220-function-reach.json`) backs one sentence in `docs/LIMITS.md`. No cause is claimed: the server cannot
+see where those calls stop. The question was prepared for Kipps through the approval gate; nothing is sent without it.
+
+**Undo.** `git revert` the commit; the reading file stays as a record.

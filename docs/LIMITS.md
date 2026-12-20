@@ -110,7 +110,9 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   reached the server at all: Kipps marked `request_action` failed with the same message, though the same URL had worked an
   hour earlier, and «cards» called no function ([reading](../evidence/live/20261219-w3e5-attempt.json)). In judge mode the
   `request_action` reply now ends with the decision link, so the judge approves without a second call (D78). Approval from
-  WhatsApp is not yet shown.
+  WhatsApp is not yet shown. The last call from a Kipps chat reached the server at 15:03 UTC on 19 December; since then
+  only probes and smoke tests have, through the same public path, while Kipps showed «Could not reach the external service
+  right now» ([reach](../evidence/live/20261220-function-reach.json)). Where those calls stop is not visible from the server.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.
