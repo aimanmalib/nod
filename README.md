@@ -175,7 +175,7 @@ Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platf
 | Works today | Not yet |
 |---|---|
 | Kipps agent `Nod Desk` with ten API functions; second live run: 18 of 20 right calls ([run](evidence/live/20261219.json)) | 2 of 5 escalations missed, 1 sent up that did not need to; one decision from a WhatsApp link, guest not told ([try](evidence/live/20261220-w3e7-attempt.json)) |
-| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Card and guest notice approved; Meta refused to deliver every template, error 131042, a billing setting of the WhatsApp Business account ([try](evidence/live/20261220-w3e8-attempt.json)) |
+| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Card and guest notice approved; Meta refused delivery, error 131042 (business billing setting) ([try](evidence/live/20261220-w3e8-attempt.json)) |
 | Contacts saved 24 times from a real WhatsApp chat ([events](evidence/live/20261219-events.json)) | `guest_context` not yet called from a chat |
 | Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Rating question approved, sent once to the duty manager, not yet to a guest |
 | n8n flow file checked against the published node packages | Not run inside an n8n instance |
