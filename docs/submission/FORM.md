@@ -28,19 +28,19 @@ I built Nod for that night. It settles on WhatsApp what the house rules already 
 ## How you used Kipps
 
 <!-- kipps start -->
-Nod runs on a Kipps WhatsApp agent called Nod Desk, connected to a real WhatsApp Business number. The agent talks to guests in their language and never makes up a policy. Whenever an answer depends on the booking or the rules, it calls an API function on my server, and the server answers from the hotel's rules in config files.
+Nod runs on a Kipps WhatsApp agent called Nod Desk, connected to a real WhatsApp Business number. The agent talks to guests in their language and never makes up a policy. When an answer depends on the booking or the rules, it calls an API function on my server, which answers from the hotel's rules in config files.
 
-Save. When a guest gives a booking code, lookup_booking finds the stay and my server writes the guest to Kipps Contacts through the Contacts API. Each guest gets seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage moves on every step, from new to waiting_manager to decided to closed.
+Save. When a guest gives a booking code, lookup_booking finds the stay and my server saves the guest through the Kipps Contacts API. Each guest gets seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage moves on every step, from new to waiting_manager to decided to closed.
 
-Action. request_action sends the request to a rules engine on my server. The engine either settles it from the rules or sends it up. When a detail is missing, it asks for it first. In my offline suite of 47 guest conversations in English, Hindi, Hinglish, Malay and Tamil, all 47 come out right. All 17 that must reach a manager do, and none of the others go up by mistake.
+Action. request_action sends the request to a rules engine on my server. The engine either settles it from the rules or sends it up. In my offline suite of 47 guest conversations in English, Hindi, Hinglish, Malay and Tamil, all 47 come out right. All 17 that must reach a manager do, and none of the others go up by mistake.
 
-Escalation. The duty manager gets a WhatsApp message with a signed link that works once. It opens one card with what the guest asked, what was tried, the rule and a suggested answer, and one tap decides it. Meta approved that message as a template. If nobody answers, the server works down a ladder. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked and the guest gets an update. At 30 the request closes.
+Escalation. The duty manager gets a WhatsApp message with a signed link that works once. It opens one card with what the guest asked, what was tried, the rule and a suggested answer, and one tap decides it. If nobody answers, the server works down a ladder. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked and the guest gets an update. At 30 the request closes.
 
 Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change or a repair, the guest is asked if it fixed the problem, and a "no" reopens the request.
 
-Kipps parts in use: the WhatsApp agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and eight WhatsApp templates that Meta approved. The follow-up ladder also ships as an n8n workflow on the official Kipps node. I wrote down the 14 platform issues I hit, each with steps, in docs/KIPPS-FEEDBACK.md.
+Kipps parts in use: the WhatsApp agent, API functions, the built-in Assign to Human Agent and Tag Contact, a Knowledge Base with the house rules, the Contacts API with custom fields and tags, and eight WhatsApp templates that Meta approved. The follow-up ladder also ships as an n8n workflow on the official Kipps node. I wrote down the 14 platform issues I hit in docs/KIPPS-FEEDBACK.md.
 
-On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 18 of them, and 3 of the 5 requests that needed a manager reached one. You can walk through one request at nod.sasateguh.com/try, playing both the guest and the manager.
+On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The agent made the right function call for 18 of them, and 3 of the 5 requests that needed a manager reached one. After a fix I asked four of them again on 20 December, and all four made the right call. In that run the manager decided an open request from a link the bot sent back in WhatsApp. The guest was not told the answer yet. You can play both the guest and the manager at nod.sasateguh.com/try.
 <!-- kipps end -->
 
 ## Where each claim is backed
@@ -54,10 +54,11 @@ On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The age
 | 47 of 47 offline, five languages; 17 of 17 escalated; 0 wrong | `evidence/suite/offline-202612191819.json` |
 | Ladder at 5, 10 and 30 minutes | `config/nod.json` (`sla.ladder`), `src/escalation/` |
 | Rating 10 minutes after close; fix check 30 minutes after a room change or repair; a "no" reopens | `config/nod.json` (`csat`, `fix_check`), `src/csat/`, `src/fixcheck/` |
-| Eight templates approved, the manager card (`nod_manager_card_btn_en`, `nod_manager_card_short_en`) among them; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |
+| Eight templates approved by Meta, the manager card (`nod_manager_card_btn_en`, `nod_manager_card_short_en`) among them; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |
 | n8n workflow on the official Kipps node | `n8n/nod-follow-up.json`, `evidence/n8n/node-types.json` |
 | Second live run, 19 December: 18 of 20 right function calls; 3 of 5 requests that needed a manager reached one | `evidence/live/20261219.json`, `evidence/live/20261219-sends.json`, `docs/LIMITS.md` |
 | Four of those messages asked again after a fix, 20 December: 4 of 4 right function calls (counted apart from the 20) | `evidence/live/20261220-rerun.json`, `evidence/live/20261220-sends.json` |
+| In that run the manager decided an open request from a WhatsApp link; the guest was not told the answer yet | `evidence/live/20261220-w3e7-attempt.json`, `evidence/live/20261220-w3e8-attempt.json`, `evidence/live/20261220-escalation-w3e8.json`, `docs/LIMITS.md` |
 | Signed link that works once; card with the guest's words, what was tried, the rule and a suggested answer | `src/escalation/card.ts`, `src/escalation/links.ts` |
-| 14 platform issues written down with steps | `docs/KIPPS-FEEDBACK.md` |
+| 14 platform issues written down | `docs/KIPPS-FEEDBACK.md` |
 | Walk-through of one request as guest and manager | `app/(site)/try/page.tsx`, `tests/e2e/judge-path.spec.ts` |
