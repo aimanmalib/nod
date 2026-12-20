@@ -1945,3 +1945,18 @@ stop is not visible from here; the Cloudflare security events need a permission 
 `docs/LIVE-RUN.md` adds one rule for the stand-in: after a «Could not reach» failure, wait one minute and send the same message
 once more, as Kipps's own text asks; a second failure ends the try. The tenth try runs on the same recipe.
 **Undo.** Remove the LIVE-RUN paragraph; the evidence file and LIMITS lines stay as a record.
+
+## D99. The tenth try is read back; the eleventh starts in the morning window (20 December 2026)
+
+**Context.** In the tenth try (15:48 UTC, v1.0.8) «judge mode» reached the server; the late-checkout ask was marked «Could not
+reach the external service right now» in Kipps, sent once more a minute later under the D98 rule, and failed again. Neither call
+reached the server and no request was opened (`evidence/live/20261220-w3e10-attempt.json`). Checked on the server: no restart, no
+log line, and a POST of the same body shape to the public function path (wrong path secret) reached the server three times out
+of three from the host. The server's call rows show a time pattern: the runs that started at 03:16 UTC on 19 December and
+02:15 UTC on 20 December got every call through (21 and 9), the first after a `judge_mode` call, so `judge_mode` does not stop
+the later calls; every try since 19 December 11:52 UTC that ran between 07:54 and 16:13 UTC got at most two through.
+**Decision.** No server change: the fault is still not on a path the server can see. `docs/LIMITS.md` says ten attempts and
+states the pattern as a pattern. The eleventh try keeps the recipe and starts between 02:00 and 03:30 UTC on Monday 21 December
+(10:00 to 11:30 Malaysia time); `docs/LIVE-RUN.md` names that window. If it fails in that window too, the window rule is wrong and
+is removed with the twelfth try.
+**Undo.** Remove the LIVE-RUN window paragraph; the evidence file and LIMITS lines stay as a record.

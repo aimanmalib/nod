@@ -86,6 +86,10 @@ moment» with no row on the server (`evidence/live/20261220-w3e9-attempt.json`).
 same message once more, as Kipps's own message asks; note it in the send log as a resend of the same id. A second failure of the
 same message ends the try: read it back and stop (D98).
 
+Start a full-escalation try between 02:00 and 03:30 UTC when one is due. The two runs that started between 02:00 and 04:30 UTC
+got every call through; every try between 07:54 and 16:13 UTC since 19 December got at most two
+(`evidence/live/20261220-w3e10-attempt.json`, D99).
+
 ### The send log
 
 Kipps returns only the last 10 messages of a WhatsApp conversation (measured 18 Dec 2026: 10 of 46, `has_more_messages: true`;

@@ -1,0 +1,48 @@
+{
+  "question": "In the tenth try at one full escalation on WhatsApp (20 December, v1.0.8), did the guest learn the duty manager's decision?",
+  "measured_at": "2026-12-20T16:10:00Z",
+  "window": {
+    "from": "2026-12-20T15:48:14Z",
+    "to": "2026-12-20T15:53:20Z"
+  },
+  "before_the_try": "v1.0.8 was live (container started 09:00:33Z, no restart since, health version 1.0.8 at 15:42Z); automatic replies on and the test chat answered by the AI agent; no change to the agent's instructions, functions or settings",
+  "messages_sent": 3,
+  "server": {
+    "function_calls": 1,
+    "function_calls_status_200": 1,
+    "functions": ["judge_mode"],
+    "last_call": "2026-12-20T15:48:56Z judge_mode (18 ms)",
+    "refused_calls_logged": 0,
+    "other_method_calls_logged": 0,
+    "requests_opened": 0
+  },
+  "judge_mode": "«judge mode» called judge_mode, which opened a fictional sandbox stay (room 204, air conditioning out); the reply said judge mode was on",
+  "late_checkout_ask": "lr-06 sent at 15:49:46Z: Kipps marked request_action failed with «Could not reach the external service right now, please try again in a moment.»; sent once more after a minute (D98) at 15:51:35Z and marked failed the same way; neither call reached the server, so no request was opened",
+  "cards": "not sent: the ask never succeeded, so there was no request to decide",
+  "contact": "the tester's contact was not changed by this try: stage closed, request_status approved, tag nod:late_checkout:approved, contact updated 08:01:15Z (left by the eighth try; read again at 16:09:32Z)",
+  "when_calls_arrived": {
+    "runs_with_every_call_received": [
+      { "from": "2026-12-18T09:11:11Z", "to": "2026-12-18T09:42:11Z", "calls_received": 13 },
+      { "from": "2026-12-19T03:16:01Z", "to": "2026-12-19T04:14:46Z", "calls_received": 21, "first_call": "judge_mode" },
+      { "from": "2026-12-20T02:15:10Z", "to": "2026-12-20T02:35:53Z", "calls_received": 9 }
+    ],
+    "tries_with_at_most_two_calls_received": [
+      { "try": 1, "window_utc": "2026-12-19 11:52-11:56", "calls_received": 0 },
+      { "try": 2, "window_utc": "2026-12-19 12:50-12:53", "calls_received": 1 },
+      { "try": 3, "window_utc": "2026-12-19 13:33-13:46", "calls_received": 0 },
+      { "try": 4, "window_utc": "2026-12-19 15:02-15:07", "calls_received": 2 },
+      { "try": 5, "window_utc": "2026-12-19 16:08-16:13", "calls_received": 0 },
+      { "try": 8, "window_utc": "2026-12-20 07:54-08:08", "calls_received": 2 },
+      { "try": 9, "window_utc": "2026-12-20 09:34-09:44", "calls_received": 1 },
+      { "try": 10, "window_utc": "2026-12-20 15:48-15:53", "calls_received": 1 }
+    ],
+    "reading": "the two runs started between 02:00 and 04:30 UTC got every call through, the 19 December one after a judge_mode call like tries 8 to 10, so judge_mode is not what stops the later calls; every try since 19 December 11:52 UTC that ran between 07:54 and 16:13 UTC got at most two calls through. This is a pattern in nine windows, not a measured cause: where the calls stop is inside Kipps or the CDN and is not visible from the server",
+    "source": "function_calls rows of a copy of the server database (chat calls only; the in-container route probes of 19 December 14:34Z are left out) and the earlier attempt files"
+  },
+  "what_was_checked_on_the_server": "no container restart (started 09:00:33Z, restart count 0) and no log line in the window; a POST to the public function path with a late-checkout body of the same shape and a wrong path secret, sent three times from the host at 16:0xZ, reached the server each time (404 from the server in 0.07 to 0.16 s and one refused-call line each), so the CDN does not stop that body from this address; the Nod Desk agent read through the Kipps API at 16:0xZ has an empty error field and the instructions version saved at 02:13Z still active",
+  "outcome": "not complete: the ask never reached the server, so no request, card, decision or notice followed",
+  "next": "the eleventh try runs the same recipe in the morning window that worked twice (Monday 21 December, 02:00 to 03:30 UTC), D99",
+  "credits": "866.90 on the dashboard wallet after the try (read by the tester)",
+  "source": "server database copy (function_calls, events, escalations), container state and log, one Kipps contact reading, and the stand-in's report and screenshots of the chat, the Kipps inbox and the contact (not kept in the repo: they show the chat)",
+  "note": "No guest text beyond what is described, no number and no link is kept. The hotel and stay are fictional (judge mode)."
+}

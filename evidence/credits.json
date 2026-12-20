@@ -48,6 +48,12 @@
       "balance": 872.1,
       "source": "dashboard",
       "note": "Wallet badge read by the tester before the second voice note (evidence/live/voice-note-20261220.json), after the ninth escalation try."
+    },
+    {
+      "at": "2026-12-20T15:53Z",
+      "balance": 866.9,
+      "source": "dashboard",
+      "note": "Wallet badge read by the tester after the tenth escalation try: 3 guest messages and AI replies (evidence/live/20261220-w3e10-attempt.json)."
     }
   ],
   "spent": [
