@@ -7,6 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-20
+
+### Fixed
+- A restart in the middle of a request no longer loses the guest's number: it is kept in the database next to the request
+  (`guest_phones`, migration 14), so the decision still reaches the guest and the Kipps contact still moves on. The judge-data
+  purge deletes every stored number (D92).
+
+### Changed
+- `/board` keeps requests from earlier test runs (`config/nod.json board.archive_before`) in a closed group under the decided
+  lane; nothing is deleted and the figures still count them (D93).
+- The demo is watched, and the judge credit reserve stays locked, through 7 January 2027 (D94).
+
 ## [1.0.7] - 2026-12-20
 
 ### Fixed

@@ -79,6 +79,11 @@ export const nodSchema = z.object({
     events_max: z.number().int().positive(),
     /** Longest English ask shown on a public card. */
     ask_chars: z.number().int().min(20),
+    /**
+     * Requests last changed before this time are earlier test runs: the lanes leave them out and a closed «earlier test runs»
+     * group lists them (Z9, D93). Nothing is deleted and the KPIs still count them. null = no archive.
+     */
+    archive_before: z.string().datetime({ offset: true }).nullable().default(null),
   }),
   fast_clock: z.object({ real_ms_per_minute: z.number().int().positive() }),
   rate_limits: z.object({

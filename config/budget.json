@@ -9,7 +9,7 @@
     "slack": 90
   },
   "judge_reserve": 300,
-  "judge_reserve_locked_until": "2027-01-03T23:59:00+05:30",
+  "judge_reserve_locked_until": "2027-01-07T23:59:00+05:30",
   "guard": {
     "margin_above_reserve": 50,
     "stops": ["live_suite", "development", "web_chat", "voice_call"],

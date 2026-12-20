@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Board } from "@/src/board/read";
 import { useT } from "@/components/kit/providers";
 import { DecidedCard, Kpis, LaneHead, SettledRow, Tail, WaitingCard, type Fmt } from "@/components/product/board-parts";
+import { BoardArchive } from "@/components/product/board-archive";
 
 // /board in the browser: the first render is the server's read, then /api/board every poll_ms (PRD §5.10, H6 ≤ 3 s).
 // Countdowns tick every second against the server's clock (offset measured once), so a phone with a wrong clock still
@@ -54,6 +55,8 @@ export function LiveBoard({ initial, pollMs, serverNow, timeZone }: { initial: B
   const time = new Intl.DateTimeFormat(locale === "ms" ? "ms-MY" : "en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZone });
   const zoned = new Intl.DateTimeFormat(locale === "ms" ? "ms-MY" : "en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", timeZone, timeZoneName: "short" });
   const fmt: Fmt = { time: (iso) => time.format(new Date(iso)), now };
+  const dayFmt = new Intl.DateTimeFormat(locale === "ms" ? "ms-MY" : "en-GB", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone, timeZoneName: "short" });
+  const day = (iso: string) => dayFmt.format(new Date(iso));
 
   if (!board) {
     return (
@@ -103,6 +106,7 @@ export function LiveBoard({ initial, pollMs, serverNow, timeZone }: { initial: B
             ) : (
               <p className="text-muted-foreground">{t("live.decided.empty")}</p>
             )}
+            {board.archive ? <BoardArchive archive={board.archive} fmt={fmt} day={day} /> : null}
           </section>
           <section aria-labelledby="lane-settled" data-lane="settled">
             <LaneHead id="lane-settled" title={t("live.settled.title")} count={board.settled.length} lead={t("live.settled.lead")} />

@@ -438,6 +438,10 @@
       "lead": "Apa yang orang pilih, berapa lama tetamu menunggu, dan tag yang ditinggalkan pada kenalan Kipps tetamu.",
       "empty": "Belum ada keputusan."
     },
+    "archive": {
+      "title": "Larian ujian terdahulu",
+      "lead": "Permintaan dari ujian hidup sebelum {date}. Ia tiada dalam lajur, masih dikira dalam angka di atas, dan peristiwanya kekal dalam log."
+    },
     "settled": {
       "title": "Diselesaikan meja",
       "lead": "Dalam peraturan hotel, jadi tiada pengurus ditanya.",

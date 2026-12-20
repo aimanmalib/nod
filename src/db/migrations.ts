@@ -250,4 +250,18 @@ export const migrations: Migration[] = [
     // on a call that names the same request. A plain ADD COLUMN: no table is rebuilt, no row is lost.
     sql: `ALTER TABLE function_calls ADD COLUMN answered TEXT;`,
   },
+  {
+    id: 14,
+    name: "guest_phones",
+    // The guest's number per open request (Z9, D92, src/kipps/phonebook.ts), so a restart in the middle of a request still lets
+    // the decision reach the guest and the contact reach `decided` / `closed`. A new table only: nothing existing is rebuilt.
+    // The retention purge deletes every row; a deleted request takes its number with it.
+    sql: `
+      CREATE TABLE IF NOT EXISTS guest_phones (
+        escalation_id TEXT PRIMARY KEY REFERENCES escalations(id) ON DELETE CASCADE,
+        phone         TEXT NOT NULL,
+        created_at    TEXT NOT NULL
+      );
+    `,
+  },
 ];

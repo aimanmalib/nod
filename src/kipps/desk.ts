@@ -21,6 +21,7 @@ import { SqlitePms } from "@/src/pms/sqlite";
 import { BudgetGuard } from "./budget";
 import { KippsClient, kippsEnv } from "./client";
 import { loadManagers, Managers } from "./managers";
+import { PhoneBook } from "./phonebook";
 import type { Langs } from "./texts";
 
 // Everything an API function needs, built once per server process on top of the SLA desk (src/escalation/runtime.ts), so
@@ -47,8 +48,8 @@ export type Ctx = {
   csat: CsatStore;
   /** «Is it working now?» after an approved room move or repair (src/fixcheck, D34). */
   fixChecks: FixCheckStore;
-  /** Guest numbers by escalation id, in memory only (D-N11): enough to send the guest an update while the request is open. */
-  phones: Map<string, string>;
+  /** Guest numbers by escalation id, kept in SQLite so a restart mid-request keeps them (Z9, D92; Menindih D-N11). */
+  phones: PhoneBook;
   /** Site origin for decision links: NOD_PUBLIC_URL, else kit.config.json url. */
   origin: string;
   secret: string;
@@ -83,7 +84,7 @@ export function createContext(p: Parts): Ctx {
     outbox: new FollowupOutbox(p.db, p.log, now),
     csat: new CsatStore(p.db, p.log, now),
     fixChecks: new FixCheckStore(p.db, p.log, now),
-    phones: new Map(),
+    phones: new PhoneBook(p.db, now),
     origin: env.NOD_PUBLIC_URL || kit.url,
     secret: linkSecret(env.NOD_LINK_SECRET),
     now,

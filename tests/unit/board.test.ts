@@ -6,6 +6,7 @@ import { decideByLink, optionsFor } from "@/src/escalation/decide";
 import { signLink } from "@/src/escalation/links";
 import { runFunction } from "@/src/kipps/functions";
 import { deskCtx, ENV, GUEST, PRIMARY, settle } from "./kipps-fixture";
+import { NOW } from "./pms-fixture";
 
 // /board's read model (PRD §5.10): lanes, ladder position, KPIs, and what a public page must never carry. Lane sizes and the
 // ask length are read from config, never pinned.
@@ -98,6 +99,46 @@ describe("lanes", () => {
     expect(b.waiting).toHaveLength(1);
     expect(b.events).toHaveLength(3);
     expect(b.last_event).toBe(d.ctx.log.count());
+  });
+});
+
+describe("earlier test runs (Z9)", () => {
+  test("requests last changed before board.archive_before leave the lanes for a closed group; KPIs and rows stay", async () => {
+    const d = deskCtx();
+    const old = await ask(d, "14:00");
+    decide(d, String(old.escalation_id));
+    await settle();
+    d.clock.t += 60 * 60_000;
+    const cut = new Date(d.clock.t).toISOString();
+    d.clock.t += 60_000;
+    const fresh = await ask(d, "14:00", { booking_code: "NOD-0002" });
+
+    const open = readBoard(d.ctx);
+    expect(open.archive).toBeNull();
+    expect(open.decided.map((i) => i.id)).toContain(old.escalation_id);
+
+    d.ctx.nod = { ...d.ctx.nod, board: { ...d.ctx.nod.board, archive_before: cut } };
+    const b = readBoard(d.ctx);
+    expect(b.decided.map((i) => i.id)).not.toContain(old.escalation_id);
+    expect(b.waiting.map((i) => i.id)).toEqual([fresh.escalation_id]);
+    expect(b.archive).toMatchObject({ before: cut, n: 1 });
+    expect(b.archive?.items.map((i) => i.id)).toEqual([old.escalation_id]);
+    expect(b.kpis).toEqual(open.kpis);
+    expect(d.ctx.store.get(String(old.escalation_id))).toBeDefined();
+  });
+
+  test("a date still in the future archives nothing; once it has passed, the group is cut at lane_max but counts all", async () => {
+    const at = (min: number) => new Date(NOW.getTime() + min * 60_000).toISOString();
+    const d = deskCtx({ nod: (n) => ({ ...n, board: { ...n.board, lane_max: 1, archive_before: at(30) } }) });
+    await ask(d, "14:00");
+    await ask(d, "14:00", { booking_code: "NOD-0002" });
+    expect(readBoard(d.ctx).archive).toBeNull();
+    expect(readBoard(d.ctx).waiting).toHaveLength(1);
+    d.clock.t += 31 * 60_000;
+    const b = readBoard(d.ctx);
+    expect(b.waiting).toEqual([]);
+    expect(b.archive?.n).toBe(2);
+    expect(b.archive?.items).toHaveLength(1);
   });
 });
 

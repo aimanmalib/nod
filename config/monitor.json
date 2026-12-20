@@ -4,7 +4,7 @@
   "purge_path": "/api/admin/purge",
   "results_on": "2026-12-23",
   "watch_days_after_results": 11,
-  "watch_until": "2027-01-04T00:00:00+05:30",
+  "watch_until": "2027-01-07T00:00:00+05:30",
   "purge_at": "2026-12-30T00:00:00+05:30",
   "alert_after_failures": 2,
   "timeout_s": 20,
@@ -12,7 +12,7 @@
   "state": "state/monitor-state.json",
   "secrets": "state/nod.env",
   "cron_marker": "# NOD-MONITOR",
-  "cron_ends": "2027-01-05",
+  "cron_ends": "2027-01-08",
   "whatsapp": {
     "_about": "Read-only, no credits: the template list answers 404 «WhatsApp integration not found for the organization.» once the number is gone. Only the HTTP code and the template count are kept; the key comes from secrets, the host and auth header from config/nod.json kipps. Other codes (401, 5xx, timeout) are logged as unknown and change nothing.",
     "path": "/integrations/get-whatsapp-templates/",

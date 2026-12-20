@@ -55,7 +55,19 @@ export type Kpis = {
   credits: { balance: number; at: string } | null;
 };
 
-export type Board = { now: string; waiting: Item[]; decided: Item[]; settled: Settled[]; events: Tail[]; kpis: Kpis; last_event: number };
+/** Earlier test runs kept off the lanes (config/nod.json board.archive_before, Z9): newest first, at most lane_max shown. */
+export type Archive = { before: string; n: number; items: Item[] };
+
+export type Board = {
+  now: string;
+  waiting: Item[];
+  decided: Item[];
+  archive: Archive | null;
+  settled: Settled[];
+  events: Tail[];
+  kpis: Kpis;
+  last_event: number;
+};
 
 const str = (v: unknown) => (v === undefined || v === null ? "" : String(v));
 const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
@@ -102,11 +114,19 @@ export function readBoard(ctx: Ctx): Board {
   const cfg = ctx.nod.board;
   const waiting: Item[] = [];
   const decided: Item[] = [];
+  // A date still in the future archives nothing: only requests from before both the date and now are «earlier».
+  const before = cfg.archive_before ? Math.min(Date.parse(cfg.archive_before), ctx.now().getTime()) : null;
+  const archive: Archive | null = before === null ? null : { before: new Date(before).toISOString(), n: 0, items: [] };
   const ids = ctx.db.prepare("SELECT id FROM escalations ORDER BY updated_at DESC, rowid DESC LIMIT ?").all(cfg.scan_max) as { id: string }[];
   for (const { id } of ids) {
     const esc = ctx.store.get(id);
     if (!esc) continue;
     const lane = laneOf(esc);
+    if (lane && archive && before !== null && Date.parse(esc.updated_at) < before) {
+      archive.n++;
+      if (archive.items.length < cfg.lane_max) archive.items.push(item(ctx, esc));
+      continue;
+    }
     if (lane === "waiting" && waiting.length < cfg.lane_max) waiting.push(item(ctx, esc));
     if (lane === "decided" && decided.length < cfg.lane_max) decided.push(item(ctx, esc));
   }
@@ -141,6 +161,7 @@ export function readBoard(ctx: Ctx): Board {
     now: ctx.now().toISOString(),
     waiting,
     decided,
+    archive: archive && archive.n ? archive : null,
     settled,
     events,
     last_event: events[0]?.id ?? 0,

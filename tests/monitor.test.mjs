@@ -41,7 +41,7 @@ test("config dates: the purge keeps its promised day, and the cron line outlives
   assert.equal(cfg.purge_at.slice(0, 10), nod.judge_data_delete_on, "purge_at is the deletion day the site promises");
   assert.ok(Date.parse(cfg.watch_until) < ends, `TAMAT:${cfg.cron_ends} on the cron line`);
   assert.ok(Date.parse(cfg.purge_at) < ends, `TAMAT:${cfg.cron_ends} on the cron line`);
-  assert.ok(Date.parse(cfg.watch_until) >= Date.parse("2027-01-04T00:00:00+05:30"), "watched through results and demo days");
+  assert.ok(Date.parse(cfg.watch_until) >= Date.parse("2027-01-07T00:00:00+05:30"), "watched through the judging floor (2027-01-06) and demo days");
   assert.ok(cfg.alert_after_failures >= 1);
   for (const k of ["down", "up", "purge_failed", "purged"]) assert.equal(typeof cfg.alerts[k], "string", k);
 });

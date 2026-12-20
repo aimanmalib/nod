@@ -49,12 +49,14 @@ export function fakeKipps(reply: (c: Call, n: number) => Response | Promise<Resp
 }
 
 export function deskCtx(
-  o: { reply?: Parameters<typeof fakeKipps>[0]; managers?: Manager[]; env?: NodeJS.ProcessEnv; nod?: (n: NodConfig) => NodConfig } = {},
+  o: { reply?: Parameters<typeof fakeKipps>[0]; managers?: Manager[]; env?: NodeJS.ProcessEnv; nod?: (n: NodConfig) => NodConfig; path?: string } = {},
 ) {
-  const nod = o.nod ? o.nod(settings.nod) : settings.nod;
+  // The board archive frozen off, so the owner's archive date in config/nod.json hides no request these tests open.
+  const base: NodConfig = { ...settings.nod, board: { ...settings.nod.board, archive_before: null } };
+  const nod = o.nod ? o.nod(base) : base;
   const clock = { t: NOW.getTime() };
   const now = () => new Date(clock.t);
-  const w = world(":memory:", now);
+  const w = world(o.path ?? ":memory:", now);
   const store = new EscalationStore(w.db, w.log, now);
   const sla = new Sla(store, nod, settings.escalation);
   const kipps = fakeKipps(o.reply);

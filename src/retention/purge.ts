@@ -6,11 +6,11 @@ import type { EventLog } from "@/src/events/log";
 // each request (type, priority, state, outcome, times, and the structural fields listed in config/retention.json) so the board
 // and the event log keep their counts. Wiped: guest_text, ask_en, tried, every other key of fields (question_en, issue, reason,
 // ask, location …), the template slots of every follow-up (they copy the ask), and taught answers (question and answer; the
-// answer was typed by whoever acted as manager, often a judge). Guest numbers are never stored (D-N11). Called by POST
+// answer was typed by whoever acted as manager, often a judge), and every stored guest number (guest_phones, Z9, D92). Called by POST
 // /api/admin/purge, which the host monitor (scripts/monitor.mjs) sends once on config/monitor.json `purge_at`. Running it
 // twice changes nothing the second time.
 
-export type PurgeResult = { escalations: number; learned: number; followups: number };
+export type PurgeResult = { escalations: number; learned: number; followups: number; phones: number };
 
 type Retention = { keep_fields: string[]; pending_followup_detail: string };
 
@@ -68,7 +68,9 @@ export function purgeGuestText(db: Db, log: EventLog, now: Date, cfg: Retention 
          WHERE question_en <> '' OR question_norm <> '' OR answer_en <> ''`,
       )
       .run(at).changes);
-    log.append({ kind: "retention.purged", data: { escalations, learned, followups } });
-    return { escalations, learned, followups };
+    // The numbers kept so a restart mid-request could still reach the guest (src/kipps/phonebook.ts): none is needed any more.
+    const phones = Number(db.prepare("DELETE FROM guest_phones").run().changes);
+    log.append({ kind: "retention.purged", data: { escalations, learned, followups, phones } });
+    return { escalations, learned, followups, phones };
   });
 }

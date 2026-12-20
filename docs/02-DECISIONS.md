@@ -1848,3 +1848,46 @@ the old matcher). The reading (1 GET, 0 credits) and the comparison with the ser
 status `backup`, no new tag; the last change was skipped because the deploy at 03:04Z emptied the in-memory numbers (D-N11).
 Recorded as it is in `docs/LIMITS.md`; keeping numbers across restarts would undo D-N11 and is not done.
 **Way back.** Drop `--contact`; the phone search is unchanged.
+
+## D92. Guest numbers survive a restart: kept in SQLite next to the request (20 December 2026)
+
+Menindih: D-N11 (the part «a guest's number stays in memory only»). Also replaces D91's «keeping numbers across restarts would
+undo D-N11 and is not done».
+
+**Context.** On 20 December a deploy restarted the server while a human request was open. The number lived only in memory, so
+71 s later the request expired without the guest being told, the contact change was skipped (`no_contact`) and no outcome tag
+was added. A demo that a judge may try any day until results cannot lose the guest because a container restarted.
+**Decision.** Migration 14 adds `guest_phones` (request id → number, `ON DELETE CASCADE` from `escalations`); a new table
+only, no table is rebuilt (`DROP TABLE` appears in no migration, tested). `src/kipps/phonebook.ts` has the shape of the Map it
+replaces (get / has / set / delete), so no caller changed. The number stays out of git, events, logs, evidence and the board;
+it lives in the private `nod-data` volume next to the requests, and the judge-data purge (`POST /api/admin/purge`,
+`config/monitor.json purge_at`) deletes every row and reports `phones`. Tests: `tests/unit/restart-phones.test.ts` opens a
+request, closes the database, opens a new desk on the same file and runs the ladder: the guest is messaged and nothing is
+skipped (red on the code before: `expected undefined to be` the number); `tests/unit/purge-route.test.ts` checks the purge.
+**Undo.** `git revert` and redeploy the previous tag. The table stays and is ignored by the old code; the purge still empties it
+only on the new code, so delete its rows by hand (`DELETE FROM guest_phones`) if the old code runs past `purge_at`.
+
+## D93. /board keeps earlier test runs in a closed group (20 December 2026)
+
+**Context.** The live board showed three expired requests from the test runs («Nobody answered», 13 times in the page). A judge
+opening the board saw a desk where nobody answers.
+**Decision.** `config/nod.json board.archive_before` (ISO time, or `null`). Requests last changed before it leave the waiting and
+decided lanes for a closed «Earlier test runs» group under the decided lane (newest first, at most `lane_max` shown, all
+counted). Nothing is deleted; the KPIs and the event log still count them, and `evidence/` is untouched. Set to
+2026-12-20 07:00 UTC, after the last test run and before the next live run. A date still in the future archives nothing
+(the cut is the earlier of the date and now), so a mistyped date cannot hide today's requests. Words in `messages/en.json` and `ms.json`. Unit tests in
+`tests/unit/board.test.ts` (the desk fixture freezes the date to `null`, so the owner's date hides nothing there);
+`tests/e2e/board-archive.spec.ts` writes one request an hour before the configured date into the e2e server's database and
+checks the group on WebKit iPhone 13 and Chromium 1440, opened, in Malay at 320 px with no overflow.
+**Undo.** `archive_before: null` and redeploy.
+
+## D94. The demo is watched through 7 January; the judge credit reserve stays locked as long (20 December 2026)
+
+Menindih: D84 (watch until 4 January, cron line `TAMAT:2027-01-05`) and D29 (the judge credit reserve locked until 3 January).
+
+**Context.** The organisers moved the deadline (17 December) and the results date is not announced; the submission checker's
+floor for dates in tracked config is 6 January 2027.
+**Decision.** `config/monitor.json watch_until` 2027-01-07 00:00 IST, `cron_ends` 2027-01-08 (the host cron line's `TAMAT`
+moves with it); `config/budget.json judge_reserve_locked_until` 2027-01-07 23:59 IST. The purge keeps its promised day
+(30 December, `judge_data_delete_on`). Test floor in `tests/monitor.test.mjs` moved to 7 January.
+**Undo.** Put the earlier dates back.

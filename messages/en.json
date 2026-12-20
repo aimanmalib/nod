@@ -438,6 +438,10 @@
       "lead": "What a person chose, how long the guest waited for it, and the tag left on the guest's Kipps contact.",
       "empty": "No decisions yet."
     },
+    "archive": {
+      "title": "Earlier test runs",
+      "lead": "Requests from the live tests before {date}. They are off the lanes, still counted in the figures above, and their events stay in the log."
+    },
     "settled": {
       "title": "Settled by the desk",
       "lead": "Inside the hotel's rules, so no manager was asked.",

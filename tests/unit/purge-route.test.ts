@@ -47,6 +47,7 @@ describe("judge data purge", () => {
     const esc = ctx.store.open({ type: "late_checkout", priority: "P2", dedupe_key: "purge-b", guest_text: "a judge typed this", ask_en: "ask", tried: "tried" });
     const taught = ctx.learn.teach({ question_en: "Is there a rooftop pool?", answer_en: "No, a courtyard.", by: "duty" });
     expect(ctx.learn.active().some((a) => a.id === taught.id)).toBe(true);
+    ctx.phones.set(esc.id, ["+91", "90000", "00077"].join(""));
 
     const r = await post();
     expect(r.status).toBe(200);
@@ -54,6 +55,8 @@ describe("judge data purge", () => {
     expect(r.body).toMatchObject({ ok: true });
     expect(r.body.escalations).toBeGreaterThanOrEqual(2);
     expect(r.body.learned).toBeGreaterThanOrEqual(1);
+    expect(r.body.phones).toBeGreaterThanOrEqual(1);
+    expect(ctx.phones.get(esc.id)).toBeUndefined();
 
     const after = ctx.store.get(esc.id)!;
     expect({ guest_text: after.guest_text, ask_en: after.ask_en, tried: after.tried }).toEqual({ guest_text: "", ask_en: "", tried: "" });
@@ -63,7 +66,7 @@ describe("judge data purge", () => {
     expect(row).toEqual({ question_en: "", answer_en: "", revoked_by: "retention" });
     expect(ctx.db.prepare("SELECT COUNT(*) AS n FROM events WHERE kind = 'retention.purged'").get()).toEqual({ n: 1 });
 
-    expect((await post()).body).toMatchObject({ ok: true, escalations: 0, learned: 0, followups: 0 });
+    expect((await post()).body).toMatchObject({ ok: true, escalations: 0, learned: 0, followups: 0, phones: 0 });
   });
 
   test("typed text inside fields and follow-up slots is wiped too, so the board shows nothing a judge typed", async () => {
