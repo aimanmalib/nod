@@ -7,7 +7,9 @@
     "evidence/suite/offline-202612191819.json",
     "evidence/templates.json",
     "evidence/whatsapp.json",
-    "evidence/contacts/live-20261217.json"
+    "evidence/contacts/live-20261217.json",
+    "evidence/live/20261220-rerun.json",
+    "evidence/live/20261220-w3e7-attempt.json"
   ],
   "tema": [
     "app/tokens.css",
@@ -105,14 +107,14 @@
         "All eight templates approved; one card and one rating message accepted by Kipps"
       ],
       "had": [
-        "No card pushed by a live request yet; no manager decision made from a phone",
-        "Second live run: 18 of 20 right calls, 3 of 5 escalations reached the manager",
+        "A live request pushed the card, arrival unrecorded; one decision from a WhatsApp link, guest not told",
+        "Second live run: 18 of 20 right calls, 3 of 5 escalations reached the manager; four re-asked after fixes: 4 of 4",
         "Voice call to the manager built and tested, switched off"
       ],
       "langkah": [
         {
-          "nama": "Cards from live requests",
-          "buka": "A real request pushes the card and the manager decides from the phone."
+          "nama": "Close the loop live",
+          "buka": "The guest hears the manager's decision in the same WhatsApp chat."
         },
         {
           "nama": "Measure live chats",
