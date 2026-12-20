@@ -120,7 +120,9 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   [steps](../evidence/live/20261219-escalation-w3e4.json)). The inbox is now also served as `manager_cards`, a function
   entered fresh with `phone` optional like the ones Kipps delivers, and rule 11 names it (D77). On the fifth attempt no call
   reached the server at all: Kipps marked `request_action` failed with the same message, though the same URL had worked an
-  hour earlier, and «cards» called no function ([reading](../evidence/live/20261219-w3e5-attempt.json)). In judge mode the
+  hour earlier, and «cards» called no function ([reading](../evidence/live/20261219-w3e5-attempt.json)). On the sixth attempt
+  (19 December, 17:04 UTC) again no call reached the server: «judge mode» was answered with no function call, and Kipps marked
+  `request_action` and then `manager_cards` failed with the same message ([reading](../evidence/live/20261219-w3e6-attempt.json)). In judge mode the
   `request_action` reply now ends with the decision link, so the judge approves without a second call (D78). Approval from
   WhatsApp is not yet shown. The last call from a Kipps chat reached the server at 15:03 UTC on 19 December; since then
   only probes and smoke tests have, through the same public path, while Kipps showed «Could not reach the external service
@@ -147,8 +149,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   arrived and later ones did not; where they stop is not visible from the server. On the tenth attempt (20 December, 15:48
   UTC, v1.0.8) the same happened: «judge mode» reached the server, and the late-checkout ask, sent once more a minute after
   Kipps marked it failed, was marked failed both times and never arrived ([try](../evidence/live/20261220-w3e10-attempt.json)).
-  Eleven windows are in the server's call rows: three runs got every call through and the eight tries from 19 December
-  11:52 UTC on got at most two. Two of the good runs started between 02:00 and 04:30 UTC (19 and 20 December, one of them
+  Twelve windows are in the server's call rows: three runs got every call through and the nine tries from 19 December
+  11:52 UTC on, all between 07:54 and 17:11 UTC, got at most two. Two of the good runs started between 02:00 and 04:30 UTC (19 and 20 December, one of them
   after a `judge_mode` call); the third, on 18 December, started at 09:11 UTC, inside the hours of the failed tries, and got
   all 13 calls through. So the hour of day does not explain the failures, there is no measured cause, and starting the
   eleventh try in the morning is a trial, not a proven rule.

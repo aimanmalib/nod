@@ -87,7 +87,7 @@ same message once more, as Kipps's own message asks; note it in the send log as 
 same message ends the try: read it back and stop (D98).
 
 As a trial, start a full-escalation try between 02:00 and 03:30 UTC when one is due. The two runs that started between 02:00
-and 04:30 UTC got every call through and every try between 07:54 and 16:13 UTC since 19 December got at most two, but the run
+and 04:30 UTC got every call through and every try between 07:54 and 17:11 UTC since 19 December 11:52 UTC got at most two, but the run
 that started at 09:11 UTC on 18 December got all 13 calls through, so the hour is not a proven cause
 (`evidence/live/20261220-w3e10-attempt.json`, D99).
 

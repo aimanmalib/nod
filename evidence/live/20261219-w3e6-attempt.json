@@ -1,0 +1,29 @@
+{
+  "question": "In the sixth try at one full escalation on WhatsApp (19 December, v1.0.3), with rule 5 telling the agent to send the decision line unchanged, did any function call reach the server?",
+  "measured_at": "2026-12-20T17:10:00Z",
+  "window": {
+    "from": "2026-12-19T17:04:43Z",
+    "to": "2026-12-19T17:11:38Z"
+  },
+  "before_the_try": "v1.0.3 was live; the instructions of commit f4bf779 (rule 5: send the decision line unchanged) were saved and shown active from 17:03:32Z, unchanged after a reload; automatic response on; the Kipps API listed no missing function",
+  "instructions": "D78's rule 5 (in judge mode the request_action reply ends with the decision link, sent unchanged)",
+  "messages_sent": 3,
+  "messages_planned": 4,
+  "server": {
+    "function_calls": 0,
+    "requests_opened": 0,
+    "events": 0,
+    "escalations": 0,
+    "other_method_calls_logged": "GETs on the function path from outside by the stand-in after the try, each answered 405 in about 0.14 s, with no CDN challenge",
+    "last_function_call_before": "2026-12-19T16:36:38Z (an internal probe, no sender); the last call from a Kipps chat was 15:03:43Z in the fourth try",
+    "first_function_call_after": "2026-12-19T17:52:41Z (an internal probe, no sender)"
+  },
+  "judge_mode_reply": "«judge mode» was answered with a judge-mode greeting naming a stay, with no function line in the Kipps inbox and no call on the server",
+  "late_checkout_call_in_kipps_inbox": "request_action Failed; parameters sent in full; response: «Could not reach the external service right now, please try again in a moment.»",
+  "cards_reply": "«cards» called manager_cards this time, and the Kipps inbox marked it failed with the same message",
+  "cards_reply_decision_links": 0,
+  "outcome": "not complete: no call of any function reached the server during the try; there was nothing to approve and the follow-up message was not sent",
+  "reading": "the same as the fifth try: Kipps called request_action and manager_cards and marked both failed, while the function path answered from outside; where the calls stop is not visible from the server",
+  "source": "read-only copy of the server database (function_calls, events, escalations and every other dated table: no row in the window; function_calls ids 47 at 16:36:38Z and 48 at 17:52:41Z bracket it), the container log for the window, and the stand-in's report and screenshots of the chat and the Kipps inbox (not kept in the repo: they show the chat)",
+  "note": "Read back on 20 December, after the window count had missed it. No guest text beyond what is described, no number and no link is kept. The hotel and stay are fictional (judge mode, fast clock)."
+}

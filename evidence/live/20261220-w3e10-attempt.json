@@ -24,7 +24,7 @@
     "runs_with_every_call_received": [
       { "from": "2026-12-18T09:11:11Z", "to": "2026-12-18T09:42:11Z", "calls_received": 13 },
       { "from": "2026-12-19T03:16:01Z", "to": "2026-12-19T04:14:46Z", "calls_received": 21, "first_call": "judge_mode" },
-      { "from": "2026-12-20T02:15:10Z", "to": "2026-12-20T02:35:53Z", "calls_received": 9 }
+      { "try": 7, "from": "2026-12-20T02:15:10Z", "to": "2026-12-20T02:35:53Z", "calls_received": 9 }
     ],
     "tries_with_at_most_two_calls_received": [
       { "try": 1, "window_utc": "2026-12-19 11:52-11:56", "calls_received": 0 },
@@ -32,11 +32,12 @@
       { "try": 3, "window_utc": "2026-12-19 13:33-13:46", "calls_received": 0 },
       { "try": 4, "window_utc": "2026-12-19 15:02-15:07", "calls_received": 2 },
       { "try": 5, "window_utc": "2026-12-19 16:08-16:13", "calls_received": 0 },
+      { "try": 6, "window_utc": "2026-12-19 17:04-17:11", "calls_received": 0 },
       { "try": 8, "window_utc": "2026-12-20 07:54-08:08", "calls_received": 2 },
       { "try": 9, "window_utc": "2026-12-20 09:34-09:44", "calls_received": 1 },
       { "try": 10, "window_utc": "2026-12-20 15:48-15:53", "calls_received": 1 }
     ],
-    "reading": "eleven windows are in the server rows: three runs got every call through (18 December 09:11 UTC, 13 calls; 19 December 03:16 UTC, 21 calls, after a judge_mode call like tries 8 to 10, so judge_mode is not what stops the later calls; 20 December 02:15 UTC, 9 calls) and the eight tries from 19 December 11:52 UTC to 20 December 15:53 UTC got at most two calls through. The 18 December run started at 09:11 UTC, inside the 07:54 to 16:13 UTC hours of the failed tries, and got all 13 calls through, so the hour of day does not explain the failures; the two good runs since then both started between 02:00 and 04:30 UTC. Starting the eleventh try in that window is a trial, not a proven rule, and there is no measured cause: where the calls stop is inside Kipps or the CDN and is not visible from the server",
+    "reading": "twelve windows are in the server rows: three runs got every call through (18 December 09:11 UTC, 13 calls; 19 December 03:16 UTC, 21 calls, after a judge_mode call like tries 8 to 10, so judge_mode is not what stops the later calls; 20 December 02:15 UTC, 9 calls) and the nine tries from 19 December 11:52 UTC to 20 December 15:53 UTC got at most two calls through. The 18 December run started at 09:11 UTC, inside the 07:54 to 17:11 UTC hours of the failed tries, and got all 13 calls through, so the hour of day does not explain the failures; the two good runs since then both started between 02:00 and 04:30 UTC. Starting the eleventh try in that window is a trial, not a proven rule, and there is no measured cause: where the calls stop is inside Kipps or the CDN and is not visible from the server",
     "source": "function_calls rows of a copy of the server database (chat calls only; the in-container route probes of 19 December 14:34Z are left out) and the earlier attempt files"
   },
   "what_was_checked_on_the_server": "no container restart (started 09:00:33Z, restart count 0) and no log line in the window; a POST to the public function path with a late-checkout body of the same shape and a wrong path secret, sent three times from the host at 16:0xZ, reached the server each time (404 from the server in 0.07 to 0.16 s and one refused-call line each), so the CDN does not stop that body from this address; the Nod Desk agent read through the Kipps API at 16:0xZ has an empty error field and the instructions version saved at 02:13Z still active",
