@@ -61,7 +61,7 @@ export const requestAction: Fn = (ctx, input) => {
   ctx.rate.hit(code, now);
   // A manager decided this booking's last request and the guest has not heard it in the chat (X2a, ./answered.ts): the same type
   // again is the guest asking how it went, so the decision is the whole answer; any other request carries it in front.
-  const prior = unansweredDecision(ctx, code ?? "");
+  const prior = unansweredDecision(ctx, code ?? "", type);
   if (prior && prior.type === type) {
     const said = answerDecision(ctx, prior, "request_action");
     return ok({ result: "answered", escalation_id: prior.id, answered_request: prior.id, state: prior.state, outcome: prior.outcome, reply: said });

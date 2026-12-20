@@ -120,7 +120,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   executed it. The guest was not told: that request had no contact to write to, and the next message («Any news on my late
   checkout?») asked for a time instead of returning a decision ([try](../evidence/live/20261220-w3e7-attempt.json),
   [steps](../evidence/live/20261220-escalation-w3e7.json)). Two replies that called a request a duplicate quoted its internal id
-  to the guest.
+  to the guest. Both are changed in v1.0.7 (D90): the next call on the stay now carries a decision made on any of its requests,
+  and duplicate replies no longer name the id; this has not been run on WhatsApp since.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.

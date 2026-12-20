@@ -54,7 +54,8 @@ export function hintText(d: Decision, t: GuestLang, c: HintContext): string {
       return fill(t.hint.refused, { clause });
     }
     case "duplicate":
-      return fill(t.hint.duplicate, { escalation_id: d.of });
+      // The internal request id stays out of the guest's sentence (D89: «esc_…» was quoted in the chat); the agent still gets it.
+      return fill(t.hint.duplicate, {});
     case "busy":
       return t.hint.busy;
     case "manager":

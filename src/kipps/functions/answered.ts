@@ -27,12 +27,23 @@ export function bookingOf(ctx: Ctx, input: Input): string {
 /** Does the request carry a decision the guest can be told? */
 export const hasDecision = (esc: Escalation) => FINAL.has(esc.state) && (Boolean(esc.outcome) || esc.state === "expired");
 
-/** The booking's newest request when it has a decision the guest has not been given in the chat yet. */
-export function unansweredDecision(ctx: Ctx, code: string): Escalation | null {
+/** Has the guest been told this request's decision? A manager deciding after an earlier answer (a request that ran out to its
+ *  default and was then decided from a card) is news again, so the answer must come after the decision. */
+function told(ctx: Ctx, esc: Escalation): boolean {
+  const at = ctx.store.lastEventAt(esc.id, ANSWERED_EVENT);
+  return at !== null && (!esc.decided_at || at >= esc.decided_at);
+}
+
+const decidedAt = (e: Escalation) => e.decided_at ?? e.updated_at;
+
+/** A decision on the booking the guest has not been given in the chat yet: any of its requests, not only the newest (the live
+ *  try of D89 decided an older request while newer ones were open, and the guest never heard it). One of the same type as the
+ *  call comes first; otherwise the most recently decided one. */
+export function unansweredDecision(ctx: Ctx, code: string, type?: string): Escalation | null {
   if (!code) return null;
-  const esc = ctx.store.latestFor(code);
-  if (!esc || !hasDecision(esc)) return null;
-  return ctx.store.hasEvent(esc.id, ANSWERED_EVENT) ? null : esc;
+  const waiting = ctx.store.forBooking(code).filter((e) => hasDecision(e) && !told(ctx, e));
+  const same = type ? waiting.find((e) => e.type === type) : undefined;
+  return same ?? waiting.sort((a, b) => decidedAt(b).localeCompare(decidedAt(a)))[0] ?? null;
 }
 
 /** Mark the request answered by `fn` and return the guest's sentence about its decision. */

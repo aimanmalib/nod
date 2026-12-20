@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-20
+
+### Fixed
+- A manager's decision on any request of the stay, not only the newest, is carried in the guest's next `request_action` or
+  `answer_lookup` reply, once; a decision made after the guest heard the expiry default is told again (D90).
+- The duplicate reply no longer quotes the internal request id to the guest, in all four language files (D90).
+
 ## [1.0.6] - 2026-12-20
 
 ### Changed

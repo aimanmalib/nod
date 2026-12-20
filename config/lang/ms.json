@@ -5,7 +5,7 @@
     "needs_info": "Saya perlukan satu butiran lagi dahulu: {field}.",
     "sent_to_manager": "Saya sudah bertanya kepada pengurus bertugas. Anda akan menerima jawapan dalam {eta_min} minit.",
     "refused": "Saya tidak dapat melakukannya di sini. {clause}",
-    "duplicate": "Permintaan anda {escalation_id} sudah ada pada pengurus. Saya akan beritahu sebaik sahaja beliau memutuskan.",
+    "duplicate": "Permintaan anda sebelum ini sudah ada pada pengurus. Saya akan beritahu sebaik sahaja beliau memutuskan.",
     "busy": "Kaunter sangat sibuk sekarang. Sila hantar mesej anda semula dalam beberapa minit.",
     "handover": "Seorang pengurus sedang mengendalikan perkara ini sendiri dan akan membalas dalam sembang ini.",
     "safety": "Saya sudah memaklumkan petugas di kaunter sekarang. {emergency}"

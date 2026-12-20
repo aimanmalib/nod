@@ -5,7 +5,7 @@
     "needs_info": "I need one more detail first: {field}.",
     "sent_to_manager": "I have asked the duty manager. You should hear back within {eta_min} minutes.",
     "refused": "I cannot do that here. {clause}",
-    "duplicate": "Your request {escalation_id} is already with the manager. I will tell you as soon as they decide.",
+    "duplicate": "Your earlier request is already with the manager. I will tell you as soon as they decide.",
     "busy": "The desk is very busy right now. Please send your message again in a few minutes.",
     "handover": "A manager is handling this personally and will reply in this chat.",
     "safety": "I have alerted a person at the desk now. {emergency}"

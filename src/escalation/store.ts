@@ -123,6 +123,18 @@ export class EscalationStore {
     return r ? parse(r) : null;
   }
 
+  /** Every escalation for a booking, newest first: the requests whose decision the guest may not have heard yet (X13, D90). */
+  forBooking(bookingCode: string): Escalation[] {
+    const rows = this.db.prepare("SELECT * FROM escalations WHERE booking_code = ? ORDER BY created_at DESC, rowid DESC").all(bookingCode.trim().toUpperCase()) as Row[];
+    return rows.map(parse);
+  }
+
+  /** When an event of this kind was last logged for the escalation, or null. */
+  lastEventAt(id: string, kind: string): string | null {
+    const r = this.db.prepare("SELECT at FROM events WHERE ref = ? AND kind = ? ORDER BY at DESC, id DESC LIMIT 1").get(id, kind) as { at: string } | undefined;
+    return r?.at ?? null;
+  }
+
   /** An escalation stopped at incomplete with this dedupe key: the agent's next call fills it instead of opening another. */
   incompleteFor(key: string): Escalation | null {
     const r = this.db.prepare("SELECT * FROM escalations WHERE dedupe_key = ? AND state = 'incomplete' ORDER BY created_at DESC LIMIT 1").get(key) as Row | undefined;

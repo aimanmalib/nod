@@ -1819,3 +1819,19 @@ recorded. Two faults seen in the try are left for a separate change: a duplicate
 guest, and the guest of a decided request with no contact is not told.
 
 **Undo.** `git revert` the commit; the reading files stay as a record.
+
+## D90. A decision on any request of the stay reaches the guest; duplicate replies drop the internal id (20 December 2026)
+**Context.** Two faults from the seventh try (D89). (1) The duty manager decided an older request on the stay (a compensation
+complaint) while newer requests were open; X2a (D80) only looked at the stay's newest request, so the guest's next call
+(«Any news on my late checkout?», needs_info) carried nothing. A request that ran out to its default and was told to the guest,
+then decided from a card, was also never told again. (2) The `duplicate` sentence in `config/lang/*.json` filled
+`{escalation_id}`, so the guest read an internal `esc_…` id.
+
+**Decision.** `unansweredDecision` (`src/kipps/functions/answered.ts`) looks at every request of the booking
+(`store.forBooking`) that has a decision the guest has not heard since it was made (`guest.answered` at or after `decided_at`);
+a request of the same type as the call comes first, else the most recently decided. The `duplicate` sentence in the four
+language files says «your earlier request» and is filled with no id; the function result still carries `escalation_id` for the
+agent. Tests: `tests/unit/answered-older.test.ts` (seven cases, all red on the code before this change). Not yet shown on
+WhatsApp: no live run after this change.
+
+**Undo.** `git revert` the commit and redeploy the previous tag (`deploy/deploy.sh --rollback`).
