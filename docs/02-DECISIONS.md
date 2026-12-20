@@ -1954,9 +1954,12 @@ reached the server and no request was opened (`evidence/live/20261220-w3e10-atte
 log line, and a POST of the same body shape to the public function path (wrong path secret) reached the server three times out
 of three from the host. The server's call rows show a time pattern: the runs that started at 03:16 UTC on 19 December and
 02:15 UTC on 20 December got every call through (21 and 9), the first after a `judge_mode` call, so `judge_mode` does not stop
-the later calls; every try since 19 December 11:52 UTC that ran between 07:54 and 16:13 UTC got at most two through.
+the later calls; every try since 19 December 11:52 UTC that ran between 07:54 and 16:13 UTC got at most two through. The run
+that started at 09:11 UTC on 18 December is a counter-example: it fell inside those hours and got all 13 calls through, so the
+hour of day is not shown to be the cause (eleven windows in all: three good runs, eight tries with at most two calls).
 **Decision.** No server change: the fault is still not on a path the server can see. `docs/LIMITS.md` says ten attempts and
-states the pattern as a pattern. The eleventh try keeps the recipe and starts between 02:00 and 03:30 UTC on Monday 21 December
+states the pattern as a pattern, with the 18 December counter-example. As a trial only, the eleventh try keeps the recipe and
+starts between 02:00 and 03:30 UTC on Monday 21 December
 (10:00 to 11:30 Malaysia time); `docs/LIVE-RUN.md` names that window. If it fails in that window too, the window rule is wrong and
 is removed with the twelfth try.
 **Undo.** Remove the LIVE-RUN window paragraph; the evidence file and LIMITS lines stay as a record.

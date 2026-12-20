@@ -147,9 +147,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   arrived and later ones did not; where they stop is not visible from the server. On the tenth attempt (20 December, 15:48
   UTC, v1.0.8) the same happened: «judge mode» reached the server, and the late-checkout ask, sent once more a minute after
   Kipps marked it failed, was marked failed both times and never arrived ([try](../evidence/live/20261220-w3e10-attempt.json)).
-  The two runs that started between 02:00 and 04:30 UTC (19 and 20 December) got every call through, one of them after a
-  `judge_mode` call; every try between 07:54 and 16:13 UTC since 19 December got at most two. That is a pattern over nine
-  windows, not a measured cause.
+  Eleven windows are in the server's call rows: three runs got every call through and the eight tries from 19 December
+  11:52 UTC on got at most two. Two of the good runs started between 02:00 and 04:30 UTC (19 and 20 December, one of them
+  after a `judge_mode` call); the third, on 18 December, started at 09:11 UTC, inside the hours of the failed tries, and got
+  all 13 calls through. So the hour of day does not explain the failures, there is no measured cause, and starting the
+  eleventh try in the morning is a trial, not a proven rule.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.
