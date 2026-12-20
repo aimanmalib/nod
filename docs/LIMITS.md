@@ -219,7 +219,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   that PIN (`evidence/spikes/S10-two-step.json`).
 - **The limit.** The PIN was set during Kipps signup and Kipps does not return it; the number was rented for a one-time SMS
   code. If Meta asks to verify the number again, Nod cannot receive the code, and only Kipps can re-register it. Nod does
-  not overwrite the PIN, because Kipps' «Re-Register» would then fail (D96).
+  not overwrite the PIN, because Kipps' «Re-Register» would then presumably fail (D96).
 - **Lifting it.** A number the business keeps for good, connected through the same Kipps signup.
 
 ## The /try page: a walkthrough, not a live chat

@@ -1917,9 +1917,9 @@ the results (planned anyway).
 number can no longer receive an SMS code (the rental was a one-time code). The plan was to set a PIN through the Cloud API.
 Measured read-only (`evidence/spikes/S10-two-step.json`, 0 credits): the number is `CLOUD_API`, `CONNECTED`, `VERIFIED`,
 `LIVE`. Meta's registration call requires a 6-digit pin and makes it the two-step PIN, so the number already has one, chosen
-during Kipps signup. Kipps does not return it; its dashboard has a «Re-Register» action that needs it.
+during Kipps signup. Kipps does not return it; its dashboard has a «Re-Register» action that presumably needs it (inferred from the PIN that Meta's register call requires).
 **Decision.** Nod does not call `POST /<phone-number-id>` with a new pin. Overwriting it would leave Kipps holding a PIN that
-no longer matches, so «Re-Register» would fail at the moment it is needed. No PIN is stored in Nod.
+no longer matches, so «Re-Register» would presumably fail at the moment it is needed. No PIN is stored in Nod.
 **Status.** Two-step verification on; the PIN is the one Kipps used. Written in `docs/LIMITS.md`.
 **Undo.** Set a new PIN with `POST /<phone-number-id>` `{"pin": …}` and keep it in `state/` (0600); re-registering then has
 to be done with that PIN, not from the Kipps dashboard.
