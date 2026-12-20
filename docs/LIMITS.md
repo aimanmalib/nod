@@ -97,7 +97,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (`/api/health` `managers: 1`) and `manager_inbox` is on the live agent (`evidence/templates.json`). Neither 20-message run
   has a `manager_inbox` call; on 20 December «cards» from the manager's chat called `manager_cards`, which listed two waiting
   requests with their links ([try](../evidence/live/20261220-w3e7-attempt.json)).
-- **The full loop on WhatsApp: eight attempts, not complete.** On 19 December a third short run (a late-checkout ask, then «cards»
+- **The full loop on WhatsApp: nine attempts, not complete.** On 19 December a third short run (a late-checkout ask, then «cards»
   from the manager's phone, in the same chat as run 2) got two replies and no function call: the server holds no call,
   event or request for that window ([reading](../evidence/live/20261219-w3e-attempt.json)). The agent said the duty manager
   had been asked and listed three decision links that do not exist, copied from earlier in the chat. With no request there
@@ -140,6 +140,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   currency set), as it refused the satisfaction question; the follow-up «Any news on my late checkout?» was marked failed in
   Kipps («Could not reach the external service right now») with no call reaching the server
   ([try](../evidence/live/20261220-w3e8-attempt.json), [steps](../evidence/live/20261220-escalation-w3e8.json)).
+  On the ninth attempt (20 December, 09:35 UTC, v1.0.8) «judge mode» reached the server, but the late-checkout ask two
+  minutes later and «cards» after it were marked failed in Kipps with the same message and never reached it, so no request
+  was opened. The server did not restart and logged no refused call in that window
+  ([try](../evidence/live/20261220-w3e9-attempt.json)). In the eighth and ninth attempts the first call or two of the chat
+  arrived and later ones did not; where they stop is not visible from the server.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.

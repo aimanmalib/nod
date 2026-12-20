@@ -1933,3 +1933,15 @@ again: same line, no transcript, no function call (`evidence/live/voice-note-202
 budget) and does not claim voice notes anywhere; `docs/LIMITS.md` states both read-backs. The switch is left on, since a voice
 note costs credits only when one is sent.
 **Undo.** Turn the switch off in the Kipps dashboard (Agents > Nod Desk > AI).
+
+## D98. The ninth try is read back; a failed call is sent once more before a try ends (20 December 2026)
+
+**Context.** In the ninth try (09:35 UTC, v1.0.8) «judge mode» reached the server; the late-checkout ask two minutes later and
+«cards» were marked «Could not reach the external service right now, please try again in a moment» in Kipps and never reached
+it, so no request was opened (`evidence/live/20261220-w3e9-attempt.json`). Checked on the server: no container restart, no
+refused or wrong-method line, no rate limit on the proxy route, health answering in under 0.2 s from outside. Where the calls
+stop is not visible from here; the Cloudflare security events need a permission the read-only token does not have.
+**Decision.** No server change: there is no measured fault on our side to fix. `docs/LIMITS.md` says nine attempts.
+`docs/LIVE-RUN.md` adds one rule for the stand-in: after a «Could not reach» failure, wait one minute and send the same message
+once more, as Kipps's own text asks; a second failure ends the try. The tenth try runs on the same recipe.
+**Undo.** Remove the LIVE-RUN paragraph; the evidence file and LIMITS lines stay as a record.

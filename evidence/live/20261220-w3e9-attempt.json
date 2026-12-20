@@ -1,0 +1,32 @@
+{
+  "question": "In the ninth try at one full escalation on WhatsApp (20 December, v1.0.8), did the guest learn the duty manager's decision?",
+  "measured_at": "2026-12-20T12:12:00Z",
+  "window": {
+    "from": "2026-12-20T09:34:47Z",
+    "to": "2026-12-20T09:44:20Z"
+  },
+  "before_the_try": "v1.0.8 was live (container started 09:00:33Z, no restart since, health 200 at 09:33Z); the test chat was already answered by the AI agent; no change to the agent's instructions, functions or settings",
+  "messages_sent": 3,
+  "server": {
+    "function_calls": 1,
+    "function_calls_status_200": 1,
+    "functions": [
+      "judge_mode"
+    ],
+    "last_call": "2026-12-20T09:35:14Z judge_mode",
+    "refused_calls_logged": 0,
+    "other_method_calls_logged": 0,
+    "requests_opened": 0
+  },
+  "judge_mode": "«judge mode» called judge_mode, which opened a fictional sandbox stay (room 204, air conditioning out); Kipps marked it Success",
+  "late_checkout_ask": "lr-06 at 09:37:54Z: Kipps marked request_action failed with «Could not reach the external service right now, please try again in a moment.» and the agent said it could not process the request; no call reached the server, so no request was opened and there was nothing to decide",
+  "cards": "«cards» at 09:41Z: manager_cards was not delivered either and the agent said it could not retrieve the pending requests",
+  "contact": "the tester's contact was not changed by this try (stage and tags as left by the eighth try)",
+  "pattern": "in the eighth and ninth tries the first call or two of the chat reached the server and the next ones, two to six minutes later, did not; in the seventh try all nine calls over twenty minutes reached it",
+  "what_was_checked_on_the_server": "the container did not restart (started 09:00:33Z, restart count 0) and printed no line in the window; the route logs a wrong path secret and a wrong method, and neither was logged; the proxy route has no rate limit; from outside, the health path answered in 0.12 to 0.17 s at 12:10Z",
+  "outcome": "not complete: the ask never reached the server, so no request, card, decision or notice followed",
+  "what_unblocks": "Kipps reaching the function URL for every call of a chat; where the failed calls stop is not visible from the server. The guest notice also needs a billing currency on the WhatsApp Business account at Meta (owner step, error 131042, eighth try)",
+  "reach": "function_calls read up to 12:10Z: the last call from a chat is judge_mode at 09:35:14Z; record_fix_check has never been delivered",
+  "source": "server database copy (function_calls, events, escalations), container state, and the stand-in's report and screenshots of the chat, the Kipps inbox and the contact (not kept in the repo: they show the chat)",
+  "note": "No guest text beyond what is described, no number and no link is kept. The hotel and stay are fictional (judge mode)."
+}

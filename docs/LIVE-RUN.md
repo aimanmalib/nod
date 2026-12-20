@@ -80,6 +80,12 @@ dashboard, copied from a function that does arrive (`kipps/APPLY.md` step 5, D76
 (`manager_cards`, D77); a call with a method other than POST now leaves a log line (`function call with method …`).
 Checks: `src/live/escalation.ts`, `tests/unit/live-escalation.test.ts`.
 
+A function that has arrived before can still fail in the middle of a chat: in the eighth and ninth tries the first call or two
+arrived and the next ones, minutes later, were marked «Could not reach the external service right now, please try again in a
+moment» with no row on the server (`evidence/live/20261220-w3e9-attempt.json`). When that happens, wait one minute and send the
+same message once more, as Kipps's own message asks; note it in the send log as a resend of the same id. A second failure of the
+same message ends the try: read it back and stop (D98).
+
 ### The send log
 
 Kipps returns only the last 10 messages of a WhatsApp conversation (measured 18 Dec 2026: 10 of 46, `has_more_messages: true`;
