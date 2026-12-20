@@ -30,6 +30,18 @@
       "balance": 930.6,
       "source": "dashboard",
       "note": "Same reading after lr-20 (stable at 04:24Z); evidence/live/20261219.json credits."
+    },
+    {
+      "at": "2026-12-20T07:44Z",
+      "balance": 882.7,
+      "source": "dashboard",
+      "note": "Kipps Wallet, read with the voice number price before the eighth escalation try (evidence/spikes/S8-price.json)."
+    },
+    {
+      "at": "2026-12-20T08:08Z",
+      "balance": 877.3,
+      "source": "dashboard",
+      "note": "Same wallet after the eighth escalation try: 4 guest messages, AI replies and template sends (evidence/live/20261220-w3e8-attempt.json)."
     }
   ],
   "spent": [
@@ -68,6 +80,12 @@
       "use": "development",
       "credits": null,
       "what": "W5: one POST send-template nod_manager_card_short_en (sample slots) to the duty manager test number, answered 200 (evidence/templates/send-20261219.json); spend read in the dashboard, the wallet path answers 404 to the key"
+    },
+    {
+      "at": "2026-12-20T08:08Z",
+      "use": "live_run",
+      "credits": 5.4,
+      "what": "Eighth escalation try on WhatsApp (judge mode, late checkout): 882.70 before, 877.30 after"
     }
   ]
 }

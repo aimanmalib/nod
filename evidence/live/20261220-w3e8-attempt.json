@@ -1,0 +1,30 @@
+{
+  "question": "In the eighth try at one full escalation on WhatsApp (20 December, v1.0.7), did the guest learn the duty manager's decision?",
+  "measured_at": "2026-12-20T08:30:00Z",
+  "window": {
+    "from": "2026-12-20T07:54:54Z",
+    "to": "2026-12-20T08:08:59Z"
+  },
+  "before_the_try": "the test chat was still in manual reply from the seventh try's handover and was switched back to the AI agent; no change to the agent's instructions or functions",
+  "messages_sent": 4,
+  "server": {
+    "function_calls": 2,
+    "function_calls_status_200": 2,
+    "functions": [
+      "judge_mode",
+      "request_action"
+    ],
+    "last_call": "2026-12-20T07:58:17Z request_action (sent_to_manager)",
+    "refused_calls_logged": 0
+  },
+  "judge_mode": "«judge mode» called judge_mode, which opened a fictional sandbox stay (room 204, air conditioning out)",
+  "late_checkout_ask": "lr-06 called request_action; the request went to the duty manager and the reply ended with the decision link, so «cards» was not needed",
+  "decision": "the stand-in, as duty manager, approved from that link about three minutes later (checkout 11:00 to 14:00 for half a night's rate); the server recorded decided, executed and closed at 08:01:07Z and saved the guest's contact with stage closed and tag nod:late_checkout:approved",
+  "guest_notice": "the server sent the decision as nod_request_notice_en at 08:01:11Z and Kipps accepted it; Meta did not deliver it: delivery_failed, error 131042 «Business eligibility payment issue» (the WhatsApp Business account has no billing currency set). The update notice at 07:59:21Z and the satisfaction question nod_csat_en at 08:02:11Z failed with the same code. Plain AI replies in the open chat arrived",
+  "follow_up": "«Any news on my late checkout?» at 08:03:52Z: Kipps marked request_action failed twice with «Could not reach the external service right now» and the agent said it could not check; no call reached the server after 07:58:17Z, so the reply that carries the decision was never asked for",
+  "outcome": "not complete: asked, sent to the manager, decided, executed and closed from a link in WhatsApp; the guest was not told, because Meta refused every template (131042) and the follow-up call did not reach the server",
+  "what_unblocks": "a billing currency on the WhatsApp Business account at Meta (owner step) lets the notices and cards arrive; the follow-up path needs Kipps to reach the function URL, which worked for the first two calls of the same try",
+  "steps": "evidence/live/20261220-escalation-w3e8.json",
+  "source": "server database copy (function_calls, events, escalations), and the stand-in's report and screenshots of the chat, the Kipps inbox and the contact (not kept in the repo: they show the chat). The container prints no request log for this window",
+  "note": "No guest text beyond what is described, no number and no link is kept. The hotel and stay are fictional (judge mode)."
+}
