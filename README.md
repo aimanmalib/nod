@@ -44,7 +44,7 @@ Two minutes, nothing to install:
 
 To run the whole server on your machine: `bash demo/run.sh` (Docker only; [Run it](#run-it)).
 
-WhatsApp number connected ([reading](evidence/whatsapp.json)); second live run (19 Dec): 18 of 20 right calls, 3 of 5 escalations reached the manager ([run](evidence/live/20261219.json), [Limits](#limits)); the four it missed or answered badly, asked again after a fix (20 Dec): 4 of 4 right calls ([re-run](evidence/live/20261220-rerun.json)).
+WhatsApp number connected ([reading](evidence/whatsapp.json)); second live run (19 Dec): 18 of 20 right calls, 3 of 5 escalations reached the manager ([run](evidence/live/20261219.json), [Limits](#limits)); four re-asked after fixes: 4 of 4 ([re-run](evidence/live/20261220-rerun.json)).
 
 ## The problem
 
@@ -174,8 +174,8 @@ Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platf
 
 | Works today | Not yet |
 |---|---|
-| Kipps agent `Nod Desk` with ten API functions; second live run: 18 of 20 right calls ([run](evidence/live/20261219.json)); four asked again after a fix: 4 of 4 ([re-run](evidence/live/20261220-rerun.json)) | 2 of 5 escalations missed, 1 sent up that did not need to; one manager decision made from a link the agent returned in WhatsApp, but the guest was not told ([try](evidence/live/20261220-w3e7-attempt.json)) |
-| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Card and guest notice approved; on 20 December a live request pushed a card and the guest notice, Kipps accepted them, arrival not recorded ([try](evidence/live/20261220-w3e7-attempt.json)) |
+| Kipps agent `Nod Desk` with ten API functions; second live run: 18 of 20 right calls ([run](evidence/live/20261219.json)) | 2 of 5 escalations missed, 1 sent up that did not need to; one decision from a WhatsApp link, guest not told ([try](evidence/live/20261220-w3e7-attempt.json)) |
+| WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Card and guest notice approved; a live request pushed both, arrival unrecorded ([try](evidence/live/20261220-w3e7-attempt.json)) |
 | Contacts saved 24 times from a real WhatsApp chat ([events](evidence/live/20261219-events.json)) | `guest_context` not yet called from a chat |
 | Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Rating question approved, sent once to the duty manager, not yet to a guest |
 | n8n flow file checked against the published node packages | Not run inside an n8n instance |
