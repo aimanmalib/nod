@@ -57,6 +57,7 @@ On 19 December I sent 20 scripted guest messages to the bot on WhatsApp. The age
 | Eight templates approved, the manager card (`nod_manager_card_btn_en`, `nod_manager_card_short_en`) among them; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |
 | n8n workflow on the official Kipps node | `n8n/nod-follow-up.json`, `evidence/n8n/node-types.json` |
 | Second live run, 19 December: 18 of 20 right function calls; 3 of 5 requests that needed a manager reached one | `evidence/live/20261219.json`, `evidence/live/20261219-sends.json`, `docs/LIMITS.md` |
+| Four of those messages asked again after a fix, 20 December: 4 of 4 right function calls (counted apart from the 20) | `evidence/live/20261220-rerun.json`, `evidence/live/20261220-sends.json` |
 | Signed link that works once; card with the guest's words, what was tried, the rule and a suggested answer | `src/escalation/card.ts`, `src/escalation/links.ts` |
 | 14 platform issues written down with steps | `docs/KIPPS-FEEDBACK.md` |
 | Walk-through of one request as guest and manager | `app/(site)/try/page.tsx`, `tests/e2e/judge-path.spec.ts` |

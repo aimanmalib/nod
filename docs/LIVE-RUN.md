@@ -112,6 +112,14 @@ lr-20 only (median 13.5 s, `conversation_truncated: true`). Step 4 was not done 
 A second try at step 4 the same day (`--tag w3e2`) opened a real request, but «cards» called no function, so
 `evidence/live/20261219-escalation-w3e2.json` also stops at «sent» and the request expired (D75).
 
+On 20 Dec 2026 (02:13-02:39 UTC) the seventh step-4 try also asked lr-07, lr-08, lr-15 and lr-20 again after the fixes of D81.
+That short run is read with `--tag rerun`, so it never overwrites a full run of the same day:
+`npm run live:read -- --since 2026-12-20T02:13:29Z --db "$D/nod.db" --sends evidence/live/20261220-sends.json --tag rerun --write`.
+`evidence/live/20261220-rerun.json` scores only the six messages sent (`sent` 6 of `planned` 20): the four re-asked ones each
+called `request_action` (4 of 4; in the second run 2 of 4), counted apart from the 18 of 20. lr-01 was answered without
+`judge_mode`. Step 4 got as far as a decision from a link `manager_cards` returned, with no answer back to the guest
+(`evidence/live/20261220-escalation-w3e7.json`, `evidence/live/20261220-w3e7-attempt.json`, D89).
+
 ## Voice note
 
 Not sent in the second run. Sent once on its own on 19 Dec 2026 (text-to-speech clip): Kipps answered that voice messages are

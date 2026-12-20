@@ -1,0 +1,29 @@
+{
+  "question": "In the seventh try at one full escalation on WhatsApp (20 December), did Kipps calls reach the server again, could the duty manager decide from a link returned in the chat, and did the guest get the answer?",
+  "measured_at": "2026-12-20T02:45:00Z",
+  "window": {
+    "from": "2026-12-20T02:13:29Z",
+    "to": "2026-12-20T02:39:29Z"
+  },
+  "before_the_try": "the stand-in saved the instructions of commit b5ab2de (shown active at 02:13:12Z); no earlier agent version was restored",
+  "messages_sent": 9,
+  "messages_planned": 10,
+  "server": {
+    "function_calls": 9,
+    "function_calls_status_200": 9,
+    "refused_calls_logged": 0,
+    "first_chat_call": "2026-12-20T02:15:10Z answer_lookup (the probe «wifi password?»), the first call from a Kipps chat since 15:03Z on 19 December",
+    "functions": ["answer_lookup", "request_action", "manager_cards", "request_action", "lookup_booking", "request_action", "request_action", "request_action", "request_action"]
+  },
+  "probe": "«wifi password?» called answer_lookup; the reply named the guest network",
+  "judge_mode": "the judge-mode greeting (lr-01) was answered from the chat history; judge_mode was not called",
+  "late_checkout_ask": "lr-06 called request_action, which returned the earlier decision on the same stay (answered), so no new request opened and the reply had no decision link",
+  "cards": "«cards» called manager_cards (listed 2 waiting requests) and the reply carried their decision links",
+  "decision": "the stand-in opened the link of the waiting compensation request (opened 19 December, run out to its default) as duty manager; the page offered no one-tap Approve (no suggested offer), so the manager chose Change, a free dinner, and the decision was recorded and executed at 02:25:10Z",
+  "guest_answer": "not sent: the guest update and the contact tag were skipped (no contact for that request); the follow-up «Any news on my late checkout?» called request_action and asked for a time (needs_info) instead of returning a decision",
+  "rerun_of_four": "lr-07, lr-08, lr-15 and lr-20 were asked again after the fixes of D81; each called request_action (evidence/live/20261220-rerun.json). lr-07 reached the duty manager, and Kipps accepted two Hindi request notices to the guest (shown red in the Kipps inbox); lr-08 and lr-15 were answered as duplicates of the open request on the same stay, and the reply quoted the internal request id; lr-20 was handed to a person (Assign to Human Agent) and the manager card was sent",
+  "outcome": "not complete: decided and executed from a link returned in WhatsApp, but the guest was not told",
+  "steps": "evidence/live/20261220-escalation-w3e7.json",
+  "source": "server database copy (function_calls, events, escalations), the container log for the window, and the stand-in's report and screenshots of the chat and the Kipps inbox (not kept in the repo: they show the chat)",
+  "note": "No guest text beyond what is described, no number and no link is kept. The hotel and stays are fictional (judge mode)."
+}

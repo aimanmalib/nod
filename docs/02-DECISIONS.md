@@ -1802,3 +1802,20 @@ Kipps chat sends (probes and smoke tests carry none, `sender` = `none`). The rea
 see where those calls stop. The question was prepared for Kipps through the approval gate; nothing is sent without it.
 
 **Undo.** `git revert` the commit; the reading file stays as a record.
+
+## D89. The seventh try is read back; four re-asked messages are scored apart (20 December 2026)
+**Context.** On 20 December (02:13-02:39 UTC) the stand-in ran the seventh step-4 try and asked lr-07, lr-08, lr-15 and lr-20
+again after D81. Calls from the Kipps chat reached the server again (9 of 9, HTTP 200) with no change on our side; the cause of the
+gap since 15:03 UTC on 19 December is still not visible from the server (D88). `live:read --write` writes one file a day, so a
+short re-run would overwrite or mix with a full run of the same day.
+
+**Decision.** `live:read` takes `--tag <name>` and writes `evidence/live/<YYYYMMDD>-<tag>.json`. The re-run is
+`evidence/live/20261220-rerun.json` (its send log `evidence/live/20261220-sends.json`): the four re-asked messages each called
+`request_action`, 4 of 4, stated beside the second run's 18 of 20, never added to it (KJ7). The escalation steps of the decided
+request are `evidence/live/20261220-escalation-w3e7.json` (complete: false, no `guest_answered`) and the try is described in
+`evidence/live/20261220-w3e7-attempt.json`. README, the form sheet, `docs/LIMITS.md` and the site's two live-run notes quote
+these files; the README and site lines that said no live request had pushed a card now say one did, accepted by Kipps, arrival not
+recorded. Two faults seen in the try are left for a separate change: a duplicate reply quotes the internal request id to the
+guest, and the guest of a decided request with no contact is not told.
+
+**Undo.** `git revert` the commit; the reading files stay as a record.

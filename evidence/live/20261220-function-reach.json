@@ -1,22 +1,23 @@
 {
   "question": "Which of the agent's API functions has Kipps ever delivered to the server?",
-  "measured_at": "2026-12-20T00:06:59.057Z",
-  "until": "2026-12-20T00:06:48.000Z",
+  "measured_at": "2026-12-20T02:43:19.250Z",
+  "until": "2026-12-20T02:45:00.000Z",
   "functions": [
     {
       "fn": "lookup_booking",
-      "calls": 2,
+      "calls": 3,
       "first_at": "2026-12-19T03:21:19.892Z",
-      "last_at": "2026-12-19T03:21:21.388Z",
+      "last_at": "2026-12-20T02:27:16.477Z",
       "statuses": [
+        200,
         400
       ]
     },
     {
       "fn": "answer_lookup",
-      "calls": 8,
+      "calls": 9,
       "first_at": "2026-12-18T09:11:11.675Z",
-      "last_at": "2026-12-19T17:52:41.134Z",
+      "last_at": "2026-12-20T02:15:10.807Z",
       "statuses": [
         200,
         400
@@ -24,9 +25,9 @@
     },
     {
       "fn": "request_action",
-      "calls": 30,
+      "calls": 36,
       "first_at": "2026-12-18T09:12:49.047Z",
-      "last_at": "2026-12-19T20:06:20.069Z",
+      "last_at": "2026-12-20T02:35:53.463Z",
       "statuses": [
         200
       ]
@@ -76,9 +77,9 @@
     },
     {
       "fn": "manager_cards",
-      "calls": 1,
+      "calls": 2,
       "first_at": "2026-12-19T15:38:56.362Z",
-      "last_at": "2026-12-19T15:38:56.362Z",
+      "last_at": "2026-12-20T02:23:10.329Z",
       "statuses": [
         200
       ]
@@ -95,7 +96,7 @@
   ],
   "last_chat_call": {
     "fn": "request_action",
-    "at": "2026-12-19T15:03:43.561Z",
+    "at": "2026-12-20T02:35:53.463Z",
     "status": 200
   },
   "reached": [

@@ -1,5 +1,5 @@
 // npm run live:read -- --since <ISO start of the run> --db <copy of nod.db> [--credits-before N --credits-after N] [--write]
-// npm run live:read -- --since <ISO> --db <copy> --sends evidence/live/<YYYYMMDD>-sends.json [--write]
+// npm run live:read -- --since <ISO> --db <copy> --sends evidence/live/<YYYYMMDD>-sends.json [--tag rerun] [--write]
 // npm run live:read -- --voice-note --voice-source person|tts --since <ISO just before the note> --db <copy> [--write]
 // Reads the live run of docs/LIVE-RUN.md back: the guest's WhatsApp conversation from Kipps (GET only, no credits) and the API
 // function calls Nod recorded (function_calls table of a copy of the server's database), scored by src/live/score.ts.
@@ -37,6 +37,7 @@ const { values: a } = parseArgs({
     "voice-note": { type: "boolean", default: false },
     "voice-source": { type: "string" },
     sends: { type: "string" },
+    tag: { type: "string" },
   },
 });
 const fail = (msg) => {
@@ -44,6 +45,8 @@ const fail = (msg) => {
   process.exit(2);
 };
 
+// --tag <name> keeps a partial re-run (X3b: four messages re-asked after a fix) apart from the full run of the same day.
+if (a.tag !== undefined && !/^[a-z0-9-]{1,20}$/.test(a.tag)) fail("--tag takes 1-20 of a-z, 0-9 and -");
 const plan = json("config/live-run.json");
 const problems = checkPlan(plan);
 if (problems.length) fail(`config/live-run.json: ${problems.join("; ")}`);
@@ -136,7 +139,7 @@ const fresh = {
   note: "Message texts are config/live-run.json; no text, number or id from Kipps is kept. The guest number is a salted sha256.",
 };
 // A read after every 4 sends (docs/LIVE-RUN.md) keeps the reply times an earlier read of the same run saw (keepReplies, src/live/score.ts).
-const out = at(`evidence/live/${day}.json`);
+const out = at(`evidence/live/${day}${a.tag ? `-${a.tag}` : ""}.json`);
 const result = keepReplies(existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : null, fresh);
 console.log(JSON.stringify({ ...result, messages: `${result.messages.length} rows` }, null, 2));
 if (a.write) {

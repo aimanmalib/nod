@@ -74,7 +74,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   turns all of it off. The escalations the monitor opens are counted apart from the agent's calls; the agent's score does not
   change.
 
-## Manager cards: approved, one sent by hand, none yet from a live request
+## Manager cards: approved, one sent by hand, pushed by a live request (arrival not recorded)
 
 - **What works.** A manager on the list (`NOD_MANAGERS` or `state/managers.json`, D-N11) who writes «cards» (or «pending», «inbox») to the bot gets every request
   waiting for a decision in the same chat, each with a decision link signed for them: the function `manager_inbox` (D36).
@@ -83,9 +83,10 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **What the live runs show.** It works only if the sender's number reaches the function (spike S1). In the first live run
   (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager
-  (`/api/health` `managers: 1`) and `manager_inbox` is on the live agent (`evidence/templates.json`), but no manager has used
-  it from WhatsApp yet: neither run has a `manager_inbox` call.
-- **The full loop on WhatsApp: five attempts, not complete.** On 19 December a third short run (a late-checkout ask, then «cards»
+  (`/api/health` `managers: 1`) and `manager_inbox` is on the live agent (`evidence/templates.json`). Neither 20-message run
+  has a `manager_inbox` call; on 20 December «cards» from the manager's chat called `manager_cards`, which listed two waiting
+  requests with their links ([try](../evidence/live/20261220-w3e7-attempt.json)).
+- **The full loop on WhatsApp: seven attempts, not complete.** On 19 December a third short run (a late-checkout ask, then «cards»
   from the manager's phone, in the same chat as run 2) got two replies and no function call: the server holds no call,
   event or request for that window ([reading](../evidence/live/20261219-w3e-attempt.json)). The agent said the duty manager
   had been asked and listed three decision links that do not exist, copied from earlier in the chat. With no request there
@@ -112,12 +113,21 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   `request_action` reply now ends with the decision link, so the judge approves without a second call (D78). Approval from
   WhatsApp is not yet shown. The last call from a Kipps chat reached the server at 15:03 UTC on 19 December; since then
   only probes and smoke tests have, through the same public path, while Kipps showed «Could not reach the external service
-  right now» ([reach](../evidence/live/20261220-function-reach.json)). Where those calls stop is not visible from the server.
+  right now». Where those calls stop is not visible from the server. On the seventh attempt (20 December, 02:15 UTC) calls
+  reached it again, with the same instructions and no change on the server: 9 of 9 answered 200
+  ([reach](../evidence/live/20261220-function-reach.json)). «Cards» called `manager_cards`; from one of its links the duty manager
+  decided a waiting compensation request (Change, a free dinner: that page had no suggested offer to approve) and the server
+  executed it. The guest was not told: that request had no contact to write to, and the next message («Any news on my late
+  checkout?») asked for a time instead of returning a decision ([try](../evidence/live/20261220-w3e7-attempt.json),
+  [steps](../evidence/live/20261220-escalation-w3e7.json)). Two replies that called a request a duplicate quoted its internal id
+  to the guest.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.
-  No card has yet been pushed by a live request, and the built-in Send WhatsApp Notification has not been measured. The
-  guest notice `nod_request_notice_en/hi` is approved too and has not been sent yet.
+  On 20 December a live request (a guest asking for a person, in Hinglish) pushed the card `nod_manager_card_short_en`
+  and, five minutes later, its reminder; a refund request pushed two `nod_request_notice_hi` to the guest. Kipps accepted each
+  send, its inbox shows the card and the notices in red, and arrival is not recorded ([try](../evidence/live/20261220-w3e7-attempt.json)). The built-in Send WhatsApp Notification has not been
+  measured.
 
 ## Satisfaction question: built and tested, not yet sent to a real guest
 
