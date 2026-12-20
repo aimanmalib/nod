@@ -212,6 +212,16 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **Kipps answers HTTP 500, not 400,** to a campaign goal over 50 characters (measured 17 Dec); the flow file keeps the limit.
 - **Lifting it.** A phone number in the call step, then one run through the webhook with credits read before and after.
 
+## The bot number: protected by a PIN Nod does not hold
+
+- **What is true.** The WhatsApp number behind Nod Desk is registered on Meta's Cloud API (`CLOUD_API`, `CONNECTED`,
+  `LIVE`), and registration sets a two-step PIN, so whoever holds the SIM cannot register it on another account without
+  that PIN (`evidence/spikes/S10-two-step.json`).
+- **The limit.** The PIN was set during Kipps signup and Kipps does not return it; the number was rented for a one-time SMS
+  code. If Meta asks to verify the number again, Nod cannot receive the code, and only Kipps can re-register it. Nod does
+  not overwrite the PIN, because Kipps' «Re-Register» would then fail (D96).
+- **Lifting it.** A number the business keeps for good, connected through the same Kipps signup.
+
 ## The /try page: a walkthrough, not a live chat
 
 - **What it is.** `/try` and `/stage` play the states Nod's server goes through for three guest messages; the visitor plays

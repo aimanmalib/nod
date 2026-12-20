@@ -1,0 +1,22 @@
+{
+  "spike": "S10",
+  "question": "Does the bot number have a WhatsApp two-step verification PIN, and should Nod set one?",
+  "measured_at_utc": "2026-12-20T09:40:00Z",
+  "method": "Read-only. GET Kipps /integrations/whatsapp-user/ (field names only; token kept in memory, never printed), then GET graph.facebook.com/<phone-number-id>?fields=platform_type,status,code_verification_status,account_mode,name_status with the integration's token.",
+  "kipps_integration": {
+    "http": 200,
+    "items": 1,
+    "pin_field_present": false
+  },
+  "meta_phone_number": {
+    "http": 200,
+    "platform_type": "CLOUD_API",
+    "status": "CONNECTED",
+    "code_verification_status": "VERIFIED",
+    "account_mode": "LIVE",
+    "name_status": "AVAILABLE_WITHOUT_REVIEW"
+  },
+  "reading": "A number on CLOUD_API in status CONNECTED has been through POST /<phone-number-id>/register, which requires a 6-digit pin; with no earlier two-step PIN that pin becomes the number's two-step PIN (Meta, Cloud API 'Register a business phone number'). The PIN was chosen during Kipps signup; Kipps does not return it.",
+  "credits": 0,
+  "messages_sent": 0
+}
