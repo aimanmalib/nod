@@ -1,0 +1,31 @@
+{
+  "question": "Does the agent read the guest's Kipps contact back (guest_context) when a known guest writes without a booking code, after agent rule 12 (D108) was pasted?",
+  "measured_at": "2026-12-21T10:04:37Z",
+  "agent_instructions": {
+    "source": "kipps/agent.md at 9b489b4 (rule 12: call guest_context first on a message without a booking code)",
+    "saved_active_at": "2026-12-21T10:01:06Z"
+  },
+  "window": { "from": "2026-12-21T10:01:06Z", "to": "2026-12-21T10:05:00Z" },
+  "messages_sent": 1,
+  "message": "Hi, what's happening with my request? (no booking code, from the same guest chat as the 21 December function-host tries)",
+  "reply": {
+    "seconds_after_message": 7,
+    "asked_for_booking_code_or_last_name": false,
+    "language": "en",
+    "text": "I need one more detail first: until what time would you like to keep the room?"
+  },
+  "server": {
+    "function_calls_in_window": 1,
+    "calls": [
+      { "id": 75, "at": "2026-12-21T10:03:23.450Z", "fn": "request_action", "status": 200, "result": "needs_info", "phone_sent": true, "booking_code_sent": "empty", "ms": 8 }
+    ],
+    "guest_context_calls_in_window": 0,
+    "guest_context_last_call_ever": "2026-12-19T14:34:22.682Z (a test call, not from a chat)",
+    "check_status_called": false,
+    "read_from": "read-only copy of the server database"
+  },
+  "kipps_inbox": "guest_context: no row; request_action: Success",
+  "outcome": "guest_context was not called. The agent did not ask for a booking code or last name and answered in English, but it took the status question as a new request (request_action, needs_info) instead of reading the contact. The agent reading Kipps Contacts back in a chat is not shown (Y11 not met).",
+  "credits": "one guest message and one AI reply; the wallet read 845.90 at 10:24 UTC (evidence/credits.json)",
+  "note": "Fictional hotel data. No phone number, link or guest text beyond the one scripted test message is kept."
+}

@@ -32,6 +32,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   code. The agent answered without asking for a code, but from the stay it already knew in the chat, through `request_action`;
   `guest_context` was again not called, so the agent reading the contact back is not shown
   (`evidence/live/20261221-w3e11-attempt.json`).
+  One more message the same day (10:03 UTC) came after the agent was told to call `guest_context` first on any message without a booking
+  code (D108): one message, «What's happening with my request?», no code. The agent again did not ask for a code or last
+  name and answered in English within seven seconds, but it took the question as a new request: one `request_action` call
+  reached the server (answered `needs_info`) and no `guest_context` call did, so the agent reading the contact back in a chat
+  is still not shown (`evidence/live/20261221-guest-context-try.json`, D111).
   The built-in Manage Contact «Allowed Fields for AI» is a dashboard setting not yet tried; the docs we read show no way to
   put a contact field into the agent's instructions; Find Contact by Field stays off, because one value the guest gives
   returns every field of the contact.

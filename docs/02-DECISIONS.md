@@ -2121,3 +2121,14 @@ one function stays on the proxied name because the dashboard did not save the ch
 unchanged and nothing private is exposed: the new name serves only the function path, which needs the path secret.
 **Undo.** Paste the old function URLs back in the Kipps dashboard (one per function), restore the host in `kipps/functions.json`,
 and remove the router for the DNS-only name.
+
+## D111. The agent reading the contact back is still not shown; no new claim (21 December 2026)
+**Context.** D108 added agent rule 12 (call `guest_context` first on a message without a booking code). It was pasted on the
+live agent and saved at 10:01 UTC on 21 December; one message from the same guest chat, «What's happening with my request?»
+with no code, followed at 10:03 UTC. The agent did not ask for a code or last name and answered in English, but it treated the
+question as a new request: one `request_action` call reached the server (200, `needs_info`, the phone sent by the platform) and
+no `guest_context` call did (`evidence/live/20261221-guest-context-try.json`, read from a read-only copy of the database).
+**Decision.** Y11 is skipped with this measurement, as its row says. The README line «`guest_context` not yet called from a
+chat» stays, no `*-contact-read.json` file is written, and `docs/LIMITS.md` records the try. The server is not changed: making
+`request_action` answer a status question would hide the agent's choice rather than show the contact being read.
+**Undo.** Delete the evidence file and the LIMITS sentences; nothing on the server or the live agent depends on them.
