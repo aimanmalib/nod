@@ -2060,3 +2060,17 @@ repository, the demo video and the screenshots on its channels, with attribution
 commercial rights. The README badge and Licence section say the same. It stays a closed licence, not an open-source one.
 `tests/unit/licence.test.ts` holds both grants, the badge and the section.
 **Undo.** Remove the paragraph and put the old badge (`licence-proprietary, judging grant`) and section sentence back.
+
+## D107. The form's Kipps answer states the 21 December run in seconds and drops the n8n sentence (21 December 2026)
+
+**Context.** The form's «How you used Kipps» answer said only that one request had run end to end. The try file for 21 December
+(`evidence/live/20261221-w3e11-attempt.json`, `decision`) records the manager's Approve 139 s after the ask, and the guest's answer
+came in the same chat when they next wrote. The new wording also said «not yet run inside n8n» about the n8n flow, which made the
+answer 444 words; with the fill-time judge-route sentence (25 words, D104) that is 469, over the form's 450.
+**Decision.** The answer takes the new wording, with «one of ten API functions», «139 seconds after the ask» and the honest
+template sentence («the card, the reminders and the rating question don't arrive on their own yet»). The n8n sentence is dropped
+from the form (425 + 25 = 450 words); the README keeps the n8n flow and its limit («not run inside an n8n instance»). The README's
+Limits row names the 21 December approval in seconds; two image descriptions were shortened to stay within 2,100 words.
+Sentences that need evidence not yet in the repo (templates arriving, a voice approval, a reply decision, the security report)
+are added only by the rows that produce that evidence.
+**Undo.** Put the D104 answer back between the `kipps` markers and restore the README Limits row.

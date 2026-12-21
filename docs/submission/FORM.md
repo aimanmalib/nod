@@ -28,7 +28,7 @@ I built Nod for that night. It settles on WhatsApp what the house rules already 
 ## How you used Kipps
 
 <!-- kipps start -->
-Nod runs on a Kipps WhatsApp agent, Nod Desk, on a real WhatsApp Business number. It answers guests in English, Hindi, Hinglish, Malay and Tamil and never makes up a policy. When an answer depends on the booking or the house rules, it calls one of 10 API functions on my server.
+Nod runs on a Kipps WhatsApp agent, Nod Desk, on a real WhatsApp Business number. It answers guests in English, Hindi, Hinglish, Malay and Tamil and never makes up a policy. When an answer depends on the booking or the house rules, it calls one of ten API functions on my server.
 
 Save. When a guest gives a booking code, lookup_booking finds the stay and my server saves the guest in Kipps Contacts: seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage moves from new to waiting_manager to decided to closed.
 
@@ -38,9 +38,9 @@ Escalation. The duty manager gets one card: what the guest asked, what was tried
 
 Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change or a repair, Nod asks if it fixed the problem. A "no" reopens the request.
 
-Also in use: a Knowledge Base with the house rules, the built-in Tag Contact, eight Meta-approved templates and an n8n workflow on the official Kipps node. The 14 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
+Also in use: a Knowledge Base with the house rules, the built-in Tag Contact and eight Meta-approved templates. The 14 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
 
-On 19 December I sent 20 scripted guest messages on WhatsApp. The agent made the right function call for 18, and 3 of the 5 requests that needed a manager reached one. One request has now run end to end: the manager approved it, and the guest got the answer in the same WhatsApp chat. Meta still refuses to deliver those templates (error 131042), so no reminder or rating question goes out yet. You can play the guest and the manager at nod.sasateguh.com/try.
+On 19 December I sent 20 scripted guest messages on WhatsApp. The agent made the right function call for 18, and 3 of the 5 requests that needed a manager reached one. On 21 December one late checkout ran end to end: the manager approved it from the link 139 seconds after the ask, and the guest got the answer in the same WhatsApp chat when they next wrote. Meta still refuses to deliver my template messages (error 131042), so the card, the reminders and the rating question don't arrive on their own yet. You can play the guest and the manager at nod.sasateguh.com/try.
 <!-- kipps end -->
 
 When the form is filled, one sentence is added after this answer with the bot number, which stays out of the repo: «Message <Nod Desk number> with the words judge mode: you play the guest and the duty manager in one chat; the decision link arrives in the reply.» It is counted in the word limit (`config/submission.json` `suffix`, D104).
@@ -51,17 +51,16 @@ When the form is filled, one sentence is added after this answer with the bot nu
 |---|---|
 | Kipps agent on a real WhatsApp number; replies in English, Hindi, Hinglish, Malay and Tamil | `evidence/whatsapp.json`, `evidence/templates.json` (`number_on_agent`), `evidence/live/20261219-languages.json` (Hindi, Hinglish live), `evidence/suite/offline-202612191819.json` (all five offline), `config/lang/` |
 | Inside the rules (a 12:00 checkout when tomorrow is under 80% full) Nod acts; outside them the request goes up | `config/property.udaipur.json` (`late_checkout`), `src/policy/` |
-| 10 API functions on the live agent, 5 of them delivered to the server from a chat so far; Assign to Human Agent and Tag Contact | `evidence/templates.json` (`functions_present`, `built_in`), `evidence/live/20261219-function-reach.json`, `kipps/functions.json` |
+| Ten API functions on the live agent, 5 of them delivered to the server from a chat so far; Assign to Human Agent and Tag Contact | `evidence/templates.json` (`functions_present`, `built_in`), `evidence/live/20261219-function-reach.json`, `kipps/functions.json` |
 | Knowledge Base with the house rules | `evidence/kipps-apply/README.md` (step 4), `kipps/knowledge/` |
 | Seven custom fields and an outcome tag; stage moves new → waiting_manager → decided → closed | `config/nod.json` (`kipps.contacts.fields`), `evidence/contacts/live-20261217.json`, `evidence/contacts/live-20261217-stage.json` |
 | 47 of 47 offline, five languages; 17 of 17 escalated; 0 wrong | `evidence/suite/offline-202612191819.json` |
 | Ladder at 5, 10 and 30 minutes | `config/nod.json` (`sla.ladder`), `src/escalation/` |
 | Rating 10 minutes after close; fix check 30 minutes after a room change or repair; a "no" reopens | `config/nod.json` (`csat`, `fix_check`), `src/csat/`, `src/fixcheck/` |
 | Eight templates approved by Meta, the manager card (`nod_manager_card_btn_en`, `nod_manager_card_short_en`) among them; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |
-| n8n workflow on the official Kipps node | `n8n/nod-follow-up.json`, `evidence/n8n/node-types.json` |
 | Second live run, 19 December: 18 of 20 right function calls; 3 of 5 requests that needed a manager reached one | `evidence/live/20261219.json`, `evidence/live/20261219-sends.json`, `docs/LIMITS.md` |
 | 21 December: one request ran end to end on WhatsApp: a late checkout was approved from the manager's link 139 s after the ask, and the guest got the answer in the same chat 505 s after the ask, without giving a booking code; Kipps Contacts moved that guest to closed | `evidence/live/20261221-w3e11-attempt.json` (`decision`, `guest_answered`, `guest_answer`), `evidence/live/20261221-escalation-complete.json`, `evidence/live/20261221-contact-after.json` |
-| Meta refuses to deliver the templates (error 131042), so no reminder or rating question goes out yet | `evidence/live/20261221-w3e11-attempt.json` (`notice_by_template`), `evidence/live/20261220-w3e8-attempt.json` (`guest_notice`), `docs/LIMITS.md` |
+| Meta refuses to deliver the template messages (error 131042), so the card, the reminders and the rating question don't arrive on their own yet | `evidence/live/20261221-w3e11-attempt.json` (`notice_by_template`), `evidence/live/20261220-w3e8-attempt.json` (`guest_notice`), `docs/LIMITS.md` |
 | Signed link that works once; card with the guest's words, what was tried, the rule and a suggested answer | `src/escalation/card.ts`, `src/escalation/links.ts` |
 | 14 platform issues written down | `docs/KIPPS-FEEDBACK.md` |
 | Walk-through of one request as guest and manager | `app/(site)/try/page.tsx`, `tests/e2e/judge-path.spec.ts` |

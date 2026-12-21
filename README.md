@@ -70,7 +70,7 @@ decides. Every request goes through three steps:
 
 Ladder minutes, rules, prices and every sentence the server sends are data in `config/`, not code.
 
-<p align="center"><img src="docs/img/architecture.png" width="820" alt="Architecture: guest and manager on WhatsApp, the Kipps agent and its functions, the Nod server (policy engine, state machine, follow-up ladder), optional n8n"></p>
+<p align="center"><img src="docs/img/architecture.png" width="820" alt="Architecture: guest and manager on WhatsApp, the Kipps agent and its functions, the Nod server, optional n8n"></p>
 
 ## How Nod uses Kipps
 
@@ -87,7 +87,7 @@ Ladder minutes, rules, prices and every sentence the server sends are data in `c
 
 The follow-up ladder as an n8n flow, drawn from the flow file by `scripts/n8n-canvas.mjs`:
 
-<p align="center"><img src="docs/img/n8n-follow-up.png" width="820" alt="n8n flow: every minute, read due steps from Nod, switch by step, send through Kipps, report back"></p>
+<p align="center"><img src="docs/img/n8n-follow-up.png" width="820" alt="n8n flow: read due steps from Nod, send through Kipps, report back"></p>
 
 <p align="center"><img src="docs/img/kipps-flow.png" width="820" alt="Kipps workflow builder flow: webhook trigger from Nod, WhatsApp reminder to the manager, voice call after five minutes"></p>
 
@@ -174,7 +174,7 @@ Real Kipps API measurements: [docs/P0.md](docs/P0.md), `evidence/spikes/`. Platf
 
 | Works today | Not yet |
 |---|---|
-| Kipps agent `Nod Desk` with ten API functions; second live run: 18 of 20 right calls ([run](evidence/live/20261219.json)) | 2 of 5 escalations missed, 1 sent up that did not need to; the guest hears a decision only by writing again ([try](evidence/live/20261221-w3e11-attempt.json)) |
+| Kipps agent `Nod Desk` with ten API functions: 18 of 20 right calls on 19 December ([run](evidence/live/20261219.json)); on 21 December a late checkout approved from the link 139 seconds after the ask ([try](evidence/live/20261221-w3e11-attempt.json)) | 2 of 5 escalations missed, 1 needlessly sent up; the guest hears a decision only by writing again |
 | WhatsApp number connected to the agent ([reading](evidence/whatsapp.json)) | Card and guest notice approved; Meta refused delivery, error 131042 (business billing setting) ([try](evidence/live/20261220-w3e8-attempt.json)) |
 | Contacts saved 24 times from a real WhatsApp chat ([events](evidence/live/20261219-events.json)) | `guest_context` not yet called from a chat |
 | Manager card, signed decision page, follow-up ladder, satisfaction question, all tested against a fake Kipps | Rating question approved, sent once to the duty manager, not yet to a guest |
