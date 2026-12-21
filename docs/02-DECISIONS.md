@@ -2214,3 +2214,12 @@ rings» beside it; no guest text mentions a call.
 **Not shown.** No spoken decision has come from Kipps yet, and the new instructions are not pasted on the voice agent.
 Supersedes the switched-off state of D-N19, not its phone routes.
 **Undo.** `sla.voice_enabled` false; or `route` back to `flow_webhook` once the flow has a voice number.
+
+## D118. The form's Kipps answer says how the contact ended and why Meta refuses the templates (22 December 2026)
+**Context.** The answer stopped at the guest being told, and gave error 131042 without its cause. Both facts were already on
+file: the contact reading after the 21 December try, and the billing currency missing on the WhatsApp Business account.
+**Decision.** The answer now says the guest's Kipps contact closed with the approval tag and that 131042 is a billing setting.
+To stay within 450 words with the judge-mode sentence, it no longer repeats what the card says was tried or the check after a
+repair; both still work. A test allows the contact sentence only while the form cites a reading that shows it.
+Supersedes the wording of D107. Nothing about voice, voice notes or template arrival is claimed: no evidence file shows them.
+**Undo.** Restore the block between the `kipps` markers in `docs/submission/FORM.md` and drop the test.

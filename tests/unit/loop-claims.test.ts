@@ -28,4 +28,13 @@ describe("closed-loop claims follow the evidence", () => {
     expect(kipps).toMatch(/the guest got the answer in the same WhatsApp chat/);
     expect(answered.some((f) => form.includes(`evidence/live/${f}`))).toBe(true);
   });
+
+  test("«closed with the approval tag» is said only while a cited contact reading shows it", () => {
+    expect(kipps).toMatch(/Kipps contact closed with the approval tag/);
+    const shown = readdirSync(new URL("evidence/live/", root)).filter((f) => /-contact-after\.json$/.test(f)).filter((f) => {
+      const d = JSON.parse(read(`evidence/live/${f}`)) as { fields?: { stage?: string }; nod_tags?: string[] };
+      return d.fields?.stage === "closed" && (d.nod_tags ?? []).some((t) => /^nod:[a-z_]+:approved$/.test(t));
+    });
+    expect(shown.some((f) => form.includes(`evidence/live/${f}`))).toBe(true);
+  });
 });
