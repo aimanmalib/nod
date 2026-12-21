@@ -112,7 +112,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   It needs no approved template and no message the manager did not start. Anyone else gets `not_manager` and nothing about
   other guests. Tested against a fake Kipps (`tests/unit/manager-inbox.test.ts`).
 - **Deciding by a reply in the chat: built and tested, not shown live.** Nothing the bot sends asks for it: the
-  signed decision link is the way to decide (D114, in the code after v1.0.9; v1.0.9 itself still prints the invitation). Each
+  signed decision link is the way to decide (D114, since v1.0.10; v1.0.9 still printed the invitation). Each
   request listed for a manager carries a four-digit code, and a manager on the list, or the judge-mode chat that opened the
   request, who types approve, change or decline with that code is still served (`decide_request`, D100).
   The code expires with the link, works once, and a request stops taking codes after `decide_reply.wrong_max` wrong ones

@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.10] - 2026-12-21
+
 ### Added
 - After a decision on a judge-mode request, the decision page offers «Back to the guest chat», which opens WhatsApp with
   «status <code>» typed in. Other requests do not show it (D116).
