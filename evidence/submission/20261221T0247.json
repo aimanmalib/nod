@@ -1,0 +1,58 @@
+{
+  "taken_at": "2026-12-21T02:47:35.146Z",
+  "commit": "4e2defb",
+  "form": "docs/submission/FORM.md",
+  "answers": [
+    {
+      "id": "problem",
+      "field": "Problem",
+      "words": 221,
+      "min_words": 120,
+      "max_words": 250,
+      "ok": true,
+      "text": "Room 12 of a small heritage hotel in Udaipur. It is 11 at night and the AC has stopped. The guest writes on WhatsApp: \"AC kharab hai, room badal do.\" The night staff can't move a guest to a better room or give money back. Only the manager can say yes to that, and the manager is asleep. So the guest waits, and the hotel hears about it the next morning in a review.\n\nMost guest messages are easy. Checkout time and the Wi-Fi password are already in the house rules, so they can be answered at any hour in the guest's own language. The hard part is the few requests that need the manager's yes, like a room move or a refund. Send all of them up and the manager is woken for nothing. Send none and the guest is stuck until morning.\n\nI built Nod for that night. It settles on WhatsApp what the house rules already allow. For the rest it asks the duty manager one question on one card, with what the guest asked and the rule that stops the front desk. The guest is told that the manager has been asked and roughly how long it will take. The hotel in my demo is fictional. The Kipps agent and the WhatsApp number behind it are real."
+    },
+    {
+      "id": "kipps",
+      "field": "How you used Kipps to solve the problem",
+      "words": 422,
+      "min_words": 200,
+      "max_words": 450,
+      "ok": true,
+      "text": "Nod runs on a Kipps WhatsApp agent, Nod Desk, on a real WhatsApp Business number. It answers guests in English, Hindi, Hinglish, Malay and Tamil and never makes up a policy. When an answer depends on the booking or the house rules, it calls one of 10 API functions on my server.\n\nSave. When a guest gives a booking code, lookup_booking finds the stay and my server saves the guest in Kipps Contacts: seven custom fields (booking code, room, language, last request, request status, CSAT and stage) and an outcome tag. The stage moves from new to waiting_manager to decided to closed.\n\nAction. request_action runs the request through a rules engine. Inside the rules, like a 12:00 checkout when the hotel is not full, Nod acts and tells the guest. Outside them, the request goes up. In my offline suite of 47 guest conversations in those five languages, all 47 come out right. All 17 that must reach a manager do, and none of the others go up by mistake.\n\nEscalation. The duty manager gets one card: what the guest asked, what was tried, the rule that stops the front desk and a suggested answer. A signed link that works once decides it with one tap. If nobody answers, a ladder runs. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked and the guest gets an update. At 30 the request closes. A guest who asks for a person goes straight to a human through the built-in Assign to Human Agent.\n\nFollow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change or a repair, Nod asks if it fixed the problem. A \"no\" reopens the request.\n\nAlso in use: a Knowledge Base with the house rules, the built-in Tag Contact, eight Meta-approved templates and an n8n workflow on the official Kipps node. The 14 platform issues I hit are in docs/KIPPS-FEEDBACK.md.\n\nOn 19 December I sent 20 scripted guest messages on WhatsApp. The agent made the right function call for 18, and 3 of the 5 requests that needed a manager reached one. On 20 December a late checkout went from the guest's ask to the manager's approval in under 3 minutes, and Kipps Contacts moved that guest to closed. Meta still refuses to deliver those templates (error 131042), so that guest was not told, and no reminder or rating question goes out yet. You can play the guest and the manager at nod.sasateguh.com/try."
+    }
+  ],
+  "files": [
+    {
+      "id": "video",
+      "path": "video/demo.mp4",
+      "ok": true,
+      "sha256": "1c7424600a95c501fc7dca70cbaf04039b726d9debe3de31154c9aa1621d883a",
+      "bytes": 153443015,
+      "seconds": 231.83
+    },
+    {
+      "id": "thumbnail",
+      "path": "video/thumbnail.jpg",
+      "ok": true,
+      "sha256": "3e6582c4066b81be5c896de8f3c164dcd46fa693d13af83de5f957b72aed1a99",
+      "bytes": 113147
+    },
+    {
+      "id": "deck",
+      "path": "docs/deck.pdf",
+      "ok": true,
+      "sha256": "43c7098da0586458009301fd5b1eed61013542443c53337bef128a0ded4eb840",
+      "bytes": 422842
+    }
+  ],
+  "links": {
+    "demo": "https://nod.sasateguh.com",
+    "youtube": "https://youtu.be/KEORZb2CeD0",
+    "repo": null
+  },
+  "missing": [
+    "link:repo"
+  ],
+  "ready": false
+}
