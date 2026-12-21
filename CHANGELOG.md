@@ -7,8 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-### Changed
+## [1.0.9] - 2026-12-21
 
+### Added
+- `decide_request`: the duty manager can decide a request by typing approve, change or decline with the four-digit code
+  on the card in the bot's own chat. Only a listed manager, or the judge-mode chat that opened the request, may decide; a
+  guest who types the code is refused. A code works once, expires with the card's links, and a request takes no more codes
+  after five wrong ones (`reply_codes`, migration 15, D100).
+
+### Changed
+- The agent's instructions call `guest_context` first on a message without a booking code, so a known number with a
+  current stay is not asked for the code again (D108); the functions are served from a DNS-only host name (D110).
 - The README, the submission form and the site link the third demo video (https://youtu.be/AlM8BeLItiQ, 3 min 32 s);
   the second cut stays unlisted and is linked from nowhere (D105).
 
