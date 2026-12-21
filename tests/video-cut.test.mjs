@@ -1,6 +1,5 @@
-// The demo video cut (video/index.tmpl + video/filem.json) stays inside its target length, every scene has its narration line
-// except the scenes filem.json lists as silent (read from the screen), and the numbers drawn on the cards are the numbers in
-// evidence/ (the eleventh live try, the newest offline suite run).
+// The demo video cut (video/index.tmpl + video/filem.json) stays inside its target length, every scene has its narration line,
+// no gap between two lines reaches 3 s, and the numbers, names and rules drawn on the cards are the ones in evidence/ and config/.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
@@ -19,9 +18,7 @@ test("the cut is no longer than the target length", () => {
 test("scenes, narration lines and start times line up", () => {
   const scenes = [...tmpl.matchAll(/<div id="s-([\w]+)" class="clip scene[^"]*" data-start="([\d.]+)" data-duration="([\d.]+)"/g)];
   const lines = film.suara.map((s) => s.id);
-  const silent = film.senyap ?? [];
-  assert.deepEqual(scenes.map((m) => m[1]).filter((id) => !silent.includes(id)), lines);
-  for (const id of silent) assert.ok(scenes.some((m) => m[1] === id), `silent scene ${id} is missing`);
+  assert.deepEqual(scenes.map((m) => m[1]), lines);
   for (const [, id, start, dur] of scenes) {
     const line = film.suara.find((s) => s.id === id);
     if (line) assert.ok(line.mula >= Number(start) && line.mula < Number(start) + Number(dur), `${id} voice starts outside its scene`);
@@ -33,6 +30,17 @@ test("scenes, narration lines and start times line up", () => {
     end = Number(start) + Number(dur);
   }
   assert.ok(Math.abs(end - film.tempoh) < 0.02, `scenes end at ${end}, film is ${film.tempoh}`);
+});
+
+test("the narration never pauses for 3 seconds, and the film ends soon after the last word", () => {
+  let end = 0;
+  for (const line of film.suara) {
+    assert.ok(line.mula >= end, `${line.id} starts before the previous line ends`);
+    assert.ok(line.mula - end < 3, `${(line.mula - end).toFixed(1)} s without voice before ${line.id}`);
+    assert.ok(line.tamat > line.mula, line.id);
+    end = line.tamat;
+  }
+  assert.ok(film.tempoh - end < 3, `${(film.tempoh - end).toFixed(1)} s without voice at the end`);
 });
 
 const cardNumber = (id) => Number(tmpl.match(new RegExp(`<span id="${id}">(\\d+)</span>`))[1]);
@@ -56,9 +64,32 @@ test("the not-live card keeps the limits the evidence still records", () => {
   const ev = JSON.parse(readFileSync("evidence/live/20261221-w3e11-attempt.json", "utf8"));
   assert.match(ev.notice_by_template, /131042/);
   assert.match(film.teks.had_a, /131042/);
-  assert.match(ev.contact_read, /not called/);
-  assert.doesNotMatch(tmpl, /templat-n|purchase/);
-  assert.ok(!script.baris.some((b) => /purchase|reads back only/.test(b.sari)), "narration no longer claims what was not seen live");
+  // The eleventh try did not read the contact back; a later message did, so the card no longer lists it as missing.
+  const read = JSON.parse(readFileSync("evidence/live/20261221-contact-read.json", "utf8"));
+  assert.ok(read.server.calls.some((c) => c.fn === "guest_context" && c.result === "returning"));
+  assert.ok(!Object.values(film.teks).some((v) => /contact was not read back/.test(v)));
+  const line = script.baris.find((b) => b.id === "kenal").sari;
+  for (const [word, field] of [["room", "room"], ["language", "guest_lang"], ["stage", "stage"]])
+    if (line.includes(word)) assert.ok(read.server.event.fields.includes(field), field);
+  assert.doesNotMatch(tmpl, /purchase/);
+  assert.ok(!script.baris.some((b) => /purchase/.test(b.sari)), "narration no longer claims what was not seen live");
+});
+
+test("the templates card lists the approved templates of the last reading, and says delivery is refused", () => {
+  const ev = JSON.parse(readFileSync("evidence/templates.json", "utf8"));
+  const approved = ev.templates.filter((t) => t.status === "APPROVED").map((t) => t.name);
+  const shown = [...tmpl.matchAll(/<li><span>([a-z_]+)<\/span><b>APPROVED<\/b><\/li>/g)].map((m) => m[1]);
+  assert.deepEqual(shown.sort(), approved.sort());
+  assert.equal(Number(film.teks.templat_t.match(/^\d+/)[0]), approved.length);
+  assert.match(film.teks.templat_e, /refused/);
+});
+
+test("the rules file on screen is the file, line for line", () => {
+  const panel = tmpl.match(/<div class="nama">(config\/[\w.]+)<\/div>([\s\S]*?)<\/div>/);
+  const file = readFileSync(panel[1], "utf8").split("\n").map((l) => l.trim().replace(/,$/, ""));
+  const lines = panel[2].replace(/<\/pre>/g, "\n").replace(/<[^>]+>/g, "").split("\n").map((l) => l.trim().replace(/,$/, "")).filter(Boolean);
+  assert.ok(lines.length >= 8);
+  for (const l of lines) assert.ok(file.includes(l), `not in ${panel[1]}: ${l}`);
 });
 
 test("the suite card shows the newest offline suite run", () => {
@@ -68,4 +99,12 @@ test("the suite card shows the newest offline suite run", () => {
   assert.equal(cardNumber("suite-n"), run.total);
   assert.equal(tweenTo("suite-n"), run.total);
   assert.match(tmpl, new RegExp(`<span class="per">/ ${run.total}</span>`));
+});
+
+// The animation turns the centring offset into pixels before the images load: a framed image without its size attributes then
+// counts as 0 wide and the scene renders off centre (seen in a render, not in a preview).
+test("every framed image carries its size", () => {
+  const frames = [...tmpl.matchAll(/<div id="[\w-]+" class="frame [^"]*"[^>]*>.*?<img ([^>]*)>/g)].map((m) => m[1]);
+  assert.ok(frames.length >= 15);
+  for (const img of frames) assert.match(img, /width="\d+" height="\d+"/);
 });

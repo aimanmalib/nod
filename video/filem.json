@@ -1,6 +1,6 @@
 {
- "_nota": "Film values (method v2, video v3): total length, start second of each voice line, caption limits, template text. Start = previous line end + 0.9 s + a hold after the name card, architecture, flow, board and suite scenes; two scenes carry no voice (the live-run numbers and the not-live list) and are read from the screen. Rebuild with the video engine (pakej video bina).",
- "tempoh": 212.29,
+ "_nota": "Film values (method v2, video v4): total length, start and end second of each voice line, caption limits, template text. Every scene has a voice line; the gap between two lines stays under 3 s. Rebuild with the video engine (pakej video bina).",
+ "tempoh": 208.03,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -9,80 +9,114 @@
  },
  "suara": [
   {
+   "id": "masalah",
+   "mula": 0.3,
+   "tamat": 11.38
+  },
+  {
    "id": "nod",
-   "mula": 0.6
+   "mula": 12.18,
+   "tamat": 25.11
   },
   {
    "id": "cuba",
-   "mula": 14.43
+   "mula": 25.71,
+   "tamat": 32.63
   },
   {
-   "id": "buka",
-   "mula": 28.75
+   "id": "simpan2",
+   "mula": 33.53,
+   "tamat": 37.63
   },
   {
    "id": "nama",
-   "mula": 42.32
-  },
-  {
-   "id": "masalah",
-   "mula": 51.47
+   "mula": 39.93,
+   "tamat": 44.68
   },
   {
    "id": "kipps",
-   "mula": 63.45
+   "mula": 45.98,
+   "tamat": 55.7
   },
   {
    "id": "kontak",
-   "mula": 74.07
+   "mula": 56.5,
+   "tamat": 63.11
+  },
+  {
+   "id": "kenal",
+   "mula": 63.91,
+   "tamat": 72.19
   },
   {
    "id": "manusia",
-   "mula": 81.58
+   "mula": 73.09,
+   "tamat": 79.93
+  },
+  {
+   "id": "templat2",
+   "mula": 80.73,
+   "tamat": 88.17
   },
   {
    "id": "seni",
-   "mula": 89.32
-  },
-  {
-   "id": "bahasa",
-   "mula": 103.5
-  },
-  {
-   "id": "susul",
-   "mula": 112.76
-  },
-  {
-   "id": "semak",
-   "mula": 123.53
-  },
-  {
-   "id": "aliran",
-   "mula": 135.51
-  },
-  {
-   "id": "simpan",
-   "mula": 144.07
+   "mula": 89.47,
+   "tamat": 101.75
   },
   {
    "id": "papan",
-   "mula": 152.94
+   "mula": 102.65,
+   "tamat": 111.56
+  },
+  {
+   "id": "susul",
+   "mula": 112.36,
+   "tamat": 122.23
+  },
+  {
+   "id": "semak",
+   "mula": 123.03,
+   "tamat": 134.11
+  },
+  {
+   "id": "aliran",
+   "mula": 134.91,
+   "tamat": 142.07
+  },
+  {
+   "id": "buka",
+   "mula": 142.97,
+   "tamat": 155.64
   },
   {
    "id": "suite",
-   "mula": 163.25
+   "mula": 156.54,
+   "tamat": 165.37
   },
   {
    "id": "jujur2",
-   "mula": 174.48
+   "mula": 166.67,
+   "tamat": 177.22
+  },
+  {
+   "id": "suara3",
+   "mula": 178.02,
+   "tamat": 181.55
+  },
+  {
+   "id": "wajib",
+   "mula": 184.25,
+   "tamat": 192.14
   },
   {
    "id": "juri",
-   "mula": 194.9
+   "mula": 192.94,
+   "tamat": 201.14
   },
   {
    "id": "tutup",
-   "mula": 204.0
+   "mula": 202.04,
+   "tamat": 205.83
   }
  ],
  "teks": {
@@ -90,11 +124,10 @@
   "slogan": "A WhatsApp front desk for small hotels that asks the manager only for the one yes.",
   "url": "nod.sasateguh.com",
   "acara": "Kipps.AI Developer Hackathon Season 2 · Track 02 Support",
-  "ulang": "Real WhatsApp chat from a test run. The hotel, guests and bookings are fictional.",
-  "pentas": "Demo site replay with a sample request (a room change). Fictional hotel and guests.",
+  "ulang": "Real WhatsApp chat from the 19 December test run. The hotel, guests and bookings are fictional.",
   "fiksyen": "The hotel, guests and bookings in this video are fictional.",
   "label_ai": "",
-  "langsung": "Real WhatsApp test run, 21 Dec 2026. Fictional hotel, guest and booking.",
+  "langsung": "Live on WhatsApp, 21 December 2026. Fictional hotel, guest and booking.",
   "bab_ui": "UI: set up in the Kipps dashboard",
   "bab_backend": "Backend: Nod's server",
   "bukti_n": "4",
@@ -103,16 +136,17 @@
   "bukti_b": "approved 139 s later",
   "bukti_c": "guest asked again and got the answer in the same WhatsApp chat",
   "bukti_d": "Kipps contact: stage closed",
-  "bukti_e": "Eleventh try, evidence/live/20261221-w3e11-attempt.json",
+  "bukti_e": "Measured 21 December: evidence/live/20261221-w3e11-attempt.json",
   "had_tajuk": "Not live yet",
   "had_a": "Template messages are approved by Meta but refused on delivery (error 131042, a billing setting on the account)",
   "had_b": "So the guest got the decision by writing again",
   "had_c": "No phone has rung for the manager's voice call",
-  "had_d": "A returning guest's contact was not read back in a live chat",
-  "had_e": "docs/LIMITS.md"
+  "had_e": "docs/LIMITS.md",
+  "hook_a": "The AC is broken. Please change my room.",
+  "hook_b": "A guest writes in Hinglish. Who is allowed to say yes?",
+  "templat_t": "8 templates approved by Meta",
+  "templat_e": "Read 21 December: evidence/templates.json. Delivery is still refused, see «Not live yet».",
+  "langsung2": "Live on WhatsApp, 21 December 2026, 21:58 UTC. Fictional hotel, guest and booking."
  },
- "senyap": [
-  "bukti",
-  "had"
- ]
+ "senyap": []
 }

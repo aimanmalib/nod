@@ -24,7 +24,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   fictional contact was moved through it in our own org (`evidence/contacts/live-20261217-stage.json`).
 - **The agent reads the contact back** (D38). `guest_context(phone)` answers the saved room, language and stage, never the
   booking code; measured live on a fictional contact, saved then read back, and an unsaved number read as new
-  (`evidence/spikes/S9-contact-read.json`). In a WhatsApp chat it has never run: the function is on the live agent
+  (`evidence/spikes/S9-contact-read.json`). In a WhatsApp chat it ran for the first time on 21 December, after these misses: the function is on the live agent
   (`evidence/templates.json`), but neither live run called it (`evidence/live/20261218.json`, `evidence/live/20261219.json`),
   and Kipps had delivered no `guest_context` call to the server by 19 December
   (`evidence/live/20261219-function-reach.json`).
@@ -36,9 +36,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   code (D108): one message, «What's happening with my request?», no code. The agent again did not ask for a code or last
   name and answered in English within seven seconds, but it took the question as a new request: one `request_action` call
   reached the server (answered `needs_info`) and no `guest_context` call did, so the agent reading the contact back in a chat
-  is still not shown (`evidence/live/20261221-guest-context-try.json`, D111).
-  The instructions and the function's description now send such a question to `guest_context` or `check_status` (D115); that
-  wording has still to be pasted in the dashboard, so nothing is measured with it.
+  was not shown then (`evidence/live/20261221-guest-context-try.json`, D111).
+  Once the instructions and the function descriptions sent such a question to `guest_context` or `check_status` (D115), the same
+  message got the contact read back: one `guest_context` call (21 December, 21:58 UTC) answered room, language and stage, and the
+  agent told the guest the last request was closed without asking for a code (`evidence/live/20261221-contact-read.json`).
+  That is one message in one chat, in English.
   The built-in Manage Contact «Allowed Fields for AI» is a dashboard setting not yet tried; the docs we read show no way to
   put a contact field into the agent's instructions; Find Contact by Field stays off, because one value the guest gives
   returns every field of the contact.

@@ -10,6 +10,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 - README rewritten for a two-minute read: the promise, three live proofs and the judges' path come first; the table of pages
   moved to `docs/JUDGE-GUIDE.md` and the details of the limits to `docs/LIMITS.md` (D119).
+- Demo video, fourth cut (3:28): opens with the problem, shows only chats from the run each label names, adds the approved
+  templates and a rule from the config file, and has no silent scene. Not uploaded yet (D120).
+- The limits and the README say the agent has read a guest's Kipps contact back once in a chat, with the reading.
+
+### Fixed
+- The video's chat crops are pinned to their source frames by hash: reused frame names had put a black panel and failed replies
+  into the third cut (D120).
 
 ## [1.0.10] - 2026-12-21
 

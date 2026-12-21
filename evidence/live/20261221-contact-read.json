@@ -1,0 +1,42 @@
+{
+  "question": "Does the agent read the guest's Kipps contact back (guest_context) when a known guest writes without a booking code, with the D115 instructions?",
+  "measured_at": "2026-12-21T21:58:00Z",
+  "agent_instructions": {
+    "source": "kipps/agent.md and kipps/functions.json at v1.0.10 (D115: call a function first on every message; a status question goes to guest_context or check_status)",
+    "saved_active_at": "2026-12-21T21:43:04Z"
+  },
+  "message": "Hi, what's happening with my request? (no booking code, from the same guest chat as the earlier tries)",
+  "sent_at": "2026-12-21T21:57:53Z",
+  "reply": {
+    "asked_for_booking_code_or_last_name": false,
+    "language": "en",
+    "text": "Your last request has been closed. If you need anything else or have a new request, please let me know!"
+  },
+  "server": {
+    "calls": [
+      {
+        "id": 79,
+        "at": "2026-12-21T21:58:00.570Z",
+        "fn": "guest_context",
+        "status": 200,
+        "result": "returning",
+        "ms": 1712
+      }
+    ],
+    "event": {
+      "id": 360,
+      "at": "2026-12-21T21:58:00.565Z",
+      "kind": "kipps.contact_read",
+      "result": "returning",
+      "fields": [
+        "room",
+        "guest_lang",
+        "stage"
+      ]
+    },
+    "read_from": "read-only copy of the server database"
+  },
+  "kipps_inbox": "guest_context: Success",
+  "outcome": "guest_context was called from a WhatsApp chat and answered from the guest's Kipps contact: room, language and stage. The agent asked for no booking code and answered from the stage (closed). Seen once, in one chat.",
+  "note": "Fictional hotel data. No phone number, link or guest text beyond the one scripted test message is kept."
+}

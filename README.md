@@ -138,7 +138,7 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 - **Live calls:** on 19 December 2 of 20 calls were wrong, 2 of 5 escalations never reached the manager and 1 was sent up needlessly; four asks repeated after fixes were right ([re-run](evidence/live/20261220-rerun.json)).
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
 - **Voice:** no voice number, and no phone has rung.
-- **Reading the contact in a chat:** the agent has not yet called `guest_context` from a chat.
+- **Reading the contact in a chat:** seen once: [`guest_context` answered from the guest's contact](evidence/live/20261221-contact-read.json) on 21 December.
 - **Follow-up ladder, rating and n8n flow:** tested against a fake Kipps, not run inside n8n.
 
 [Every limit, its measurement and what lifts it](docs/LIMITS.md).

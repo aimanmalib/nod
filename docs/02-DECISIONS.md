@@ -2235,3 +2235,18 @@ to press in two minutes. The README stays under 1,700 words: the pages table is 
 and 21 December. The line «numbers stay in memory» is gone, because D92 keeps them in the server's private database. A test
 holds the length, the three links and the figures against the files they cite.
 **Undo.** Restore the README of v1.0.10 and drop `tests/unit/readme-top.test.ts`.
+
+## D120. The fourth video shows only replies that worked, and pins every chat crop to its frame (22 December 2026)
+**Context.** Version 3 had a black panel for five seconds near 3:00, ten seconds without voice, and a failed Hindi reply under a
+line about languages. The cause of the first and the last was the same: later test runs saved captures under the frame names of
+the 19 December run, so the crop boxes fell on other chats, or outside a smaller image, which the image library fills with black.
+**Decision.** `video/chat.json` holds the size and SHA-256 of the frame each box was measured on; the crop script stops on another
+file or a box outside it, and tests check the same data. The cut is 3:28.0: the problem over a real message first, then the
+21 December escalation, the Kipps dashboard, the server with a rule from the config file, the languages, the numbers and the
+limits. The failed replies are not hidden: the narration gives 18 of 20 and 3 of 5, and `docs/LIMITS.md` lists the misses.
+A message at 21:58 UTC the same day got the contact read back (`evidence/live/20261221-contact-read.json`), so that scene replaces
+the line that said it was missing, here, in the README and in `docs/LIMITS.md`; it is one message in one chat.
+Every scene has a voice line, from the same recording: `scripts/video-trim-line.py` now also cuts a run of words from the middle.
+Framed images carry their size: without it the first render placed seven scenes off centre, as the images loaded late.
+Supersedes the scene order of D102. Scenes for the voice test, voice notes or delivered templates wait for their evidence files.
+**Undo.** Restore `video/` from v1.0.10; version 3 stays unlisted and linked until version 4 is uploaded.

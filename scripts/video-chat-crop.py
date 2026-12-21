@@ -1,4 +1,5 @@
 """Crop the live-run WhatsApp frames into chat-pane images for the video (boxes in video/chat.json)."""
+import hashlib
 import json
 import os
 import sys
@@ -26,11 +27,26 @@ def relabel(im, r, font_path):
     return im
 
 
+def open_frame(frames, c):
+    """The frame a crop was measured on. Another file under the same name, or a box outside it, stops the run: Pillow fills
+    the outside of a crop with black and a reused frame name shows another chat."""
+    path = os.path.join(frames, c["frame"])
+    with open(path, "rb") as f:
+        found = hashlib.sha256(f.read()).hexdigest()
+    if found != c["sha256"]:
+        raise SystemExit("%s: %s is not the frame this crop was measured on (sha256 %s)" % (c["name"], path, found[:12]))
+    im = Image.open(path).convert("RGB")
+    left, top, right, bottom = c["box"]
+    if not (0 <= left < right <= im.width and 0 <= top < bottom <= im.height):
+        raise SystemExit("%s: box %s leaves the frame %s" % (c["name"], c["box"], im.size))
+    return im
+
+
 def main(frames, font_path=DEFAULT_FONT, cfg_path="video/chat.json"):
     cfg = json.load(open(cfg_path))
     os.makedirs(cfg["out"], exist_ok=True)
     for c in cfg["crops"]:
-        im = Image.open(os.path.join(frames, c["frame"])).convert("RGB")
+        im = open_frame(frames, c)
         for r in c.get("relabel", []):  # in source pixels, before the crop
             im = relabel(im, r, font_path)
         im = im.crop(tuple(c["box"]))

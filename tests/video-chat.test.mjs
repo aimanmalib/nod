@@ -13,13 +13,31 @@ test("every chat image a scene shows has a crop, and every crop is shown", () =>
   assert.deepEqual([...new Set(used)].sort(), [...names].sort());
 });
 
+// Version 3 showed a black panel and failed replies: later runs had saved other captures under the same frame names.
+test("each crop is pinned to the frame it was measured on, and stays inside it", () => {
+  const byFrame = {};
+  for (const c of chat.crops) {
+    const [l, t, r, b] = c.box;
+    assert.match(c.sha256 ?? "", /^[0-9a-f]{64}$/, `${c.name} names no frame hash`);
+    assert.ok(l >= 0 && t >= 0 && r <= c.size[0] && b <= c.size[1], `${c.name} leaves its ${c.size.join("x")} frame`);
+    byFrame[c.frame] ??= c.sha256;
+    assert.equal(c.sha256, byFrame[c.frame], `${c.frame} has two hashes`);
+  }
+  const script = readFileSync("scripts/video-chat-crop.py", "utf8");
+  assert.match(script, /found != c\["sha256"\]/);
+});
+
+test("no crop shows a reply that failed", () => {
+  for (const c of chat.crops.filter((x) => x.name.startsWith("wa-"))) assert.doesNotMatch(c.shows, /fail|error|lr-15/i, c.name);
+});
+
 test("each crop is a box below the chat header row", () => {
   for (const c of chat.crops) {
     const [l, t, r, b] = c.box;
     assert.ok(Number.isInteger(l) && l >= 0 && r > l && b > t, c.name);
     // Second-run frames are full WhatsApp Web captures: the crop starts below the header that holds the bot number.
     // Eleventh-try frames were captured as the chat pane or one dialog only, with numbers and links masked.
-    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+)\.png$/);
+    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+|fs-inbox)\.png$/);
     if (c.frame.startsWith("lr-")) assert.ok(t >= 192, `${c.name} starts inside the header, which holds the bot number`);
   }
 });
@@ -38,7 +56,7 @@ const chatWindows = () => {
       if (!/work\/ui\/wa-/.test(f.src)) return;
       const from = fadeAt[f.id] ?? start;
       const to = i + 1 < frames.length ? fadeAt[frames[i + 1].id] ?? end : end;
-      out.push([from, to]);
+      out.push({ from, to, run: chat.crops.find((c) => f.src.endsWith(`/${c.name}.png`)).frame.startsWith("lr-") ? "ulang" : "langsung" });
     });
   }
   return out;
@@ -49,25 +67,24 @@ const badges = (key) =>
     .map((m) => [Number(m[2]), Number(m[2]) + Number(m[3])]);
 const near = (a, b) => Math.abs(a - b) < 0.011;
 
-test("the real-chat badge is up exactly while a real chat crop is on screen", () => {
+test("each run's badge is up exactly while that run's chat is on screen", () => {
   const windows = chatWindows();
   assert.ok(windows.length >= 3);
-  // Back-to-back windows (one crop after another) count as one stretch of real chat.
-  const merged = windows.sort((x, y) => x[0] - y[0]).reduce((acc, w) => {
+  // Back-to-back crops of the same run count as one stretch of real chat.
+  const stretches = (of) => windows.filter((w) => w.run === of).sort((x, y) => x.from - y.from).reduce((acc, w) => {
     const last = acc.at(-1);
-    if (last && near(last[1], w[0])) last[1] = w[1];
-    else acc.push([...w]);
+    if (last && near(last[1], w.from)) last[1] = w.to;
+    else acc.push([w.from, w.to]);
     return acc;
   }, []);
-  const real = badges("ulang");
-  // The eleventh-try badge also covers that run's decision page, so it only has to cover its chat.
+  const real = stretches("ulang");
+  const shown = badges("ulang");
+  assert.equal(shown.length, real.length);
+  for (const [a, b] of real) assert.ok(shown.some(([s, e]) => near(s, a) && near(e, b)), `chat ${a}-${b} has no real-chat badge of its own`);
+  // The 21 December badge also covers that run's decision page, so it only has to cover its chat.
   const run = badges("langsung");
-  for (const [s, e] of real) assert.ok(merged.some(([a, b]) => s >= a - 0.011 && e <= b + 0.011), `badge ${s}-${e} outlasts the chat`);
-  for (const [a, b] of merged)
-    assert.ok(
-      real.some(([s, e]) => near(s, a) && near(e, b)) || run.some(([s, e]) => s <= a + 0.011 && e >= b - 0.011),
-      `chat ${a}-${b} has no real-chat badge`,
-    );
+  for (const [a, b] of stretches("langsung")) assert.ok(run.some(([s, e]) => s <= a + 0.011 && e >= b - 0.011), `chat ${a}-${b} has no live badge`);
+  assert.match(JSON.parse(readFileSync("video/filem.json", "utf8")).teks.langsung, /21 December/);
 });
 
 test("no demo-site replay shot shares a scene with a real chat, and the name card does not say 'real chat'", () => {

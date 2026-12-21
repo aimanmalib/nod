@@ -42,6 +42,11 @@ for (const [name, heading] of SECTIONS(en)) {
   await shot(page, `home-${name}`);
 }
 
+// The event-based follow-up row, high enough that the caption line leaves it readable.
+await page.getByText(en.must.followups, { exact: true }).first().evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 220));
+await page.waitForTimeout(900);
+await shot(page, "home-must-followups");
+
 await open("/stage");
 await page.locator("button:has(svg.lucide-play)").click();
 for (let i = 0; i < STAGE_FRAMES; i++) {
