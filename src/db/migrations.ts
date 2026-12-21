@@ -264,4 +264,17 @@ export const migrations: Migration[] = [
       );
     `,
   },
+  {
+    id: 15,
+    name: "reply_codes",
+    // Wrong codes per request for decide_request (Q3, D100, src/escalation/reply-code.ts): after decide_reply.wrong_max wrong
+    // codes the request takes no more codes. A used code sits in link_uses like a used link. A new table only.
+    sql: `
+      CREATE TABLE IF NOT EXISTS reply_codes (
+        escalation_id TEXT PRIMARY KEY REFERENCES escalations(id) ON DELETE CASCADE,
+        wrong         INTEGER NOT NULL DEFAULT 0,
+        updated_at    TEXT NOT NULL
+      );
+    `,
+  },
 ];

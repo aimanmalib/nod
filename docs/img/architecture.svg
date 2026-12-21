@@ -50,7 +50,7 @@
 
   <rect x="372" y="180" width="336" height="96" rx="12" class="box"/>
   <text x="390" y="206" class="l">WhatsApp agent «Nod Desk»</text>
-  <text x="390" y="226" class="s">12 rules in kipps/agent.md, hotel knowledge base,</text>
+  <text x="390" y="226" class="s">13 rules in kipps/agent.md, hotel knowledge base,</text>
   <text x="390" y="244" class="s">replies in the guest's language, calls a function</text>
   <text x="390" y="262" class="s">before it promises anything</text>
 

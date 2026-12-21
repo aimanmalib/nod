@@ -32,3 +32,6 @@ export function bodyKeys(body: unknown): string {
 export function refusedLine(fn: string, why: Refusal, ua: string | null, body: unknown, env: NodeJS.ProcessEnv = process.env): string {
   return `nod: function call refused (${why}): ${name(fn)} ua=${shortAgent(ua, env)} keys=${bodyKeys(body)}`;
 }
+
+/** The line for a refused decide_request (Q3, D100): the reason only — never the code, the sender or the request. */
+export const refusedReplyLine = (why: string) => `nod: decide_request refused (${name(why)})`;

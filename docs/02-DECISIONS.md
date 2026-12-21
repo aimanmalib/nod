@@ -1963,3 +1963,25 @@ starts between 02:00 and 03:30 UTC on Monday 21 December
 (10:00 to 11:30 Malaysia time); `docs/LIVE-RUN.md` names that window. If it fails in that window too, the window rule is wrong and
 is removed with the twelfth try.
 **Undo.** Remove the LIVE-RUN window paragraph; the evidence file and LIMITS lines stay as a record.
+
+## D100. The duty manager can decide by typing a short code in the bot's chat (21 December 2026)
+
+**Context.** A manager decides on the page behind the card's signed link (D-N02). Judges asked for a decision made inside
+WhatsApp itself. The bot has one number and the rules forbid a second WhatsApp integration, so the manager writes to the same
+bot. A typed «approve» alone would let any guest approve their own request, so a reply needs both a proof of who sent it and a
+proof of which card it answers.
+**Decision.** A new ungated API function `decide_request(choice, code, note, phone)` and agent rule 13. Every request has a
+four-digit code (`config/nod.json decide_reply.code_digits`): HMAC-SHA256 with `NOD_LINK_SECRET` over the request id and the
+code's expiry, which is the first card's time plus the link lifetime (`links.ttl_min`). The code is printed next to the link in
+the manager's inbox list (`manager_inbox.line`) and at the end of the judge-mode reply (`decide_reply.code_line`); the WhatsApp
+templates are unchanged (a new body would need Meta's review again). The server accepts a reply only when the sender is a
+manager in `state/managers.json`, or the judge-mode chat that opened the request (its sandbox stay or the number stored with
+the request, D92), and the code matches that request, has not expired and was not spent. A spent code is a row in `link_uses`,
+like a spent link, written in the decision's own transaction. Four digits are only 10 000 codes, so after `decide_reply.wrong_max`
+wrong codes a request takes no more (`reply_codes`, migration 15; OWASP guidance on short one-time codes). A sender who is
+neither manager nor judge chat is refused before the code is looked at and never counts against that limit, so a guest can
+neither approve their own request nor lock the manager out. Refusals write the reason only (`decide.reply_refused`, one
+console line); the code and the number are never logged. Change takes the offer the note names, else asks for one; decline
+takes the named reason, else the type's first. The decision itself goes through `decideAs`, the same path as the page.
+**Undo.** Remove `decide_request` from `FUNCTIONS`, `kipps/functions.json`, rule 13 and the dashboard; drop `{code}` from
+`manager_inbox.line` and the code line from the judge reply. The `reply_codes` table can stay empty.

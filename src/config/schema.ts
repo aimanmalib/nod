@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { apiPath } from "./atoms";
 import { contactsSchema } from "./contacts-schema";
+import { decideReplySchema } from "./reply-schema";
 import { voiceSchema } from "./voice-schema";
 import { watchSchema } from "./watch-schema";
 
@@ -163,6 +164,8 @@ export const nodSchema = z.object({
     tried: z.string().min(1),
     why: z.object({ fix_check: z.string().min(1), csat: z.string().min(1) }),
   }),
+  /** decide_request: the manager replies «approve <code>» in the same chat (Q3, D100): ./reply-schema.ts. */
+  decide_reply: decideReplySchema,
   /** manager_inbox: a listed manager who writes to the bot gets the waiting cards in the chat, no template needed (JG4, D36). */
   manager_inbox: z.object({
     max_cards: z.number().int().min(1).max(10),

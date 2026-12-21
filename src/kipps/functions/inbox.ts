@@ -2,6 +2,7 @@ import { oneLine } from "@/src/escalation/card";
 import { digits } from "../managers";
 import type { Ctx } from "../desk";
 import { cardFor, cardInput } from "../cards";
+import { codeFor } from "@/src/escalation/reply-code";
 import { fill } from "../texts";
 import { ok, text, type Fn, type Input } from "./shape";
 
@@ -28,7 +29,8 @@ export const managerInbox: Fn = (ctx, input) => {
   const lines = shown.map((esc) => {
     const { link } = cardFor(ctx, esc, m.id);
     const c = cardInput(ctx, esc, link);
-    return oneLine(fill(cfg.line, { need: c.need, guest: c.guest, room: c.room, ask: c.ask, link }));
+    const code = codeFor(esc, { secret: ctx.secret, digits: ctx.nod.decide_reply.code_digits, ttlMin: ctx.nod.links.ttl_min });
+    return oneLine(fill(cfg.line, { need: c.need, guest: c.guest, room: c.room, ask: c.ask, link, code }));
   });
   const more = waiting.length - shown.length;
   ctx.log.append({ kind: "kipps.inbox_read", data: { manager: m.id, listed: shown.length, waiting: waiting.length } });

@@ -5,6 +5,7 @@ import { answerLookup } from "./answer";
 import { recordCsat } from "./csat";
 import { recordFixCheck } from "./fixcheck";
 import { checkStatus } from "./status";
+import { decideRequest } from "./decide-reply";
 import { guestContext } from "./context";
 import { judgeMode } from "./judge";
 import { managerInbox, senderClass } from "./inbox";
@@ -28,6 +29,8 @@ export const FUNCTIONS: Record<string, Fn> = {
   // The same inbox under a name Kipps has never stored: four tries never got manager_inbox past Kipps to this route (D77).
   manager_cards: managerInbox,
   guest_context: guestContext,
+  // The manager decides by replying «approve <code>» in the same chat (Q3, D100).
+  decide_request: decideRequest,
 };
 
 /** Functions behind a gate in kipps/functions.json: served, but each answers gate_closed until its gate opens (G-v: sla.voice_enabled). */

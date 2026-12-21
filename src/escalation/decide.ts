@@ -10,6 +10,7 @@ import { isPaymentError } from "@/src/payment/port";
 import { applyOffer } from "./execute";
 import { consumeLink, verifyLink, type Claims } from "./links";
 import { isDecidable } from "./machine";
+import { spendCode } from "./reply-code";
 import type { Escalation } from "./store";
 
 // A manager's decision from the page /d/<token> (PRD §5.4, §5.5 steps 6–7, D-N02). The page only reads; this is the one
@@ -90,6 +91,13 @@ export function decideByLink(ctx: Ctx, token: string, choice: Choice): Decided {
   return decideAs(ctx, check.claims.e, choice, who(check.claims), () => {
     const used = consumeLink(ctx.db, token, { secret: ctx.secret, now });
     if (!used.ok) throw new Refused(used.reason);
+  });
+}
+
+/** A decision from a reply «approve <code>» (Q3, D100): the caller checked the sender and the code; the code is spent here. */
+export function decideByCode(ctx: Ctx, id: string, choice: Choice, by: string): Decided {
+  return decideAs(ctx, id, choice, by, () => {
+    if (!spendCode(ctx.db, id, by, ctx.now())) throw new Refused("used");
   });
 }
 

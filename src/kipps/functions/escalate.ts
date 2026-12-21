@@ -8,6 +8,7 @@ import { CHAT, cardFor, deliverCard, FIRST, isJudge, type CardMemo } from "../ca
 import { contactsOn, syncContact } from "../contacts";
 import type { Ctx } from "../desk";
 import { ok, text, type FnResult, type Input } from "./shape";
+import { codeFor } from "@/src/escalation/reply-code";
 
 // Opening an escalation (PRD §5.5 steps 1–4): store it, build the card with a signed link, start the SLA ladder, answer the
 // agent, and only then send the card through Kipps. The answer says `handover: true` when the chat must go to a person now
@@ -83,7 +84,8 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
     eta_min: guestStep?.at_min ?? null,
     handover: d.assign_human_now || nobody,
     ...(judge ? { decision_link: link } : {}),
-    reply: judge ? `${said}\n${fill(a.t.judge.decide_here, { link })}` : said,
+    // ...and the card's reply code, so the judge can also decide with «approve <code>» in this chat (Q3, D100).
+    reply: judge ? `${said}\n${fill(a.t.judge.decide_here, { link })} ${fill(ctx.nod.decide_reply.code_line, { code: judgeCode(ctx, sent) })}` : said,
   };
   // The card first, then the guest's contact carries the open request (D-N17).
   const save = contactsOn(ctx, ctx.phones.get(esc.id));
@@ -93,3 +95,6 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
   } : undefined;
   return ok(body, later);
 }
+
+const judgeCode = (ctx: Ctx, esc: Escalation) =>
+  codeFor(esc, { secret: ctx.secret, digits: ctx.nod.decide_reply.code_digits, ttlMin: ctx.nod.links.ttl_min });

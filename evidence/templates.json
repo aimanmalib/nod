@@ -1,6 +1,6 @@
 {
   "question": "Does the Kipps dashboard hold the templates, functions and built-ins that kipps/ defines (kipps/APPLY.md steps 5-7)?",
-  "measured_at": "2026-12-19T16:56:02.154Z",
+  "measured_at": "2026-12-21T03:11:38.397Z",
   "credits_spent": 0,
   "reads": [
     {
@@ -108,7 +108,9 @@
     "manager_cards",
     "guest_context"
   ],
-  "functions_missing": [],
+  "functions_missing": [
+    "decide_request"
+  ],
   "built_in": [
     {
       "label": "Assign to Human Agent",
@@ -132,6 +134,6 @@
       ]
     }
   ],
-  "ready_for_live_test": true,
+  "ready_for_live_test": false,
   "note": "Only names, languages, categories and review states are recorded. The answers also carry the number, ids, function URLs with the path secret and access tokens; none of it is kept."
 }

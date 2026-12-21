@@ -324,6 +324,48 @@
       ]
     },
     {
+      "name": "decide_request",
+      "gate": null,
+      "description": "A duty manager's decision typed as a reply in this chat: approve, change or decline followed by the code on the decision card. Accepted only from a number on the hotel's manager list, or from the judge-mode chat that opened the request; anyone else gets not_allowed and is served as a guest.",
+      "parameters": [
+        {
+          "name": "choice",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "approve",
+            "change",
+            "decline"
+          ],
+          "description": "The first word of the message: approve, change or decline."
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "description": "The digits that follow the word, exactly as typed (the code on the decision card)."
+        },
+        {
+          "name": "note",
+          "type": "string",
+          "required": false,
+          "description": "Any words after the code: the new offer for change, the reason for decline. Empty for approve."
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "required": false,
+          "description": "The sender's WhatsApp number in this chat ({{phone_number}} in the instructions), with country code."
+        }
+      ],
+      "returns": [
+        "result (recorded, pick_offer, wrong_code, locked, expired, ambiguous, closed, not_open, not_possible, not_allowed)",
+        "escalation_id",
+        "outcome",
+        "reply"
+      ]
+    },
+    {
       "name": "manager_reply",
       "gate": "G-p",
       "description": "A duty manager's button reply to a decision card (Approve, Change, Take over). Added only when gate G-p opens.",

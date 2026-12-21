@@ -156,11 +156,28 @@
     "tried": "Guest says {why} after: {first}",
     "why": { "fix_check": "it is still not fixed", "csat": "rated it {score} of 5" }
   },
+  "decide_reply": {
+    "code_digits": 4,
+    "wrong_max": 5,
+    "choices": { "approve": "approved", "change": "changed", "decline": "declined" },
+    "code_line": "Or reply here: approve {code}, change {code} with the new offer, or decline {code} with the reason.",
+    "replies": {
+      "recorded": "Recorded: {decision} for {need}, room {room}. Nod tells the guest now.",
+      "wrong_code": "That code matches no request waiting for you. Check the code on the card and reply again.",
+      "locked": "Too many wrong codes for this request. Decide with the link on the card instead.",
+      "expired": "This code has expired. Reply cards to see the request again and decide with its link.",
+      "closed": "This request is already decided. Nothing was changed.",
+      "ambiguous": "That code fits more than one request. Decide with the link on the card instead.",
+      "pick_offer": "Which change? Reply change {code} with one of: {offers}.",
+      "not_open": "That answer is not open for this request. Open the link on the card to see the choices.",
+      "not_possible": "That could not be done right now: no free room, or the payment step refused. Nothing was changed; open the link on the card to choose again."
+    }
+  },
   "manager_inbox": {
     "max_cards": 5,
     "none": "No guest requests are waiting for your decision.",
-    "head": "{count} of {total} guest requests waiting for your decision. Open a link to approve, change or take over:",
-    "line": "• {need} · {guest} · room {room}: {ask} {link}",
+    "head": "{count} of {total} guest requests waiting for your decision. Open a link, or reply approve, change or decline with the request's code:",
+    "line": "• {need} · {guest} · room {room}: {ask} {link} (code {code})",
     "more": "{more} more are waiting; ask again after deciding these."
   },
   "watch": {
@@ -170,7 +187,7 @@
     "settle_s": 90,
     "max_age_min": 30,
     "max_pages": 2,
-    "acted_fns": ["lookup_booking", "answer_lookup", "request_action", "check_status", "judge_mode", "record_csat", "record_fix_check", "manager_inbox", "manager_cards", "guest_context", "voice_decision"],
+    "acted_fns": ["lookup_booking", "answer_lookup", "request_action", "check_status", "judge_mode", "record_csat", "record_fix_check", "manager_inbox", "manager_cards", "guest_context", "decide_request", "voice_decision"],
     "error_reply": ["trouble", "try again", "technical issue", "could not", "couldn't", "unable to", "समस्या", "दिक्कत", "dikkat", "samasya", "cuba lagi", "masalah teknikal", "tidak dapat"],
     "promise_reply": ["manager", "front desk team", "staff will", "मैनेजर", "प्रबंधक", "pengurus"],
     "offer_reply": ["would you like me to", "do you want me to", "shall i ", "should i ", "क्या आप चाहेंगे कि मैं", "kya aap chahenge ki main", "kya main aapke liye", "adakah anda mahu saya", "mahukah saya"],
