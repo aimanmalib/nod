@@ -9,8 +9,9 @@ its run, and says that the hotel, guests and bookings are fictional.
 This cut is the fourth version ([D120](../02-DECISIONS.md)). It opens with the problem over a real guest message, then the
 escalation that went all the way round on WhatsApp on 21 December. The dashboard part is labelled «UI», the server part
 «Backend». The narration is the same recording as before, reordered; three lines are cut out of longer ones
-(`scripts/video-trim-line.py`), and no pause reaches 3 seconds. Until the fourth version is on YouTube, the README, the form and
-the site link the third (3:32, https://youtu.be/AlM8BeLItiQ).
+(`scripts/video-trim-line.py`), and no pause reaches 3 seconds. The fourth version is unlisted on YouTube at
+https://youtu.be/VI-k20uzGm8 (3:28) and is the one the README, the form and the site link; the earlier versions stay
+unlisted and are linked from nowhere.
 
 | Starts | Screen | Narration | Proof |
 |---|---|---|---|

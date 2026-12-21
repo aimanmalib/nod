@@ -2266,3 +2266,11 @@ to a final default no longer blocks the same ask; one that stays open for the ma
 Other guests always hear the decision first, however old. Supersedes D80 for judge mode only.
 **Not shown.** The new behaviour on WhatsApp; one repeat of the session is planned, and `docs/LIMITS.md` says so until it is read.
 **Undo.** A large `judge.decision_fresh_min` stops new requests after old decisions; the rest is a revert of this commit.
+
+## D122. The README, form and site link the fourth cut (22 December 2026)
+**Context.** The fourth cut (3:28.0, D120) is uploaded unlisted at https://youtu.be/VI-k20uzGm8 (oEmbed 200). The README header, its
+thumbnail link, the form table and `kit.config.json` still pointed at the third cut, which has the black panel and the failed replies.
+**Decision.** All four link the fourth cut and the README label says 3 min 28 s. The third cut stays unlisted and is linked from
+nowhere. The site reads the link from `kit.config.json`, so the live page changes with the deploy of that file.
+Supersedes D105.
+**Undo.** Put https://youtu.be/AlM8BeLItiQ and «3 min 32 s» back in those four places.
