@@ -33,6 +33,6 @@ describe("live reply-to-decide tries", () => {
     const reached = files.some((f) => (JSON.parse(text(`evidence/live/${f}`)) as Try).decide_request_called);
     if (reached) return;
     expect(readme).not.toMatch(/replying approve|reply approve [0-9]|decide by replying|all eleven/i);
-    expect(readme).toMatch(/`decide_request` added on \d+ December and not yet called from a chat/);
+    expect(readme).toMatch(/`decide_request` added (on )?\d+ December,? (and )?not yet called from a chat/);
   });
 });
