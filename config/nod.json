@@ -16,7 +16,7 @@
     ],
     "office_hours": { "from": "09:00", "to": "21:00", "timezone": "Asia/Kolkata" },
     "tick_ms": 1000,
-    "voice_enabled": false,
+    "voice_enabled": true,
     "runner": "server"
   },
   "followup": { "due_limit": 50 },
@@ -96,7 +96,7 @@
     "dashboard_url": "https://app.kipps.ai/"
     },
     "voice": {
-      "route": "flow_webhook",
+      "route": "web_call",
       "routes": {
         "phone_call": {
           "path": "/speech/phone-call/",
@@ -120,7 +120,9 @@
       "room": "nod-{id}",
       "script": "Hello {manager}, this is Nod at the front desk. A guest request needs your decision. Need: {need}. Guest: {guest}, room {room}. They ask: {ask}. Already tried: {tried}. Policy: {policy}. Suggested: {suggested}. Please say approve, decline or take over.",
       "decisions": { "approve": "approved", "decline": "declined", "take_over": "taken_over" },
-      "replies": { "recorded": "Thank you. Recorded: {decision}. Nod tells the guest now.", "ask_again": "Sorry, please say approve, decline or take over.", "closed": "This request is already closed. Nothing was changed." }
+      "replies": { "recorded": "Thank you. Recorded: {decision}. Nod tells the guest now.", "ask_again": "Sorry, please say approve, decline or take over.", "closed": "This request is already closed. Nothing was changed.",
+        "none_waiting": "No request is waiting for a spoken answer. Nothing was changed.",
+        "several_waiting": "{n} requests are waiting for a spoken answer, so nothing was recorded. Please decide each one from its card on WhatsApp." }
     }
   },
   "learn": {

@@ -1,3 +1,4 @@
+import { WEB_CALL } from "@/src/config/voice-schema";
 import type { SlaEffect } from "@/src/escalation/sla";
 import type { CallResult, Template } from "@/src/kipps/client";
 import type { Ctx } from "@/src/kipps/desk";
@@ -35,7 +36,9 @@ export function ladderEffect(ctx: Ctx): SlaEffect {
   return async (esc, step) => {
     if (ctx.nod.sla.runner !== "n8n") return server(esc, step);
     // The voice step places a call only when voice is on (G-v); with the n8n runner the call is n8n's (Call duty manager node).
+    // On route "web_call" nobody is called, so nothing is queued for n8n either; the server only records the wait.
     if (step.action === "voice_call") {
+      if (ctx.nod.kipps.voice.route === WEB_CALL) return server(esc, step);
       const m = ctx.managers.primary;
       if (ctx.nod.sla.voice_enabled && m) ctx.outbox.queue({ escalation_id: esc.id, action: step.action, kind: "call", recipient: { kind: "manager", id: m.id } });
       return;

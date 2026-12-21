@@ -280,7 +280,7 @@
       "remind_primary": "Ingatkan pengurus bertugas",
       "notify_backup": "Tanya pengurus sandaran",
       "update_guest": "Beritahu tetamu ia masih terbuka",
-      "voice_call": "Telefon pengurus",
+      "voice_call": "Langkah suara untuk pengurus",
       "expire": "Tutup dengan jalan sandaran"
     },
     "expire": {
@@ -354,7 +354,7 @@
       "remind_primary": "Peringatan kepada pengurus bertugas dalam {left}",
       "notify_backup": "Pengurus sandaran dihubungi dalam {left}",
       "update_guest": "Tetamu menerima makluman dalam {left}",
-      "voice_call": "Panggilan telefon kepada pengurus dalam {left}",
+      "voice_call": "Langkah suara dalam {left}",
       "expire": "Permintaan dijawab sendiri dalam {left}"
     },
     "dueNow": "Langkah seterusnya tiba sekarang",
@@ -466,7 +466,7 @@
       "remind_primary": "Ingatkan pengurus bertugas",
       "notify_backup": "Tanya pengurus sandaran",
       "update_guest": "Kemas kini tetamu",
-      "voice_call": "Telefon pengurus",
+      "voice_call": "Langkah suara untuk pengurus",
       "expire": "Jawab sendiri"
     },
     "state": {
@@ -475,7 +475,7 @@
       "sent": "Kad dihantar",
       "reminded": "Pengurus diingatkan",
       "backup": "Pengurus sandaran ditanya",
-      "voice": "Pengurus ditelefon",
+      "voice": "Di langkah suara",
       "decided": "Diputuskan",
       "executed": "Siap",
       "closed": "Ditutup",
@@ -515,6 +515,7 @@
     "csatAt": "+{n} min",
     "csat": "Selepas jawapan: minta penilaian tetamu",
     "off": "Dimatikan",
+    "noPhone": "Tiada telefon berdering",
     "cta": "Lihat permintaan yang tiada siapa jawab"
   },
   "route": {
@@ -553,7 +554,7 @@
     "templates": "Templat mesej",
     "templatesNote": "WhatsApp meluluskan kesemua lapan templat: kad pengurus, kemas kini tetamu, serta soalan penilaian dan semakan pembaikan dalam bahasa Inggeris dan Hindi. Kipps menerima satu kad dan satu soalan penilaian yang dihantar kepada pengurus bertugas. Pada 20 dan 21 Disember permintaan sebenar menolak kad, kemas kini tetamu dan soalan penilaian; Meta menolak setiap satu (ralat 131042, tetapan bil akaun WhatsApp Business).",
     "voice": "Voice Agent",
-    "voiceNote": "Panggilan kepada pengurus bila kad tidak dijawab. Sudah dibina dan diuji; dimatikan kerana nombor suara belum dibeli.",
+    "voiceNote": "Bila kad tidak dijawab, pengurus boleh menjawab ejen suara dalam pelayar. Sudah dibina dan diuji; tiada telefon berdering kerana nombor suara belum dibeli.",
     "n8n": "Aliran n8n",
     "n8nNote": "Jadual susulan yang sama sebagai fail n8n yang boleh diimport. Disemak oleh ujian, belum dijalankan dalam n8n.",
     "bookings": "Sistem tempahan",
@@ -579,7 +580,7 @@
     "stage": "Perubahan peringkat pada kenalan",
     "stageHow": "Medan stage kenalan, pilihan tunggal dalam Kipps, mengikut permintaan: baharu, sedang diurus, menunggu pengurus, diputuskan, ditutup atau dibuka semula. Semasa pengurus ditanya, kenalan juga diserahkan kepada ahli org. Diukur sekali dengan Kipps: kenalan fiksyen yang sama dibaca semula sebagai waiting_manager, kemudian decided.",
     "voice": "Bonus: sandaran suara bila tiada balasan WhatsApp",
-    "voiceHow": "Bila kad pengurus tidak dijawab, tangga susulan boleh membuat panggilan suara Kipps kepadanya. Dibina dan diuji dengan Kipps palsu; dimatikan sehingga nombor suara dibeli."
+    "voiceHow": "Bila kad pengurus tidak dijawab, permintaan masuk ke langkah suara: jawapan lisan pengurus kepada ejen suara Kipps dalam pelayar boleh menyelesaikannya. Dibina dan diuji dengan Kipps palsu. Tiada telefon berdering sehingga nombor suara dibeli."
   },
   "tested": {
     "title": "{passed} daripada {total} perbualan tetamu berakhir dengan betul",

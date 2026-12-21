@@ -67,6 +67,10 @@ if (named?.some((r) => !v.routes[r])) {
   console.error(`Unknown route in --routes; known: ${Object.keys(v.routes).join(", ")}.`);
   process.exit(1);
 }
+if (!named && !v.routes[v.route]) {
+  console.error(`kipps.voice.route is "${v.route}", which places no call; name a phone route with --routes=${Object.keys(v.routes).join("|")}.`);
+  process.exit(1);
+}
 const day = new Date().toISOString().slice(0, 10).replace(/-/g, "");
 const file = `evidence/voice/${day}${tag ? `-${tag}` : ""}.json`;
 if (existsSync(at(file)) && read(file).attempts?.length) {

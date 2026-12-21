@@ -4,7 +4,7 @@ import type { CallResult } from "./client";
 import type { Ctx } from "./desk";
 import type { Escalation } from "@/src/escalation/store";
 import { fill } from "./texts";
-import { routeTokens, type VoiceToken } from "@/src/config/voice-schema";
+import { routeTokens, WEB_CALL, type VoiceToken } from "@/src/config/voice-schema";
 
 // The Kipps Voice Agent call to the duty manager (PRD §3.2 G-v, J9, JG11): the ladder's voice_call step phones the primary
 // manager in state/managers.json through the route config/nod.json kipps.voice.route names. Three routes are kept because the
@@ -13,12 +13,13 @@ import { routeTokens, type VoiceToken } from "@/src/config/voice-schema";
 // route is a path and a body template with {voicebot} {campaign} {to} {manager} {room} {ref} {script}; a token that is empty
 // when the call is due = not configured, no call. The voice agent reads the decision card aloud (the card's slots, with "say
 // approve, decline or take over" in place of the link) and reports what the manager said with voice_decision (./functions/voice.ts).
+// With route "web_call" no call is placed at all: the request waits at the voice step for a browser call started in Kipps.
 // The call is gated: with sla.voice_enabled false nothing is called. A call that fails never stops the ladder: the step is
 // logged and the next step (expire) still comes due. Numbers stay out of the event log (D-N11).
 
 export type VoiceOutcome =
   | { placed: true; result: CallResult }
-  | { placed: false; reason: "disabled" | "judge_chat" | "no_manager" | "not_configured" | "card_incomplete" };
+  | { placed: false; reason: "disabled" | "judge_chat" | "no_manager" | "not_configured" | "card_incomplete" | "web_call" };
 
 /** The words the voice agent reads to one manager: the card's slots without the link. Null when a slot is empty (H3). */
 export function voiceScript(ctx: Ctx, esc: Escalation, managerName: string): string | null {
@@ -65,6 +66,10 @@ export async function placeCall(ctx: Ctx, esc: Escalation): Promise<VoiceOutcome
   if (isJudge(ctx, esc.booking_code)) return skip("judge_chat");
   const m = ctx.managers.primary;
   if (!m) return skip("no_manager");
+  if (ctx.nod.kipps.voice.route === WEB_CALL) {
+    ctx.log.append({ kind: "voice.waiting_web_call", ...base, data: { manager: m.id, route: WEB_CALL } });
+    return { placed: false, reason: "web_call" };
+  }
   const probe = callRequest(ctx, esc, m.phone, "-", m.name);
   if (probe.tokens.some((t) => !probe.vars[t])) return skip("not_configured");
   const script = voiceScript(ctx, esc, m.name);

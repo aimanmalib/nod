@@ -82,12 +82,13 @@ describe("SLA ladder (H4)", () => {
 
   test("safety (P0) uses the short ladder; a call step with voice off is logged as skipped and does not expire", () => {
     const d = desk();
+    d.sla = new Sla(d.store, { ...cfg, sla: { ...cfg.sla, voice_enabled: false } }, settings.escalation);
     const e = d.store.open(req({ type: "safety", priority: "P0", dedupe_key: "safety:lobby", booking_code: null }));
     d.sla.send(e.id, okCard);
     const fired = run(d, lastMinute(cfg.sla.ladder_p0) + 30, false);
     expect(fired.map((f) => f.action)).toEqual(cfg.sla.ladder_p0.map((s) => s.action));
     const call = d.log.list().find((x) => x.kind === "escalation.ladder" && x.data.action === "voice_call");
-    expect(call?.data.skipped).toBe(!cfg.sla.voice_enabled);
+    expect(call?.data.skipped).toBe(true);
     expect(d.store.get(e.id)!.state).not.toBe("expired");
   });
 

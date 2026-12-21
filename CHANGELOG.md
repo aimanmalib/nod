@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 - After a decision on a judge-mode request, the decision page offers «Back to the guest chat», which opens WhatsApp with
   «status <code>» typed in. Other requests do not show it (D116).
+- Voice route `web_call`: an unanswered request moves to the voice step without any phone call, and `voice_decision` takes a
+  decision without an id when exactly one request waits there (D117).
 
 ### Changed
 - The judge-mode reply and the manager's list no longer ask for a typed «approve» with a code: the signed decision link is

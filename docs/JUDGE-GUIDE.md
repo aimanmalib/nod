@@ -28,7 +28,7 @@ The pages above replay the states the server goes through. They are a labelled w
 | WhatsApp-native experience | Guests and managers never leave WhatsApp. The guest is answered in their language (English, Hindi, Hinglish, Malay, Tamil); the manager gets one card and decides with one tap. | `kipps/agent.md`, `kipps/templates/`, `config/lang/` |
 | Technical feasibility | One container, SQLite, no language model on the server; the Kipps agent applied; Contacts written live; 47 offline scenarios pass. | `evidence/kipps-apply/README.md`, `evidence/contacts/`, `evidence/suite/` |
 | Escalation design | Escalate on rules, not on mood: safety words and «I want a person» go to a human at once; everything else only when the rules cannot decide. The card says what was asked, what was tried, the rule and a suggestion. No one waits in silence. | `src/escalation/brief.ts`, `src/escalation/card.ts`, `config/nod.json` `sla` |
-| Voice (bonus) | On the follow-up ladder the server calls the duty manager through the Kipps Voice Agent and records the spoken decision (`voice_decision`); the n8n flow has the same call. Tested against a fake Kipps; switched off, as no voice number has been bought. | `src/kipps/voice.ts`, `src/kipps/functions/voice.ts`, `tests/unit/voice.test.ts`, `config/nod.json` `sla.voice_enabled` |
+| Voice (bonus) | On the follow-up ladder an unanswered request moves to a voice step, where the manager's spoken decision to the Kipps Voice Agent is recorded by `voice_decision`. Tested against a fake Kipps; no phone rings, as no voice number has been bought. | `src/kipps/voice.ts`, `src/kipps/functions/voice.ts`, `tests/unit/voice.test.ts`, `config/nod.json` `kipps.voice.route` |
 
 ## Call the agent's functions yourself
 

@@ -392,13 +392,13 @@
     {
       "name": "voice_decision",
       "gate": "G-v",
-      "description": "The decision a duty manager gave on the Kipps voice call (the call's room name is nod-<escalation_id>). Voice agent only; answers gate_closed until gate G-v opens.",
+      "description": "The decision a duty manager gave on the Kipps voice call. On a phone call the room name is nod-<escalation_id>; on a call in the browser there is no id, so leave escalation_id out: the server then records the decision only when exactly one request waits at the voice step. Voice agent only; answers gate_closed while sla.voice_enabled is off.",
       "parameters": [
         {
           "name": "escalation_id",
           "type": "string",
-          "required": true,
-          "description": "The escalation the call is about."
+          "required": false,
+          "description": "The escalation the call is about, from the room name nod-<escalation_id>. Leave it out when the room name has none; never guess it."
         },
         {
           "name": "decision",

@@ -1,6 +1,6 @@
 # D-N19. The Kipps Voice Agent call to the duty manager
 
-Status: accepted, 17 December 2026.
+Status: accepted, 17 December 2026. The route in use is `web_call`, which places no call (D117, 22 December 2026).
 
 ## Context
 

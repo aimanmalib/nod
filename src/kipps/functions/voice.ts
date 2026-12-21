@@ -1,11 +1,14 @@
 import { decideAs, optionsFor, type Choice } from "@/src/escalation/decide";
+import type { Escalation } from "@/src/escalation/store";
+import { isJudge } from "../cards";
 import type { Ctx } from "../desk";
 import { fill } from "../texts";
 import { bad, ok, text, type Fn } from "./shape";
 
 // voice_decision(escalation_id, decision, note): what the duty manager said on the Kipps voice call (PRD §3.2 G-v, J9). Served
 // only while sla.voice_enabled is on, and only for a request whose voice step has fired (state "voice"), so the voice agent can
-// decide nothing it was not called about. The decision goes through the same transaction as the page /d/<token>.
+// decide nothing it was not called about. A browser call has no room name to read the id from: without an id the decision is
+// taken only when exactly one request waits at the voice step. Judge-mode requests skip the voice step, so they never count. The decision goes through the same transaction as the page /d/<token>.
 
 /** The manager's spoken word → a choice the page could also make. Decline takes the reason named, else the type's first. */
 export function spokenChoice(ctx: Ctx, id: string, word: string, reason: string): Choice | null {
@@ -18,14 +21,23 @@ export function spokenChoice(ctx: Ctx, id: string, word: string, reason: string)
   return pick ? { outcome: "declined", reason: pick } : null;
 }
 
+/** A request the voice agent may decide: its voice step has fired and it is not a judge's own. */
+const onCall = (ctx: Ctx, esc: Escalation) => esc.state === "voice" && !isJudge(ctx, esc.booking_code);
+
 export const voiceDecision: Fn = (ctx, input) => {
   const replies = ctx.nod.kipps.voice.replies;
   if (!ctx.nod.sla.voice_enabled) return { status: 403, body: { ok: false, error: "gate_closed", detail: "the voice step is off (G-v)" } };
-  const id = text(input.escalation_id);
   const word = text(input.decision).toLowerCase().replace(/[\s-]+/g, "_");
-  if (!id || !word) return bad("missing_parameters", "escalation_id and decision are required");
+  if (!word) return bad("missing_parameters", "decision is required");
+  let id = text(input.escalation_id);
+  if (!id) {
+    const waiting = ctx.store.decidable().filter((e) => onCall(ctx, e));
+    if (waiting.length === 0) return ok({ recorded: false, reason: "none_waiting", reply: replies.none_waiting });
+    if (waiting.length > 1) return ok({ recorded: false, reason: "several_waiting", reply: fill(replies.several_waiting, { n: waiting.length }) });
+    id = waiting[0].id;
+  }
   const esc = ctx.store.get(id);
-  if (!esc || esc.state !== "voice") return ok({ recorded: false, reason: esc ? "not_on_call" : "not_found", reply: replies.closed });
+  if (!esc || !onCall(ctx, esc)) return ok({ recorded: false, reason: esc ? "not_on_call" : "not_found", reply: replies.closed });
   const choice = spokenChoice(ctx, id, word, text(input.reason));
   if (!choice) return { status: 400, body: { ok: false, error: "bad_decision", reply: replies.ask_again } };
   const m = ctx.managers.primary;

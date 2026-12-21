@@ -233,15 +233,19 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   node and the Kipps credential (`evidence/n8n/node-types.json`).
 - **Lifting it.** Import the flow into an n8n instance, set `sla.runner` to `"n8n"`, and record one ladder run.
 
-## Voice call to the manager: built and tested, switched off
+## Voice call to the manager: built and tested, rings no phone
 
-- **What works.** On the ladder's `voice_call` step the server calls the duty manager through the Kipps Voice Agent
-  (the route `kipps.voice.route` names, below) and the function `voice_decision` records the manager's
+- **What works.** On a phone route (below) the server calls the duty manager through the Kipps Voice Agent on the ladder's
+  `voice_call` step, and the function `voice_decision` records the manager's
   approve, decline or take over through the same transaction as the decision page (D-N19). Tested against a fake Kipps:
   one call, none when switched off, a failed call leaves the ladder running, no call below the credit reserve.
-- **Switched off.** `sla.voice_enabled` is `false`. The voice agent "Nod Duty Call" exists in the org (Free plan,
-  `kipps/voice-agent.md`) and its id is in `kipps.voice.voicebot_id`; no voice number has been bought (S8: the price is shown
-  only in the dashboard).
+- **No phone rings now.** `kipps.voice.route` is `web_call` (D117): when the voice step comes due the request moves to it and
+  the server calls nobody. The manager would talk to the voice agent "Nod Duty Call" (Free plan, `kipps/voice-agent.md`) in the
+  browser, from the Kipps dashboard. No voice number has been bought (`evidence/spikes/S8-price.json`). No spoken decision
+  has been recorded from Kipps yet; the route is tested offline (`tests/unit/voice.test.ts`).
+- **A browser call does not name its request.** Without an id, `voice_decision` records a decision only when exactly one
+  request waits at the voice step; with none or several it records nothing and says so. Judge-mode requests never count.
+  A safety request has no expiry step, so an undecided one keeps waiting there and blocks a decision without an id for others.
 - **No outbound-call path is published.** The Kipps API schema (64 paths, read 17 Dec, `npm run kipps:schema` →
   `evidence/spikes/S10-voice-routes.json`) lists neither `/speech/phone-call/` (the official n8n node) nor
   `/speech/outbound-sip-call/`; it does list the workflow builder's webhook trigger. All three are routes in config, each a
@@ -255,10 +259,9 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   `evidence/voice/20261219-x6.json`): still no phone rang.** The workflow webhook, now with `phone`, answered HTTP 200
   "accepted" and the manager became the flow's one contact; the flow did not run, because the campaign stays "Not Started"
   until its call step has a phone number (below). `/speech/phone-call/`, the official n8n node's path, answered HTTP 400
-  "Error creating phone call". So `sla.voice_enabled` stays `false`: switching it on would only repeat these two answers.
-- **Lifting it** needs a Kipps voice number in the call step, which is a purchase (the owner's decision, not made). No web
-  test call from the dashboard was recorded: `voice_decision` is served only while the switch is on, so such a call would be
-  answered "the voice step is off".
+  "Error creating phone call". A phone route would only repeat these two answers, so none is chosen.
+- **Lifting it** needs a Kipps voice number in the call step, which is a purchase (the owner's decision, not made), and
+  `route` set back to a phone route.
 - **The script reaches Kipps only on the workflow route** (as a contact custom field); on the speech routes the body has no
   measured field for call context, so the voice agent's own prompt must ask for the request until one is measured.
 
@@ -267,7 +270,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **What works.** `npm run kipps:flow` puts `kipps/flows/nod-manager-no-answer.json` into the Kipps workflow builder: an
   API / Webhook trigger, a WhatsApp reminder template to the manager, then a voice agent call after a delay. Kipps' own
   check (`workflow/check`) says it can be saved, and the graph read back matches the file
-  (`evidence/flow/nod-manager-no-answer.json`). The ladder's `flow_webhook` voice route points at this flow.
+  (`evidence/flow/nod-manager-no-answer.json`). The voice route `flow_webhook` points at this flow; it is not the route in use.
 - **What does not, yet.** The check (read 19 December, after the call step was given the voice agent) says it cannot start:
   "Choose a phone number in the "Voice call to the manager" step. The selected voice agent has no phone number of its own."
   Its webhook answered HTTP 400 "phone is required" on 18 December (`evidence/voice/20261218.json`) and HTTP 200 "accepted"

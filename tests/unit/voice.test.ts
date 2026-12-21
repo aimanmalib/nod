@@ -4,7 +4,7 @@ import type { NodConfig } from "@/src/config/schema";
 import { optionsFor } from "@/src/escalation/decide";
 import { ladderFor } from "@/src/escalation/sla";
 import { runFunction } from "@/src/kipps/functions";
-import { voiceSchema } from "@/src/config/voice-schema";
+import { voiceSchema, WEB_CALL } from "@/src/config/voice-schema";
 import { settings } from "@/src/config/load";
 import { callRequest, voiceScript } from "@/src/kipps/voice";
 import { deskCtx, GUEST, PRIMARY, settle, type Call } from "./kipps-fixture";
@@ -35,7 +35,7 @@ const VOICE: NodConfig["kipps"]["voice"] = {
   room: "nod-{id}",
   script: "Hello {manager}. Need {need}. Guest {guest}, room {room}. Asks {ask}. Tried {tried}. Policy {policy}. Suggested {suggested}. Say approve, decline or take over.",
   decisions: { approve: "approved", decline: "declined", take_over: "taken_over" },
-  replies: { recorded: "Recorded: {decision}.", ask_again: "Say approve, decline or take over.", closed: "Already closed." },
+  replies: { recorded: "Recorded: {decision}.", ask_again: "Say approve, decline or take over.", closed: "Already closed.", none_waiting: "Nothing waits.", several_waiting: "{n} wait." },
 };
 
 const withVoice = (on: boolean, voice: Partial<NodConfig["kipps"]["voice"]> = {}) => (n: NodConfig): NodConfig => ({
@@ -178,7 +178,7 @@ describe("voice routes (JG11): the route config names is the one called, each wi
 
   test("shipped config: the chosen route exists, every route fills every token (shape only, not the values)", () => {
     const v = settings.nod.kipps.voice;
-    expect(Object.keys(v.routes)).toContain(v.route);
+    expect([...Object.keys(v.routes), WEB_CALL]).toContain(v.route);
     const d = deskCtx({ nod: (n) => ({ ...n, kipps: { ...n.kipps, voice: { ...v, voicebot_id: "vb", campaign_id: "cp" } } }) });
     const esc = { id: "R-1" } as Parameters<typeof callRequest>[1];
     for (const route of Object.keys(v.routes)) {
@@ -236,6 +236,80 @@ describe("voice_decision", () => {
   });
 });
 
+describe("web_call (F3c): the request waits at the voice step and no phone is called", () => {
+  const web = withVoice(true, { route: WEB_CALL });
+  const late = { ...refund, booking_code: "NOD-0003", reason: "spa closed" };
+
+  test("the voice step sends no request out, logs the wait once, and tells the guest nothing about a call", async () => {
+    const d = deskCtx({ nod: web });
+    const { id } = await toStep(d, "update_guest");
+    const before = d.calls.length;
+    const at = (a: string) => ladderFor("P1", d.ctx.nod.sla).find((s) => s.action === a)!.at_min;
+    d.clock.t += (at("voice_call") - at("update_guest")) * 60_000;
+    d.ctx.sla.tick();
+    await settle();
+    expect(d.ctx.store.get(id)!.state).toBe("voice");
+    expect(d.calls).toHaveLength(before);
+    expect(events(d, "voice.waiting_web_call").map((e) => [e.ref, e.data.route])).toEqual([[id, WEB_CALL]]);
+    expect(events(d, "voice.call_placed")).toHaveLength(0);
+  });
+
+  test("one request waiting: a decision without an id closes it", async () => {
+    const d = deskCtx({ nod: web });
+    const { id } = await toStep(d);
+    const r = await runFunction(d.ctx, "voice_decision", { decision: "take over" });
+    expect(r.body).toMatchObject({ recorded: true, outcome: "taken_over" });
+    expect(d.ctx.store.get(id)!.decided_by).toBe(`voice:${PRIMARY.id}`);
+  });
+
+  test("none waiting: a clear answer and nothing decided, also while a request is still at an earlier step", async () => {
+    const d = deskCtx({ nod: web });
+    const { id } = await toStep(d, "remind_primary");
+    const r = await runFunction(d.ctx, "voice_decision", { decision: "approve" });
+    expect(r.body).toMatchObject({ ok: true, recorded: false, reason: "none_waiting", reply: "Nothing waits." });
+    expect(d.ctx.store.get(id)!.outcome).toBeNull();
+  });
+
+  test("two waiting: nothing decided without an id; the id still decides one of them", async () => {
+    const d = deskCtx({ nod: web });
+    const a = await toStep(d);
+    // The first request expires before the second reaches the voice step on one clock, so its state is held here.
+    const b = await runFunction(d.ctx, "request_action", { ...late, phone: GUEST });
+    const second = String(b.body.escalation_id);
+    d.ctx.store.move(second, "voice");
+    const r = await runFunction(d.ctx, "voice_decision", { decision: "decline" });
+    expect(r.body).toMatchObject({ recorded: false, reason: "several_waiting", reply: "2 wait." });
+    for (const id of [a.id, second]) expect(d.ctx.store.get(id)!.state).toBe("voice");
+    const named = await runFunction(d.ctx, "voice_decision", { escalation_id: second, decision: "decline" });
+    expect(named.body).toMatchObject({ recorded: true });
+    expect(d.ctx.store.get(a.id)!.state).toBe("voice");
+  });
+
+  test("a judge-mode request is never counted and never decided by voice", async () => {
+    const d = deskCtx({ nod: web });
+    const j = await runFunction(d.ctx, "judge_mode", {});
+    const { id } = await toStep(d, "voice_call", { ...refund, booking_code: j.body.booking_code });
+    expect((await runFunction(d.ctx, "voice_decision", { decision: "approve" })).body.reason).toBe("none_waiting");
+    expect((await runFunction(d.ctx, "voice_decision", { escalation_id: id, decision: "approve" })).body).toMatchObject({ recorded: false, reason: "not_on_call" });
+    expect(events(d, "voice.waiting_web_call")).toHaveLength(0);
+  });
+
+  test("switch off: gate closed without an id too; the decision word is always needed", async () => {
+    const off = deskCtx({ nod: withVoice(false, { route: WEB_CALL }) });
+    await toStep(off);
+    const closed = await runFunction(off.ctx, "voice_decision", { decision: "approve" });
+    expect([closed.status, closed.body.error]).toEqual([403, "gate_closed"]);
+    const on = deskCtx({ nod: web });
+    await toStep(on);
+    expect((await runFunction(on.ctx, "voice_decision", {})).status).toBe(400);
+  });
+
+  test("the schema takes web_call as the route, never as a path of its own", () => {
+    expect(voiceSchema.safeParse({ ...VOICE, route: WEB_CALL }).success).toBe(true);
+    expect(voiceSchema.safeParse({ ...VOICE, routes: { ...ROUTES, [WEB_CALL]: ROUTES.phone_call } }).success).toBe(false);
+  });
+});
+
 describe("voice routes as Kipps answered them (W8, measured 18 Dec 2026, evidence/voice/20261218.json)", () => {
   const v = settings.nod.kipps.voice;
   test("flow_webhook sends phone: Kipps answered 400 'phone is required' to phone_number alone", () => {
@@ -246,7 +320,6 @@ describe("voice routes as Kipps answered them (W8, measured 18 Dec 2026, evidenc
   });
   test("the shipped route is not sip_call: it needs a did_number (a bought number), and none is bought", () => {
     expect(v.route).not.toBe("sip_call");
-    expect(settings.nod.sla.voice_enabled).toBe(false);
   });
 });
 

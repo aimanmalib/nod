@@ -3,7 +3,12 @@ import { key } from "./atoms";
 
 // Kipps Voice Agent config (G-v, J9, JG11): the ladder's voice_call step phones the duty manager. The published Kipps API schema
 // lists no outbound-call path (read 17 Dec 2026, evidence/spikes/S10-voice-routes.json), so three routes are kept side by side
-// and `route` picks one. Each route is a path and a JSON body template; nothing about a route lives in code.
+// and `route` picks one. Each route is a path and a JSON body template; nothing about a route lives in code. `route` may also be
+// "web_call" (F3c): the request waits at the voice step, the server calls nobody, and the manager talks to the voice agent in
+// the browser from the Kipps dashboard.
+
+/** The value of `route` that places no call. It has no path or body, so it is never a key of `routes`. */
+export const WEB_CALL = "web_call";
 
 const id = z.string().regex(/^[a-z][a-z0-9_]*$/, "snake_case id");
 
@@ -28,7 +33,7 @@ const route = z.object({
 
 export const voiceSchema = z
   .object({
-    /** Which of `routes` the ladder uses. */
+    /** Which of `routes` the ladder uses, or "web_call": no call is placed, the browser test in Kipps answers. */
     route: id,
     routes: z.record(id, route),
     /** The Kipps voice agent that places the call ({voicebot}); empty = no voice agent yet. */
@@ -43,10 +48,20 @@ export const voiceSchema = z
     script: z.string().min(1),
     /** Words the manager may say on the call → the decision recorded (approved, declined, taken_over). */
     decisions: z.record(id, z.enum(["approved", "declined", "taken_over"])),
-    /** What the voice agent says back after voice_decision ({decision} = the word the manager said). */
-    replies: z.object({ recorded: z.string().min(1), ask_again: z.string().min(1), closed: z.string().min(1) }),
+    /**
+     * What the voice agent says back after voice_decision ({decision} = the word the manager said). The last two answer a
+     * decision sent without an id: no request is at the voice step, or more than one is ({n}).
+     */
+    replies: z.object({
+      recorded: z.string().min(1),
+      ask_again: z.string().min(1),
+      closed: z.string().min(1),
+      none_waiting: z.string().min(1),
+      several_waiting: z.string().min(1),
+    }),
   })
-  .refine((v) => v.route in v.routes, { message: "route must name one of routes", path: ["route"] });
+  .refine((v) => v.route === WEB_CALL || v.route in v.routes, { message: `route must name one of routes or be "${WEB_CALL}"`, path: ["route"] })
+  .refine((v) => !(WEB_CALL in v.routes), { message: `"${WEB_CALL}" places no call, so it cannot have a path and body`, path: ["routes"] });
 
 export type VoiceConfig = z.infer<typeof voiceSchema>;
 

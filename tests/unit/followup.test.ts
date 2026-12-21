@@ -9,9 +9,9 @@ import { BACKUP, deskCtx, GUEST, PRIMARY, settle } from "./kipps-fixture";
 
 type Runner = "server" | "n8n";
 
-async function runLadder(runner: Runner, o: { voice?: boolean } = {}) {
+async function runLadder(runner: Runner, o: { voice?: boolean; route?: string } = {}) {
   const d = deskCtx();
-  d.ctx.nod = { ...d.ctx.nod, sla: { ...d.ctx.nod.sla, runner, voice_enabled: o.voice ?? d.ctx.nod.sla.voice_enabled } };
+  d.ctx.nod = { ...d.ctx.nod, sla: { ...d.ctx.nod.sla, runner, voice_enabled: o.voice ?? d.ctx.nod.sla.voice_enabled }, kipps: { ...d.ctx.nod.kipps, voice: { ...d.ctx.nod.kipps.voice, route: o.route ?? d.ctx.nod.kipps.voice.route } } };
   const r = await runFunction(d.ctx, "request_action", {
     type: "refund",
     booking_code: "NOD-0002",
@@ -98,7 +98,9 @@ describe("follow-up runner", () => {
   test("voice step: a call item to the primary manager only when voice is on", async () => {
     const off = await runLadder("n8n", { voice: false });
     expect(off.ctx.outbox.open(100).filter((i) => i.kind === "call")).toHaveLength(0);
-    const on = await runLadder("n8n", { voice: true });
+    const web = await runLadder("n8n", { voice: true, route: "web_call" });
+    expect(web.ctx.outbox.open(100).filter((i) => i.kind === "call")).toHaveLength(0);
+    const on = await runLadder("n8n", { voice: true, route: "phone_call" });
     const calls = on.ctx.outbox.open(100).filter((i) => i.kind === "call");
     expect(calls).toHaveLength(count(on.ladder, "voice_call"));
     expect(calls.every((i) => i.recipient.kind === "manager" && i.recipient.id === PRIMARY.id)).toBe(true);

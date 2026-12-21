@@ -280,7 +280,7 @@
       "remind_primary": "Remind the duty manager",
       "notify_backup": "Ask the backup manager",
       "update_guest": "Tell the guest it is still open",
-      "voice_call": "Phone the manager",
+      "voice_call": "Voice step for the manager",
       "expire": "Close with the fallback"
     },
     "expire": {
@@ -354,7 +354,7 @@
       "remind_primary": "Reminder to the duty manager in {left}",
       "notify_backup": "Backup manager asked in {left}",
       "update_guest": "Guest gets a progress update in {left}",
-      "voice_call": "Phone call to the manager in {left}",
+      "voice_call": "Voice step in {left}",
       "expire": "The request answers itself in {left}"
     },
     "dueNow": "The next step is due now",
@@ -466,7 +466,7 @@
       "remind_primary": "Remind the duty manager",
       "notify_backup": "Ask the backup manager",
       "update_guest": "Update the guest",
-      "voice_call": "Call the manager",
+      "voice_call": "Voice step for the manager",
       "expire": "Answer on its own"
     },
     "state": {
@@ -475,7 +475,7 @@
       "sent": "Card sent",
       "reminded": "Manager reminded",
       "backup": "Backup manager asked",
-      "voice": "Manager called",
+      "voice": "At the voice step",
       "decided": "Decided",
       "executed": "Done",
       "closed": "Closed",
@@ -515,6 +515,7 @@
     "csatAt": "+{n} min",
     "csat": "After the answer: ask the guest for a rating",
     "off": "Off",
+    "noPhone": "No phone rings",
     "cta": "Watch a request nobody answers"
   },
   "route": {
@@ -553,7 +554,7 @@
     "templates": "Message templates",
     "templatesNote": "WhatsApp approved all eight templates: the manager's card, the guest update, and the rating and fix-check questions in English and Hindi. Kipps accepted one card and one rating question sent to the duty manager. On 20 and 21 December live requests pushed the card, the guest update and the rating question; Meta refused every one (error 131042, a billing setting of the WhatsApp Business account).",
     "voice": "Voice Agent",
-    "voiceNote": "A call to the manager when the card stays unanswered. Built and tested; switched off because no voice number has been bought.",
+    "voiceNote": "When the card stays unanswered, the manager can answer the voice agent in the browser. Built and tested; no phone rings, because no voice number has been bought.",
     "n8n": "n8n flow",
     "n8nNote": "The same follow-up schedule as an importable n8n file. Checked by tests, not yet run inside n8n.",
     "bookings": "Booking system",
@@ -579,7 +580,7 @@
     "stage": "A stage change on the contact",
     "stageHow": "The contact's stage field, a single-select in Kipps, follows the request: new, in progress, waiting for the manager, decided, closed or reopened. While a manager is asked, the contact is also assigned to an org member. Measured once against Kipps: the same fictional contact read back as waiting_manager, then as decided.",
     "voice": "Bonus: voice fallback when there's no WhatsApp reply",
-    "voiceHow": "When the manager's card stays unanswered, the ladder can place a Kipps voice call to them. Built and tested against a fake Kipps; off until a voice number is bought."
+    "voiceHow": "When the manager's card stays unanswered, the request moves to a voice step, where the manager's spoken approve or decline to the Kipps voice agent in the browser can settle it. Built and tested against a fake Kipps. No phone rings until a voice number is bought."
   },
   "tested": {
     "title": "{passed} of {total} guest conversations end the right way",

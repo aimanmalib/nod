@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import nod from "@/config/nod.json";
+import { WEB_CALL } from "@/src/config/voice-schema";
 import { demo, scenarioById } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import type { RunState } from "@/lib/machine";
@@ -52,6 +53,8 @@ async function Contact() {
 async function Ladder() {
   const { t } = await getT();
   const minutes = [...new Set(nod.sla.ladder.map((step) => step.at_min))];
+  // Said beside the voice step while it reaches no phone: switched off, or waiting for a call made in the browser.
+  const voiceNote = !nod.sla.voice_enabled ? "flow.off" : nod.kipps.voice.route === WEB_CALL ? "flow.noPhone" : null;
   const label = (action: string) => (action === "expire" ? t("flow.expire") : t(`live.step.${action}`));
   return (
     <div>
@@ -64,7 +67,7 @@ async function Ladder() {
               {nod.sla.ladder.filter((step) => step.at_min === at).map(({ action }) => (
                 <li key={action} className="flex flex-wrap items-center gap-2">
                   {label(action)}
-                  {action === "voice_call" && !nod.sla.voice_enabled && <Badge variant="outline">{t("flow.off")}</Badge>}
+                  {action === "voice_call" && voiceNote && <Badge variant="outline">{t(voiceNote)}</Badge>}
                 </li>
               ))}
             </ul>

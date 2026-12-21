@@ -2199,3 +2199,18 @@ carries the request's own id. The number is the runtime value `NOD_WA_NUMBER`; w
 any other booking gets no button, and its page never contains the number. The words are in `messages/`.
 **Not shown.** That the live agent calls `check_status` on this message: the wording of D115 is not pasted yet.
 **Undo.** Remove `components/product/judge-return.tsx` and its line in `app/d/[token]/page.tsx`, and `chat_code` in the brief.
+
+## D117. The voice step can wait for a call in the browser: route `web_call` (22 December 2026)
+**Context.** No phone can ring for the manager without a bought voice number (D40, D85, D95), and the owner has not bought one.
+The Kipps dashboard can start a call with the voice agent in the browser, without a number, but `voice_decision` answered
+`gate_closed` while the switch was off, and such a call has no room name to read the escalation id from.
+**Decision.** `kipps.voice.route` may be `web_call`, and now is, with `sla.voice_enabled` on. When the voice step comes due
+the request enters the state `voice` and `voice.waiting_web_call` is logged; the server sends no HTTP request and queues no
+call for n8n. `voice_decision` accepts a call without an id and then decides only when exactly one request is at the voice
+step; none or several is a plain answer with nothing recorded. A judge-mode request plays its own manager, so it is neither
+counted nor decidable by voice, with or without an id. The voice agent's instructions say to leave a missing id out, never to
+guess it, and not to invent a request it was not given. The pages say «Voice step» instead of «Manager called», with «No phone
+rings» beside it; no guest text mentions a call.
+**Not shown.** No spoken decision has come from Kipps yet, and the new instructions are not pasted on the voice agent.
+Supersedes the switched-off state of D-N19, not its phone routes.
+**Undo.** `sla.voice_enabled` false; or `route` back to `flow_webhook` once the flow has a voice number.
