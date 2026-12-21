@@ -10,7 +10,8 @@ const root = new URL("../../", import.meta.url);
 const read = (p: string) => JSON.parse(readFileSync(new URL(p, root), "utf8"));
 const limits = readFileSync(new URL("docs/LIMITS.md", root), "utf8");
 const files = readdirSync(new URL("evidence/live/", root)).filter((f) => /^voice-note-\d{8}\.json$/.test(f)).sort();
-type Back = { sent: boolean; content: string; called: string[]; correct: boolean; kipps_setting?: { voice_notes_support: boolean } };
+type Choices = { providers: string[]; own_key_list: string };
+type Back = { sent: boolean; content: string; called: string[]; correct: boolean; kipps_setting?: { voice_notes_support: boolean; stt_choices?: Choices } };
 
 describe("voice-note read-backs in docs/LIMITS.md", () => {
   test("there is at least one read-back", () => {
@@ -26,5 +27,11 @@ describe("voice-note read-backs in docs/LIMITS.md", () => {
     if (back.content !== "transcript") expect(bullet).toMatch(/no transcript/i);
     if (!back.called.length) expect(bullet).toMatch(/no function call/i);
     if (back.kipps_setting?.voice_notes_support) expect(bullet).toMatch(/switch was turned on/i);
+    // A read of the agent page's speech-to-text choices (Y6, 21 Dec) is listed, with the own-key choice Nod does not take.
+    const choices = back.kipps_setting?.stt_choices;
+    if (choices) {
+      for (const p of choices.providers) expect(bullet!.toLowerCase()).toContain(p.toLowerCase());
+      expect(bullet).toMatch(/\bown (OpenAI|Gemini|provider|API)\b[^.]*\bkey/i);
+    }
   });
 });

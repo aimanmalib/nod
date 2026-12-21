@@ -79,7 +79,16 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   or a payment, and its "Openai API Keys" field stayed empty) and the same clip was attached once more. The reply was the same
   platform line, in 2 seconds; Kipps again stored no transcript and Nod received no function call
   (`evidence/live/voice-note-20261220.json`, `kipps_setting`). Why the switch alone is not enough has not been measured: an own
-  speech-to-text provider key may be needed, and Nod does not add one. So a guest who speaks rather than types is asked to type.
+  speech-to-text provider key may be needed, and Nod does not add one.
+- **Voice note: sent a third time with the switch on for a day, still not understood.** On 21 December the agent page
+  (Agents > Nod Desk > AI) was read without changing anything: it has no separate speech-to-text provider list. The
+  voice-notes switch was turned on on 20 December and says the agent's own model transcribes voice notes; the model choices
+  are openai (GPT 5 Mini, GPT 4.1) and gemini, and the agent was already on openai GPT 4.1 with no own key, the model Kipps
+  runs and bills in platform credits. The only other choice is "Add API Key", an own OpenAI or Gemini key, which Nod does
+  not add (D97, D112). The same clip, sent once at 10:05 UTC, got the same platform line in about 10 seconds, no transcript
+  in the inbox and no function call (`evidence/live/voice-note-20261221.json`; the reply and inbox are read from the
+  tester's captures because the Kipps conversation read keeps only the latest ten lines). So a guest who speaks rather than
+  types is asked to type.
 - **Tamil notices: drafted, not submitted.** The Kipps template form offers English and Hindi only, so the Tamil notices
   stay drafts in `config/lang/ta.json` (`config/nod.json` `draft_langs`); a Tamil guest's notice goes out on the English
   template, and inside the chat the agent answers in Tamil (`kipps/agent.md` rule 1).

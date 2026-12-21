@@ -2132,3 +2132,15 @@ no `guest_context` call did (`evidence/live/20261221-guest-context-try.json`, re
 chat» stays, no `*-contact-read.json` file is written, and `docs/LIMITS.md` records the try. The server is not changed: making
 `request_action` answer a status question would hide the agent's choice rather than show the contact being read.
 **Undo.** Delete the evidence file and the LIMITS sentences; nothing on the server or the live agent depends on them.
+
+## D112. Voice notes stay out after the agent page's choices are read (21 December 2026)
+**Context.** Y6 was reopened to check whether the agent page offers a speech-to-text choice that Kipps runs and bills in
+platform credits, with no paid key of our own. Read on 21 December (nothing changed): there is no separate provider list;
+the voice-notes switch hands notes to the agent's model; the agent was already on openai GPT 4.1 with no own key, which is
+that managed choice. One Hindi clip sent at 10:05 UTC, more than a day after the switch was turned on, got the platform line
+"voice messages are not properly configured", no transcript and no function call
+(`evidence/live/voice-note-20261221.json`).
+**Decision.** Y6 is skipped with this third measurement. D97 stands: no own OpenAI or Gemini key is added, voice notes are not
+claimed, and `docs/LIMITS.md` lists the choices the page shows.
+**Undo.** Delete the evidence file and the LIMITS bullet; nothing on the server or the live agent depends on them.
+
