@@ -9,7 +9,10 @@
     "evidence/whatsapp.json",
     "evidence/contacts/live-20261217.json",
     "evidence/live/20261220-rerun.json",
-    "evidence/live/20261220-w3e7-attempt.json"
+    "evidence/live/20261220-w3e7-attempt.json",
+    "docs/LIMITS.md",
+    "evidence/live/20261221-escalation-complete.json",
+    "evidence/live/20261221-contact-after.json"
   ],
   "tema": [
     "app/tokens.css",
@@ -78,37 +81,37 @@
     },
     {
       "jenis": "angka",
-      "tajuk": "Escalation, measured offline",
+      "tajuk": "Escalation, live on WhatsApp",
       "kriteria": "Escalation design",
       "angka": [
         {
-          "nilai": "47 of 47",
-          "label": "guest scenarios pass against a fake Kipps"
+          "nilai": "139 s",
+          "label": "from a guest's late-checkout ask to the duty manager's approval from the link, 21 December"
         },
         {
-          "nilai": "17 of 17",
-          "label": "scenarios that need a manager reach one"
+          "nilai": "505 s",
+          "label": "until the guest had the answer, in the same WhatsApp chat, after writing again"
         },
         {
-          "nilai": "0",
-          "label": "wrong escalations"
+          "nilai": "closed",
+          "label": "the guest's Kipps contact afterwards, tagged with the approval"
         }
       ],
       "kaki": [
-        "English, Hindi, Hinglish, Malay and Tamil. Source: evidence/suite/offline-202612191819.json"
+        "Offline support, against a fake Kipps: 47 of 47 guest scenarios pass, 17 of 17 that need a manager reach one, 0 wrong escalations. The hotel and guest are fictional (judge mode). Sources: evidence/live/20261221-escalation-complete.json, evidence/live/20261221-contact-after.json, evidence/suite/offline-202612191819.json"
       ]
     },
     {
       "jenis": "seterusnya",
       "tajuk": "Honest limits, and what lifts them",
       "jalan": [
-        "One request end to end on WhatsApp: approved from the manager's link, the answer in the same chat",
-        "WhatsApp number connected to the agent",
-        "All eight templates approved by Meta; one card and one rating message accepted by Kipps"
+        "WhatsApp number connected; on 21 December every call of the run reached the server",
+        "All eight templates approved by Meta; one card and one rating message accepted by Kipps",
+        "Second live run: 18 of 20 right calls"
       ],
       "had": [
-        "Meta refuses every template (error 131042), so no card, reminder or rating question arrives by itself",
-        "Second live run: 18 of 20 right calls, 3 of 5 escalations reached the manager; four re-asked after fixes: 4 of 4",
+        "Meta refuses every template (error 131042), so nothing arrives by itself; the guest hears a decision by writing again",
+        "Nine tries got at most two calls through to the server, with no measured cause",
         "Voice call to the manager built and tested, switched off"
       ],
       "langkah": [

@@ -2,16 +2,16 @@
   "enjin": "pakej-juri",
   "versi": "855a7dd15cd9",
   "rupa": "studio",
-  "masa": "2026-12-21T03:35:40Z",
+  "masa": "2026-12-21T09:10:29Z",
   "pdf": "docs/deck.pdf",
-  "sha256_pdf": "9ea8fbca8c8e18c98a16adffc79433fa7d8b4daa8ed91436a2b90391337f6c09",
-  "bait_pdf": 424730,
+  "sha256_pdf": "2a3060d73036096c07fde223a8ac14d7413c2c0ee96e5cffd0258e0ec2390999",
+  "bait_pdf": 433132,
   "html": "deck/index.html",
   "slaid": 6,
   "pptx": null,
   "kandungan": {
     "fail": "deck/kandungan.json",
-    "sha256": "eec816d38cb8711f58622b697e868ed5d37858a831143d9f36b18c91aae12e3c"
+    "sha256": "9cb9cb083fd10898ae3defc36b665308a5fa893508277a9dc624b3d34bf2709d"
   },
   "sumber": [
     "README.md",
@@ -20,7 +20,10 @@
     "evidence/whatsapp.json",
     "evidence/contacts/live-20261217.json",
     "evidence/live/20261220-rerun.json",
-    "evidence/live/20261220-w3e7-attempt.json"
+    "evidence/live/20261220-w3e7-attempt.json",
+    "docs/LIMITS.md",
+    "evidence/live/20261221-escalation-complete.json",
+    "evidence/live/20261221-contact-after.json"
   ],
   "tema": {
     "fail": [

@@ -2090,3 +2090,15 @@ exception. The server is unchanged: a request with the sender's number and no co
 The live check (the agent calling `guest_context` from a chat) is row Y11; the README sentence that it has not been called from a
 chat stays until that run's evidence exists.
 **Undo.** Restore the D38 wording of rules 3 and 12 in `kipps/agent.md` and drop the R11a test.
+
+## D109. Slide 5 leads with the live run on WhatsApp (21 December 2026)
+**Context.** Slide 5 of the demo-day deck was «Escalation, measured offline» (47 of 47, 17 of 17, 0 wrong escalations). Since
+then one late checkout ran end to end on WhatsApp on 21 December: approved from the link 139 s after the ask, the guest answered
+in the same chat 505 s after the ask after writing again, and the guest's Kipps contact moved to `closed`
+(`evidence/live/20261221-escalation-complete.json`, `evidence/live/20261221-contact-after.json`, docs/LIMITS.md).
+**Decision.** Slide 5 is «Escalation, live on WhatsApp» with those three readings; the offline suite stays as the footnote.
+Slide 6 lists what still holds: Meta refuses every template (131042), nine tries got at most two calls through with no measured
+cause, the voice call is switched off. The deck's sources gain docs/LIMITS.md and the two 21 December files, so the build
+fails if a number on the slides leaves them. docs/PRESENTATION.md follows the slides. When the function-host measurement or
+template delivery changes the evidence, slide 6 is rebuilt from it.
+**Undo.** Restore slides 5 and 6 and the source list in `deck/kandungan.json` from the commit before this one and rebuild the deck.
