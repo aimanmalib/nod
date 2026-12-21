@@ -186,6 +186,6 @@ The full list, with what lifts each limit, is [`docs/LIMITS.md`](docs/LIMITS.md)
 
 ## Licence
 
-All rights reserved. Judges and organisers of the Kipps.AI Developer Hackathon Season 2 may view, run and evaluate it; Kipps.AI
-may showcase it with attribution. No other rights, including commercial rights: [LICENSE](LICENSE). Third-party code and fonts: [THIRD_PARTY.md](THIRD_PARTY.md). Contributing, security and conduct:
+All rights reserved. Judges and organisers of the Kipps.AI Developer Hackathon Season 2 may view, run and evaluate it; the
+organisers may showcase it with attribution. No other rights, including commercial rights: [LICENSE](LICENSE). Third-party code and fonts: [THIRD_PARTY.md](THIRD_PARTY.md). Contributing, security and conduct:
 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
