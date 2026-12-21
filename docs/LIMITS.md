@@ -109,13 +109,17 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   waiting for a decision in the same chat, each with a decision link signed for them: the function `manager_inbox` (D36).
   It needs no approved template and no message the manager did not start. Anyone else gets `not_manager` and nothing about
   other guests. Tested against a fake Kipps (`tests/unit/manager-inbox.test.ts`).
-- **Deciding by a reply in the chat: built and tested, not yet tried live.** Each request listed for a manager, and the judge-mode
+- **Deciding by a reply in the chat: built and tested, not shown live.** Each request listed for a manager, and the judge-mode
   reply that carries the decision link, now also shows a four-digit code. A manager on the list, or the judge-mode chat that
   opened the request, can type approve, change or decline with that code instead of opening the page (`decide_request`, D100).
   The code expires with the link, works once, and a request stops taking codes after `decide_reply.wrong_max` wrong ones
   (`config/nod.json`). A guest who types the right code is refused, and does not use up the manager's tries
-  (`tests/unit/decide-reply.test.ts`). The function is not yet on the live agent ([reading](../evidence/templates.json)) and
-  no decision has been made this way on WhatsApp.
+  (`tests/unit/decide-reply.test.ts`). It was tried once live on 21 December, with the function added to the agent and agent
+  rule 13 pasted: in a judge-mode chat the late-checkout ask reached the server and the reply showed the code, but the
+  «approve» reply with that code did not call `decide_request` (no call reached the server and the Kipps inbox shows none). The
+  agent answered it itself and wrote that the request was approved, which the server never recorded; the request then ran down
+  its ladder and expired as a decline, and the guest notices failed with Meta's payment code
+  (`evidence/live/20261221-decide-try.json`, D113). No decision has been made this way on WhatsApp.
 - **What the live runs show.** It works only if the sender's number reaches the function (spike S1). In the first live run
   (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager

@@ -1,0 +1,43 @@
+{
+  "question": "Does the duty manager's typed reply «approve <code>» reach decide_request (D100) in a live WhatsApp chat, so the server records the decision and the guest is told?",
+  "measured_at": "2026-12-21T10:48:18Z",
+  "server_version": "1.0.9",
+  "agent_setup": {
+    "decide_request_added_at": "2026-12-21T10:39Z",
+    "decide_request_fields": "name, description, URL (DNS-only function host, decide_request path), POST, four attributes (choice, code, note, phone) as in kipps/functions.json; the status read listed no function missing",
+    "agent_instructions": "kipps/agent.md below the line at f67d8c7 (rule 13: a message starting with approve, change or decline and digits calls decide_request first), saved Active at 2026-12-21T10:01:06Z, not changed"
+  },
+  "window": { "from": "2026-12-21T10:43:00Z", "to": "2026-12-21T10:48:18Z" },
+  "chat": "one judge-mode WhatsApp chat (the same test guest chat as the 21 December function-host tries); one phone played guest and manager",
+  "messages_sent": 3,
+  "messages": [
+    { "step": "lr-01 judge mode", "sent_at": "2026-12-21T10:43:09Z", "function": "judge_mode", "server_status": 200, "reply": "Judge mode is on (the function's reply)" },
+    { "step": "lr-06 late checkout", "sent_at": "2026-12-21T10:44:08Z", "function": "request_action", "server_status": 200, "result": "sent_to_manager", "reply": "ended with the decision link and «Or reply here: approve» plus the four-digit code" },
+    { "step": "approve <code from that reply>", "sent_at": "2026-12-21T10:44:47Z", "function": null, "reply_seconds": 10, "reply": "the agent wrote that late checkout until 14:00 was approved at the half-night rate" }
+  ],
+  "server": {
+    "read_from": "read-only copy of the server database",
+    "function_calls_in_window": [
+      { "id": 76, "at": "2026-12-21T10:43:15.557Z", "fn": "judge_mode", "status": 200, "ms": 40 },
+      { "id": 77, "at": "2026-12-21T10:44:14.094Z", "fn": "request_action", "status": 200, "result": "sent_to_manager", "ms": 24 }
+    ],
+    "decide_request_calls": 0,
+    "reply_code_tries_recorded": 0,
+    "escalation": {
+      "state": "expired",
+      "outcome": "decline_with_luggage_hold",
+      "decided_by": null,
+      "fast_clock": true,
+      "ladder": "sent 10:44:14Z, reminded 10:44:44Z, backup and guest update 10:45:14Z, voice call skipped 10:45:44Z, expired 10:47:14Z"
+    },
+    "guest_notices": "nod_request_notice_en sent for the guest update and the expiry; Kipps inbox: Delivery Failed (Meta code 131042, the account payment issue in docs/LIMITS.md)"
+  },
+  "kipps_inbox": "no decide_request row (neither Success nor Failed) under the approve message",
+  "decide_request_called": false,
+  "agent_claimed_decision": true,
+  "server_decision": null,
+  "guest_answered": null,
+  "outcome": "decide_request was not called. The agent answered the approve message itself and told the chat the request was approved, which the server never recorded; the request ran down its fast-clock ladder and expired as a decline. Deciding by a reply in the chat is not shown live.",
+  "credits": "three messages in one chat; the wallet read 845.90 at 10:24 UTC and 839.20 after the try (evidence/credits.json)",
+  "note": "Fictional hotel data. No phone number, code, link or guest text beyond the scripted test messages is kept; the read-back screen captures keep number, code and link hidden."
+}

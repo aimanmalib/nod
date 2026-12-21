@@ -2144,3 +2144,18 @@ that managed choice. One Hindi clip sent at 10:05 UTC, more than a day after the
 claimed, and `docs/LIMITS.md` lists the choices the page shows.
 **Undo.** Delete the evidence file and the LIMITS bullet; nothing on the server or the live agent depends on them.
 
+
+## D113. Deciding by a reply is not claimed after one live try; the function is told to be called first (21 December 2026)
+**Context.** Q3b put `decide_request` (D100) on the live agent at 10:39 UTC on 21 December and tried it once in a judge-mode
+chat. The late-checkout ask reached the server (`request_action`, `sent_to_manager`) and its reply showed the four-digit code.
+The «approve» reply with that code reached no function: no `decide_request` row in the Kipps inbox, none in the server's
+`function_calls`, no code try recorded. The agent answered on its own that the request was approved; the server never recorded
+a decision, the fast-clock ladder ran and the request expired as a decline. The guest notices failed with Meta code 131042
+(`evidence/live/20261221-decide-try.json`). This is the same pattern as D111: a numbered rule pasted into the instructions did
+not make the agent call the function it names.
+**Decision.** No text claims deciding by a reply; README says the function is on the live agent and not yet called from a chat.
+Agent rule 13 now also says the agent never answers such a message itself, and the function's own description starts with when
+to call it (the form that `judge_mode`, which is called reliably, already uses). Both reach the live agent only when the
+dashboard is updated in a second try; until then LIMITS states the measured outcome. The false «approved» line is listed in
+LIMITS as an agent behaviour the server cannot stop: the server's own notice to the guest is the source of truth.
+**Undo.** Revert the rule-13 sentence and the description; delete the evidence file and restore the LIMITS bullet.

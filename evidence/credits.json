@@ -66,6 +66,12 @@
       "balance": 845.9,
       "source": "dashboard",
       "note": "Wallet badge read by the tester after the three function-host tries (evidence/live/20261221-function-host.json) and the one guest_context try (evidence/live/20261221-guest-context-try.json)."
+    },
+    {
+      "at": "2026-12-21T10:48Z",
+      "balance": 839.2,
+      "source": "dashboard",
+      "note": "Wallet badge read by the tester after the reply-to-decide try: 3 guest messages and AI replies, 2 guest notices refused by Meta (evidence/live/20261221-decide-try.json)."
     }
   ],
   "spent": [

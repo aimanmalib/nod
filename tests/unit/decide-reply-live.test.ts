@@ -1,0 +1,38 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, test } from "vitest";
+
+// Every live try of deciding by a reply (evidence/live/<YYYYMMDD>-decide-try.json, Q3b, D113) is cited in docs/LIMITS.md, and
+// what LIMITS and README say matches it: while no try called decide_request, LIMITS says so and must not keep "not yet tried
+// live"; an agent that wrote a decision the server never recorded is named; README claims no decision made by a reply.
+
+const root = new URL("../../", import.meta.url);
+const text = (p: string) => readFileSync(new URL(p, root), "utf8");
+const limits = text("docs/LIMITS.md");
+const readme = text("README.md");
+const files = readdirSync(new URL("evidence/live/", root)).filter((f) => /^\d{8}-decide-try\.json$/.test(f)).sort();
+type Try = { decide_request_called: boolean; agent_claimed_decision: boolean; server_decision: string | null; server: { decide_request_calls: number } };
+
+describe("live reply-to-decide tries", () => {
+  test("there is at least one try", () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
+
+  test.each(files)("%s is cited in LIMITS with its outcome", (f) => {
+    const t = JSON.parse(text(`evidence/live/${f}`)) as Try;
+    expect(t.decide_request_called).toBe(t.server.decide_request_calls > 0);
+    const bullet = limits.split("\n- ").find((b) => b.includes(`evidence/live/${f}`));
+    expect(bullet, `docs/LIMITS.md cites evidence/live/${f}`).toBeDefined();
+    if (!t.decide_request_called) {
+      expect(bullet).toMatch(/did not call `decide_request`/);
+      expect(bullet).not.toMatch(/not yet tried live/i);
+    }
+    if (t.agent_claimed_decision && !t.server_decision) expect(bullet).toMatch(/server never recorded/i);
+  });
+
+  test("README claims no reply decision while no try reached decide_request", () => {
+    const reached = files.some((f) => (JSON.parse(text(`evidence/live/${f}`)) as Try).decide_request_called);
+    if (reached) return;
+    expect(readme).not.toMatch(/replying approve|reply approve [0-9]|decide by replying|all eleven/i);
+    expect(readme).toMatch(/`decide_request` added on \d+ December and not yet called from a chat/);
+  });
+});

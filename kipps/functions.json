@@ -326,7 +326,7 @@
     {
       "name": "decide_request",
       "gate": null,
-      "description": "A duty manager's decision typed as a reply in this chat: approve, change or decline followed by the code on the decision card. Accepted only from a number on the hotel's manager list, or from the judge-mode chat that opened the request; anyone else gets not_allowed and is served as a guest.",
+      "description": "Call it whenever a message starts with approve, change or decline followed by digits, before any answer: it records a duty manager's decision typed as a reply, with the code on the decision card. Never say a request was approved, changed or declined unless this returns decided. Accepted only from a number on the hotel's manager list, or from the judge-mode chat that opened the request; anyone else gets not_allowed and is served as a guest.",
       "parameters": [
         {
           "name": "choice",
