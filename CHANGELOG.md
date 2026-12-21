@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 - The judge-mode reply and the manager's list no longer ask for a typed «approve» with a code: the signed decision link is
   the way to decide. `decide_request` still serves a manager who types one (D114).
+- The agent's instructions start with one rule above the others: call a function first on every message and never answer from
+  earlier answers in the chat. A question about how a request went goes to `check_status` or `guest_context`, not to a new
+  request, and four function descriptions now start with when to call them (D115).
 
 ## [1.0.9] - 2026-12-21
 

@@ -73,7 +73,7 @@
     {
       "name": "request_action",
       "gate": null,
-      "description": "Ask the desk to do something for the guest. It decides by hotel policy: done at once, a missing field, refused with the policy line, or sent to the duty manager.",
+      "description": "Call it every time a guest asks for something to be done, even if this chat already shows an answer to the same ask. Not for how an earlier request went: that is check_status or guest_context. It decides by hotel policy: done at once, a missing field, refused with the policy line, or sent to the duty manager.",
       "parameters": [
         {
           "name": "type",
@@ -155,7 +155,7 @@
     {
       "name": "check_status",
       "gate": null,
-      "description": "Where an earlier request stands. Give the escalation_id, or the booking code for the latest request.",
+      "description": "Call it every time a message says status with a code, or asks how an earlier request went and its code is known, even if this chat already shows an answer. It returns where the request stands now. Give the escalation_id, or the booking code for the latest request.",
       "parameters": [
         {
           "name": "escalation_id",
@@ -181,7 +181,7 @@
     {
       "name": "judge_mode",
       "gate": null,
-      "description": "Start a sandbox stay for a judge when the message is judge mode. Call it before saying judge mode is on. Returns a booking to use and three messages to try.",
+      "description": "Call it every time a message says judge mode, even if this chat has done it before: it starts a new sandbox stay for a judge, and the earlier stay in the chat is out of date. Never say judge mode is on before it returns. Returns a booking to use and three messages to try.",
       "parameters": [
         {
           "name": "name",
@@ -429,7 +429,7 @@
     {
       "name": "guest_context",
       "gate": null,
-      "description": "What the hotel already saved on this guest's Kipps contact: room, language and request stage. Call once at the start of a chat. Never returns the booking code; anything about the booking still needs lookup_booking.",
+      "description": "Call it whenever a guest writes without a booking code: on the first message of a chat, and every time they ask how an earlier request went («any update?»), even if this chat already shows an answer. It returns what the hotel saved on this guest's Kipps contact: room, language and request stage. Never returns the booking code; anything about the booking still needs lookup_booking.",
       "parameters": [
         {
           "name": "phone",

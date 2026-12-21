@@ -2173,3 +2173,18 @@ approval again. This does not stop the agent answering from an old chat history;
 on every message. It reaches the hosted demo with the next deploy.
 Supersedes the printed invitation of D100, not its checks.
 **Undo.** Put a text with `{code}` back in `decide_reply.code_line` and the old `manager_inbox.head` in `config/nod.json`.
+
+## D115. A function first on every message; a status question is never a new request (22 December 2026)
+**Context.** On 21 December the live agent answered «judge mode» and a late-checkout ask from the chat history with no function
+call (D114), and took «What's happening with my request?» as a new request instead of reading the contact (D111). A judge who
+repeats a message in one chat would meet the same fault. Rules 2, 9 and 12 already forbade it, each inside a long list.
+**Decision.** `kipps/agent.md` opens with one short rule above the numbered ones: choose and call a function first on every
+message, treat earlier answers in the chat as out of date, never repeat an earlier approval. It has no number, so the
+references to rules 1 to 13 stay valid. The descriptions of `guest_context`, `judge_mode`, `request_action` and `check_status`
+start with when to call them, the form D113 chose. A question about how a request went calls `check_status` when the message
+carries a code («status <code>») and `guest_context` when it does not, then `check_status` if the chat has a code. The server
+is not changed: `request_action` and `answer_lookup` still carry an unheard decision (D80), so a guest whose agent does not
+follow this wording is told on the next ask.
+**Not shown.** The wording is not on the live agent until it is pasted; no text claims an effect before a live reading.
+Supersedes the sentence of D80 that sent a status question to `request_action`, not the decision carried on its answer.
+**Undo.** Remove the opening rule, put the D80 sentence back in rule 5 and restore the four descriptions.

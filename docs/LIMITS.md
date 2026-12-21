@@ -37,6 +37,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   name and answered in English within seven seconds, but it took the question as a new request: one `request_action` call
   reached the server (answered `needs_info`) and no `guest_context` call did, so the agent reading the contact back in a chat
   is still not shown (`evidence/live/20261221-guest-context-try.json`, D111).
+  The instructions and the function's description now send such a question to `guest_context` or `check_status` (D115); that
+  wording has still to be pasted in the dashboard, so nothing is measured with it.
   The built-in Manage Contact «Allowed Fields for AI» is a dashboard setting not yet tried; the docs we read show no way to
   put a contact field into the agent's instructions; Find Contact by Field stays off, because one value the guest gives
   returns every field of the contact.
@@ -123,7 +125,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (`evidence/live/20261221-decide-try.json`, D113). Second, with the D113 wording pasted, in the same chat: «judge mode» and
   the late-checkout ask were both answered from the chat history with no function call, so no request was opened and no code
   was shown, and the agent wrote that the late checkout had already been approved (`second_try` in the same file). No decision
-  has been made this way on WhatsApp.
+  has been made this way on WhatsApp. A rule placed above all the others now tells the agent to call a function first on every
+  message and never to answer from the chat's earlier answers (D115); it is written, not yet pasted on the live agent or measured.
 - **What the live runs show.** It works only if the sender's number reaches the function (spike S1). In the first live run
   (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager

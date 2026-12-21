@@ -86,12 +86,33 @@ test("W3e retry 6 / D78: rule 5 passes on the decision link that request_action'
   assert.match(rule5, /when its `reply` ends with a line carrying a decision link \(judge mode: the guest also plays the duty manager\) send that last line unchanged, link included/);
 });
 
-test("X2a / D80: rule 5 sends a guest's status question to request_action and tells a carried decision first", () => {
-  // Kipps never delivered check_status in the live runs; request_action did. The decision of a request now rides on it.
+test("X2a / D80, D115: rule 5 never opens a request for a status question and tells a carried decision first", () => {
+  // 21 Dec: «What's happening with my request?» called request_action as a new request (evidence/live/20261221-guest-context-try.json).
   const agent = read("kipps/agent.md");
   const rule5 = agent.slice(agent.indexOf("\n---\n") + 5).match(/^5\. .*$/m)[0];
-  assert.match(rule5, /When the guest asks how a request went .* call `request_action` again with the same booking code and type: on `answered` send its `message_hint` unchanged/);
+  assert.match(rule5, /A question about how a request went .* is never a new request: do not call `request_action` for it/);
+  assert.match(rule5, /«status <code>».* → call `check_status` with that code/);
+  assert.match(rule5, /no code in the message → call `guest_context` first/);
   assert.match(rule5, /Whenever a result carries `answered_request`, its `message_hint` starts with the manager's decision: tell it first/);
+});
+
+test("F15 / D115: one rule above all others calls a function first, and four descriptions start with when to call", () => {
+  // 21 Dec, second decide try: «judge mode» and a late-checkout ask were answered from the chat history with no function call
+  // and a false approval (second_try in evidence/live/20261221-decide-try.json).
+  const agent = read("kipps/agent.md");
+  const pasted = agent.slice(agent.indexOf("\n---\n") + 5);
+  const first = pasted.match(/^Before all the rules, on every message: .*$/m);
+  assert.ok(first, "the function-first rule is in the pasted text");
+  assert.ok(first.index < pasted.search(/^1\. /m), "it stands above rule 1");
+  assert.match(first[0], /choose the function that fits this message and call it first/);
+  assert.match(first[0], /Earlier answers in this chat are out of date: never answer from them, and never repeat an earlier approval/);
+  assert.match(pasted.match(/^9\. .*$/m)[0], /even when this chat has done it before/);
+  assert.match(pasted.match(/^12\. .*$/m)[0], /asks how a request went without a code → call `guest_context` again/);
+  const about = (n) => json("kipps/functions.json").functions.find((f) => f.name === n).description;
+  assert.match(about("guest_context"), /^Call it whenever a guest writes without a booking code\b.*how an earlier request went/);
+  assert.match(about("judge_mode"), /^Call it every time a message says judge mode, even if this chat has done it before\b/);
+  assert.match(about("request_action"), /^Call it every time a guest asks for something to be done\b.*Not for how an earlier request went/);
+  assert.match(about("check_status"), /^Call it every time a message says status with a code\b/);
 });
 
 test("W3e retry 2 / D75: rule 11 makes the inbox function the first and only action for «cards»", () => {
