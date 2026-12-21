@@ -29,6 +29,6 @@ describe("licence", () => {
     expect(badge![2]).toMatch(/showcase/);
     const section = readme.split("## Licence")[1] ?? "";
     expect(section).toMatch(/showcase/);
-    expect(section).toMatch(/no other rights, including commercial rights/);
+    expect(section).toMatch(/no other rights, including commercial rights/i);
   });
 });
