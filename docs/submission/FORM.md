@@ -43,6 +43,8 @@ Also in use: a Knowledge Base with the house rules, the built-in Tag Contact, ei
 On 19 December I sent 20 scripted guest messages on WhatsApp. The agent made the right function call for 18, and 3 of the 5 requests that needed a manager reached one. One request has now run end to end: the manager approved it, and the guest got the answer in the same WhatsApp chat. Meta still refuses to deliver those templates (error 131042), so no reminder or rating question goes out yet. You can play the guest and the manager at nod.sasateguh.com/try.
 <!-- kipps end -->
 
+When the form is filled, one sentence is added after this answer with the bot number, which stays out of the repo: «Message <Nod Desk number> with the words judge mode: you play the guest and the duty manager in one chat; the decision link arrives in the reply.» It is counted in the word limit (`config/submission.json` `suffix`, D104).
+
 ## Where each claim is backed
 
 | Claim | File |

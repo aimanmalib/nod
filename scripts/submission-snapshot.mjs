@@ -19,12 +19,15 @@ export function between(text, start, end) {
   return a < 0 || b < 0 ? null : text.slice(a + start.length, b).trim();
 }
 
+// An answer may end with a `suffix` sentence that the form tool adds at fill time (X12: the bot number comes from a
+// file outside git); it counts toward the word limit and is recorded without the number.
 export function answers(formText, spec) {
   return spec.map((s) => {
     const text = between(formText, s.start, s.end);
-    const n = text === null ? 0 : words(text);
+    const n = text === null ? 0 : words(text) + words(s.suffix ?? "");
     const ok = text !== null && n >= s.min_words && n <= s.max_words;
-    return { id: s.id, field: s.field, words: n, min_words: s.min_words, max_words: s.max_words, ok, text };
+    const rec = { id: s.id, field: s.field, words: n, min_words: s.min_words, max_words: s.max_words, ok, text };
+    return s.suffix ? { ...rec, suffix: s.suffix } : rec;
   });
 }
 

@@ -2028,3 +2028,16 @@ optional second argument; Roboto was used to match WhatsApp Web). The link stays
 test requires every crop that shows the decision link to carry an English relabel inside the crop. The narration line «On the demo
 site, one tap approves it» stays: in the real run the decision was taken on the demo site's decision page, which is the next shot.
 **Undo.** Drop `relabel` from `video/chat.json`, re-run the crop script and rebuild the video.
+
+## D104. The form's judge-route sentence names the agent's real trigger and counts toward the word limit (21 December 2026)
+
+**Context.** X12 (KJ27) puts the judge route in the submission form only: one sentence after the «How you used Kipps» answer,
+with the Nod Desk number. The number may not enter the repo (D-N11), so the form tool appends the sentence at fill time and reads
+the number from a file outside git. The planned wording said «with the word judge», but the agent starts judge mode on the message
+«judge mode» (`kipps/agent.md` rule 9); a judge who sends only «judge» would not get the sandbox stay.
+**Decision.** The sentence reads «Message {number} with the words judge mode: you play the guest and the duty manager in one chat;
+the decision link arrives in the reply.» It lives without the number in `config/submission.json` (`suffix` on the Kipps answer);
+`npm run submission:snapshot` adds its words to the answer's count (412 + 25 = 437 of 450). A test reads the trigger from
+`kipps/agent.md` and requires the sentence to name it, hold one `{number}` slot and no digits; another requires the suffix to push an
+answer over the limit when the block alone would fit. The form tool's copy was set to the same words.
+**Undo.** Remove `suffix` from `config/submission.json`; the snapshot then counts the block alone.

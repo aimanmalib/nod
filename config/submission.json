@@ -17,7 +17,9 @@
         "start": "<!-- kipps start -->",
         "end": "<!-- kipps end -->",
         "min_words": 200,
-        "max_words": 450
+        "max_words": 450,
+        "_suffix_note": "Added after the answer when the form is filled, with the bot number read from a file outside git (the number never enters the repo); {number} counts as one word.",
+        "suffix": "Message {number} with the words judge mode: you play the guest and the duty manager in one chat; the decision link arrives in the reply."
       }
     ]
   },

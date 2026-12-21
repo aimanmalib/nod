@@ -37,7 +37,8 @@ test("records answers, file hashes and links; empty links and absent files are l
   const root = sandbox();
   try {
     const s = await snapshot(root, new Date("2026-12-18T10:00:00Z"), "abc1234");
-    assert.deepEqual(s.answers.map((a) => [a.id, a.words, a.ok]), [["problem", 130, true], ["kipps", 210, true]]);
+    const tail = words(realCfg.form.answers[1].suffix ?? "");
+    assert.deepEqual(s.answers.map((a) => [a.id, a.words, a.ok]), [["problem", 130, true], ["kipps", 210 + tail, true]]);
     const video = s.files.find((f) => f.id === "video");
     // sha256("abc")
     assert.equal(video.sha256, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
@@ -71,6 +72,37 @@ test("ready once every answer, file and link is present", async () => {
     const s = await snapshot(root);
     assert.deepEqual(s.missing, []);
     assert.equal(s.ready, true);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+// X12 (KJ27): the Kipps answer ends with one sentence the form tool adds at fill time, with the bot number read from a
+// file outside git. The sentence is kept here without the number so the word limit counts it and the trigger it names
+// is the one the agent obeys.
+const agentTrigger = () => {
+  const m = readFileSync(join(repo, "kipps/agent.md"), "utf8").match(/Message «([^»]+)» \(any case\) → your first and only action is to call `judge_mode`/);
+  assert.ok(m, "kipps/agent.md names the judge mode trigger");
+  return m[1];
+};
+
+test("the Kipps answer's fill-time sentence names the agent's judge trigger, a number slot and no digits", () => {
+  const suffix = realCfg.form.answers.find((a) => a.id === "kipps").suffix;
+  assert.equal(typeof suffix, "string");
+  assert.ok(suffix.includes(`the words ${agentTrigger()}`), suffix);
+  assert.equal(suffix.split("{number}").length, 2);
+  assert.doesNotMatch(suffix, /\d/);
+});
+
+test("the fill-time sentence counts toward the word limit", async () => {
+  const k = realCfg.form.answers.find((a) => a.id === "kipps");
+  const root = sandbox({ kipps: k.max_words - words(k.suffix) + 1 });
+  try {
+    const s = await snapshot(root);
+    const a = s.answers.find((x) => x.id === "kipps");
+    assert.equal(a.words, k.max_words + 1);
+    assert.equal(a.suffix, k.suffix);
+    assert.ok(s.missing.includes("answer:kipps"));
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
