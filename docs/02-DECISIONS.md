@@ -2018,3 +2018,13 @@ what is not live. New captures come from the try's frames through `video/chat.js
 while a dialog faded in).
 **Undo.** `git checkout` the `video/` sources of the commit before this one and rebuild; the second cut stays unlisted on YouTube
 and stays linked until the third is uploaded and linked.
+
+## D103. The opening chat crop shows the masked link in English (21 December 2026)
+**Context.** The eleventh-try captures masked the decision link at capture time with a Malay placeholder. The third cut opens on
+that chat, so the first frame a judge sees carried a non-English word in an English video.
+**Decision.** `video/chat.json` gains `relabel` for a crop: a masked span in source pixels is redrawn as `<link /d/>` in the link
+colour with its underline, and the rest of that line slides left to close the gap (`scripts/video-chat-crop.py`, font path as an
+optional second argument; Roboto was used to match WhatsApp Web). The link stays masked; only the placeholder's words change. A
+test requires every crop that shows the decision link to carry an English relabel inside the crop. The narration line «On the demo
+site, one tap approves it» stays: in the real run the decision was taken on the demo site's decision page, which is the next shot.
+**Undo.** Drop `relabel` from `video/chat.json`, re-run the crop script and rebuild the video.

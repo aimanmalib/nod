@@ -1,5 +1,5 @@
 {
-  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a to wa-d) and the eleventh try at one full escalation (21 Dec 2026, w3e11-*). Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; scale enlarges 1x captures. Run: python3 scripts/video-chat-crop.py <frames dir>.",
+  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a to wa-d) and the eleventh try at one full escalation (21 Dec 2026, w3e11-*). Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; scale enlarges 1x captures. relabel = a masked span redrawn in English (text after it on the line slides left to close the gap). Run: python3 scripts/video-chat-crop.py <frames dir> [font.ttf].",
   "out": "video/work/ui",
   "crops": [
     {
@@ -56,7 +56,27 @@
         550
       ],
       "scale": 2,
-      "shows": "judge mode, lr-06 late checkout to 14:00 asked, decision link, guest asks again and gets the approval (21 Dec)"
+      "shows": "judge mode, lr-06 late checkout to 14:00 asked, decision link, guest asks again and gets the approval (21 Dec)",
+      "relabel": [
+        {
+          "box": [
+            99,
+            370,
+            184,
+            390
+          ],
+          "line_end": 412,
+          "text": "<link /d/>",
+          "color": [
+            27,
+            135,
+            85
+          ],
+          "size": 14,
+          "underline": 387,
+          "why": "the capture masked the decision link with a Malay placeholder; the video is English"
+        }
+      ]
     },
     {
       "name": "k-decided",

@@ -75,3 +75,19 @@ test("no demo-site replay shot shares a scene with a real chat, and the name car
     if (/work\/ui\/wa-/.test(m[1])) assert.doesNotMatch(m[1], /work\/ui\/try-/);
   assert.doesNotMatch(tmpl, /class="halus">\{\{ulang\}\}/);
 });
+
+// The 21 Dec captures masked the decision link as a Malay placeholder; the video is English, so the crop redraws it.
+test("a crop showing a masked link redraws the mask in English, inside the crop", () => {
+  const MALAY = /\b(pautan|nombor|tautan|alamat|dipadam|sembunyi)\b/i;
+  const withLink = chat.crops.filter((c) => /decision link/.test(c.shows));
+  assert.ok(withLink.length >= 1);
+  for (const c of withLink) assert.ok((c.relabel ?? []).length >= 1, `${c.name} shows the masked link as captured`);
+  for (const c of chat.crops) {
+    for (const r of c.relabel ?? []) {
+      assert.doesNotMatch(r.text, MALAY, c.name);
+      assert.match(r.text, /^<link \/[a-z]\/>$/, c.name);
+      const [l, t, rt, b] = r.box;
+      assert.ok(l >= c.box[0] && t >= c.box[1] && r.line_end <= c.box[2] && b <= c.box[3], `${c.name} relabel lies outside the crop`);
+    }
+  }
+});
