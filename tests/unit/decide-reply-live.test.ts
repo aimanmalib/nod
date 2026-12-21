@@ -16,7 +16,14 @@ type Try = {
   server_decision: string | null;
   server: { decide_request_calls: number };
   agent_setup?: { agent_instructions?: string };
+  second_try?: Try;
 };
+/** A file holds the day's first try, and its second one under `second_try`. */
+const triesOf = (f: string) => {
+  const t = JSON.parse(text(`evidence/live/${f}`)) as Try;
+  return t.second_try ? [t, t.second_try] : [t];
+};
+const TIMES = ["", "once", "twice", "three times"];
 
 describe("live reply-to-decide tries", () => {
   test("there is at least one try", () => {
@@ -24,32 +31,36 @@ describe("live reply-to-decide tries", () => {
   });
 
   test.each(files)("%s is cited in LIMITS with its outcome", (f) => {
-    const t = JSON.parse(text(`evidence/live/${f}`)) as Try;
-    expect(t.decide_request_called).toBe(t.server.decide_request_calls > 0);
+    const all = triesOf(f);
+    const t = all[0];
+    for (const x of all) expect(x.decide_request_called).toBe(x.server.decide_request_calls > 0);
     const bullet = limits.split("\n- ").find((b) => b.includes(`evidence/live/${f}`));
     expect(bullet, `docs/LIMITS.md cites evidence/live/${f}`).toBeDefined();
     if (!t.decide_request_called) {
       expect(bullet).toMatch(/did not call `decide_request`/);
       expect(bullet).not.toMatch(/not yet tried live/i);
     }
+    expect(bullet).toContain(`tried ${TIMES[all.length]} live`);
+    if (all.length > 1) expect(bullet).toContain("`second_try`");
     if (t.agent_claimed_decision && !t.server_decision) expect(bullet).toMatch(/server never recorded/i);
   });
 
   test("README claims no reply decision while no try reached decide_request", () => {
-    const reached = files.some((f) => (JSON.parse(text(`evidence/live/${f}`)) as Try).decide_request_called);
+    const reached = files.flatMap(triesOf).some((t) => t.decide_request_called);
     if (reached) return;
     expect(readme).not.toMatch(/replying approve|reply approve [0-9]|decide by replying|all eleven/i);
     expect(readme).toMatch(/`decide_request` added (on )?\d+ December,? (and )?not yet called from a chat/);
   });
 
   test("README's agent row matches what the tries measured", () => {
-    const tries = files.map((f) => JSON.parse(text(`evidence/live/${f}`)) as Try);
+    const tries = files.flatMap(triesOf);
     const row = readme.split("\n").find((l) => l.startsWith("| WhatsApp agent |"));
     expect(row, "README has the WhatsApp agent row").toBeDefined();
     // An agent that wrote a decision the server never recorded broke the rule: README may not state it as unqualified fact.
-    if (tries.some((t) => t.agent_claimed_decision && !t.server_decision)) {
+    const broken = tries.filter((t) => t.agent_claimed_decision && !t.server_decision).length;
+    if (broken) {
       expect(row).not.toMatch(/(?<!told )never claims an action/i);
-      expect(row).toMatch(/broken once live|once broke/i);
+      expect(row).toContain(`broken ${TIMES[broken]} live`);
     }
     // Once a try records rule 13 as pasted, README may not still say it is not.
     if (tries.some((t) => /rule 13[^.]*saved Active/i.test(t.agent_setup?.agent_instructions ?? ""))) {

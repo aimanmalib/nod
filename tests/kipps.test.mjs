@@ -83,7 +83,7 @@ test("W3e retry 6 / D78: rule 5 passes on the decision link that request_action'
   // delivered, now carries the link in judge mode; rule 5 tells the agent to send it.
   const agent = read("kipps/agent.md");
   const rule5 = agent.slice(agent.indexOf("\n---\n") + 5).match(/^5\. .*$/m)[0];
-  assert.match(rule5, /when its `reply` ends with a line carrying a decision link \(judge mode: the guest also plays the duty manager\) send that last line unchanged, link and reply code included/);
+  assert.match(rule5, /when its `reply` ends with a line carrying a decision link \(judge mode: the guest also plays the duty manager\) send that last line unchanged, link included/);
 });
 
 test("X2a / D80: rule 5 sends a guest's status question to request_action and tells a carried decision first", () => {

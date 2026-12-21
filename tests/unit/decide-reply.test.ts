@@ -1,8 +1,8 @@
 import { describe, expect, test, vi } from "vitest";
 import { optionsFor } from "@/src/escalation/decide";
 import { codeFor, codeUntil } from "@/src/escalation/reply-code";
+import { decideReplySchema } from "@/src/config/reply-schema";
 import { runFunction } from "@/src/kipps/functions";
-import { fill } from "@/src/kipps/texts";
 import { deskCtx, GUEST, phone, PRIMARY } from "./kipps-fixture";
 
 // decide_request (Q3, D100): the duty manager decides by replying «approve <code>» in the bot's chat. Accepted only from a
@@ -62,12 +62,11 @@ describe("decide_request", () => {
     for (const p of ["", phone("43")]) expect((await run(ctx, "decide_request", { choice: "approve", code, phone: p })).body.result).toBe("not_allowed");
   });
 
-  test("the judge-mode chat that opened the request decides it with the code its reply carried", async () => {
+  test("the judge-mode chat that opened the request still decides it with the request's code", async () => {
     const { ctx } = deskCtx();
     const r = await run(ctx, "request_action", { ...late, phone: GUEST });
     const id = String(r.body.escalation_id);
     const code = codeOf(ctx, id);
-    expect(String(r.body.reply)).toContain(fill(ctx.nod.decide_reply.code_line, { code }));
     const d = await run(ctx, "decide_request", { choice: "approve", code, phone: GUEST });
     expect(d.body).toMatchObject({ result: "recorded", outcome: "approved" });
     expect(ctx.store.get(id)?.decided_by).toBe("chat");
@@ -127,6 +126,33 @@ describe("decide_request", () => {
     const d = await run(ctx, "decide_request", { choice: "decline", code: codeOf(ctx, b.id), note: reason, phone: PRIMARY.phone });
     expect(d.body).toMatchObject({ result: "recorded", outcome: "declined" });
     expect(ctx.store.get(b.id)?.choice).toBe(reason);
+  });
+
+  // D114: two live tries of deciding by a reply never reached this function, so no text the bot sends asks for one.
+  const INVITE = /reply here|\breply\b[^.]{0,20}\bapprove\b/i;
+
+  test("the judge-mode reply carries the decision link and asks for no typed decision", async () => {
+    const { ctx } = deskCtx();
+    const r = await run(ctx, "request_action", { ...late, phone: GUEST });
+    const reply = String(r.body.reply);
+    expect(reply).toContain(String(r.body.decision_link));
+    expect(reply).not.toMatch(INVITE);
+    expect(reply).not.toContain(codeOf(ctx, String(r.body.escalation_id)));
+    expect(reply).toBe(reply.trimEnd());
+  });
+
+  test("the manager's inbox asks for the link, not for a typed decision", async () => {
+    const { ctx } = deskCtx();
+    await escalate(ctx);
+    const reply = String((await run(ctx, "manager_inbox", { phone: PRIMARY.phone })).body.reply);
+    expect(reply).toContain(ctx.nod.links.path);
+    expect(reply).not.toMatch(INVITE);
+  });
+
+  test("code_line is empty, or a text that carries {code}", () => {
+    const { ctx } = deskCtx();
+    const at = (code_line: string) => decideReplySchema.safeParse({ ...ctx.nod.decide_reply, code_line }).success;
+    expect([at(""), at("Code: {code}"), at("no slot")]).toEqual([true, true, false]);
   });
 
   test("the manager's inbox prints each request's code next to its link", async () => {

@@ -2159,3 +2159,17 @@ to call it (the form that `judge_mode`, which is called reliably, already uses).
 dashboard is updated in a second try; until then LIMITS states the measured outcome. The false «approved» line is listed in
 LIMITS as an agent behaviour the server cannot stop: the server's own notice to the guest is the source of truth.
 **Undo.** Revert the rule-13 sentence and the description; delete the evidence file and restore the LIMITS bullet.
+
+## D114. The bot no longer asks for a typed decision; the signed link is the way to decide (21 December 2026)
+**Context.** The D113 wording (rule 13 and the function description) was pasted on the live agent on 21 December, saved at
+12:04 UTC, and deciding by a reply was tried a second time in the same chat. «judge mode» and the late-checkout ask were both
+answered from the chat history: no `judge_mode`, no `request_action`, no code, so no «approve» could be sent. The agent wrote
+that the late checkout had already been approved (`second_try` in `evidence/live/20261221-decide-try.json`). Two tries out of
+two ended with an approval the server never recorded. An invitation to type «approve» is an invitation to get that false answer.
+**Decision.** `decide_reply.code_line` is empty and the schema allows that; the judge-mode reply ends with the decision link.
+The head of the manager's list asks to open a link; each line keeps its code as a reference. `decide_request`, the codes and
+agent rule 13 stay, so a manager who types a decision anyway is still served. Tests fail if either text asks for a typed
+approval again. This does not stop the agent answering from an old chat history; that needs a rule that a function is called
+on every message. It reaches the hosted demo with the next deploy.
+Supersedes the printed invitation of D100, not its checks.
+**Undo.** Put a text with `{code}` back in `decide_reply.code_line` and the old `manager_inbox.head` in `config/nod.json`.

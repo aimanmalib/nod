@@ -72,6 +72,12 @@
       "balance": 839.2,
       "source": "dashboard",
       "note": "Wallet badge read by the tester after the reply-to-decide try: 3 guest messages and AI replies, 2 guest notices refused by Meta (evidence/live/20261221-decide-try.json)."
+    },
+    {
+      "at": "2026-12-21T12:10Z",
+      "balance": 834,
+      "source": "dashboard",
+      "note": "Wallet badge read by the tester after the second reply-to-decide try: 2 guest messages and AI replies, no function call (evidence/live/20261221-decide-try.json, second_try)."
     }
   ],
   "spent": [

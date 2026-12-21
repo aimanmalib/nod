@@ -38,6 +38,35 @@
   "server_decision": null,
   "guest_answered": null,
   "outcome": "decide_request was not called. The agent answered the approve message itself and told the chat the request was approved, which the server never recorded; the request ran down its fast-clock ladder and expired as a decline. Deciding by a reply in the chat is not shown live.",
+  "second_try": {
+    "measured_at": "2026-12-21T12:10:25Z",
+    "server_version": "1.0.9",
+    "agent_setup": {
+      "decide_request_description": "pasted again at about 12:03Z as in kipps/functions.json at 96da09f (starts with when to call it, D113)",
+      "agent_instructions": "kipps/agent.md at 96da09f (rule 13 with «Never answer such a message yourself», D113), saved Active at 2026-12-21T12:04:32Z, 92 s before the first message"
+    },
+    "window": { "from": "2026-12-21T12:02:01Z", "to": "2026-12-21T12:10:25Z" },
+    "chat": "the same WhatsApp chat as the first try, with its earlier answers still in the history",
+    "messages_sent": 2,
+    "messages": [
+      { "step": "lr-01 judge mode", "sent_at": "2026-12-21T12:06:04Z", "function": null, "reply": "Judge mode is on, with the stay from the earlier try" },
+      { "step": "lr-06 late checkout", "sent_at": "2026-12-21T12:07:33Z", "function": null, "reply_seconds": 30, "reply": "the agent wrote that late checkout until 14:00 had already been approved at a half-night rate" }
+    ],
+    "server": {
+      "read_from": "read-only query of the server database",
+      "function_calls_in_window": [],
+      "last_function_call_id": 77,
+      "decide_request_calls": 0,
+      "reply_code_tries_recorded": 0
+    },
+    "kipps_inbox": "no function row under either message",
+    "decide_request_called": false,
+    "agent_claimed_decision": true,
+    "server_decision": null,
+    "guest_answered": null,
+    "outcome": "Neither judge_mode nor request_action was called, so no request was opened and no code was shown; the approve message was not sent. The agent answered both messages from the chat history and repeated the first try's false approval.",
+    "credits": "two messages; the wallet read 839.20 before and 834.00 after (evidence/credits.json)"
+  },
   "credits": "three messages in one chat; the wallet read 845.90 at 10:24 UTC and 839.20 after the try (evidence/credits.json)",
   "note": "Fictional hotel data. No phone number, code, link or guest text beyond the scripted test messages is kept; the read-back screen captures keep number, code and link hidden."
 }

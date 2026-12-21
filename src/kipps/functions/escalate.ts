@@ -84,8 +84,8 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
     eta_min: guestStep?.at_min ?? null,
     handover: d.assign_human_now || nobody,
     ...(judge ? { decision_link: link } : {}),
-    // ...and the card's reply code, so the judge can also decide with «approve <code>» in this chat (Q3, D100).
-    reply: judge ? `${said}\n${fill(a.t.judge.decide_here, { link })} ${fill(ctx.nod.decide_reply.code_line, { code: judgeCode(ctx, sent) })}` : said,
+    // ...and decide_reply.code_line when it is set; it is empty since two live tries never reached decide_request (D114).
+    reply: judge ? `${said}\n${fill(a.t.judge.decide_here, { link })} ${fill(ctx.nod.decide_reply.code_line, { code: judgeCode(ctx, sent) })}`.trimEnd() : said,
   };
   // The card first, then the guest's contact carries the open request (D-N17).
   const save = contactsOn(ctx, ctx.phones.get(esc.id));

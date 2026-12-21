@@ -160,7 +160,7 @@
     "code_digits": 4,
     "wrong_max": 5,
     "choices": { "approve": "approved", "change": "changed", "decline": "declined" },
-    "code_line": "Or reply here: approve {code}, change {code} with the new offer, or decline {code} with the reason.",
+    "code_line": "",
     "replies": {
       "recorded": "Recorded: {decision} for {need}, room {room}. Nod tells the guest now.",
       "wrong_code": "That code matches no request waiting for you. Check the code on the card and reply again.",
@@ -176,7 +176,7 @@
   "manager_inbox": {
     "max_cards": 5,
     "none": "No guest requests are waiting for your decision.",
-    "head": "{count} of {total} guest requests waiting for your decision. Open a link, or reply approve, change or decline with the request's code:",
+    "head": "{count} of {total} guest requests waiting for your decision. Open a link to decide:",
     "line": "• {need} · {guest} · room {room}: {ask} {link} (code {code})",
     "more": "{more} more are waiting; ask again after deciding these."
   },

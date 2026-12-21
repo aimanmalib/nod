@@ -12,8 +12,8 @@ export const decideReplySchema = z.object({
   wrong_max: z.number().int().min(1).max(20),
   /** The word the agent passes as `choice` → the decision it makes. */
   choices: z.record(z.string().regex(/^[a-z_]+$/), outcome),
-  /** Added to the card lines the manager reads in the chat: {code}. */
-  code_line: z.string().includes("{code}"),
+  /** Added after the decision link in the judge-mode reply: "" = nothing (D114), else a text with {code}. */
+  code_line: z.union([z.literal(""), z.string().includes("{code}")]),
   replies: z.object({
     /** {decision} {need} {room} */
     recorded: z.string().includes("{decision}"),
