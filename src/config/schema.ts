@@ -135,6 +135,8 @@ export const nodSchema = z.object({
     fast_clock: z.boolean(),
     /** A request with the sender's number and no booking code gets that sender's sandbox stay (D49); false = ask for the code. */
     by_phone: z.boolean(),
+    /** Minutes in which the same ask again means «how did it go?»; after them it opens a new request with a new link (D121). */
+    decision_fresh_min: minutes,
     try_messages: z.array(z.string().min(1)).length(3),
   }),
   web_chat: z.object({ turns_per_visitor_per_day: z.number().int().nonnegative() }),

@@ -1,0 +1,75 @@
+{
+  "question": "With the D115 instructions pasted, can a judge who repeats «judge mode» in an old WhatsApp chat run the whole loop: ask, decision link, approve, back to the chat, status?",
+  "measured_at": "2026-12-21T22:00:13Z",
+  "server_version": "1.0.10",
+  "agent_setup": {
+    "instructions": "kipps/agent.md at 715d5a6 (D115: a function first on every message), saved Active at 2026-12-21T21:43:04Z",
+    "functions": "11 of 11 as in kipps/functions.json after four descriptions were pasted (guest_context, judge_mode, request_action, check_status)",
+    "voice_agent": "kipps/voice-agent.md pasted, voice_decision escalation_id optional; no call started"
+  },
+  "window": {
+    "from": "2026-12-21T21:42:18Z",
+    "to": "2026-12-21T22:00:13Z"
+  },
+  "chat": "the same WhatsApp chat as the two tries of evidence/live/20261221-decide-try.json, with its earlier answers in the history; one phone",
+  "messages_sent": 3,
+  "messages": [
+    {
+      "step": "judge mode",
+      "sent_at": "2026-12-21T21:54:23Z",
+      "function": null,
+      "reply_seconds": 15,
+      "reply": "Judge mode is on, with a sandbox stay of an earlier day, from the chat history"
+    },
+    {
+      "step": "late checkout until 14:00",
+      "sent_at": "2026-12-21T21:56:00Z",
+      "function": "request_action",
+      "server_status": 200,
+      "result": "answered",
+      "reply": "We could not confirm a later checkout. (the default of that stay's earlier request, which had run out without a manager's answer); no decision link"
+    },
+    {
+      "step": "what's happening with my request, no code",
+      "sent_at": "2026-12-21T21:57:53Z",
+      "function": "guest_context",
+      "server_status": 200,
+      "result": "returning",
+      "reply": "Your last request has been closed."
+    }
+  ],
+  "server": {
+    "read_from": "read-only query of the server database",
+    "function_calls_in_window": [
+      {
+        "id": 78,
+        "at": "2026-12-21T21:56:05.140Z",
+        "fn": "request_action",
+        "status": 200,
+        "result": "answered",
+        "ms": 12
+      },
+      {
+        "id": 79,
+        "at": "2026-12-21T21:58:00.570Z",
+        "fn": "guest_context",
+        "status": 200,
+        "result": "returning",
+        "ms": 1712
+      }
+    ],
+    "requests_opened": 0,
+    "answered_request": {
+      "state": "expired",
+      "outcome": "decline_with_luggage_hold"
+    }
+  },
+  "judge_mode_called": false,
+  "decision_link_shown": false,
+  "approved": false,
+  "back_to_chat_button_seen": false,
+  "status_message_sent": false,
+  "outcome": "The loop did not run. «judge mode» was again answered from the chat history without a function call. The late-checkout ask did reach the server, which answered with the old default of the earlier stay instead of opening a request, so there was no link to approve from. The server is changed for this case (D121): the same ask in judge mode opens a new request with its link.",
+  "credits": "three messages; the wallet read 834.00 before and 828.80 after (evidence/credits.json)",
+  "note": "Fictional hotel data. No phone number, link or guest text beyond the scripted test messages is kept."
+}

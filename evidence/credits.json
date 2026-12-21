@@ -78,6 +78,12 @@
       "balance": 834,
       "source": "dashboard",
       "note": "Wallet badge read by the tester after the second reply-to-decide try: 2 guest messages and AI replies, no function call (evidence/live/20261221-decide-try.json, second_try)."
+    },
+    {
+      "at": "2026-12-21T22:00Z",
+      "balance": 828.8,
+      "source": "dashboard",
+      "note": "Wallet badge read by the tester after the judge-mode session: 3 guest messages and AI replies, 2 function calls (evidence/live/20261221-judge-loop.json)."
     }
   ],
   "spent": [

@@ -133,7 +133,16 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   the late-checkout ask were both answered from the chat history with no function call, so no request was opened and no code
   was shown, and the agent wrote that the late checkout had already been approved (`second_try` in the same file). No decision
   has been made this way on WhatsApp. A rule placed above all the others now tells the agent to call a function first on every
-  message and never to answer from the chat's earlier answers (D115); it is written, not yet pasted on the live agent or measured.
+  message and never to answer from the chat's earlier answers (D115). It was pasted on 21 December and
+  read in the same chat: two of three messages called a function, and «judge mode» still did not (next bullet).
+- **A judge who repeats «judge mode» in an old chat: no decision link in the one live try.** On 21 December (21:54 UTC, v1.0.10)
+  the agent answered «judge mode» from the chat history, with the stay of an earlier day and no function call. The late-checkout
+  ask then reached the server, but that stay's earlier request had run out hours before, and the server answered with its default
+  («We could not confirm a later checkout») and no link ([reading](../evidence/live/20261221-judge-loop.json)). Since v1.0.11 the
+  same ask in judge mode opens a new request with its link when the earlier one ran out or was decided more than
+  `judge.decision_fresh_min` minutes ago, and an ask that is still open shows its link again (D121). That is tested
+  (`tests/unit/judge-ask-again.test.ts`), not yet seen on WhatsApp. Whether the agent calls `judge_mode` stays the model's
+  choice; a request in judge mode does not need it once the chat has a sandbox stay.
 - **What the live runs show.** It works only if the sender's number reaches the function (spike S1). In the first live run
   (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager

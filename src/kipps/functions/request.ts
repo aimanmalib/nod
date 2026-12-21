@@ -5,8 +5,8 @@ import type { EscalationType, Fields, Request } from "@/src/policy/types";
 import type { Ctx } from "../desk";
 import { fill, hintText, textsFor } from "../texts";
 import { act, toManager } from "./act";
-import { answerDecision, unansweredDecision } from "./answered";
-import { escalate } from "./escalate";
+import { answerDecision, sameAskAgain, supersede, unansweredDecision } from "./answered";
+import { escalate, judgeLink } from "./escalate";
 import { currentStayCode, judgeStayFor } from "./judge-stay";
 import { bad, META, ok, text, type Fn, type FnResult, type Input } from "./shape";
 
@@ -63,9 +63,14 @@ export const requestAction: Fn = (ctx, input) => {
   const load = ctx.rate.load(code, now);
   ctx.rate.hit(code, now);
   // A manager decided this booking's last request and the guest has not heard it in the chat (X2a, ./answered.ts): the same type
-  // again is the guest asking how it went, so the decision is the whole answer; any other request carries it in front.
-  const prior = unansweredDecision(ctx, code ?? "", type);
-  if (prior && prior.type === type) {
+  // again is the guest asking how it went, so the decision is the whole answer; any other request carries it in front. Judge
+  // mode differs when that decision is old or nobody made it (sameAskAgain, D121).
+  let prior = unansweredDecision(ctx, code ?? "", type);
+  while (prior?.type === type && sameAskAgain(ctx, prior) === "replace") {
+    supersede(ctx, prior);
+    prior = unansweredDecision(ctx, code ?? "", type);
+  }
+  if (prior?.type === type && sameAskAgain(ctx, prior) === "answer") {
     const said = answerDecision(ctx, prior, "request_action");
     return ok({ result: "answered", escalation_id: prior.id, answered_request: prior.id, state: prior.state, outcome: prior.outcome, reply: said });
   }
@@ -96,7 +101,7 @@ export const requestAction: Fn = (ctx, input) => {
       case "needs_info":
         return ok({ result: "needs_info", missing: d.missing, reply: reply() });
       case "duplicate":
-        return ok({ result: "duplicate", escalation_id: d.of, reply: reply() });
+        return ok({ result: "duplicate", escalation_id: d.of, ...judgeLink(ctx, d.of, reply(), t) });
       case "refuse":
         return ok({ result: "refused", reason: d.reason, clause: d.clause.text, detail: d.detail ?? {}, reply: reply() });
       case "auto":

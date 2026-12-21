@@ -100,12 +100,13 @@ export class EscalationStore {
     return r ? parse(r) : null;
   }
 
-  /** Requests a manager has not closed yet, in the shape the policy engine reads for duplicates (Facts.open). */
+  /** Requests not settled yet, in the shape the policy engine reads for duplicates (Facts.open). One that ran out to a final
+   *  default (a decline) is settled: no manager can decide it any more, so it must not block the same ask later (D121). */
   openList(): { id: string; type: string; key: string }[] {
     const rows = this.db
-      .prepare("SELECT id, type, dedupe_key AS key FROM escalations WHERE state NOT IN ('closed', 'executed') ORDER BY created_at")
-      .all() as { id: string; type: string; key: string }[];
-    return rows;
+      .prepare("SELECT id, type, dedupe_key AS key, state, outcome FROM escalations WHERE state NOT IN ('closed', 'executed') ORDER BY created_at, rowid")
+      .all() as { id: string; type: string; key: string; state: State; outcome: string | null }[];
+    return rows.filter((r) => r.state !== "expired" || isDecidable(r.state, r.outcome)).map(({ id, type, key }) => ({ id, type, key }));
   }
 
   /** Requests waiting for a manager's decision (isDecidable), oldest first: what a manager who asks the bot is shown (D36). */

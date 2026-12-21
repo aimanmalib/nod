@@ -137,6 +137,7 @@
     "seeded_issue": "ac_broken",
     "fast_clock": true,
     "by_phone": true,
+    "decision_fresh_min": 15,
     "try_messages": [
       "AC kharab hai, room badal do",
       "Can I check out at 15:00 tomorrow?",

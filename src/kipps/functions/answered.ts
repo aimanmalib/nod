@@ -1,4 +1,5 @@
 import type { Escalation } from "@/src/escalation/store";
+import { isJudge } from "../cards";
 import type { Ctx } from "../desk";
 import { currentStayCode, knownJudgeStay } from "./judge-stay";
 import { statusReply } from "./status";
@@ -12,6 +13,8 @@ import { text, type Input } from "./shape";
 // event `guest.answered` marks it.
 
 export const ANSWERED_EVENT = "guest.answered";
+/** An old judge-mode decision nobody asked about in time: a new ask of the same type took its place, so it is not told (D121). */
+export const SUPERSEDED_EVENT = "guest.superseded";
 
 /** States in which the guest has a decision to hear: a manager decided, the decision ran, or the default applied at expiry. */
 const FINAL = new Set(["decided", "executed", "closed", "expired"]);
@@ -30,8 +33,10 @@ export const hasDecision = (esc: Escalation) => FINAL.has(esc.state) && (Boolean
 /** Has the guest been told this request's decision? A manager deciding after an earlier answer (a request that ran out to its
  *  default and was then decided from a card) is news again, so the answer must come after the decision. */
 function told(ctx: Ctx, esc: Escalation): boolean {
-  const at = ctx.store.lastEventAt(esc.id, ANSWERED_EVENT);
-  return at !== null && (!esc.decided_at || at >= esc.decided_at);
+  return [ANSWERED_EVENT, SUPERSEDED_EVENT].some((kind) => {
+    const at = ctx.store.lastEventAt(esc.id, kind);
+    return at !== null && (!esc.decided_at || at >= esc.decided_at);
+  });
 }
 
 const decidedAt = (e: Escalation) => e.decided_at ?? e.updated_at;
@@ -50,4 +55,21 @@ export function unansweredDecision(ctx: Ctx, code: string, type?: string): Escal
 export function answerDecision(ctx: Ctx, esc: Escalation, fn: string): string {
   ctx.log.append({ kind: ANSWERED_EVENT, booking_code: esc.booking_code, ref: esc.id, data: { fn, state: esc.state, outcome: esc.outcome } });
   return statusReply(ctx, esc);
+}
+
+/**
+ * What the same ask again means once the earlier one has a decision (D121). `answer`: the guest asks how it went, so the
+ * decision is the whole answer. A judge plays both sides and repeats the ask to see the loop, so in judge mode a request that
+ * ran out is told and opened again (`carry`), and a decision older than judge.decision_fresh_min is left behind (`replace`).
+ */
+export function sameAskAgain(ctx: Ctx, prior: Escalation): "answer" | "carry" | "replace" {
+  if (!isJudge(ctx, prior.booking_code)) return "answer";
+  const ageMin = (ctx.now().getTime() - Date.parse(decidedAt(prior))) / 60_000;
+  if (ageMin > ctx.nod.judge.decision_fresh_min) return "replace";
+  return prior.state === "expired" ? "carry" : "answer";
+}
+
+/** Leave an old decision behind: it is logged, and no later call carries it. */
+export function supersede(ctx: Ctx, esc: Escalation) {
+  ctx.log.append({ kind: SUPERSEDED_EVENT, booking_code: esc.booking_code, ref: esc.id, data: { state: esc.state, outcome: esc.outcome } });
 }

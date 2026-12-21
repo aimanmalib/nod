@@ -2250,3 +2250,19 @@ Every scene has a voice line, from the same recording: `scripts/video-trim-line.
 Framed images carry their size: without it the first render placed seven scenes off centre, as the images loaded late.
 Supersedes the scene order of D102. Scenes for the voice test, voice notes or delivered templates wait for their evidence files.
 **Undo.** Restore `video/` from v1.0.10; version 3 stays unlisted and linked until version 4 is uploaded.
+
+## D121. In judge mode the same ask again opens a new request with its link (22 December 2026)
+**Context.** The D115 wording was pasted on 21 December and tried in the old test chat. «judge mode» was still answered from the
+history. The late-checkout ask did call `request_action`, with the code of a stay from an earlier day, and the server took it for
+«how did my request go?» (D80): it told the default of a request that had run out hours before. No request, no link, nothing to
+approve (`evidence/live/20261221-judge-loop.json`). Asking once more would have been worse: a request that ran out to a decline
+still counted as open, so the answer was «already with the manager», for any guest, though no manager could decide it.
+**Decision.** The fix is on the server, because three wordings of the instructions did not make the agent call `judge_mode` in a
+chat with history. In judge mode, the same ask after a decision older than `judge.decision_fresh_min` (15 minutes) opens a new
+request; the old decision is logged as `guest.superseded` and not told later. A request that ran out within that time is told in
+one sentence and opened again in the same answer. A manager's decision within that time is still the whole answer, so the loop
+of the eleventh try is unchanged. An ask that is still open shows its decision link again. For every guest, a request that ran out
+to a final default no longer blocks the same ask; one that stays open for the manager still does.
+Other guests always hear the decision first, however old. Supersedes D80 for judge mode only.
+**Not shown.** The new behaviour on WhatsApp; one repeat of the session is planned, and `docs/LIMITS.md` says so until it is read.
+**Undo.** A large `judge.decision_fresh_min` stops new requests after old decisions; the rest is a revert of this commit.

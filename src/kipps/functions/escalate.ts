@@ -1,4 +1,5 @@
 import type { GuestLang } from "@/src/config/schema";
+import { isDecidable } from "@/src/escalation/machine";
 import { ladderFor } from "@/src/escalation/sla";
 import type { Escalation } from "@/src/escalation/store";
 import { dedupeKey } from "@/src/policy/engine";
@@ -98,3 +99,11 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
 
 const judgeCode = (ctx: Ctx, esc: Escalation) =>
   codeFor(esc, { secret: ctx.secret, digits: ctx.nod.decide_reply.code_digits, ttlMin: ctx.nod.links.ttl_min });
+
+/** The answer to a repeated ask that is still open: in judge mode it shows the decision link again, so a lost link is no dead end (D121). */
+export function judgeLink(ctx: Ctx, id: string, reply: string, t: GuestLang): { reply: string; decision_link?: string } {
+  const esc = ctx.store.get(id);
+  if (!esc || !isJudge(ctx, esc.booking_code) || !isDecidable(esc.state, esc.outcome)) return { reply };
+  const { link } = cardFor(ctx, esc, CHAT);
+  return { decision_link: link, reply: `${reply}\n${fill(t.judge.decide_here, { link })}` };
+}

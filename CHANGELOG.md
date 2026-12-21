@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.11] - 2026-12-22
+
 ### Changed
 - README rewritten for a two-minute read: the promise, three live proofs and the judges' path come first; the table of pages
   moved to `docs/JUDGE-GUIDE.md` and the details of the limits to `docs/LIMITS.md` (D119).
@@ -15,6 +17,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The limits and the README say the agent has read a guest's Kipps contact back once in a chat, with the reading.
 
 ### Fixed
+- Judge mode: asking for the same thing again opens a new request with its decision link when the earlier one ran out or is old,
+  and shows the link again while it is still open (D121).
+- A request that ran out to a final default no longer answers the same ask with «already with the manager» (D121).
 - The video's chat crops are pinned to their source frames by hash: reused frame names had put a black panel and failed replies
   into the third cut (D120).
 
