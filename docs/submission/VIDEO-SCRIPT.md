@@ -11,8 +11,8 @@ This cut is the third version ([D102](../02-DECISIONS.md)). It opens with the on
 WhatsApp, and labels the Kipps dashboard part «UI» and the server part «Backend». The narration is the same recording as the second
 version, reordered: the lines about a returning guest being read back and about the template test send are left out (neither was
 seen in a live chat), and the honest-limits line ends before its voice-number clause (`scripts/video-trim-line.py`); what is not live
-is shown on a card instead. The second version stays unlisted on YouTube at https://youtu.be/KEORZb2CeD0 (3:52) and stays linked
-until the third is uploaded and linked.
+is shown on a card instead. The third version is unlisted on YouTube at https://youtu.be/AlM8BeLItiQ (3:32) and is the one the
+README, the form and the site link; the second version (3:52) stays unlisted and is linked from nowhere.
 
 | Starts | Screen | Narration | Proof |
 |---|---|---|---|

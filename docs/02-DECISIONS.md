@@ -2041,3 +2041,12 @@ the decision link arrives in the reply.» It lives without the number in `config
 `kipps/agent.md` and requires the sentence to name it, hold one `{number}` slot and no digits; another requires the suffix to push an
 answer over the limit when the block alone would fit. The form tool's copy was set to the same words.
 **Undo.** Remove `suffix` from `config/submission.json`; the snapshot then counts the block alone.
+
+## D105. The README, form and site link the third cut (21 December 2026)
+
+**Context.** The third cut (3:32.3, D102 + D103) is uploaded unlisted at https://youtu.be/AlM8BeLItiQ (oEmbed 200). The README
+header, its thumbnail link, the form table and `kit.config.json` still pointed at the second cut (D87).
+**Decision.** All four now link the third cut and the README label says 3 min 32 s; the video script says the second cut stays
+unlisted and is linked from nowhere. The site reads the link from `kit.config.json`, so the live page changes with the next
+deploy, which waits for the deploy freeze around the agent's function-host change to end.
+**Undo.** Put https://youtu.be/KEORZb2CeD0 and «3 min 52 s» back in those four places.

@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The README, the submission form and the site link the third demo video (https://youtu.be/AlM8BeLItiQ, 3 min 32 s);
+  the second cut stays unlisted and is linked from nowhere (D105).
+
 ## [1.0.8] - 2026-12-20
 
 ### Fixed
