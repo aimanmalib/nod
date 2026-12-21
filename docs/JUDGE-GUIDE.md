@@ -19,6 +19,20 @@ WhatsApp, the e2e tests) appears there within 3 s (`evidence/board.json`).
 The pages above replay the states the server goes through. They are a labelled walkthrough, not a live chat; see
 [LIMITS.md](LIMITS.md) for what is live.
 
+## Pages and endpoints
+
+| Page | What it shows |
+|---|---|
+| `/` | The problem, save / action / follow-up, the suite results, the state of every Kipps part |
+| `/try` | Send a guest message, then play the manager |
+| `/stage` | Guest, manager and front desk board on one screen |
+| `/board` | The live desk: waiting requests with their countdown, decisions, settled requests, the event log |
+| `/settings` | The hotel's rules and the desk's settings, read-only |
+| `GET /api/board` | What `/board` shows, as JSON (no names, numbers or chat text) |
+| `/api/health` | Whether the desk can read its data and whether Kipps is configured |
+| `POST /api/kipps/<secret>/<function>` | The agent's functions |
+| `GET /api/followup/due`, `POST /api/followup/ack` | The follow-up ladder for the n8n flow (admin token) |
+
 ## The criteria, and where to look
 
 | Criterion | Where Nod answers it | Files |

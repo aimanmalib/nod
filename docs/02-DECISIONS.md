@@ -2225,3 +2225,13 @@ The answer counts 15 platform issues, one more than the wording first drafted fo
 `docs/KIPPS-FEEDBACK.md` (21 December). A test now ties that number to the rows of the table.
 Supersedes the wording of D107. Nothing about voice, voice notes or template arrival is claimed: no evidence file shows them.
 **Undo.** Restore the block between the `kipps` markers in `docs/submission/FORM.md` and drop the test.
+
+## D119. The README opens with the promise, three live proofs and the judges' path (22 December 2026)
+**Context.** At 2,096 words the README put its strongest evidence, the approval on WhatsApp and the contact read back, below the
+tables, and said a contact had been written live once, with a fictional number. Later readings show more than that.
+**Decision.** The first 15 lines hold the one-sentence promise, three proofs that each link a file in `evidence/live/`, and what
+to press in two minutes. The README stays under 1,700 words: the pages table is in `docs/JUDGE-GUIDE.md`, the misses of the
+19 December run are in `docs/LIMITS.md`, and the README keeps five limits. The contact and stage rows now cite the readings of 20
+and 21 December. The line «numbers stay in memory» is gone, because D92 keeps them in the server's private database. A test
+holds the length, the three links and the figures against the files they cite.
+**Undo.** Restore the README of v1.0.10 and drop `tests/unit/readme-top.test.ts`.

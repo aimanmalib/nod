@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- README rewritten for a two-minute read: the promise, three live proofs and the judges' path come first; the table of pages
+  moved to `docs/JUDGE-GUIDE.md` and the details of the limits to `docs/LIMITS.md` (D119).
+
 ## [1.0.10] - 2026-12-21
 
 ### Added

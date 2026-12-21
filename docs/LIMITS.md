@@ -59,6 +59,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   so reply times exist for the last five messages only (lr-16 to lr-20, median 13.5 s from send to first reply). The run's
   screen captures show one such reply: lr-15, the one message with no function call, got the agent's «cannot connect» line
   (in Hindi; `evidence/live/20261219-languages.json`).
+- **What the second run missed** (`evidence/live/20261219.json`). 18 of the 20 messages got the expected function call. lr-08 (waive a
+  minibar charge, Malay) got two `lookup_booking` calls and no request; lr-15 (stay until 6 pm, Hindi) got no call. Of the five
+  requests that needed the manager three reached the list: lr-07 (refund, Hindi) and lr-08 did not. lr-18 (a laundry charge,
+  Malay) went up although the rules cover it. After fixes lr-07, lr-08, lr-15 and lr-20 were asked again on 20 December and all
+  four got the right call (`evidence/live/20261220-rerun.json`).
 - **One phone played guest and manager.** The second run's guest messages came from the number listed as the duty manager
   (`evidence/spikes/S1.json` counts the sender as `manager`). «Reached the manager» means the request was sent to that list,
   so it was tested with the same phone that asked; a separate manager phone has not been tried.
