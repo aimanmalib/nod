@@ -232,3 +232,27 @@ test("X2b: the contact snapshot finds the guest again by the salted id hash an e
   assert.deepEqual(snapshot(list, { hash: before.contact }, "other-salt"), { found: false });
   assert.deepEqual(snapshot([{ phone_number: "x" }], { hash: before.contact }, "salt"), { found: false });
 });
+
+test("R11a / D108: rule 12 reads guest_context first for a known number and never asks a guest with a current stay for the code", () => {
+  // Judges asked that a guest who writes again from the same number be known without a booking code (round 7, N11). guest_context
+  // answers room, guest_lang and stage (config/nod.json kipps.contacts.read); a `returning` result with a `room` is the current stay.
+  const pasted = read("kipps/agent.md").slice(read("kipps/agent.md").indexOf("\n---\n") + 5);
+  const rule = (n) => pasted.match(new RegExp(`^${n}\\. .*$`, "m"))[0];
+  const r12 = rule(12);
+  assert.match(r12, /^12\. First message of a chat that carries no booking code → your first action is to call `guest_context` with `phone`, before any answer or question/);
+  // The rules whose first action is fixed (safety, a person, judge mode, cards, a manager's decision) still come first.
+  assert.match(r12, /unless rule 6, 7, 9, 11 or 13 applies/);
+  assert.match(r12, /On `returning` with a `room`, .*never ask for the booking code or last name/);
+  assert.match(r12, /answer in its `guest_lang`/);
+  assert.match(r12, /call `request_action` with `phone` and no booking code/);
+  assert.match(r12, /On `new`, `unknown` or `no_phone`, carry on with rule 3/);
+  assert.ok(!/confirms no booking/.test(r12), "the old sentence that sent every guest back to lookup_booking is gone");
+  // Rule 3 names the exception, so the two rules never ask the agent for opposite things.
+  const r3 = rule(3);
+  assert.match(r3, /Before any booking action, get the booking code and last name, then call `lookup_booking`, unless rule 12 found the guest's current stay/);
+  // The function the rule reads answers a room, so «returning with a room» can happen.
+  const ctxFields = json("config/nod.json").kipps.contacts.read.fields;
+  assert.ok(ctxFields.includes("room") && ctxFields.includes("guest_lang"), "guest_context answers room and guest_lang");
+  const returns = json("kipps/functions.json").functions.find((f) => f.name === "guest_context").returns;
+  for (const f of ["room", "guest_lang"]) assert.ok(returns.includes(f), f);
+});

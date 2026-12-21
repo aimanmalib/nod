@@ -2074,3 +2074,19 @@ Limits row names the 21 December approval in seconds; two image descriptions wer
 Sentences that need evidence not yet in the repo (templates arriving, a voice approval, a reply decision, the security report)
 are added only by the rows that produce that evidence.
 **Undo.** Put the D104 answer back between the `kipps` markers and restore the README Limits row.
+
+## D108. A known number with a current stay is not asked for a booking code (21 December 2026)
+
+**Context.** Judges asked that a guest who writes again from the same number be recognised without a booking code. Agent rule 12
+already called `guest_context` (D38), but it ended «It confirms no booking: before any booking action call `lookup_booking` as in
+rule 3», so a returning guest was still asked for the code and last name, and rule 3 asked for them before every booking action.
+`guest_context` answers `room`, `guest_lang` and `stage` (`config/nod.json` `kipps.contacts.read`), never the booking code.
+**Decision.** Rule 12 now applies to a first message without a booking code, as the first action unless a rule with a fixed first
+action applies (6, 7, 9, 11, 13). On `returning` with a `room` the agent never asks for the code or last name, answers in the
+stored `guest_lang` (rule 1 wins when the guest writes in another language), names the room, and sends a request to
+`request_action` with `phone` and no code, asking only for a field a `needs_info` result names. Rule 3 names rule 12 as its one
+exception. The server is unchanged: a request with the sender's number and no code already gets that sender's stay
+(`judge.by_phone`, D49), and nothing private is returned without a code. A test in `tests/kipps.test.mjs` holds both rules.
+The live check (the agent calling `guest_context` from a chat) is row Y11; the README sentence that it has not been called from a
+chat stays until that run's evidence exists.
+**Undo.** Restore the D38 wording of rules 3 and 12 in `kipps/agent.md` and drop the R11a test.
