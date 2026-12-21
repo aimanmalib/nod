@@ -1,6 +1,6 @@
 import type { Escalation } from "@/src/escalation/store";
 import type { Ctx } from "../desk";
-import { knownJudgeStay } from "./judge-stay";
+import { currentStayCode, knownJudgeStay } from "./judge-stay";
 import { statusReply } from "./status";
 import { text, type Input } from "./shape";
 
@@ -16,11 +16,11 @@ export const ANSWERED_EVENT = "guest.answered";
 /** States in which the guest has a decision to hear: a manager decided, the decision ran, or the default applied at expiry. */
 const FINAL = new Set(["decided", "executed", "closed", "expired"]);
 
-/** The booking the call is about: the code passed, else the sender's sandbox stay (judge mode by phone). */
+/** The booking the call is about: the code passed (an old judge stay becomes the sender's current one, D101), else the sender's sandbox stay (judge mode by phone). */
 export function bookingOf(ctx: Ctx, input: Input): string {
   const code = text(input.booking_code).toUpperCase();
-  if (code) return code;
   const phone = text(input.phone);
+  if (code) return currentStayCode(ctx, code, phone);
   return (phone && knownJudgeStay(ctx, phone)?.code) || "";
 }
 

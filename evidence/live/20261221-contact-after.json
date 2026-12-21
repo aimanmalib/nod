@@ -1,0 +1,32 @@
+{
+  "measured_at": "2026-12-21T03:21:20.682Z",
+  "tag": "after",
+  "read": {
+    "method": "GET",
+    "path": "/api/v1/contacts/contacts/",
+    "matched_on": "salted contact id hash",
+    "pages": 1,
+    "rows_seen": 3,
+    "status": 200
+  },
+  "credits_spent": 0,
+  "guest": "live-run guest chat (number not kept)",
+  "found": true,
+  "contact": "6ce80ca6bd4cd578",
+  "fields": {
+    "booking_code": "set",
+    "room": "set",
+    "guest_lang": "en",
+    "last_request": "set",
+    "request_status": "approved",
+    "csat": null,
+    "stage": "closed"
+  },
+  "nod_tags": [
+    "nod:fee_waiver:expired",
+    "nod:late_checkout:approved",
+    "nod:late_checkout:expired",
+    "nod:pickup:expired"
+  ],
+  "contact_updated_at": "2026-12-21T02:32:12.108416"
+}

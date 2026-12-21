@@ -58,4 +58,24 @@ describe("judge mode by phone", () => {
     expect(r.body).toMatchObject({ result: "needs_info", missing: ["booking_code"] });
     expect(r.body.judge_stay).toBeUndefined();
   });
+
+  test("an old judge stay code from earlier in the chat becomes the sender's current stay (live try 11, D101)", async () => {
+    const { ctx } = deskCtx();
+    const old = String((await run(ctx, "judge_mode", { lang: "en", phone: GUEST })).body.booking_code);
+    const decided = await run(ctx, "request_action", refund({ phone: GUEST, booking_code: old }));
+    const oldId = String(decided.body.escalation_id);
+    ctx.store.decide(oldId, { outcome: "approved", by: "test", choice: "approve" });
+    const now = String((await run(ctx, "judge_mode", { lang: "en", phone: GUEST })).body.booking_code);
+    expect(now).not.toBe(old);
+
+    const towels = await run(ctx, "request_action", { type: "late_checkout", until_time: "13:00", booking_code: old, phone: GUEST, lang: "en" });
+    expect(towels.body.answered_request).toBeUndefined();
+    expect(ctx.store.get(String(towels.body.escalation_id))?.booking_code ?? now).toBe(now);
+    const asked = await run(ctx, "answer_lookup", { question_en: "zzz unknown", booking_code: old, phone: GUEST, lang: "en" });
+    expect(asked.body.answered_request).toBeUndefined();
+
+    // Another sender's number, or a code that is not a judge stay, is kept as passed.
+    const other = await run(ctx, "answer_lookup", { question_en: "zzz unknown", booking_code: old, phone: phone("43"), lang: "en" });
+    expect(other.body.answered_request).toBe(oldId);
+  });
 });

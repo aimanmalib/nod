@@ -7,7 +7,7 @@ import { fill, hintText, textsFor } from "../texts";
 import { act, toManager } from "./act";
 import { answerDecision, unansweredDecision } from "./answered";
 import { escalate } from "./escalate";
-import { judgeStayFor } from "./judge-stay";
+import { currentStayCode, judgeStayFor } from "./judge-stay";
 import { bad, META, ok, text, type Fn, type FnResult, type Input } from "./shape";
 
 // request_action(type, booking_code, details{} or flat fields, guest_lang | lang, guest_text, ask_en, tried, sentiment, phone): the one function that changes
@@ -47,9 +47,12 @@ export const requestAction: Fn = (ctx, input) => {
   const types = Object.keys(ctx.policy.escalation.types);
   if (!types.includes(type)) return bad("unknown_type", `type must be one of: ${types.join(", ")}`);
   const req: Request = { type: type as EscalationType, fields: fillFromText(ctx, type as EscalationType, fieldsOf(input), input) };
+  const phone = text(input.phone);
+  // An old judge stay code from earlier in the chat becomes the sender's current stay (D101).
+  if (typeof req.fields.booking_code === "string" && req.fields.booking_code)
+    req.fields.booking_code = currentStayCode(ctx, req.fields.booking_code, phone);
   let code = text(req.fields.booking_code) || undefined;
   // No booking code but the sender's number: in judge mode by phone the sender gets a sandbox stay instead of «booking code?» (D49).
-  const phone = text(input.phone);
   const stay =
     !code && phone && ctx.nod.judge.by_phone && missingFields(req, ctx.policy).includes("booking_code")
       ? judgeStayFor(ctx, phone, text(input.lang) || text(input.guest_lang) || ctx.nod.kipps.template_lang_fallback)

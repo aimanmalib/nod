@@ -28,6 +28,10 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (`evidence/templates.json`), but neither live run called it (`evidence/live/20261218.json`, `evidence/live/20261219.json`),
   and Kipps had delivered no `guest_context` call to the server by 19 December
   (`evidence/live/20261219-function-reach.json`).
+  The eleventh escalation try (21 December) asked for it on purpose: «What's happening with my request?» with no booking
+  code. The agent answered without asking for a code, but from the stay it already knew in the chat, through `request_action`;
+  `guest_context` was again not called, so the agent reading the contact back is not shown
+  (`evidence/live/20261221-w3e11-attempt.json`).
   The built-in Manage Contact «Allowed Fields for AI» is a dashboard setting not yet tried; the docs we read show no way to
   put a contact field into the agent's instructions; Find Contact by Field stays off, because one value the guest gives
   returns every field of the contact.
@@ -104,7 +108,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (`/api/health` `managers: 1`) and `manager_inbox` is on the live agent (`evidence/templates.json`). Neither 20-message run
   has a `manager_inbox` call; on 20 December «cards» from the manager's chat called `manager_cards`, which listed two waiting
   requests with their links ([try](../evidence/live/20261220-w3e7-attempt.json)).
-- **The full loop on WhatsApp: ten attempts, not complete.** On 19 December a third short run (a late-checkout ask, then «cards»
+- **The full loop on WhatsApp: eleven attempts, complete on the eleventh, on one phone.** On 19 December a third short run (a late-checkout ask, then «cards»
   from the manager's phone, in the same chat as run 2) got two replies and no function call: the server holds no call,
   event or request for that window ([reading](../evidence/live/20261219-w3e-attempt.json)). The agent said the duty manager
   had been asked and listed three decision links that do not exist, copied from earlier in the chat. With no request there
@@ -156,11 +160,21 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   arrived and later ones did not; where they stop is not visible from the server. On the tenth attempt (20 December, 15:48
   UTC, v1.0.8) the same happened: «judge mode» reached the server, and the late-checkout ask, sent once more a minute after
   Kipps marked it failed, was marked failed both times and never arrived ([try](../evidence/live/20261220-w3e10-attempt.json)).
-  Twelve windows are in the server's call rows: three runs got every call through and the nine tries from 19 December
-  11:52 UTC on, all between 07:54 and 17:11 UTC, got at most two. Two of the good runs started between 02:00 and 04:30 UTC (19 and 20 December, one of them
-  after a `judge_mode` call); the third, on 18 December, started at 09:11 UTC, inside the hours of the failed tries, and got
-  all 13 calls through. So the hour of day does not explain the failures, there is no measured cause, and starting the
-  eleventh try in the morning is a trial, not a proven rule.
+  On the eleventh attempt (21 December, 02:19 UTC, v1.0.8, started in the morning window on purpose) every call reached
+  the server: «judge mode», then the late-checkout ask, which opened a request and returned the decision link. The duty
+  manager approved from the link 139 s after the ask, and the server moved checkout to 14:00, executed and closed the request.
+  The two notices and the rating question by template were refused by Meta again (131042), so nothing arrived by itself; when
+  the guest wrote «What's happening with my request?» without a booking code, the next call carried the decision and the agent
+  answered in English that the manager had approved it. The guest got the answer in the same WhatsApp chat, 505 s after the ask
+  ([try](../evidence/live/20261221-w3e11-attempt.json), [steps](../evidence/live/20261221-escalation-complete.json)). One phone
+  played both guest and duty manager. The next message, two extra towels, came with the code of the tester's sandbox stay from
+  19 December, and the server answered that stay's unheard decision of 20 December first; an old sandbox code from the same
+  sender is now replaced by the sender's current stay (D101), not yet tried live.
+  Thirteen windows are in the server's call rows: four runs got every call through and the nine tries from 19 December
+  11:52 UTC on, all between 07:54 and 17:11 UTC, got at most two. Three of the good runs started between 02:00 and 04:30 UTC
+  (19, 20 and 21 December, the last one chosen for that window); the fourth, on 18 December, started at 09:11 UTC, inside the
+  hours of the failed tries, and got all 13 calls through. So the hour of day does not explain the failures and there is no
+  measured cause.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.

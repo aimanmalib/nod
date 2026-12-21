@@ -1985,3 +1985,21 @@ console line); the code and the number are never logged. Change takes the offer 
 takes the named reason, else the type's first. The decision itself goes through `decideAs`, the same path as the page.
 **Undo.** Remove `decide_request` from `FUNCTIONS`, `kipps/functions.json`, rule 13 and the dashboard; drop `{code}` from
 `manager_inbox.line` and the code line from the judge reply. The `reply_codes` table can stay empty.
+
+## D101. The eleventh try completes the loop; an old sandbox stay code becomes the sender's current stay (21 December 2026)
+
+**Context.** The eleventh try (02:19 UTC, v1.0.8, in the D99 morning window) got all four calls to the server. The late-checkout
+ask opened a request, the duty manager approved it from the link 139 s later, and the request was executed and closed. Meta
+refused the notices and the rating question again (131042), so the guest heard nothing by itself; the guest's next message,
+with no booking code, carried the decision back and the agent told the guest in the same chat, 505 s after the ask
+(`evidence/live/20261221-w3e11-attempt.json`, `evidence/live/20261221-escalation-complete.json`). The window rule therefore
+stays a trial: it fits, it is not a cause. Then a towel request arrived with the code of the tester's sandbox stay from
+19 December, which the agent took from earlier in the chat. The server served that stay and answered its unheard decision of
+20 December (dinner on the house) in front of the towel question. `guest_context` was not called, so the agent reading Kipps
+Contacts back is still not shown.
+**Decision.** In `request_action` and `answer_lookup`, a judge sandbox code (`judge.code_prefix`) that is not the sender's
+current sandbox stay is replaced by that stay (`currentStayCode`, event `desk.judge_stay_replaced`). Codes of real bookings, a
+call without a number, and a sender with no current stay are kept as passed. Test: `tests/unit/judge-by-phone.test.ts` (red on
+the code before). No server restart for it now; it ships with the next deploy. `docs/LIMITS.md` says eleven attempts, complete
+on the eleventh on one phone, and keeps the template refusal.
+**Undo.** Remove `currentStayCode` and its two calls; the evidence files stay as a record.

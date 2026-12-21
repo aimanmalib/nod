@@ -56,3 +56,14 @@ export function linkJudgeStay(ctx: Ctx, phone: string, code: string): boolean {
   bySender(ctx).set(key(ctx, phone), b.code);
   return true;
 }
+
+/** The booking a call is about. A judge stay code that is not the sender's current stay is an old one the agent carried over from
+ *  earlier in the chat (live try 11, 21 December: a towel request came with the 19 December stay and was answered with that stay's
+ *  old decision, D101), so the sender's current stay replaces it. Any other code, or no linked stay, is kept as passed. */
+export function currentStayCode(ctx: Ctx, code: string, phone: string): string {
+  if (!code || !phone || !code.startsWith(ctx.nod.judge.code_prefix)) return code;
+  const now = knownJudgeStay(ctx, phone);
+  if (!now || now.code === code) return code;
+  ctx.log.append({ kind: "desk.judge_stay_replaced", booking_code: now.code, data: { passed: code } });
+  return now.code;
+}

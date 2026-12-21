@@ -54,6 +54,12 @@
       "balance": 866.9,
       "source": "dashboard",
       "note": "Wallet badge read by the tester after the tenth escalation try: 3 guest messages and AI replies (evidence/live/20261220-w3e10-attempt.json)."
+    },
+    {
+      "at": "2026-12-21T02:43Z",
+      "balance": 857.6,
+      "source": "dashboard",
+      "note": "Wallet badge read by the tester after the eleventh escalation try: 4 guest messages and AI replies, 3 template sends refused by Meta (evidence/live/20261221-w3e11-attempt.json)."
     }
   ],
   "spent": [
