@@ -548,7 +548,7 @@
     "contacts": "Contacts",
     "contactsNote": "Tujuh medan tersuai bagi setiap tetamu, satu daripadanya peringkat. Ditulis ke Kipps dari sembang WhatsApp sebenar: 24 simpanan dalam larian hidup kedua.",
     "templates": "Templat mesej",
-    "templatesNote": "WhatsApp meluluskan kesemua lapan templat: kad pengurus, kemas kini tetamu, serta soalan penilaian dan semakan pembaikan dalam bahasa Inggeris dan Hindi. Kipps menerima satu kad dan satu soalan penilaian yang dihantar kepada pengurus bertugas. Pada 20 Disember satu permintaan sebenar menolak kad dan kemas kini tetamu; Kipps menerimanya, dan ketibaannya tidak direkodkan.",
+    "templatesNote": "WhatsApp meluluskan kesemua lapan templat: kad pengurus, kemas kini tetamu, serta soalan penilaian dan semakan pembaikan dalam bahasa Inggeris dan Hindi. Kipps menerima satu kad dan satu soalan penilaian yang dihantar kepada pengurus bertugas. Pada 20 dan 21 Disember permintaan sebenar menolak kad, kemas kini tetamu dan soalan penilaian; Meta menolak setiap satu (ralat 131042, tetapan bil akaun WhatsApp Business).",
     "voice": "Voice Agent",
     "voiceNote": "Panggilan kepada pengurus bila kad tidak dijawab. Sudah dibina dan diuji; dimatikan kerana nombor suara belum dibeli.",
     "n8n": "Aliran n8n",
@@ -611,7 +611,7 @@
   "faq": {
     "title": "Soalan",
     "live": "Boleh saya bersembang dengannya di WhatsApp sekarang?",
-    "liveA": "Ejen sudah dipasang dan nombor WhatsApp sudah disambung, dan dua larian hidup 20 mesej tetamu berskrip sudah diukur. Dalam larian kedua, pada 19 Disember, 18 mendapat panggilan fungsi yang betul dan 3 daripada 5 permintaan yang memerlukan pengurus sampai kepadanya; empat daripadanya, ditanya semula selepas pembaikan pada 20 Disember, semuanya mendapat panggilan yang betul. Bila sembang dibuka kepada pelawat, pautannya muncul dalam senarai di atas. Halaman mesej tetamu ialah ulang tayang dan menyatakannya.",
+    "liveA": "Ejen sudah dipasang dan nombor WhatsApp sudah disambung, dan dua larian hidup 20 mesej tetamu berskrip sudah diukur. Dalam larian kedua, pada 19 Disember, 18 mendapat panggilan fungsi yang betul dan 3 daripada 5 permintaan yang memerlukan pengurus sampai kepadanya; empat daripadanya, ditanya semula selepas pembaikan pada 20 Disember, semuanya mendapat panggilan yang betul. Pada 21 Disember satu permintaan berjalan dari awal hingga akhir: pengurus meluluskannya dari pautan, dan tetamu mendapat jawapan dalam sembang WhatsApp yang sama. Bila sembang dibuka kepada pelawat, pautannya muncul dalam senarai di atas. Halaman mesej tetamu ialah ulang tayang dan menyatakannya.",
     "model": "Adakah AI memutuskan siapa mendapat bayaran balik?",
     "modelA": "Tidak. Ejen Kipps memahami tetamu dan mengisi permintaan. Pelayan kemudian menggunakan peraturan bertulis hotel, jadi permintaan yang sama sentiasa mendapat jawapan yang sama, dan bayaran balik sentiasa diputuskan oleh manusia.",
     "silent": "Apa berlaku jika tiada pengurus menjawab?",

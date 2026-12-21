@@ -102,19 +102,19 @@
       "jenis": "seterusnya",
       "tajuk": "Honest limits, and what lifts them",
       "jalan": [
-        "Kipps agent applied; the hosted server answers its functions",
+        "One request end to end on WhatsApp: approved from the manager's link, the answer in the same chat",
         "WhatsApp number connected to the agent",
         "All eight templates approved by Meta; one card and one rating message accepted by Kipps"
       ],
       "had": [
-        "A late checkout approved from a WhatsApp link in under 3 minutes; Meta refuses every template (error 131042), so the guest was not told",
+        "Meta refuses every template (error 131042), so no card, reminder or rating question arrives by itself",
         "Second live run: 18 of 20 right calls, 3 of 5 escalations reached the manager; four re-asked after fixes: 4 of 4",
         "Voice call to the manager built and tested, switched off"
       ],
       "langkah": [
         {
-          "nama": "Close the loop live",
-          "buka": "The guest hears the manager's decision in the same WhatsApp chat."
+          "nama": "Deliver the templates",
+          "buka": "With the WhatsApp Business billing set, the card and the rating question arrive by themselves."
         },
         {
           "nama": "Measure live chats",

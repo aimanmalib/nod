@@ -40,7 +40,7 @@ Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating qu
 
 Also in use: a Knowledge Base with the house rules, the built-in Tag Contact, eight Meta-approved templates and an n8n workflow on the official Kipps node. The 14 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
 
-On 19 December I sent 20 scripted guest messages on WhatsApp. The agent made the right function call for 18, and 3 of the 5 requests that needed a manager reached one. On 20 December a late checkout went from the guest's ask to the manager's approval in under 3 minutes, and Kipps Contacts moved that guest to closed. Meta still refuses to deliver those templates (error 131042), so that guest was not told, and no reminder or rating question goes out yet. You can play the guest and the manager at nod.sasateguh.com/try.
+On 19 December I sent 20 scripted guest messages on WhatsApp. The agent made the right function call for 18, and 3 of the 5 requests that needed a manager reached one. One request has now run end to end: the manager approved it, and the guest got the answer in the same WhatsApp chat. Meta still refuses to deliver those templates (error 131042), so no reminder or rating question goes out yet. You can play the guest and the manager at nod.sasateguh.com/try.
 <!-- kipps end -->
 
 ## Where each claim is backed
@@ -58,8 +58,8 @@ On 19 December I sent 20 scripted guest messages on WhatsApp. The agent made the
 | Eight templates approved by Meta, the manager card (`nod_manager_card_btn_en`, `nod_manager_card_short_en`) among them; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |
 | n8n workflow on the official Kipps node | `n8n/nod-follow-up.json`, `evidence/n8n/node-types.json` |
 | Second live run, 19 December: 18 of 20 right function calls; 3 of 5 requests that needed a manager reached one | `evidence/live/20261219.json`, `evidence/live/20261219-sends.json`, `docs/LIMITS.md` |
-| 20 December: a late checkout went from the guest's ask to the manager's approval in under 3 minutes (170.5 s); Kipps Contacts moved that guest to closed | `evidence/live/20261220-escalation-w3e8.json` (`decided.after_ask_s`), `evidence/live/20261220-w3e8-attempt.json` (`decision`) |
-| Meta refuses to deliver the templates (error 131042), so that guest was not told and no reminder or rating question goes out yet | `evidence/live/20261220-w3e8-attempt.json` (`guest_notice`), `docs/LIMITS.md` |
+| 21 December: one request ran end to end on WhatsApp: a late checkout was approved from the manager's link 139 s after the ask, and the guest got the answer in the same chat 505 s after the ask, without giving a booking code; Kipps Contacts moved that guest to closed | `evidence/live/20261221-w3e11-attempt.json` (`decision`, `guest_answered`, `guest_answer`), `evidence/live/20261221-escalation-complete.json`, `evidence/live/20261221-contact-after.json` |
+| Meta refuses to deliver the templates (error 131042), so no reminder or rating question goes out yet | `evidence/live/20261221-w3e11-attempt.json` (`notice_by_template`), `evidence/live/20261220-w3e8-attempt.json` (`guest_notice`), `docs/LIMITS.md` |
 | Signed link that works once; card with the guest's words, what was tried, the rule and a suggested answer | `src/escalation/card.ts`, `src/escalation/links.ts` |
 | 14 platform issues written down | `docs/KIPPS-FEEDBACK.md` |
 | Walk-through of one request as guest and manager | `app/(site)/try/page.tsx`, `tests/e2e/judge-path.spec.ts` |

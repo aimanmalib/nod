@@ -548,7 +548,7 @@
     "contacts": "Contacts",
     "contactsNote": "Seven custom fields per guest, one of them a stage. Written to Kipps from a real WhatsApp chat: 24 saves in the second live run.",
     "templates": "Message templates",
-    "templatesNote": "WhatsApp approved all eight templates: the manager's card, the guest update, and the rating and fix-check questions in English and Hindi. Kipps accepted one card and one rating question sent to the duty manager. On 20 December a live request pushed a card and the guest update; Kipps accepted them, and their arrival is not recorded.",
+    "templatesNote": "WhatsApp approved all eight templates: the manager's card, the guest update, and the rating and fix-check questions in English and Hindi. Kipps accepted one card and one rating question sent to the duty manager. On 20 and 21 December live requests pushed the card, the guest update and the rating question; Meta refused every one (error 131042, a billing setting of the WhatsApp Business account).",
     "voice": "Voice Agent",
     "voiceNote": "A call to the manager when the card stays unanswered. Built and tested; switched off because no voice number has been bought.",
     "n8n": "n8n flow",
@@ -611,7 +611,7 @@
   "faq": {
     "title": "Questions",
     "live": "Can I talk to it on WhatsApp now?",
-    "liveA": "The agent is set up and its WhatsApp number is connected, and two live runs of 20 scripted guest messages are measured. In the second, on 19 December, 18 got the right function call and 3 of the 5 requests that needed a manager reached one; four of them, asked again after a fix on 20 December, all got the right call. When the chat is open to visitors, its link appears in the list above. The guest message page is a replay and says so.",
+    "liveA": "The agent is set up and its WhatsApp number is connected, and two live runs of 20 scripted guest messages are measured. In the second, on 19 December, 18 got the right function call and 3 of the 5 requests that needed a manager reached one; four of them, asked again after a fix on 20 December, all got the right call. On 21 December one request ran end to end: the manager approved it from the link, and the guest got the answer in the same WhatsApp chat. When the chat is open to visitors, its link appears in the list above. The guest message page is a replay and says so.",
     "model": "Does an AI decide who gets a refund?",
     "modelA": "No. The Kipps agent understands the guest and fills in the request. The server then applies the hotel's written rules, so the same request always gets the same answer, and a refund always goes to a person.",
     "silent": "What happens if no manager ever answers?",
