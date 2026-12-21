@@ -1,17 +1,9 @@
-import { createHmac } from "node:crypto";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
-import { E2E_ENV } from "../../playwright.config";
-import { en, expectFloor, ms, watch } from "./helpers";
+import { en, expectFloor, fn, ms, token, watch } from "./helpers";
 
 // The manager's decision page /d/<token> (PRD §5.4) on the production build, reached the way a judge reaches it: judge mode
 // opens a sandbox stay, request_action sends a request to the manager and returns the signed link in the chat (D-N13).
 // Labels are read from messages/*.json; offers and reasons are whatever the page lists, so config edits stay green.
-
-const fn = (request: APIRequestContext, name: string, body: Record<string, unknown>) =>
-  request.post(`/api/kipps/${E2E_ENV.NOD_FN_SECRET}/${name}`, { data: body }).then(async (r) => {
-    expect(r.status(), `${name} answers`).toBe(200);
-    return r.json();
-  });
 
 async function escalation(request: APIRequestContext, body: Record<string, unknown>) {
   const judge = await fn(request, "judge_mode", { lang: "en" });
@@ -29,13 +21,6 @@ const roomMove = (request: APIRequestContext) =>
     guest_text: "AC kharab hai, room badal do",
     ask_en: "Move me to another room, the AC is broken",
   });
-
-/** A link signed with the e2e secret, the way src/escalation/links.ts signs it. */
-function token(claims: { e: string; m: string; x: number; n: string }) {
-  const body = Buffer.from(JSON.stringify(claims)).toString("base64url");
-  const sig = createHmac("sha256", E2E_ENV.NOD_LINK_SECRET).update(body).digest("base64url");
-  return `${body}.${sig}`;
-}
 
 // Screenshots are written only when SHOTS_DIR names a folder (e.g. SHOTS_DIR=/tmp/shots npx playwright test).
 const SHOTS = process.env.SHOTS_DIR;

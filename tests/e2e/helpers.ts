@@ -1,6 +1,8 @@
+import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { expect, type Page } from "@playwright/test";
+import { expect, type APIRequestContext, type Page } from "@playwright/test";
+import { E2E_ENV } from "../../playwright.config";
 
 const read = (file: string) => JSON.parse(readFileSync(join(__dirname, "..", "..", file), "utf8"));
 export const en = read("messages/en.json");
@@ -65,4 +67,18 @@ export async function expectFloor(page: Page) {
   expect(result.wide, `horizontal overflow of ${result.overflow}px`).toEqual([]);
   expect(result.overflow, "horizontal overflow in px").toBeLessThanOrEqual(0);
   expect(result.small, "touch targets under 44 px").toEqual([]);
+}
+
+/** Call one of the agent's functions on the server under test (`base` names the second server). */
+export const fn = (request: APIRequestContext, name: string, body: Record<string, unknown>, base = "") =>
+  request.post(`${base}/api/kipps/${E2E_ENV.NOD_FN_SECRET}/${name}`, { data: body }).then(async (r) => {
+    expect(r.status(), `${name} answers`).toBe(200);
+    return r.json();
+  });
+
+/** A link signed with the e2e secret, the way src/escalation/links.ts signs it. */
+export function token(claims: { e: string; m: string; x: number; n: string }) {
+  const body = Buffer.from(JSON.stringify(claims)).toString("base64url");
+  const sig = createHmac("sha256", E2E_ENV.NOD_LINK_SECRET).update(body).digest("base64url");
+  return `${body}.${sig}`;
 }

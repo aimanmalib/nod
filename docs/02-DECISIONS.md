@@ -2188,3 +2188,14 @@ follow this wording is told on the next ask.
 **Not shown.** The wording is not on the live agent until it is pasted; no text claims an effect before a live reading.
 Supersedes the sentence of D80 that sent a status question to `request_action`, not the decision carried on its answer.
 **Undo.** Remove the opening rule, put the D80 sentence back in rule 5 and restore the four descriptions.
+
+## D116. After a judge-mode decision the page leads back to the guest's chat (22 December 2026)
+**Context.** In judge mode one person plays the guest and the manager. The decision page ended at «Decision made», so the
+person had to find the chat again and guess what to write before seeing the guest's side of the answer.
+**Decision.** Once a request of a judge-mode stay is settled, `/d/<token>` shows «Back to the guest chat»: a wa.me link with
+«status <code>» typed in, the message agent rule 5 sends to `check_status` (D115). The code is the stay's booking code, which
+is short and already in the chat; when the stay has a newer request, `check_status` would answer with that one, so the link
+carries the request's own id. The number is the runtime value `NOD_WA_NUMBER`; without it there is no button. A request from
+any other booking gets no button, and its page never contains the number. The words are in `messages/`.
+**Not shown.** That the live agent calls `check_status` on this message: the wording of D115 is not pasted yet.
+**Undo.** Remove `components/product/judge-return.tsx` and its line in `app/d/[token]/page.tsx`, and `chat_code` in the brief.

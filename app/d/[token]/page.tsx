@@ -6,6 +6,7 @@ import { Mark } from "@/components/kit/logo";
 import { LangToggle } from "@/components/kit/lang-toggle";
 import { BriefBody, BriefHead, Outcome } from "@/components/product/decision-brief";
 import { DecisionActions } from "@/components/product/decision-actions";
+import { JudgeReturn } from "@/components/product/judge-return";
 import { DecisionTimer } from "@/components/product/decision-timer";
 
 // /d/<token>: the manager's decision page, opened from the WhatsApp card (PRD §5.4, D-N02). Phone first: it opens in WhatsApp's
@@ -62,7 +63,10 @@ export default async function DecisionPage({ params }: Props) {
             <BriefHead b={result.brief} t={t} />
             <BriefBody b={result.brief} t={t} />
             {result.brief.decided || result.brief.lapsed ? (
-              <Outcome b={result.brief} t={t} when={result.brief.decided ? time(result.brief.decided.at) : ""} />
+              <>
+                <Outcome b={result.brief} t={t} when={result.brief.decided ? time(result.brief.decided.at) : ""} />
+                <JudgeReturn code={result.brief.chat_code} t={t} />
+              </>
             ) : (
               <>
                 <DecisionTimer since={result.brief.sent_at ? time(result.brief.sent_at) : null} next={result.brief.next} serverNow={Date.now()} />

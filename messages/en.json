@@ -388,6 +388,9 @@
     "decidedBy": "Decided by {manager} at {time}",
     "byChat": "you",
     "toldGuest": "The guest is told",
+    "statusText": "status {code}",
+    "backToChat": "Back to the guest chat",
+    "backToChatHint": "Opens WhatsApp with “{text}” typed in. Send it to read the answer as the guest.",
     "lapsed": "Nobody decided in time, so the rule for an unanswered request was applied.",
     "fictional": "Demo hotel. Guests and bookings are fictional.",
     "problem": {

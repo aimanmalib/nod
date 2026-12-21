@@ -2,10 +2,11 @@ import type { Ctx } from "@/src/kipps/desk";
 import { statusReply } from "@/src/kipps/functions/status";
 import { fill, textsFor, type Vars } from "@/src/kipps/texts";
 import { optionsFor } from "./decide";
-import { CHAT } from "@/src/kipps/cards";
+import { CHAT, isJudge } from "@/src/kipps/cards";
 import { verifyLink } from "./links";
 import { isDecidable } from "./machine";
 import { ladderFor } from "./sla";
+import type { Escalation } from "./store";
 
 // What the decision page /d/<token> shows (PRD §5.4), read without changing anything: opening the link (or a chat app's
 // preview fetching it) never uses it up. Offer and reason labels come from config/lang/<locale>.json, the same files the guest's
@@ -39,9 +40,18 @@ export type Brief = {
   /** What the guest is told now, from the guest's language file, and that file's language (Hinglish reads the fallback). */
   reply: string;
   reply_lang: string;
+  /** A judge-mode request: the code to ask about in the guest's chat (the page's way back to it). Null for everyone else. */
+  chat_code: string | null;
 };
 
 export type BriefResult = { ok: true; brief: Brief } | { ok: false; reason: "malformed" | "bad_signature" | "expired" | "not_found" };
+
+/** The short booking code, unless check_status would answer it with a newer request of the same stay; then the request's own id. */
+function chatCode(ctx: Ctx, esc: Escalation): string | null {
+  const code = esc.booking_code;
+  if (!code || !isJudge(ctx, code)) return null;
+  return ctx.store.latestFor(code)?.id === esc.id ? code : esc.id;
+}
 
 const str = (v: unknown) => (v === undefined || v === null ? "" : String(v));
 
@@ -94,6 +104,7 @@ export function readBrief(ctx: Ctx, token: string, locale: string): BriefResult 
       // gets this text through check_status (D44).
       reply: waiting ? "" : update,
       reply_lang: replyLang,
+      chat_code: chatCode(ctx, esc),
     },
   };
 }

@@ -388,6 +388,9 @@
     "decidedBy": "Diputuskan oleh {manager} pada {time}",
     "byChat": "anda",
     "toldGuest": "Tetamu diberitahu",
+    "statusText": "status {code}",
+    "backToChat": "Kembali ke sembang tetamu",
+    "backToChatHint": "Membuka WhatsApp dengan “{text}” sudah ditaip. Hantar mesej itu untuk membaca jawapan sebagai tetamu.",
     "lapsed": "Tiada siapa memutuskan tepat pada masanya, jadi peraturan bagi permintaan tidak berjawab dipakai.",
     "fictional": "Hotel demo. Tetamu dan tempahan adalah rekaan.",
     "problem": {
