@@ -23,7 +23,12 @@ const triesOf = (f: string) => {
   const t = JSON.parse(text(`evidence/live/${f}`)) as Try;
   return t.second_try ? [t, t.second_try] : [t];
 };
-const TIMES = ["", "once", "twice", "three times"];
+const TIMES = ["", "once", "twice", "three times", "four times", "five times"];
+/** Every live reading in which the agent wrote a decision the server never recorded, whatever the session was for (D123). */
+const falseDecisions = readdirSync(new URL("evidence/live/", root))
+  .filter((f) => f.endsWith(".json"))
+  .flatMap(triesOf)
+  .filter((t) => t.agent_claimed_decision && !t.server_decision).length;
 
 describe("live reply-to-decide tries", () => {
   test("there is at least one try", () => {
@@ -57,10 +62,9 @@ describe("live reply-to-decide tries", () => {
     const row = readme.split("\n").find((l) => l.startsWith("| WhatsApp agent |"));
     expect(row, "README has the WhatsApp agent row").toBeDefined();
     // An agent that wrote a decision the server never recorded broke the rule: README may not state it as unqualified fact.
-    const broken = tries.filter((t) => t.agent_claimed_decision && !t.server_decision).length;
-    if (broken) {
+    if (falseDecisions) {
       expect(row).not.toMatch(/(?<!told )never claims an action/i);
-      expect(row).toContain(`broken ${TIMES[broken]} live`);
+      expect(row).toContain(`broken ${TIMES[falseDecisions]} live`);
     }
     // Once a try records rule 13 as pasted, README may not still say it is not.
     if (tries.some((t) => /rule 13[^.]*saved Active/i.test(t.agent_setup?.agent_instructions ?? ""))) {

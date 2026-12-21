@@ -84,6 +84,12 @@
       "balance": 828.8,
       "source": "dashboard",
       "note": "Wallet badge read by the tester after the judge-mode session: 3 guest messages and AI replies, 2 function calls (evidence/live/20261221-judge-loop.json)."
+    },
+    {
+      "at": "2026-12-21T23:07Z",
+      "balance": 824.9,
+      "source": "dashboard",
+      "note": "Kipps Billing «Available Credits» after the repeat of the judge-mode session: two messages (evidence/live/20261221-judge-loop-repeat.json)."
     }
   ],
   "spent": [

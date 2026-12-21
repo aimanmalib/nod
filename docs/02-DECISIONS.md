@@ -2274,3 +2274,15 @@ thumbnail link, the form table and `kit.config.json` still pointed at the third 
 nowhere. The site reads the link from `kit.config.json`, so the live page changes with the deploy of that file.
 Supersedes D105.
 **Undo.** Put https://youtu.be/AlM8BeLItiQ and «3 min 32 s» back in those four places.
+
+## D123. The judge-mode repeat is closed as a limit, without a third fix (22 December 2026)
+**Context.** The repeat D121 planned was run once on 21 December (23:02 UTC, v1.0.12) in the same old chat with nothing pasted.
+Neither «judge mode» nor the late-checkout ask called a function, so the server change was never reached; the agent wrote that the
+late checkout had already been approved, which no manager had done (`evidence/live/20261221-judge-loop-repeat.json`).
+**Decision.** The limit is written down with both readings and the work on it stops: the plan allowed one fix and one repeat. Three
+wordings of the instructions and one server change have not made the model call a function reliably in a chat full of old answers.
+The README counts the false approval («broken three times live»), and a test now counts such claims over every live reading, not
+only the reply-to-decide tries. D121 stays in the code: it is right for any ask that does reach the server.
+**Consequence.** Later live sessions (the web voice test, the 20-message re-run) should not start in that chat, or their result
+measures its history and not the agent.
+**Undo.** None needed; this records a measurement.

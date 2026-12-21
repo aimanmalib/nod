@@ -26,3 +26,18 @@ describe("full-loop tries in docs/LIMITS.md", () => {
     expect(bullet).toContain(`evidence/live/${f}`);
   });
 });
+
+// The judge-mode sessions (evidence/live/<YYYYMMDD>-judge-loop[-repeat].json) have their own bullet, held to the same rule (D123).
+describe("judge-mode sessions in docs/LIMITS.md", () => {
+  const sessions = readdirSync(new URL("evidence/live/", root)).filter((f) => /^\d{8}-judge-loop[a-z0-9-]*\.json$/.test(f)).sort();
+  const own = limits.split("\n- ").find((b) => b.startsWith("**A judge who repeats «judge mode» in an old chat"));
+
+  test.each(sessions)("%s is cited in the bullet", (f) => {
+    expect(own).toContain(`evidence/live/${f}`);
+  });
+
+  test("the heading counts the tries that showed no decision link", () => {
+    const missed = sessions.filter((f) => !JSON.parse(readFileSync(new URL(`evidence/live/${f}`, root), "utf8")).decision_link_shown);
+    expect(own?.split("**")[1]).toContain(`no decision link in ${words[missed.length]} live tries`);
+  });
+});
