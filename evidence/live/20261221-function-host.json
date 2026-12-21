@@ -1,0 +1,60 @@
+{
+  "question": "Do the agent's API functions reach the server in the daytime hours when they are called on a host name that skips the Cloudflare proxy (DNS-only)?",
+  "measured_at": "2026-12-21T09:55:11Z",
+  "host": {
+    "before": "nod.sasateguh.com (Cloudflare proxied)",
+    "after": "nod-api.sasateguh.com (DNS-only, no Cloudflare proxy, path prefix /api/kipps/ only)",
+    "functions_moved": 10,
+    "functions_moved_of": 10,
+    "not_moved": "voice_decision on the voice agent Nod Duty Call: the dashboard's Update Function sent no request, so it stays on the proxied name; voice calls are off (sla.voice_enabled false)",
+    "unchanged": "the site, /try and /board stay on the proxied name; a POST with a wrong path secret to the new name answers 404 not_found as the proxied name does"
+  },
+  "rule": "All calls through in at least two of three tries inside 08:00-17:00 UTC = the proxy path is the cause and the DNS-only name stays for functions; at most one = the cause is on the Kipps side.",
+  "tries": [
+    {
+      "try": 1,
+      "window_utc": "2026-12-21 08:38-08:55",
+      "messages_sent": ["lr-01", "lr-06"],
+      "calls_made": [{ "fn": "judge_mode", "at": "2026-12-21T08:47:23Z", "status": 200, "ms": 17 }],
+      "calls_reached": 1,
+      "calls_failed_in_kipps": 0,
+      "note": "lr-06 was answered from the chat history with no function call; request_action was not called"
+    },
+    {
+      "try": 2,
+      "window_utc": "2026-12-21 09:07-09:16",
+      "messages_sent": ["lr-01", "lr-06"],
+      "calls_made": [
+        { "fn": "judge_mode", "at": "2026-12-21T09:10:13Z", "status": 200, "ms": 86 },
+        { "fn": "judge_mode", "at": "2026-12-21T09:13:15Z", "status": 200, "ms": 14 }
+      ],
+      "calls_reached": 2,
+      "calls_failed_in_kipps": 0,
+      "note": "for lr-06 the agent called judge_mode again (a new sandbox stay), not request_action; the second call came three minutes after the first, the place where the eighth to tenth tries failed"
+    },
+    {
+      "try": 3,
+      "window_utc": "2026-12-21 09:30-09:54",
+      "messages_sent": ["lr-01", "lr-06"],
+      "calls_made": [{ "fn": "judge_mode", "at": "2026-12-21T09:48:25Z", "status": 200, "ms": 15 }],
+      "calls_reached": 1,
+      "calls_failed_in_kipps": 0,
+      "note": "lr-06 was answered from the chat history with no function call within 120 s; request_action was not called"
+    }
+  ],
+  "totals": {
+    "tries": 3,
+    "tries_with_every_call_through": 3,
+    "calls_made": 4,
+    "calls_reached": 4,
+    "calls_failed_in_kipps": 0,
+    "request_action_called": false,
+    "server_log_lines_in_windows": 0,
+    "requests_opened": 0
+  },
+  "before_for_comparison": "Nine tries on the proxied name between 07:54 and 17:11 UTC (19 and 20 December) got at most two calls through each, and later calls were marked «Could not reach the external service right now» with no row on the server (evidence/live/20261220-w3e10-attempt.json).",
+  "reading": "Three tries of three, all inside 08:00-17:00 UTC, got every call through on the DNS-only name: 4 calls, 4 rows on the server, none marked failed in Kipps. By the rule above the proxy path is the cause and the functions stay on the DNS-only name. The agent did not call request_action in these tries (twice it answered from the chat history), so the escalation call itself has not yet been measured on the new name.",
+  "outcome": "functions stay on the DNS-only name",
+  "credits": { "wallet_after": 848.5, "messages_sent": 6 },
+  "source": "Server function_calls rows (read-only copy of the database, ids 71-74) and docker logs -t for the windows (0 lines); the tester's log of each try with Kipps inbox readings. No number, path secret or full URL is kept here."
+}

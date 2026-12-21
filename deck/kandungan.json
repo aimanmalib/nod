@@ -12,7 +12,8 @@
     "evidence/live/20261220-w3e7-attempt.json",
     "docs/LIMITS.md",
     "evidence/live/20261221-escalation-complete.json",
-    "evidence/live/20261221-contact-after.json"
+    "evidence/live/20261221-contact-after.json",
+    "evidence/live/20261221-function-host.json"
   ],
   "tema": [
     "app/tokens.css",
@@ -111,7 +112,7 @@
       ],
       "had": [
         "Meta refuses every template (error 131042), so nothing arrives by itself; the guest hears a decision by writing again",
-        "Nine tries got at most two calls through to the server, with no measured cause",
+        "Behind the Cloudflare proxy calls failed; on a DNS-only host 4 of 4 got through",
         "Voice call to the manager built and tested, switched off"
       ],
       "langkah": [

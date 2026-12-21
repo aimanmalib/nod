@@ -173,8 +173,12 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   Thirteen windows are in the server's call rows: four runs got every call through and the nine tries from 19 December
   11:52 UTC on, all between 07:54 and 17:11 UTC, got at most two. Three of the good runs started between 02:00 and 04:30 UTC
   (19, 20 and 21 December, the last one chosen for that window); the fourth, on 18 December, started at 09:11 UTC, inside the
-  hours of the failed tries, and got all 13 calls through. So the hour of day does not explain the failures and there is no
-  measured cause.
+  hours of the failed tries, and got all 13 calls through. So the hour of day does not explain the failures.
+  On 21 December the ten API functions were moved to a second host name with DNS only, without the Cloudflare proxy (the site
+  stays behind it). Three tries between 08:38 and 09:54 UTC, the hours of the failed tries, got every call through: 4 calls,
+  4 rows on the server, none marked failed in Kipps, one of them three minutes after the first
+  ([reading](../evidence/live/20261221-function-host.json), D110). The functions stay on that name. The agent did not call
+  `request_action` in those tries (twice it answered from the chat history), so the escalation call has not yet run on it.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.

@@ -2102,3 +2102,22 @@ cause, the voice call is switched off. The deck's sources gain docs/LIMITS.md an
 fails if a number on the slides leaves them. docs/PRESENTATION.md follows the slides. When the function-host measurement or
 template delivery changes the evidence, slide 6 is rebuilt from it.
 **Undo.** Restore slides 5 and 6 and the source list in `deck/kandungan.json` from the commit before this one and rebuild the deck.
+
+## D110. The agent's functions stay on a DNS-only host name (21 December 2026)
+Menindih: D99 (the morning-window rule for live tries)
+**Context.** From 19 December 11:52 UTC nine tries on the proxied name `nod.sasateguh.com`, all between 07:54 and 17:11 UTC, got
+at most two function calls through each; later calls were marked «Could not reach the external service right now» with no row
+on the server, and D99 could only state an hour pattern with a counter-example. On 21 December a second name,
+`nod-api.sasateguh.com`, was added with DNS only (no Cloudflare proxy) and a router for the path prefix `/api/kipps/` alone; the
+site, `/try` and `/board` stay on the proxied name. All ten API functions of the Nod Desk agent were moved to it. Three tries
+inside 08:00 to 17:00 UTC (08:38, 09:07 and 09:30 UTC) got every call through: 4 calls, 4 rows on the server, none marked
+failed in Kipps; in the second try a call came three minutes after the first, where the eighth to tenth tries had failed
+(`evidence/live/20261221-function-host.json`).
+**Decision.** The functions stay on the DNS-only name and `kipps/functions.json` names it. The cause of the daytime failures is
+taken to be the proxy path, by the rule set before the tries (every call through in at least two of three tries). The trial
+morning window of D99 is dropped from `docs/LIVE-RUN.md`. What is not yet shown: the agent did not call `request_action` in these
+tries (twice it answered from the chat history), so the escalation call itself has not run on the new name; the voice agent's
+one function stays on the proxied name because the dashboard did not save the change, and voice calls are off. The server is
+unchanged and nothing private is exposed: the new name serves only the function path, which needs the path secret.
+**Undo.** Paste the old function URLs back in the Kipps dashboard (one per function), restore the host in `kipps/functions.json`,
+and remove the router for the DNS-only name.

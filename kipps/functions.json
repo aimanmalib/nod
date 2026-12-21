@@ -1,6 +1,6 @@
 {
-  "_about": "API functions of the Nod Desk agent (PRD §5.2). Each is a POST with a JSON body to url + name. Functions with a gate are not served until that gate opens (docs/02-DECISIONS.md D10).",
-  "url": "https://nod.sasateguh.com/api/kipps/{NOD_FN_SECRET}/",
+  "_about": "API functions of the Nod Desk agent (PRD §5.2). The url host is the DNS-only name for functions (D110); the site stays on the proxied name. Each is a POST with a JSON body to url + name. Functions with a gate are not served until that gate opens (docs/02-DECISIONS.md D10).",
+  "url": "https://nod-api.sasateguh.com/api/kipps/{NOD_FN_SECRET}/",
   "method": "POST",
   "content_type": "application/json",
   "headers": {
