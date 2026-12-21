@@ -38,7 +38,7 @@ Escalation. The duty manager gets one card: what the guest asked, the rule that 
 
 Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change, Nod asks if the problem is fixed. A "no" reopens the request.
 
-I use a Knowledge Base with the house rules, Tag Contact and eight templates Meta approved. The 14 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
+I use a Knowledge Base with the house rules, Tag Contact and eight templates Meta approved. The 15 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
 
 On 19 December I sent 20 scripted guest messages on WhatsApp. The agent made the right function call for 18, and 3 of the 5 requests that needed a manager reached one. On 21 December one late checkout ran end to end. The manager approved it 139 seconds after the ask, the guest's Kipps contact closed with the approval tag, and the guest got the answer in the same WhatsApp chat when they next wrote. Meta still refuses my template messages (error 131042, a billing setting on the WhatsApp Business account), so the card, the reminders and the rating question don't arrive on their own yet. You can play the guest and the manager at nod.sasateguh.com/try.
 <!-- kipps end -->
@@ -62,5 +62,5 @@ When the form is filled, one sentence is added after this answer with the bot nu
 | 21 December: one request ran end to end on WhatsApp: a late checkout was approved from the manager's link 139 s after the ask, and the guest got the answer in the same chat 505 s after the ask, without giving a booking code; that guest's Kipps contact closed with the approval tag (`stage` closed, `nod:late_checkout:approved`) | `evidence/live/20261221-w3e11-attempt.json` (`decision`, `guest_answered`, `guest_answer`), `evidence/live/20261221-escalation-complete.json`, `evidence/live/20261221-contact-after.json` |
 | Meta refuses to deliver the template messages (error 131042: no billing currency set on the WhatsApp Business account), so the card, the reminders and the rating question don't arrive on their own yet | `evidence/live/20261221-w3e11-attempt.json` (`notice_by_template`), `evidence/live/20261220-w3e8-attempt.json` (`guest_notice`), `docs/LIMITS.md` |
 | Signed link that works once; card with the guest's words, the rule and a suggested answer | `src/escalation/card.ts`, `src/escalation/links.ts` |
-| 14 platform issues written down | `docs/KIPPS-FEEDBACK.md` |
+| 15 platform issues written down | `docs/KIPPS-FEEDBACK.md` |
 | Walk-through of one request as guest and manager | `app/(site)/try/page.tsx`, `tests/e2e/judge-path.spec.ts` |

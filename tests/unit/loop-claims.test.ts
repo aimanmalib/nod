@@ -37,4 +37,12 @@ describe("closed-loop claims follow the evidence", () => {
     });
     expect(shown.some((f) => form.includes(`evidence/live/${f}`))).toBe(true);
   });
+
+  test("the number of platform issues is the number of rows in docs/KIPPS-FEEDBACK.md", () => {
+    const rows = read("docs/KIPPS-FEEDBACK.md").split("\n").filter((l) => /^\|\s*\d+\s*\|/.test(l)).length;
+    const said = [...form.matchAll(/(\d+) platform issues/g)].map((m) => Number(m[1]));
+    expect(rows).toBeGreaterThan(0);
+    expect(kipps).toMatch(/\d+ platform issues/);
+    expect(said).toEqual(said.map(() => rows));
+  });
 });

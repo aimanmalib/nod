@@ -2221,5 +2221,7 @@ file: the contact reading after the 21 December try, and the billing currency mi
 **Decision.** The answer now says the guest's Kipps contact closed with the approval tag and that 131042 is a billing setting.
 To stay within 450 words with the judge-mode sentence, it no longer repeats what the card says was tried or the check after a
 repair; both still work. A test allows the contact sentence only while the form cites a reading that shows it.
+The answer counts 15 platform issues, one more than the wording first drafted for it: the draft predates row 15 of
+`docs/KIPPS-FEEDBACK.md` (21 December). A test now ties that number to the rows of the table.
 Supersedes the wording of D107. Nothing about voice, voice notes or template arrival is claimed: no evidence file shows them.
 **Undo.** Restore the block between the `kipps` markers in `docs/submission/FORM.md` and drop the test.
