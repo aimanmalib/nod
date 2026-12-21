@@ -1,6 +1,6 @@
 {
- "_nota": "Film values (method v2): total length, start second of each voice line, caption limits, template text. Start = previous line end + 0.9 s + a hold after the name card, architecture, card, flow and suite scenes; the first 30 s (to the name card) stand alone. Rebuild with the video engine (pakej video bina).",
- "tempoh": 231.83,
+ "_nota": "Film values (method v2, video v3): total length, start second of each voice line, caption limits, template text. Start = previous line end + 0.9 s + a hold after the name card, architecture, flow, board and suite scenes; two scenes carry no voice (the live-run numbers and the not-live list) and are read from the screen. Rebuild with the video engine (pakej video bina).",
+ "tempoh": 212.29,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -9,88 +9,80 @@
  },
  "suara": [
   {
-   "id": "buka",
-   "mula": 0.5
-  },
-  {
    "id": "nod",
-   "mula": 14.11
-  },
-  {
-   "id": "nama",
-   "mula": 27.98
-  },
-  {
-   "id": "masalah",
-   "mula": 38.27
-  },
-  {
-   "id": "kipps",
-   "mula": 51.29
-  },
-  {
-   "id": "kontak",
-   "mula": 61.95
-  },
-  {
-   "id": "kenal",
-   "mula": 69.5
-  },
-  {
-   "id": "manusia",
-   "mula": 79.22
-  },
-  {
-   "id": "seni",
-   "mula": 87.0
+   "mula": 0.6
   },
   {
    "id": "cuba",
-   "mula": 100.72
+   "mula": 14.43
+  },
+  {
+   "id": "buka",
+   "mula": 28.75
+  },
+  {
+   "id": "nama",
+   "mula": 42.32
+  },
+  {
+   "id": "masalah",
+   "mula": 51.47
+  },
+  {
+   "id": "kipps",
+   "mula": 63.45
+  },
+  {
+   "id": "kontak",
+   "mula": 74.07
+  },
+  {
+   "id": "manusia",
+   "mula": 81.58
+  },
+  {
+   "id": "seni",
+   "mula": 89.32
   },
   {
    "id": "bahasa",
-   "mula": 109.58
+   "mula": 103.5
   },
   {
    "id": "susul",
-   "mula": 119.38
+   "mula": 112.76
   },
   {
    "id": "semak",
-   "mula": 130.69
-  },
-  {
-   "id": "templat",
-   "mula": 143.21
+   "mula": 123.53
   },
   {
    "id": "aliran",
-   "mula": 156.07
+   "mula": 135.51
   },
   {
    "id": "simpan",
-   "mula": 165.67
+   "mula": 144.07
   },
   {
    "id": "papan",
-   "mula": 175.08
+   "mula": 152.94
   },
   {
    "id": "suite",
-   "mula": 185.73
+   "mula": 163.25
   },
   {
-   "id": "jujur",
-   "mula": 196.51
+   "id": "jujur2",
+   "mula": 174.48
   },
   {
    "id": "juri",
-   "mula": 213.2
+   "mula": 194.9
   },
   {
    "id": "tutup",
-   "mula": 223.54
+   "mula": 204.0
   }
  ],
  "teks": {
@@ -101,6 +93,26 @@
   "ulang": "Real WhatsApp chat from a test run. The hotel, guests and bookings are fictional.",
   "pentas": "Demo site replay with a sample request (a room change). Fictional hotel and guests.",
   "fiksyen": "The hotel, guests and bookings in this video are fictional.",
-  "label_ai": ""
- }
+  "label_ai": "",
+  "langsung": "Real WhatsApp test run, 21 Dec 2026. Fictional hotel, guest and booking.",
+  "bab_ui": "UI: set up in the Kipps dashboard",
+  "bab_backend": "Backend: Nod's server",
+  "bukti_n": "4",
+  "bukti_l": "function calls from the Kipps agent reached Nod's server, all answered",
+  "bukti_a": "request opened",
+  "bukti_b": "approved 139 s later",
+  "bukti_c": "guest asked again and got the answer in the same WhatsApp chat",
+  "bukti_d": "Kipps contact: stage closed",
+  "bukti_e": "Eleventh try, evidence/live/20261221-w3e11-attempt.json",
+  "had_tajuk": "Not live yet",
+  "had_a": "Template messages are approved by Meta but refused on delivery (error 131042, a billing setting on the account)",
+  "had_b": "So the guest got the decision by writing again",
+  "had_c": "No phone has rung for the manager's voice call",
+  "had_d": "A returning guest's contact was not read back in a live chat",
+  "had_e": "docs/LIMITS.md"
+ },
+ "senyap": [
+  "bukti",
+  "had"
+ ]
 }

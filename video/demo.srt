@@ -1,459 +1,399 @@
 1
-00:00:00,450 --> 00:00:01,800
-A real WhatsApp chat with the Nod
-
-2
-00:00:01,810 --> 00:00:02,920
-Desk agent on Kipps,
-
-3
-00:00:02,930 --> 00:00:04,500
-from the second test run.
-
-4
-00:00:04,510 --> 00:00:05,790
-The guest writes in Hindi,
-
-5
-00:00:05,800 --> 00:00:07,680
-Hinglish and Malay,
-
-6
-00:00:07,690 --> 00:00:09,050
-and the agent answers in the same
-
-7
-00:00:09,060 --> 00:00:10,080
-language.
-
-8
-00:00:10,090 --> 00:00:11,940
-A late checkout inside the rules is
-
-9
-00:00:11,950 --> 00:00:13,390
-settled on the spot.
-
-10
-00:00:14,060 --> 00:00:16,470
+00:00:00,550 --> 00:00:02,960
 Keeping the room until two is outside
 
-11
-00:00:16,480 --> 00:00:18,070
+2
+00:00:02,970 --> 00:00:04,560
 the hotel's rules.
 
-12
-00:00:18,080 --> 00:00:19,890
+3
+00:00:04,570 --> 00:00:06,380
 So the agent tells the guest the
 
-13
-00:00:19,900 --> 00:00:21,890
+4
+00:00:06,390 --> 00:00:08,380
 duty manager has been asked,
 
-14
-00:00:21,900 --> 00:00:23,890
+5
+00:00:08,390 --> 00:00:10,380
 and Nod puts that one question on
 
-15
-00:00:23,900 --> 00:00:24,660
+6
+00:00:10,390 --> 00:00:11,150
 one card.
 
-16
-00:00:24,670 --> 00:00:25,270
+7
+00:00:11,160 --> 00:00:11,760
 On the demo site,
 
-17
-00:00:25,240 --> 00:00:27,240
+8
+00:00:11,730 --> 00:00:13,730
 one tap approves it.
 
-18
-00:00:27,930 --> 00:00:29,590
-Nod: a WhatsApp front desk for small
-
-19
-00:00:29,600 --> 00:00:32,950
-hotels, built on a Kipps WhatsApp agent.
-
-20
-00:00:38,220 --> 00:00:40,980
-A chatbot alone either refuses what it
-
-21
-00:00:40,990 --> 00:00:41,940
-is unsure about,
-
-22
-00:00:41,950 --> 00:00:44,670
-or promises what the hotel never agreed
-
-23
-00:00:44,680 --> 00:00:45,280
-to.
-
-24
-00:00:45,020 --> 00:00:47,080
-Nod acts inside the rules and asks
-
-25
-00:00:47,090 --> 00:00:49,560
-a person only for the one yes.
-
-26
-00:00:51,240 --> 00:00:53,690
-Inside Kipps: the Nod Desk agent,
-
-27
-00:00:53,700 --> 00:00:56,070
-its instructions and knowledge base,
-
-28
-00:00:56,080 --> 00:00:57,840
-and the API functions it calls to
-
-29
-00:00:57,850 --> 00:00:58,650
-look up a booking,
-
-30
-00:00:58,660 --> 00:01:00,070
-act on a request and check its
-
-31
-00:01:00,080 --> 00:01:01,220
-status.
-
-32
-00:01:01,900 --> 00:01:03,750
-Manage Contact lets the agent keep the
-
-33
-00:01:03,760 --> 00:01:06,200
-guest's Kipps contact up to date: room,
-
-34
-00:01:06,210 --> 00:01:08,760
-language and the stage of the request.
-
-35
-00:01:09,450 --> 00:01:10,390
-When a guest writes again,
-
-36
-00:01:10,400 --> 00:01:12,400
-the agent reads back only the room,
-
-37
-00:01:12,410 --> 00:01:14,430
-the language and the stage from the
-
-38
-00:01:14,440 --> 00:01:15,040
-contact.
-
-39
-00:01:14,710 --> 00:01:16,920
-The booking code stays behind the booking
-
-40
-00:01:16,930 --> 00:01:17,990
-lookup.
-
-41
-00:01:19,170 --> 00:01:20,810
-Safety words, or a guest who asks
-
-42
-00:01:20,820 --> 00:01:21,420
-for a person,
-
-43
-00:01:21,310 --> 00:01:22,860
-go to a human at once through
-
-44
-00:01:22,870 --> 00:01:26,270
-the Kipps Assign to Human Agent function.
-
-45
-00:01:26,950 --> 00:01:28,290
-Kipps does the talking.
-
-46
-00:01:28,300 --> 00:01:30,540
-Every action goes to Nod's server: a
-
-47
-00:01:30,550 --> 00:01:32,990
-rules engine reads the hotel's policy from
-
-48
-00:01:33,000 --> 00:01:36,040
-config files, and each request either settles
-
-49
-00:01:36,050 --> 00:01:38,420
-inside the rules or becomes one card
-
-50
-00:01:38,430 --> 00:01:39,490
-for the manager.
-
-51
-00:01:40,670 --> 00:01:41,960
+9
+00:00:14,380 --> 00:00:15,670
 On the card the manager sees the
 
-52
-00:01:41,970 --> 00:01:43,290
+10
+00:00:15,680 --> 00:00:17,000
 request, what the rules allow,
 
-53
-00:01:43,300 --> 00:01:44,070
+11
+00:00:17,010 --> 00:00:17,780
 and a suggestion.
 
-54
-00:01:44,080 --> 00:01:46,780
+12
+00:00:17,790 --> 00:00:20,490
 Approve, and the booking changes and the
 
-55
-00:01:46,790 --> 00:01:47,850
+13
+00:00:20,500 --> 00:00:21,560
 guest is told.
 
-56
-00:01:49,530 --> 00:01:50,240
-Guests write in Hindi,
+14
+00:00:28,700 --> 00:00:30,050
+A real WhatsApp chat with the Nod
 
-57
-00:01:50,250 --> 00:01:53,220
-Hinglish, English, Malay or Tamil,
+15
+00:00:30,060 --> 00:00:31,170
+Desk agent on Kipps,
 
-58
-00:01:53,230 --> 00:01:54,530
+16
+00:00:31,180 --> 00:00:32,750
+from the second test run.
+
+17
+00:00:32,760 --> 00:00:34,040
+The guest writes in Hindi,
+
+18
+00:00:34,050 --> 00:00:35,930
+Hinglish and Malay,
+
+19
+00:00:35,940 --> 00:00:37,300
 and the agent answers in the same
 
-59
-00:01:54,540 --> 00:01:55,200
+20
+00:00:37,310 --> 00:00:38,330
 language.
 
-60
-00:01:55,210 --> 00:01:56,930
+21
+00:00:38,340 --> 00:00:40,190
+A late checkout inside the rules is
+
+22
+00:00:40,200 --> 00:00:41,640
+settled on the spot.
+
+23
+00:00:42,270 --> 00:00:43,930
+Nod: a WhatsApp front desk for small
+
+24
+00:00:43,940 --> 00:00:47,290
+hotels, built on a Kipps WhatsApp agent.
+
+25
+00:00:51,420 --> 00:00:54,180
+A chatbot alone either refuses what it
+
+26
+00:00:54,190 --> 00:00:55,140
+is unsure about,
+
+27
+00:00:55,150 --> 00:00:57,870
+or promises what the hotel never agreed
+
+28
+00:00:57,880 --> 00:00:58,480
+to.
+
+29
+00:00:58,220 --> 00:01:00,280
+Nod acts inside the rules and asks
+
+30
+00:01:00,290 --> 00:01:02,760
+a person only for the one yes.
+
+31
+00:01:03,400 --> 00:01:05,850
+Inside Kipps: the Nod Desk agent,
+
+32
+00:01:05,860 --> 00:01:08,230
+its instructions and knowledge base,
+
+33
+00:01:08,240 --> 00:01:10,000
+and the API functions it calls to
+
+34
+00:01:10,010 --> 00:01:10,810
+look up a booking,
+
+35
+00:01:10,820 --> 00:01:12,230
+act on a request and check its
+
+36
+00:01:12,240 --> 00:01:13,380
+status.
+
+37
+00:01:14,020 --> 00:01:15,870
+Manage Contact lets the agent keep the
+
+38
+00:01:15,880 --> 00:01:18,320
+guest's Kipps contact up to date: room,
+
+39
+00:01:18,330 --> 00:01:20,880
+language and the stage of the request.
+
+40
+00:01:21,530 --> 00:01:23,170
+Safety words, or a guest who asks
+
+41
+00:01:23,180 --> 00:01:23,780
+for a person,
+
+42
+00:01:23,670 --> 00:01:25,220
+go to a human at once through
+
+43
+00:01:25,230 --> 00:01:28,630
+the Kipps Assign to Human Agent function.
+
+44
+00:01:29,270 --> 00:01:30,610
+Kipps does the talking.
+
+45
+00:01:30,620 --> 00:01:32,860
+Every action goes to Nod's server: a
+
+46
+00:01:32,870 --> 00:01:35,310
+rules engine reads the hotel's policy from
+
+47
+00:01:35,320 --> 00:01:38,360
+config files, and each request either settles
+
+48
+00:01:38,370 --> 00:01:40,740
+inside the rules or becomes one card
+
+49
+00:01:40,750 --> 00:01:41,810
+for the manager.
+
+50
+00:01:43,450 --> 00:01:44,160
+Guests write in Hindi,
+
+51
+00:01:44,170 --> 00:01:47,140
+Hinglish, English, Malay or Tamil,
+
+52
+00:01:47,150 --> 00:01:48,450
+and the agent answers in the same
+
+53
+00:01:48,460 --> 00:01:49,120
+language.
+
+54
+00:01:49,130 --> 00:01:50,850
 Here a Malay refund request has gone
 
-61
-00:01:56,940 --> 00:01:58,150
+55
+00:01:50,860 --> 00:01:52,070
 to the manager.
 
-62
-00:01:59,330 --> 00:02:01,020
+56
+00:01:52,710 --> 00:01:54,400
 If the manager stays silent,
 
-63
-00:02:01,030 --> 00:02:03,110
+57
+00:01:54,410 --> 00:01:56,490
 the follow-up ladder runs: a reminder at
 
-64
-00:02:03,120 --> 00:02:05,420
+58
+00:01:56,500 --> 00:01:58,800
 five minutes, the backup manager at ten,
 
-65
-00:02:05,430 --> 00:02:07,440
+59
+00:01:58,810 --> 00:02:00,820
 and the rule's fallback at thirty.
 
-66
-00:02:07,450 --> 00:02:08,480
+60
+00:02:00,830 --> 00:02:01,860
 Then the guest is asked for a
 
-67
-00:02:08,490 --> 00:02:09,470
+61
+00:02:01,870 --> 00:02:02,850
 rating.
 
-68
-00:02:10,640 --> 00:02:13,180
+62
+00:02:03,480 --> 00:02:06,020
 Thirty minutes after an approved room move
 
-69
-00:02:13,190 --> 00:02:15,080
+63
+00:02:06,030 --> 00:02:07,920
 or repair, Nod asks the guest whether
 
-70
-00:02:15,090 --> 00:02:16,020
+64
+00:02:07,930 --> 00:02:08,860
 it works now.
 
-71
-00:02:16,030 --> 00:02:17,270
+65
+00:02:08,870 --> 00:02:10,110
 A no, or a rating of two
 
-72
-00:02:17,280 --> 00:02:19,610
+66
+00:02:10,120 --> 00:02:12,450
 or less, reopens the request,
 
-73
-00:02:19,620 --> 00:02:20,910
+67
+00:02:12,460 --> 00:02:13,750
 and the new card shows the first
 
-74
-00:02:20,920 --> 00:02:21,980
+68
+00:02:13,760 --> 00:02:14,820
 attempt.
 
-75
-00:02:23,160 --> 00:02:25,610
-Eight WhatsApp templates are approved by Meta:
-
-76
-00:02:25,620 --> 00:02:27,200
-the rating, the fix check and the
-
-77
-00:02:27,210 --> 00:02:29,230
-request notice in English and Hindi,
-
-78
-00:02:29,240 --> 00:02:30,580
-and two for the manager card.
-
-79
-00:02:30,590 --> 00:02:32,330
-One rating request went out through the
-
-80
-00:02:32,340 --> 00:02:34,340
-live Kipps account as a test.
-
-81
-00:02:36,020 --> 00:02:37,570
+69
+00:02:15,460 --> 00:02:17,010
 The same ladder is saved as a
 
-82
-00:02:37,580 --> 00:02:38,770
+70
+00:02:17,020 --> 00:02:18,210
 flow in the Kipps flow builder,
 
-83
-00:02:38,780 --> 00:02:41,510
+71
+00:02:18,220 --> 00:02:20,950
 and exported as an n8n workflow that
 
-84
-00:02:41,520 --> 00:02:43,440
+72
+00:02:20,960 --> 00:02:22,880
 uses the Kipps node.
 
-85
-00:02:45,620 --> 00:02:46,850
+73
+00:02:24,020 --> 00:02:25,250
 Every guest is saved as a Kipps
 
-86
-00:02:46,860 --> 00:02:49,010
+74
+00:02:25,260 --> 00:02:27,410
 contact with seven custom fields and a
 
-87
-00:02:49,020 --> 00:02:49,620
+75
+00:02:27,420 --> 00:02:28,020
 stage.
 
-88
-00:02:49,140 --> 00:02:50,990
+76
+00:02:27,540 --> 00:02:29,390
 That write was made on the live
 
-89
-00:02:51,000 --> 00:02:53,840
+77
+00:02:29,400 --> 00:02:32,240
 Kipps account, for a fictional guest.
 
-90
-00:02:55,030 --> 00:02:57,060
+78
+00:02:32,890 --> 00:02:34,920
 The front desk board shows what waits
 
-91
-00:02:57,070 --> 00:02:58,610
+79
+00:02:34,930 --> 00:02:36,470
 for a manager and what was decided.
 
-92
-00:02:58,620 --> 00:03:00,990
+80
+00:02:36,480 --> 00:02:38,850
 Every rule lives in a config file,
 
-93
-00:03:01,000 --> 00:03:02,900
+81
+00:02:38,860 --> 00:02:40,760
 so the hotel changes a rule without
 
-94
-00:03:02,910 --> 00:03:04,210
+82
+00:02:40,770 --> 00:02:42,070
 touching code.
 
-95
-00:03:05,680 --> 00:03:08,760
+83
+00:02:43,200 --> 00:02:46,280
 All 47 offline guest scenarios pass,
 
-96
-00:03:08,770 --> 00:03:10,350
+84
+00:02:46,290 --> 00:02:47,870
 in English, Hindi,
 
-97
-00:03:10,360 --> 00:03:12,280
+85
+00:02:47,880 --> 00:02:49,800
 Hinglish, Malay and Tamil.
 
-98
-00:03:12,290 --> 00:03:14,150
+86
+00:02:49,810 --> 00:02:51,670
 All 17 that must reach a manager
 
-99
-00:03:14,160 --> 00:03:14,780
+87
+00:02:51,680 --> 00:02:52,300
 do.
 
-100
-00:03:16,460 --> 00:03:17,680
+88
+00:02:54,430 --> 00:02:55,650
 What is not live yet is written
 
-101
-00:03:17,690 --> 00:03:18,290
+89
+00:02:55,660 --> 00:02:56,260
 down.
 
-102
-00:03:17,940 --> 00:03:19,290
+90
+00:02:55,910 --> 00:02:57,260
 In the second WhatsApp run,
 
-103
-00:03:19,300 --> 00:03:22,470
+91
+00:02:57,270 --> 00:03:00,080
 eighteen of twenty test messages called the
 
-104
-00:03:22,480 --> 00:03:24,290
+92
+00:03:00,090 --> 00:03:02,120
 right function, and three of the five
 
-105
-00:03:24,300 --> 00:03:27,240
+93
+00:03:02,130 --> 00:03:05,210
 planned escalations reached the manager.
 
-106
-00:03:27,250 --> 00:03:28,590
-No phone has rung for the voice
-
-107
-00:03:28,600 --> 00:03:30,480
-call: that needs a voice number,
-
-108
-00:03:30,490 --> 00:03:31,880
-which is a purchase.
-
-109
-00:03:33,150 --> 00:03:33,750
+94
+00:03:14,850 --> 00:03:15,450
 To try it,
 
-110
-00:03:33,600 --> 00:03:34,260
+95
+00:03:15,300 --> 00:03:15,960
 open the site,
 
-111
-00:03:34,270 --> 00:03:35,920
+96
+00:03:15,970 --> 00:03:17,620
 send a guest message and play the
 
-112
-00:03:35,930 --> 00:03:36,530
+97
+00:03:17,630 --> 00:03:18,230
 manager.
 
-113
-00:03:36,330 --> 00:03:38,550
+98
+00:03:18,030 --> 00:03:20,250
 In judge mode the ladder runs on
 
-114
-00:03:38,560 --> 00:03:40,400
+99
+00:03:20,260 --> 00:03:22,100
 a fast clock: one minute takes six
 
-115
-00:03:40,410 --> 00:03:41,610
+100
+00:03:22,110 --> 00:03:23,310
 seconds.

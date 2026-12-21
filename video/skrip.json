@@ -1,13 +1,17 @@
 {
- "_nota": "Narration. sari = caption on screen, baca = text read (optional). Every claim traces to a file: suite numbers = evidence/suite/offline-202612191819.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; second live run = evidence/live/20261219.json (chat crops: video/chat.json); approved templates = evidence/templates.json (8 APPROVED); voice limit = evidence/voice/20261219-x6.json, the test send = evidence/templates/send-20261218.json; returning guest read = evidence/spikes/S9-contact-read.json; human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen, manager inbox and fast clock = config/nod.json fix_check, reopen, manager_inbox, fast_clock; timers and action limit = tests/unit/sla.test.ts, fixcheck.test.ts, csat.test.ts restart cases + config/nod.json rate_limits; taught answers = src/learn + the /board/learned page; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the stage is a replay of the server's states.",
+ "_nota": "Narration. sari = caption on screen, baca = text read (optional), dari = a line cut from the start of an earlier recorded line (scripts/video-trim-line.py: same recording, no new voice). Every claim traces to a file: the opening chat, decision page and contact = the eleventh try at one full escalation, evidence/live/20261221-w3e11-attempt.json + 20261221-escalation-complete.json + 20261221-contact-after.json (crops: video/chat.json); template delivery refused (Meta 131042) = the same attempt file; suite numbers = evidence/suite/offline-202612191819.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; second live run = evidence/live/20261219.json (chat crops: video/chat.json); human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen and fast clock = config/nod.json fix_check, reopen, fast_clock; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the demo-site scenes replay the server's states.",
  "baris": [
-  {
-   "id": "buka",
-   "sari": "A real WhatsApp chat with the Nod Desk agent on Kipps, from the second test run. The guest writes in Hindi, Hinglish and Malay, and the agent answers in the same language. A late checkout inside the rules is settled on the spot."
-  },
   {
    "id": "nod",
    "sari": "Keeping the room until two is outside the hotel's rules. So the agent tells the guest the duty manager has been asked, and Nod puts that one question on one card. On the demo site, one tap approves it."
+  },
+  {
+   "id": "cuba",
+   "sari": "On the card the manager sees the request, what the rules allow, and a suggestion. Approve, and the booking changes and the guest is told."
+  },
+  {
+   "id": "buka",
+   "sari": "A real WhatsApp chat with the Nod Desk agent on Kipps, from the second test run. The guest writes in Hindi, Hinglish and Malay, and the agent answers in the same language. A late checkout inside the rules is settled on the spot."
   },
   {
    "id": "nama",
@@ -26,20 +30,12 @@
    "sari": "Manage Contact lets the agent keep the guest's Kipps contact up to date: room, language and the stage of the request."
   },
   {
-   "id": "kenal",
-   "sari": "When a guest writes again, the agent reads back only the room, the language and the stage from the contact. The booking code stays behind the booking lookup."
-  },
-  {
    "id": "manusia",
    "sari": "Safety words, or a guest who asks for a person, go to a human at once through the Kipps Assign to Human Agent function."
   },
   {
    "id": "seni",
    "sari": "Kipps does the talking. Every action goes to Nod's server: a rules engine reads the hotel's policy from config files, and each request either settles inside the rules or becomes one card for the manager."
-  },
-  {
-   "id": "cuba",
-   "sari": "On the card the manager sees the request, what the rules allow, and a suggestion. Approve, and the booking changes and the guest is told."
   },
   {
    "id": "bahasa",
@@ -52,10 +48,6 @@
   {
    "id": "semak",
    "sari": "Thirty minutes after an approved room move or repair, Nod asks the guest whether it works now. A no, or a rating of two or less, reopens the request, and the new card shows the first attempt."
-  },
-  {
-   "id": "templat",
-   "sari": "Eight WhatsApp templates are approved by Meta: the rating, the fix check and the request notice in English and Hindi, and two for the manager card. One rating request went out through the live Kipps account as a test."
   },
   {
    "id": "aliran",
@@ -76,8 +68,9 @@
    "baca": "All forty-seven offline guest scenarios pass, in English, Hindi, Hinglish, Malay and Tamil. All seventeen that must reach a manager do."
   },
   {
-   "id": "jujur",
-   "sari": "What is not live yet is written down. In the second WhatsApp run, eighteen of twenty test messages called the right function, and three of the five planned escalations reached the manager. No phone has rung for the voice call: that needs a voice number, which is a purchase."
+   "id": "jujur2",
+   "sari": "What is not live yet is written down. In the second WhatsApp run, eighteen of twenty test messages called the right function, and three of the five planned escalations reached the manager.",
+   "dari": "jujur"
   },
   {
    "id": "juri",

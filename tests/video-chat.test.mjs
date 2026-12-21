@@ -1,11 +1,12 @@
-// The video's real WhatsApp chat crops (video/chat.json) match the scenes that use them and keep the header out.
+// The video's real WhatsApp and Kipps crops (video/chat.json) match the scenes that use them and keep the header out.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const chat = JSON.parse(readFileSync("video/chat.json", "utf8"));
 const tmpl = readFileSync("video/index.tmpl", "utf8");
-const used = [...tmpl.matchAll(/work\/ui\/(wa-[a-z]+)\.png/g)].map((m) => m[1]);
+const crops = new Set(chat.crops.map((c) => c.name));
+const used = [...tmpl.matchAll(/work\/ui\/([\w-]+)\.png/g)].map((m) => m[1]).filter((n) => n.startsWith("wa-") || crops.has(n));
 
 test("every chat image a scene shows has a crop, and every crop is shown", () => {
   const names = chat.crops.map((c) => c.name);
@@ -16,8 +17,10 @@ test("each crop is a box below the chat header row", () => {
   for (const c of chat.crops) {
     const [l, t, r, b] = c.box;
     assert.ok(Number.isInteger(l) && l >= 0 && r > l && b > t, c.name);
-    assert.ok(t >= 192, `${c.name} starts inside the header, which holds the bot number`);
-    assert.match(c.frame, /^lr-\d\d\.png$/);
+    // Second-run frames are full WhatsApp Web captures: the crop starts below the header that holds the bot number.
+    // Eleventh-try frames were captured as the chat pane or one dialog only, with numbers and links masked.
+    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+)\.png$/);
+    if (c.frame.startsWith("lr-")) assert.ok(t >= 192, `${c.name} starts inside the header, which holds the bot number`);
   }
 });
 
@@ -57,11 +60,18 @@ test("the real-chat badge is up exactly while a real chat crop is on screen", ()
     return acc;
   }, []);
   const real = badges("ulang");
+  // The eleventh-try badge also covers that run's decision page, so it only has to cover its chat.
+  const run = badges("langsung");
   for (const [s, e] of real) assert.ok(merged.some(([a, b]) => s >= a - 0.011 && e <= b + 0.011), `badge ${s}-${e} outlasts the chat`);
-  for (const [a, b] of merged) assert.ok(real.some(([s, e]) => near(s, a) && near(e, b)), `chat ${a}-${b} has no real-chat badge`);
+  for (const [a, b] of merged)
+    assert.ok(
+      real.some(([s, e]) => near(s, a) && near(e, b)) || run.some(([s, e]) => s <= a + 0.011 && e >= b - 0.011),
+      `chat ${a}-${b} has no real-chat badge`,
+    );
 });
 
-test("the demo-site shots after the chat carry the replay badge, and the name card does not say 'real chat'", () => {
-  assert.equal(badges("pentas").length, 1);
+test("no demo-site replay shot shares a scene with a real chat, and the name card does not say 'real chat'", () => {
+  for (const m of tmpl.matchAll(/<div id="s-[\w-]+" class="clip scene[^"]*"[^>]*>([\s\S]*?)(?=<div id="s-|<div id="tanda-)/g))
+    if (/work\/ui\/wa-/.test(m[1])) assert.doesNotMatch(m[1], /work\/ui\/try-/);
   assert.doesNotMatch(tmpl, /class="halus">\{\{ulang\}\}/);
 });

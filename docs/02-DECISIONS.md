@@ -2003,3 +2003,18 @@ call without a number, and a sender with no current stay are kept as passed. Tes
 the code before). No server restart for it now; it ships with the next deploy. `docs/LIMITS.md` says eleven attempts, complete
 on the eleventh on one phone, and keeps the template refusal.
 **Undo.** Remove `currentStayCode` and its two calls; the evidence files stay as a record.
+
+## D102. Video v3 opens with the eleventh try and reuses the recorded narration (21 December 2026)
+**Context.** The second cut (3:52, D86) opens with the second run, where the guest was never told the decision, says «which is a
+purchase» about the voice number, and has no part named for the form's «UI and backend». The eleventh try (D101) is the first
+escalation that went all the way round on WhatsApp. The narration is the owner's recorded voice; no new line is voiced.
+**Decision.** Third cut, 3:32: the opening is the eleventh try (chat crop, then the decision page from its link) over the existing
+`nod` and `cuba` lines, followed by a card with no voice that shows the run's numbers and the tester's Kipps contact after it. The
+Kipps dashboard scenes carry the label «UI: set up in the Kipps dashboard», the server scenes «Backend: Nod's server». Two lines
+are left out because neither was seen in a live chat: `kenal` (a returning guest read back; `guest_context` was not called) and
+`templat` (the template test send; Meta refuses delivery with 131042). `jujur` is cut after «reached the manager»
+(`scripts/video-trim-line.py`: same recording, cut between two words, cached under `jujur2`), and a second card with no voice lists
+what is not live. New captures come from the try's frames through `video/chat.json` (`scale`, `autocontrast` for a frame taken
+while a dialog faded in).
+**Undo.** `git checkout` the `video/` sources of the commit before this one and rebuild; the second cut stays unlisted on YouTube
+and stays linked until the third is uploaded and linked.

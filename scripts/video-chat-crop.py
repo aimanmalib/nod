@@ -3,7 +3,7 @@ import json
 import os
 import sys
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 
 def main(frames, cfg_path="video/chat.json"):
@@ -11,6 +11,11 @@ def main(frames, cfg_path="video/chat.json"):
     os.makedirs(cfg["out"], exist_ok=True)
     for c in cfg["crops"]:
         im = Image.open(os.path.join(frames, c["frame"])).convert("RGB").crop(tuple(c["box"]))
+        k = c.get("scale", 1)  # 1x captures are enlarged so they stay sharp next to the 2x ones
+        if k != 1:
+            im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        if c.get("autocontrast"):  # a capture taken while the dialog was still fading in: stretch levels only
+            im = ImageOps.autocontrast(im, cutoff=1)
         path = os.path.join(cfg["out"], c["name"] + ".png")
         im.save(path)
         print(path, im.size)

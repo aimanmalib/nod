@@ -1,5 +1,5 @@
 {
-  "_nota": "Crops of the real WhatsApp chat from the second live run (19 Dec 2026), for the video. Source frames are the run's WhatsApp Web captures (kept outside git: they show the tester's own chat list). Each crop keeps only the chat pane: no header (it holds the bot number), no chat list, no input bar. box = [left, top, right, bottom] in source pixels; Run: python3 scripts/video-chat-crop.py <frames dir>.",
+  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a to wa-d) and the eleventh try at one full escalation (21 Dec 2026, w3e11-*). Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; scale enlarges 1x captures. Run: python3 scripts/video-chat-crop.py <frames dir>.",
   "out": "video/work/ui",
   "crops": [
     {
@@ -45,6 +45,55 @@
         2490
       ],
       "shows": "lr-17 to lr-20"
+    },
+    {
+      "name": "wa-e",
+      "frame": "w3e11-susulan.png",
+      "box": [
+        0,
+        0,
+        550,
+        550
+      ],
+      "scale": 2,
+      "shows": "judge mode, lr-06 late checkout to 14:00 asked, decision link, guest asks again and gets the approval (21 Dec)"
+    },
+    {
+      "name": "k-decided",
+      "frame": "w3e11-approve.png",
+      "box": [
+        0,
+        0,
+        1024,
+        678
+      ],
+      "scale": 2,
+      "shows": "decision page after Approve: rule, suggestion, APPROVED, what the guest is told (21 Dec)"
+    },
+    {
+      "name": "k-contact-after",
+      "frame": "w3e11-contacts.png",
+      "box": [
+        512,
+        390,
+        1092,
+        780
+      ],
+      "scale": 2,
+      "shows": "the tester's Kipps contact after the try: tags and custom fields, stage closed (21 Dec)"
+    },
+    {
+      "name": "k-131042",
+      "frame": "w3e11-diberitahu.png",
+      "box": [
+        412,
+        500,
+        808,
+        645
+      ],
+      "scale": 2.5,
+      "shows": "Kipps inbox message details: template delivery failed, Meta error 131042 (21 Dec)",
+      "autocontrast": true
     }
   ]
 }
