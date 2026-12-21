@@ -2,7 +2,7 @@
 
 <h1 align="center">Nod</h1>
 
-<p align="center"><img src="https://img.shields.io/badge/track-02%20Support%3A%20resolution%20%2B%20escalation-181818" alt="Track 02 Support"> <img src="https://img.shields.io/badge/offline%20suite-47%20of%2047-ff2f00" alt="Offline suite 47 of 47"> <img src="https://img.shields.io/badge/licence-proprietary%2C%20judging%20grant-181818" alt="Licence: proprietary with a judging grant"></p>
+<p align="center"><img src="https://img.shields.io/badge/track-02%20Support%3A%20resolution%20%2B%20escalation-181818" alt="Track 02 Support"> <img src="https://img.shields.io/badge/offline%20suite-47%20of%2047-ff2f00" alt="Offline suite 47 of 47"> <img src="https://img.shields.io/badge/licence-all%20rights%20reserved%2C%20judging%20%2B%20showcase%20grant-181818" alt="Licence: all rights reserved, with a judging grant and a showcase grant"></p>
 
 <p align="center"><b>A WhatsApp front desk for small hotels that acts inside the house rules and asks the manager only for the one yes.</b><br>
 <a href="https://youtu.be/AlM8BeLItiQ"><b>▶︎ Demo video, 3 min 32 s</b></a> · <a href="https://nod.sasateguh.com"><b>Live demo</b></a> · <a href="https://nod.sasateguh.com/stage">All three screens</a> · <a href="#judges-quick-start">Judges: quick start</a> · <a href="docs/deck.pdf">Pitch deck (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a><br>
@@ -186,6 +186,7 @@ The full list, with what lifts each limit, is [`docs/LIMITS.md`](docs/LIMITS.md)
 
 ## Licence
 
-Proprietary, with a grant to the judges and organisers of the Kipps.AI Developer Hackathon Season 2 to view, run and evaluate it:
-see [LICENSE](LICENSE). Third-party code and fonts: [THIRD_PARTY.md](THIRD_PARTY.md). Contributing, security and conduct:
+All rights reserved, with a grant to the judges and organisers of the Kipps.AI Developer Hackathon Season 2 to view, run and
+evaluate it. Kipps.AI may also showcase the repository, the demo video and the screenshots on its channels, with attribution,
+for this event; no other rights, including commercial rights, are granted. See [LICENSE](LICENSE). Third-party code and fonts: [THIRD_PARTY.md](THIRD_PARTY.md). Contributing, security and conduct:
 [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

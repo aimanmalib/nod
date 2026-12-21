@@ -2050,3 +2050,13 @@ header, its thumbnail link, the form table and `kit.config.json` still pointed a
 unlisted and is linked from nowhere. The site reads the link from `kit.config.json`, so the live page changes with the next
 deploy, which waits for the deploy freeze around the agent's function-host change to end.
 **Undo.** Put https://youtu.be/KEORZb2CeD0 and «3 min 52 s» back in those four places.
+
+## D106. The licence adds a showcase grant (21 December 2026)
+
+**Context.** The official hackathon terms say entrants own their work and that Kipps.AI may showcase winning and selected
+submissions on its channels with attribution, with no commercial rights transferred. The licence (D-N12) granted judging only.
+**Decision.** `LICENSE` keeps «All rights reserved» and the judging grant and adds one paragraph: Kipps.AI may showcase the
+repository, the demo video and the screenshots on its channels, with attribution, for this event; no other rights, including
+commercial rights. The README badge and Licence section say the same. It stays a closed licence, not an open-source one.
+`tests/unit/licence.test.ts` holds both grants, the badge and the section.
+**Undo.** Remove the paragraph and put the old badge (`licence-proprietary, judging grant`) and section sentence back.
