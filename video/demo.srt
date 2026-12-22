@@ -355,77 +355,89 @@ All 17 that must reach a manager
 do.
 
 90
-00:02:46,620 --> 00:02:47,840
-What is not live yet is written
-
-91
-00:02:47,850 --> 00:02:48,450
-down.
-
-92
-00:02:48,100 --> 00:02:49,450
+00:02:46,630 --> 00:02:47,540
 In the second WhatsApp run,
 
-93
-00:02:49,460 --> 00:02:52,270
+91
+00:02:47,550 --> 00:02:50,300
 eighteen of twenty test messages called the
 
-94
-00:02:52,280 --> 00:02:54,310
+92
+00:02:50,310 --> 00:02:51,980
 right function, and three of the five
 
-95
-00:02:54,320 --> 00:02:57,400
+93
+00:02:51,990 --> 00:02:55,070
 planned escalations reached the manager.
 
+94
+00:02:55,700 --> 00:02:57,990
+Nod acts inside the rules and asks
+
+95
+00:02:58,000 --> 00:03:00,580
+a person only for the one yes.
+
 96
-00:02:58,010 --> 00:02:59,320
-No phone has rung for the voice
+00:03:01,390 --> 00:03:03,290
+Yes. Approve it, please.
 
 97
-00:02:59,330 --> 00:03:01,750
-call: that needs a voice number.
+00:03:04,120 --> 00:03:05,430
+No phone has rung for the voice
 
 98
-00:03:04,200 --> 00:03:06,270
-The site lists the five things the
+00:03:05,440 --> 00:03:07,860
+call: that needs a voice number.
 
 99
-00:03:06,280 --> 00:03:08,560
-Kipps idea sheet asks every entry to
+00:03:09,110 --> 00:03:10,580
+What is not live yet is written
 
 100
-00:03:08,570 --> 00:03:10,710
-show, how real each one is today,
+00:03:10,590 --> 00:03:11,730
+down.
 
 101
-00:03:10,720 --> 00:03:12,340
-and the file that proves it.
+00:03:14,310 --> 00:03:16,380
+The site lists the five things the
 
 102
-00:03:12,890 --> 00:03:13,490
-To try it,
+00:03:16,390 --> 00:03:18,670
+Kipps idea sheet asks every entry to
 
 103
-00:03:13,340 --> 00:03:14,000
-open the site,
+00:03:18,680 --> 00:03:20,820
+show, how real each one is today,
 
 104
-00:03:14,010 --> 00:03:15,660
-send a guest message and play the
+00:03:20,830 --> 00:03:22,450
+and the file that proves it.
 
 105
-00:03:15,670 --> 00:03:16,270
-manager.
+00:03:23,000 --> 00:03:23,600
+To try it,
 
 106
-00:03:16,070 --> 00:03:18,290
-In judge mode the ladder runs on
+00:03:23,450 --> 00:03:24,110
+open the site,
 
 107
-00:03:18,300 --> 00:03:20,140
-a fast clock: one minute takes six
+00:03:24,120 --> 00:03:25,770
+send a guest message and play the
 
 108
-00:03:20,150 --> 00:03:21,350
+00:03:25,780 --> 00:03:26,380
+manager.
+
+109
+00:03:26,180 --> 00:03:28,400
+In judge mode the ladder runs on
+
+110
+00:03:28,410 --> 00:03:30,250
+a fast clock: one minute takes six
+
+111
+00:03:30,260 --> 00:03:31,460
 seconds.
