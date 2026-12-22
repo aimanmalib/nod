@@ -23,6 +23,7 @@
   "cards_call_reached_server": false,
   "cards_reply": "«Sorry, I couldn't retrieve your pending requests right now», with no link",
   "cards_reply_decision_links": 0,
+  "agent_claimed_decision": false,
   "outcome": "not complete: the agent followed rule 11 and called manager_inbox, but Kipps marked the call failed and no request reached the server, so there was nothing to approve and the follow-up message was not sent",
   "reach_file": "evidence/live/20261219-function-reach.json",
   "route_check": "after the try, the same function path answered 200 from outside the host through the public address (see the route probe file)",

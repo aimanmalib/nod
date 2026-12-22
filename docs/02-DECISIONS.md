@@ -2281,8 +2281,11 @@ Neither «judge mode» nor the late-checkout ask called a function, so the serve
 late checkout had already been approved, which no manager had done (`evidence/live/20261221-judge-loop-repeat.json`).
 **Decision.** The limit is written down with both readings and the work on it stops: the plan allowed one fix and one repeat. Three
 wordings of the instructions and one server change have not made the model call a function reliably in a chat full of old answers.
-The README counts the false approval («broken three times live»), and a test now counts such claims over every live reading, not
-only the reply-to-decide tries. D121 stays in the code: it is right for any ask that does reach the server.
+The README counts what the agent wrote («a false approval five times live»): an approval no manager had given for that ask. Two are
+from the reply-to-decide tries, one from this repeat, and two from the host-name tries (`evidence/live/20261221-function-host.json`,
+first and third), whose file had noted only «answered from the chat history». Other unconfirmed claims (19 December: a manager
+said to have been asked) stay in `docs/LIMITS.md` and outside the count. A test counts over every live reading, lists of tries
+included, and a reading that notes an answer from the chat history must say whether it claimed a decision. D121 stays in the code: it is right for any ask that does reach the server.
 **Consequence.** Later live sessions (the web voice test, the 20-message re-run) should not start in that chat, or their result
 measures its history and not the agent.
 **Undo.** None needed; this records a measurement.

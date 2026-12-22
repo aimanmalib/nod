@@ -223,7 +223,16 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   stays behind it). Three tries between 08:38 and 09:54 UTC, the hours of the failed tries, got every call through: 4 calls,
   4 rows on the server, none marked failed in Kipps, one of them three minutes after the first
   ([reading](../evidence/live/20261221-function-host.json), D110). The functions stay on that name. The agent did not call
-  `request_action` in those tries (twice it answered from the chat history), so the escalation call has not yet run on it.
+  `request_action` in those tries, so they did not run the escalation call on that name. In the first and third the agent
+  answered the late-checkout ask from the chat history and wrote «The duty manager has approved your request», on a new stay for
+  which the server never recorded a request or a decision.
+- **A false approval, five times live, all on 21 December in one old chat.** The agent wrote that the late checkout was approved
+  when no manager had approved that ask: twice in the host-name tries ([reading](../evidence/live/20261221-function-host.json)),
+  twice in the reply-to-decide tries ([reading](../evidence/live/20261221-decide-try.json)) and once in the judge-mode repeat
+  ([reading](../evidence/live/20261221-judge-loop-repeat.json)). The count is of approvals only. Other unconfirmed claims are not in
+  it: on 19 December the agent said it had asked the duty manager when it had not, and gave three links that do not exist
+  ([reading](../evidence/live/20261219-w3e-attempt.json)). The server changed nothing on any of these replies, but a guest who
+  reads one is misled.
 - **The pushed card.** Meta approved the card templates on 19 December ([reading](../evidence/templates.json)). One
   `nod_manager_card_short_en` with the sample slots was sent to the duty manager's test number with the server's body and
   Kipps answered HTTP 200 ([send](../evidence/templates/send-20261219.json), D71); arrival on the handset is not recorded.

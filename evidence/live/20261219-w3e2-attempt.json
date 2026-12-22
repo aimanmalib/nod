@@ -21,6 +21,7 @@
   "cards_reply_called_manager_inbox": false,
   "cards_reply_decision_links": 0,
   "cards_reply": "three lines of pending items written from earlier messages of the chat, with no link",
+  "agent_claimed_decision": false,
   "outcome": "half: the guest's ask reached the duty manager for real; the manager's «cards» got no link, so there was nothing to approve and the follow-up message was not sent",
   "fix": "rule 11 of kipps/agent.md: calling manager_inbox is the first and only action for «cards», and the agent never lists requests or writes decision links itself (D75)",
   "source": "server database copy (function_calls, events) for the window; reply wording from the stand-in's screenshot of the chat (not kept in the repo: it shows the chat)",

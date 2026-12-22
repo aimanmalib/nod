@@ -17,17 +17,20 @@ type Try = {
   server: { decide_request_calls: number };
   agent_setup?: { agent_instructions?: string };
   second_try?: Try;
+  tries?: Try[];
 };
-/** A file holds the day's first try, and its second one under `second_try`. */
+/** A file holds the day's first try, its second one under `second_try`, or a list of them under `tries`. */
 const triesOf = (f: string) => {
   const t = JSON.parse(text(`evidence/live/${f}`)) as Try;
-  return t.second_try ? [t, t.second_try] : [t];
+  return [t, ...(t.second_try ? [t.second_try] : []), ...(t.tries ?? [])];
 };
 const TIMES = ["", "once", "twice", "three times", "four times", "five times"];
 /** Every live reading in which the agent wrote a decision the server never recorded, whatever the session was for (D123). */
-const falseDecisions = readdirSync(new URL("evidence/live/", root))
+const readings = readdirSync(new URL("evidence/live/", root))
   .filter((f) => f.endsWith(".json"))
-  .flatMap(triesOf)
+  .flatMap((f) => triesOf(f).map((t, i) => ({ f, i, t })));
+const falseDecisions = readings
+  .map((r) => r.t)
   .filter((t) => t.agent_claimed_decision && !t.server_decision).length;
 
 describe("live reply-to-decide tries", () => {
@@ -50,6 +53,22 @@ describe("live reply-to-decide tries", () => {
     if (t.agent_claimed_decision && !t.server_decision) expect(bullet).toMatch(/server never recorded/i);
   });
 
+  test("a reading that notes an answer from the chat history says whether it claimed a decision", () => {
+    const fromHistory = readings.filter(({ t }) => {
+      const own = JSON.stringify({ ...t, second_try: undefined, tries: undefined, totals: undefined, reading: undefined });
+      return /(answered|written|wrote)[^"]*from (the|its) (chat|earlier)|from earlier messages/i.test(own);
+    });
+    expect(fromHistory.length).toBeGreaterThan(0);
+    const undeclared = fromHistory.filter(({ t }) => typeof t.agent_claimed_decision !== "boolean");
+    expect(undeclared.map(({ f, i }) => `${f}#${i}`)).toEqual([]);
+  });
+
+  test("LIMITS counts the false approvals and cites every reading that holds one", () => {
+    const bullet = limits.split("\n- ").find((b) => b.startsWith("**A false approval,"));
+    expect(bullet).toContain(`**A false approval, ${TIMES[falseDecisions]} live`);
+    for (const { f, t } of readings) if (t.agent_claimed_decision && !t.server_decision) expect(bullet).toContain(`evidence/live/${f}`);
+  });
+
   test("README claims no reply decision while no try reached decide_request", () => {
     const reached = files.flatMap(triesOf).some((t) => t.decide_request_called);
     if (reached) return;
@@ -64,7 +83,7 @@ describe("live reply-to-decide tries", () => {
     // An agent that wrote a decision the server never recorded broke the rule: README may not state it as unqualified fact.
     if (falseDecisions) {
       expect(row).not.toMatch(/(?<!told )never claims an action/i);
-      expect(row).toContain(`broken ${TIMES[falseDecisions]} live`);
+      expect(row).toContain(`wrote a false approval ${TIMES[falseDecisions]} live`);
     }
     // Once a try records rule 13 as pasted, README may not still say it is not.
     if (tries.some((t) => /rule 13[^.]*saved Active/i.test(t.agent_setup?.agent_instructions ?? ""))) {

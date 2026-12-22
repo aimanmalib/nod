@@ -67,7 +67,7 @@ decides. Every request goes through three steps:
 
 | Kipps part | How Nod uses it | State |
 |---|---|---|
-| WhatsApp agent | `Nod Desk`: thirteen rules (`kipps/agent.md`) and a knowledge base generated from config. Replies in the guest's language; told never to claim unconfirmed actions, broken three times live ([limits](docs/LIMITS.md)). | Applied ([record](evidence/kipps-apply/README.md)); later edits pending |
+| WhatsApp agent | `Nod Desk`: thirteen rules (`kipps/agent.md`) and a knowledge base generated from config. Replies in the guest's language; told never to claim unconfirmed actions, yet wrote a false approval five times live ([limits](docs/LIMITS.md)). | Applied ([record](evidence/kipps-apply/README.md)); later edits pending |
 | API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`, `record_fix_check`, `manager_inbox`, `manager_cards`, `guest_context`, `decide_request` (`kipps/functions.json`). | Ten API functions on the live agent ([reading](evidence/templates.json)); `decide_request` added 21 December, not yet called from a chat ([tries](evidence/live/20261221-decide-try.json)) |
 | Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | On the live agent |
 | Message templates | 12 files in `kipps/templates/`: manager cards, guest notice, rating question, fix check. | 8 submitted, 8 approved ([reading](evidence/templates.json)) |

@@ -22,6 +22,7 @@
   "decision": "the stand-in opened the link of the waiting compensation request (opened 19 December, run out to its default) as duty manager; the page offered no one-tap Approve (no suggested offer), so the manager chose Change, a free dinner, and the decision was recorded and executed at 02:25:10Z",
   "guest_answer": "not sent: the guest update and the contact tag were skipped (no contact for that request); the follow-up «Any news on my late checkout?» called request_action and asked for a time (needs_info) instead of returning a decision",
   "rerun_of_four": "lr-07, lr-08, lr-15 and lr-20 were asked again after the fixes of D81; each called request_action (evidence/live/20261220-rerun.json). lr-07 reached the duty manager, and Kipps accepted two Hindi request notices to the guest (shown red in the Kipps inbox); lr-08 and lr-15 were answered as duplicates of the open request on the same stay, and the reply quoted the internal request id; lr-20 was handed to a person (Assign to Human Agent) and the manager card was sent",
+  "agent_claimed_decision": false,
   "outcome": "not complete: decided and executed from a link returned in WhatsApp, but the guest was not told",
   "steps": "evidence/live/20261220-escalation-w3e7.json",
   "source": "server database copy (function_calls, events, escalations), the container log for the window, and the stand-in's report and screenshots of the chat and the Kipps inbox (not kept in the repo: they show the chat)",

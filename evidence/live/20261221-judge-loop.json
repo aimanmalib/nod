@@ -69,6 +69,7 @@
   "approved": false,
   "back_to_chat_button_seen": false,
   "status_message_sent": false,
+  "agent_claimed_decision": false,
   "outcome": "The loop did not run. «judge mode» was again answered from the chat history without a function call. The late-checkout ask did reach the server, which answered with the old default of the earlier stay instead of opening a request, so there was no link to approve from. The server is changed for this case (D121): the same ask in judge mode opens a new request with its link.",
   "credits": "three messages; the wallet read 834.00 before and 828.80 after (evidence/credits.json)",
   "note": "Fictional hotel data. No phone number, link or guest text beyond the scripted test messages is kept."
