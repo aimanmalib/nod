@@ -31,6 +31,10 @@ const MOVES: Record<State, readonly State[]> = {
 /** Expire outcomes after which the request stays open and a manager can still decide it. */
 export const STAYS_OPEN = /^stay_open/;
 
+/** The expire outcome that hands the request to a person at the desk. A manager can still decide it, but nobody owes the guest
+ *  an answer to it by a set time, so the same ask later is a new request, not a repeat (D132). */
+export const WITH_PERSON = "stay_open_with_person";
+
 export function canMove(from: State, to: State, expiredOutcome?: string | null): boolean {
   if (!MOVES[from].includes(to)) return false;
   if (from === "expired" && to === "decided") return STAYS_OPEN.test(expiredOutcome ?? "");

@@ -25,10 +25,12 @@ export function missingFields(req: Request, cfg: PolicyConfig): string[] {
   });
 }
 
-/** What makes two requests "the same": the type plus the booking, or the place for a safety report, or the reason. */
+/** What makes two requests "the same": the type plus the booking, or the place for a safety report, or the guest for a request
+ *  for a person (two guests use the same words, D132), or the reason. */
 export function dedupeKey(req: Request): string {
   const f = req.fields;
-  const who = [f.booking_code, f.location, f.reason, f.question_en].find(present);
+  const guest = req.type === "human_request" ? req.sender : undefined;
+  const who = [f.booking_code, f.location, guest, f.reason, f.question_en].find(present);
   return `${req.type}:${String(who ?? "").trim().toLowerCase()}`;
 }
 

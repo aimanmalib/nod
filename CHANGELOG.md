@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+- A guest who asks for a person again, or reports danger again, is handed over again once the earlier request has run out. Two guests who
+  send the same words without a booking code no longer block each other (D132).
+
 ### Changed
 - The README, form, site and deck quote the latest run of the 20 WhatsApp messages (22 December): 18 of 20 right function calls, 5 of 5
   planned escalations sent to the manager. The limits name the two wrong answers given without a call, the guest who was not handed

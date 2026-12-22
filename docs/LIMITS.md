@@ -76,6 +76,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
     and Hinglish (lr-12, lr-17) called `answer_lookup` and were right. An answer that skips the server cannot be trusted.
   - lr-20 (a guest asks for a person) called the right function but was not handed over: the server took it for a repeat of the same
     sentence sent without a booking code on 20 December, whose request had expired, and said the manager already had it.
+    Fixed in the server since (D132, with tests): a request that ran out to a person no longer blocks the next one, and guests with the
+    same words are told apart by a salted hash of their number. Not yet shown on WhatsApp.
   - lr-04 and lr-19 (room moves) got a question about the room type instead of a move.
   - No request was decided. The link of lr-06 was opened, but the request ran out on the judge-mode fast clock before Approve was
     pressed; all six requests expired. The follow-up question was answered that the request was closed. No reply that was read

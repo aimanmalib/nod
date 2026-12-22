@@ -3,6 +3,7 @@ import { knownAnswers } from "@/src/learn/store";
 import { decide, dedupeKey, missingFields } from "@/src/policy/engine";
 import type { EscalationType, Fields, Request } from "@/src/policy/types";
 import type { Ctx } from "../desk";
+import { digits, phoneHash } from "../managers";
 import { fill, hintText, textsFor } from "../texts";
 import { act, toManager } from "./act";
 import { answerDecision, sameAskAgain, supersede, unansweredDecision } from "./answered";
@@ -46,8 +47,12 @@ export const requestAction: Fn = (ctx, input) => {
   const type = text(input.type);
   const types = Object.keys(ctx.policy.escalation.types);
   if (!types.includes(type)) return bad("unknown_type", `type must be one of: ${types.join(", ")}`);
-  const req: Request = { type: type as EscalationType, fields: fillFromText(ctx, type as EscalationType, fieldsOf(input), input) };
   const phone = text(input.phone);
+  const req: Request = {
+    type: type as EscalationType,
+    fields: fillFromText(ctx, type as EscalationType, fieldsOf(input), input),
+    ...(digits(phone) ? { sender: phoneHash(phone, ctx.secret) } : {}),
+  };
   // An old judge stay code from earlier in the chat becomes the sender's current stay (D101).
   if (typeof req.fields.booking_code === "string" && req.fields.booking_code)
     req.fields.booking_code = currentStayCode(ctx, req.fields.booking_code, phone);
@@ -64,7 +69,7 @@ export const requestAction: Fn = (ctx, input) => {
   ctx.rate.hit(code, now);
   // A manager decided this booking's last request and the guest has not heard it in the chat (X2a, ./answered.ts): the same type
   // again is the guest asking how it went, so the decision is the whole answer; any other request carries it in front. Judge
-  // mode differs when that decision is old or nobody made it (sameAskAgain, D121).
+  // mode differs when that decision is old or nobody made it (D121), and so does a request that ran out to a person (D132).
   let prior = unansweredDecision(ctx, code ?? "", type);
   while (prior?.type === type && sameAskAgain(ctx, prior) === "replace") {
     supersede(ctx, prior);

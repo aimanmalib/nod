@@ -1,3 +1,4 @@
+import { WITH_PERSON } from "@/src/escalation/machine";
 import type { Escalation } from "@/src/escalation/store";
 import { isJudge } from "../cards";
 import type { Ctx } from "../desk";
@@ -61,9 +62,11 @@ export function answerDecision(ctx: Ctx, esc: Escalation, fn: string): string {
  * What the same ask again means once the earlier one has a decision (D121). `answer`: the guest asks how it went, so the
  * decision is the whole answer. A judge plays both sides and repeats the ask to see the loop, so in judge mode a request that
  * ran out is told and opened again (`carry`), and a decision older than judge.decision_fresh_min is left behind (`replace`).
+ * Any guest's request that ran out to a person at the desk is told and opened again too: nobody came, so the guest who asks
+ * again is handed over again (D132).
  */
 export function sameAskAgain(ctx: Ctx, prior: Escalation): "answer" | "carry" | "replace" {
-  if (!isJudge(ctx, prior.booking_code)) return "answer";
+  if (!isJudge(ctx, prior.booking_code)) return prior.state === "expired" && prior.outcome === WITH_PERSON ? "carry" : "answer";
   const ageMin = (ctx.now().getTime() - Date.parse(decidedAt(prior))) / 60_000;
   if (ageMin > ctx.nod.judge.decision_fresh_min) return "replace";
   return prior.state === "expired" ? "carry" : "answer";

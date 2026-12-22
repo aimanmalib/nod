@@ -11,6 +11,8 @@ export type Fields = Partial<Record<string, string | number | null>>;
 export type Request = {
   type: EscalationType;
   fields: Fields;
+  /** Salted hash of the number the request came from, when known. Tells two guests with the same words apart (D132). */
+  sender?: string;
 };
 
 /** Facts from the property system at the moment of asking. A fact the engine needs but does not get sends the request to a person. */

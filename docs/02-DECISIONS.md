@@ -2381,3 +2381,16 @@ The form no longer says that a guest who asks for a person gets one; it lists As
 the same sentence later. That is a server change with a test and a deploy of its own.
 **Not shown.** The rate in a chat without older answers: none exists. The video still quotes 19 December until its next render.
 **Undo.** Put back the earlier sentences; the server did not change.
+
+## D132. A request for a person that ran out does not block the next one (22 December 2026)
+**Context.** In the run of 22 December a guest asked for a person (lr-20) and was told the manager already had the request. The one on file
+was from 20 December, sent without a booking code. It had run out to «a person at the desk», which still counted as open, and
+without a code the comparison used the words alone, so the same sentence from any guest was a repeat.
+**Decision.** A request that ran out with `stay_open_with_person` (a guest asking for a person, a safety report) no longer counts as a
+repeat; a manager can still decide it. With a booking code the guest hears how the old one ended and is handed over again in the
+same answer. Without a code a request for a person is compared by a salted hash of the guest's number, not by the words. While the
+first one waits, the same guest's repeat is still a duplicate. Requests kept for office hours are unchanged.
+**Limits.** When the agent passes neither a number nor a code, the words are all there is, so two such guests can still meet while the
+first request waits. The hash is stored with the request in place of the guest's words; no number is stored in it.
+**Not shown.** On WhatsApp: the fix is tested offline (`tests/unit/human-request-again.test.ts`) and waits for the next deploy.
+**Undo.** Revert the commit; no stored data changes shape.

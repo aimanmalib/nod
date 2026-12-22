@@ -2,7 +2,7 @@ import { tx, type Db } from "@/src/db/open";
 import type { EventLog } from "@/src/events/log";
 import { newId } from "@/src/ids";
 import type { Priority } from "@/src/policy/types";
-import { canMove, isDecidable, WAITING, type Outcome, type State } from "./machine";
+import { canMove, isDecidable, WAITING, WITH_PERSON, type Outcome, type State } from "./machine";
 
 // Escalations in the SQLite file. Every move is checked against ./machine.ts, written in one transaction with its event,
 // and carries the time the next SLA step is due, so a restarted container picks the timers up from the table (D-N09).
@@ -101,12 +101,15 @@ export class EscalationStore {
   }
 
   /** Requests not settled yet, in the shape the policy engine reads for duplicates (Facts.open). One that ran out to a final
-   *  default (a decline) is settled: no manager can decide it any more, so it must not block the same ask later (D121). */
+   *  default (a decline) is settled: no manager can decide it any more, so it must not block the same ask later (D121). Nor must
+   *  one that ran out to a person at the desk: a guest who asks for a person again, or reports danger again, is handed over again (D132). */
   openList(): { id: string; type: string; key: string }[] {
     const rows = this.db
       .prepare("SELECT id, type, dedupe_key AS key, state, outcome FROM escalations WHERE state NOT IN ('closed', 'executed') ORDER BY created_at, rowid")
       .all() as { id: string; type: string; key: string; state: State; outcome: string | null }[];
-    return rows.filter((r) => r.state !== "expired" || isDecidable(r.state, r.outcome)).map(({ id, type, key }) => ({ id, type, key }));
+    return rows
+      .filter((r) => r.state !== "expired" || (isDecidable(r.state, r.outcome) && r.outcome !== WITH_PERSON))
+      .map(({ id, type, key }) => ({ id, type, key }));
   }
 
   /** Requests waiting for a manager's decision (isDecidable), oldest first: what a manager who asks the bot is shown (D36). */
