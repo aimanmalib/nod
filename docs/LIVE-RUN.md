@@ -29,7 +29,7 @@ offline one. `tests/unit/live-run.test.ts` keeps this page, the plan and the sui
    Run this step in a new conversation: in a long chat the agent once copied earlier answers and links without calling any
    function (D74). A second escalation on the same day is read with `--tag <name>` so the first file stays.
    Marking the chat resolved in the Kipps inbox does not start a new conversation (19 Dec). The request runs out
-   `judge.expire_real_min` minutes after it was asked (10 from the version after 1.0.14; 3 up to 1.0.14): approve within that time. In judge mode the agent's answer to lr-06 ends with the
+   `judge.expire_real_min` minutes after it was asked (10 from 1.0.15; 3 up to 1.0.14): approve within that time. In judge mode the agent's answer to lr-06 ends with the
    decision link (D78); «cards» is only needed when that line is missing.
    The guest's Kipps contact (stage, request status, `nod:` tags; no number or name) is read before step 1 and after step 4 with
    `npm run kipps:contact -- --tag before --write` and `--tag after --write` (`NOD_LIVE_GUEST`, `NOD_LINK_SECRET` set): the two
