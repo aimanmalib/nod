@@ -7,6 +7,11 @@ the server calls nobody, the request waits at the voice step, and the manager ta
 dashboard. The agent's id is in `kipps.voice.voicebot_id`; `voice_decision` answers `gate_closed` while `sla.voice_enabled` is
 `false`. In Kipps, `escalation_id` of `voice_decision` must be optional, as in `kipps/functions.json`.
 
+Check two fields by hand. The function's URL must hold the real secret where `kipps/functions.json` shows `{NOD_FN_SECRET}`: the
+placeholder was left in once, and every decision was refused (`evidence/voice/20261222-web-test-failed-1.json`). The welcome message
+is a field of its own, not part of the instructions; the platform's default is "You are a helpful assistant." Use: "Hello, this is
+Nod from the front desk. One guest request is waiting for your decision."
+
 Everything below the line is pasted as the agent's instructions, word for word.
 
 ---

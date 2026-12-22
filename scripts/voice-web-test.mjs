@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { parseArgs } from "node:util";
 import { escalationTimeline, pickRequest, requestRows } from "../src/live/escalation.ts";
-import { callWindow, checkTranscript, scoreVoiceTest } from "../src/live/voice-test.ts";
+import { callWindow, checkTranscript, scoreVoiceTest, untilCallEnd } from "../src/live/voice-test.ts";
 
 const at = (p) => new URL(`../${p}`, import.meta.url);
 const json = (p) => JSON.parse(readFileSync(at(p), "utf8"));
@@ -74,7 +74,7 @@ function read() {
   const req = pickRequest(db, "", a.id);
   if (!req) fail(`no request ${a.id}`);
   const decided_by = db.prepare("SELECT decided_by FROM escalations WHERE id = ?").get(a.id).decided_by;
-  const rows = requestRows(db, req, req.created_at);
+  const rows = untilCallEnd(requestRows(db, req, req.created_at), call);
   db.close();
 
   const result = scoreVoiceTest({ timeline: escalationTimeline(req, test.steps, rows, plan.window_slack_s), decided_by, calls: rows.calls, call });

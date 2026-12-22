@@ -7,6 +7,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.13] - 2026-12-22
+
+### Added
+- One spoken decision on Kipps: in a web test call the voice agent recorded a recorded-voice «approve» and closed the waiting
+  request; no phone rang. The first try, refused because of a placeholder in the function's address, is kept with its cause (D126).
+
+### Fixed
+- The voice test's reader no longer counts a function call made after the call it reads.
+
 ### Changed
 - The limits record the repeat of the judge-mode session of 21 December: no function was called and no decision link appeared in
   an old chat; the README counts five false approvals by the agent instead of two, with the two in the host-name tries of 21 December

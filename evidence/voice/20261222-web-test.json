@@ -1,0 +1,86 @@
+{
+  "question": "Does a decision spoken to the Kipps voice agent close the waiting request?",
+  "kind": "web test call: the agent's test page in the Kipps dashboard, in a browser; no phone number was used and no phone rang",
+  "measured_at": "2026-12-22T01:49:26.574Z",
+  "voice_agent": "Nod Duty Call",
+  "opened_by": "this script, through the server's own function route; not by a guest in WhatsApp",
+  "manager_voice": "a recorded text-to-speech line (demo/voice-test/vt-01.ogg), not a person",
+  "call": {
+    "from": "2026-12-22T01:44:26.313Z",
+    "to": "2026-12-22T01:45:15.487Z",
+    "seconds": 49
+  },
+  "try": 2,
+  "request": {
+    "id": "esc_fbjgdojpkkpceapk",
+    "type": "late_checkout",
+    "priority": "P2",
+    "state": "closed",
+    "outcome": "approved"
+  },
+  "steps": [
+    {
+      "step": "opened",
+      "at": "2026-12-22T01:27:46.042Z",
+      "after_ask_s": 0
+    },
+    {
+      "step": "sent",
+      "at": "2026-12-22T01:27:46.056Z",
+      "after_ask_s": 0
+    },
+    {
+      "step": "voice_step",
+      "at": "2026-12-22T01:42:47.063Z",
+      "after_ask_s": 901
+    },
+    {
+      "step": "function_called",
+      "at": "2026-12-22T01:44:44.361Z",
+      "after_ask_s": 1018.3
+    },
+    {
+      "step": "decided",
+      "at": "2026-12-22T01:44:44.352Z",
+      "after_ask_s": 1018.3
+    },
+    {
+      "step": "closed",
+      "at": "2026-12-22T01:44:44.285Z",
+      "after_ask_s": 1018.2
+    }
+  ],
+  "complete": true,
+  "missing": [],
+  "decided_by_voice": true,
+  "decided_during_call": true,
+  "function_calls": 1,
+  "passed": true,
+  "transcript": [
+    {
+      "who": "agent",
+      "text": "You are a helpful assistant."
+    },
+    {
+      "who": "manager",
+      "text": "yes approve it please"
+    },
+    {
+      "who": "agent",
+      "text": "Thank you. Recorded: approve. Nod tells the guest now."
+    },
+    {
+      "who": "agent",
+      "text": "Is there anything else you need from the front desk today, or can I let you get back to your morning?"
+    }
+  ],
+  "transcript_source": "copied from the Kipps dashboard; step times are from the server's event log and function_calls",
+  "note": "The hotel, the guest and the stay are fictional.",
+  "audio": "played into the browser's microphone by a script on the test page, looped every 36 s; the agent heard it as \"yes approve it please\"",
+  "credits": 6.48,
+  "not_shown": [
+    "The agent did not read the request out: a browser call carries no request details.",
+    "It opened with the platform's default welcome line, not with Nod's.",
+    "No guest was told: the request was opened without a guest number."
+  ]
+}

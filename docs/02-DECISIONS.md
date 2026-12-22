@@ -2313,3 +2313,14 @@ the tester's sheet: the model stays only when the voice note is understood and a
 managed model goes back in the same session. The word "understood" is in the file name only after a kept trial.
 **Not shown.** Any result: the trial has not run. D97 and D112 stand until a kept trial is recorded, in a decision of its own.
 **Undo.** Remove the script, the `model_trial` block and the section; the server reads none of them.
+
+## D126. The voice bonus is claimed as one web test call (22 December 2026)
+**Context.** The test of D124 ran twice. Try 1 saved nothing: the URL of `voice_decision` on the voice agent still held the
+placeholder `{NOD_FN_SECRET}`, and the server refused both calls. With the URL corrected, try 2 closed the waiting request.
+**Decision.** README, form, judge guide, limits and site say «web test call», «recorded voice» and «no phone rang», and cite
+`evidence/voice/20261222-web-test.json`; a test holds them to it. The failed try stays on file with its cause. The form's 450 words
+left no room, so the ladder and the offline-suite sentences were shortened; no figure was dropped. `sla.voice_enabled` stays on.
+**Found while reading back.** The reader gave try 1 the function call of try 2, because a browser call names no request. A call after
+the end of the test call is now left out, with a test.
+**Not shown.** A phone call, a request read out by the agent, or a guest told by this route.
+**Undo.** Put back the earlier sentences; the server did not change.

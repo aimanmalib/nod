@@ -262,16 +262,25 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   node and the Kipps credential (`evidence/n8n/node-types.json`).
 - **Lifting it.** Import the flow into an n8n instance, set `sla.runner` to `"n8n"`, and record one ladder run.
 
-## Voice call to the manager: built and tested, rings no phone
+## Voice call to the manager: one web test call, rings no phone
 
 - **What works.** On a phone route (below) the server calls the duty manager through the Kipps Voice Agent on the ladder's
   `voice_call` step, and the function `voice_decision` records the manager's
   approve, decline or take over through the same transaction as the decision page (D-N19). Tested against a fake Kipps:
   one call, none when switched off, a failed call leaves the ladder running, no call below the credit reserve.
 - **No phone rings now.** `kipps.voice.route` is `web_call` (D117): when the voice step comes due the request moves to it and
-  the server calls nobody. The manager would talk to the voice agent "Nod Duty Call" (Free plan, `kipps/voice-agent.md`) in the
-  browser, from the Kipps dashboard. No voice number has been bought (`evidence/spikes/S8-price.json`). No spoken decision
-  has been recorded from Kipps yet; the route is tested offline (`tests/unit/voice.test.ts`).
+  the server calls nobody. The manager talks to the voice agent "Nod Duty Call" (Free plan, `kipps/voice-agent.md`) in the
+  browser, from the Kipps dashboard. No voice number has been bought (`evidence/spikes/S8-price.json`).
+- **Shown once, 22 December: a web test call, and no phone rang** (`evidence/voice/20261222-web-test.json`). A request had waited
+  15 minutes and reached the voice step. The recorded line «Yes. Approve it, please.» was played to the agent in the browser; it
+  called `voice_decision` once and the server closed the request as approved, 18 s after the call began. The agent then read the
+  saved decision back. This was the second try.
+- **The first try saved nothing** (`evidence/voice/20261222-web-test-failed-1.json`). The function's address on the voice agent still
+  held a placeholder instead of the secret, so the server refused both calls. The agent said it could not save the decision, and the
+  request ran out on its rule's fallback.
+- **What that call does not show.** The request was opened by a script, not by a guest in WhatsApp, and had no guest number, so
+  no guest was told. The manager's voice was a recording. The agent did not read the request out, because a browser call carries
+  no details, and it opened with the platform's default line "You are a helpful assistant."
 - **A browser call does not name its request.** Without an id, `voice_decision` records a decision only when exactly one
   request waits at the voice step; with none or several it records nothing and says so. Judge-mode requests never count.
   A safety request has no expiry step, so an undecided one keeps waiting there and blocks a decision without an id for others.

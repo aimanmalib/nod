@@ -1,4 +1,4 @@
-import type { CallRow, Timeline } from "./escalation";
+import type { CallRow, EventRow, Timeline } from "./escalation";
 
 // One spoken decision to the Kipps voice agent, tested in the browser (docs/LIVE-RUN.md, "Voice test"; route web_call, D117).
 // Kipps places no call here: a request is opened on the live server, waits until its voice step, and the test page of the agent
@@ -31,7 +31,7 @@ export function checkTranscript(lines: unknown): string[] {
 }
 
 export type VoiceTestInput = {
-  /** The request's steps, from escalationTimeline (./escalation.ts). */
+  /** The request's steps, from escalationTimeline (./escalation.ts) over untilCallEnd. */
   timeline: Timeline;
   decided_by: string | null;
   calls: CallRow[];
@@ -39,6 +39,9 @@ export type VoiceTestInput = {
 };
 
 export type VoiceTestResult = Timeline & { decided_by_voice: boolean; decided_during_call: boolean; function_calls: number; passed: boolean };
+
+/** A browser call names no request, so a function call after this call ended belongs to a later one and is left out. */
+export const untilCallEnd = (rows: { events: EventRow[]; calls: CallRow[] }, call: { to: string }) => ({ events: rows.events, calls: rows.calls.filter((c) => c.at <= call.to) });
 
 /** Passed = every required step is there, the voice agent made the decision, and it fell inside the call. */
 export function scoreVoiceTest({ timeline: t, decided_by, calls, call }: VoiceTestInput): VoiceTestResult {

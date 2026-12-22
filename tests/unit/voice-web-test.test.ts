@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, test } from "vitest";
 import type { NodConfig } from "@/src/config/schema";
 import { runFunction } from "@/src/kipps/functions";
-import { checkSteps, escalationTimeline, pickRequest, requestRows, type EscalationStep } from "@/src/live/escalation";
-import { callWindow, checkTranscript, scoreVoiceTest } from "@/src/live/voice-test";
+import { checkSteps, escalationTimeline, pickRequest, requestRows, type CallRow, type EscalationStep } from "@/src/live/escalation";
+import { callWindow, checkTranscript, scoreVoiceTest, untilCallEnd } from "@/src/live/voice-test";
 import { deskCtx, settle } from "./kipps-fixture";
 
 // F3b: the browser test of the voice agent. The desk runs the real path (a request without a guest number, the ladder, the
@@ -42,9 +42,10 @@ async function openAndWait(minutes: number) {
   return { d, id: String(r.body.escalation_id) };
 }
 
-function score({ d, id }: Awaited<ReturnType<typeof openAndWait>>, call: { from: string; to: string }) {
+function score({ d, id }: Awaited<ReturnType<typeof openAndWait>>, call: { from: string; to: string }, later: CallRow[] = []) {
   const req = pickRequest(d.ctx.db, "", id)!;
-  const rows = requestRows(d.ctx.db, req, req.created_at);
+  const all = requestRows(d.ctx.db, req, req.created_at);
+  const rows = untilCallEnd({ events: all.events, calls: [...all.calls, ...later] }, call);
   return scoreVoiceTest({ timeline: escalationTimeline(req, vt.steps, rows, plan.window_slack_s), decided_by: d.ctx.store.get(id)!.decided_by, calls: rows.calls, call });
 }
 const around = (t: number) => ({ from: new Date(t - 30_000).toISOString(), to: new Date(t + 30_000).toISOString() });
@@ -83,6 +84,26 @@ describe("voice web test (F3b)", () => {
     const early = await openAndWait(6);
     expect((await runFunction(early.d.ctx, "voice_decision", { decision: "approve" })).body.reason).toBe("none_waiting");
     expect(score(early, around(early.d.clock.t)).passed).toBe(false);
+  });
+
+  test("a function call made after this call ended belongs to the next try, not to this request", async () => {
+    const silent = await openAndWait(16);
+    const next: CallRow = { at: new Date(silent.d.clock.t + 1_800_000).toISOString(), fn: "voice_decision", status: 200, booking_code: null };
+    const s = score(silent, around(silent.d.clock.t), [next]);
+    expect(s.steps.find((x) => x.step === "function_called")?.at).toBeNull();
+    expect(s.missing).toContain("function_called");
+  });
+
+  test("once a pass is on file, the public texts cite it, call it a web test call and say no phone rang", () => {
+    const pass = readdirSync(new URL("evidence/voice/", root)).filter((n) => /^\d{8}-web-test\.json$/.test(n)).at(-1);
+    if (!pass) return;
+    for (const p of ["README.md", "docs/LIMITS.md", "docs/JUDGE-GUIDE.md", "docs/submission/FORM.md"]) {
+      const said = readFileSync(new URL(p, root), "utf8");
+      expect(said, p).toContain(`evidence/voice/${pass}`);
+      expect(said, p).toMatch(/web test call/);
+      expect(said, p).toMatch(/no phone rang/);
+      expect(said, p).not.toMatch(/No spoken decision/);
+    }
   });
 
   test("a transcript with a phone number, a link or an unknown speaker is refused", () => {

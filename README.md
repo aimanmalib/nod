@@ -32,7 +32,7 @@ The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PART
 | At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Late checkout live; the rest offline, 47 of 47 | [live try](evidence/live/20261221-w3e11-attempt.json), [suite](evidence/suite/offline-202612191819.json) |
 | At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts) |
 | A stage change on the contact | Single-select `stage` follows the request (new, waiting_manager, decided, closed) | Live | [to waiting](evidence/live/20261220-contact.json), [to closed](evidence/live/20261221-contact-after.json) |
-| Bonus: voice fallback when there's no WhatsApp reply | A spoken decision to the Kipps voice agent | Offline; no phone rings | [`voice.test.ts`](tests/unit/voice.test.ts), [flow](evidence/flow/nod-manager-no-answer.json) |
+| Bonus: voice fallback when there's no WhatsApp reply | A spoken «approve» to the Kipps voice agent closed a waiting request | Live as a web test call, 22 December; no phone rang | [web test call](evidence/voice/20261222-web-test.json), [`voice.test.ts`](tests/unit/voice.test.ts) |
 
 ## Judges: quick start
 
@@ -137,7 +137,7 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 
 - **Live calls:** on 19 December 2 of 20 calls were wrong, 2 of 5 escalations never reached the manager and 1 was sent up needlessly; four asks repeated after fixes were right ([re-run](evidence/live/20261220-rerun.json)).
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
-- **Voice:** no voice number, and no phone has rung.
+- **Voice:** one web test call, with a recorded voice as the manager, on the second try. No voice number is bought and no phone rang.
 - **Reading the contact in a chat:** seen once: [`guest_context` answered from the guest's contact](evidence/live/20261221-contact-read.json) on 21 December.
 - **Follow-up ladder, rating and n8n flow:** tested against a fake Kipps, not run inside n8n.
 

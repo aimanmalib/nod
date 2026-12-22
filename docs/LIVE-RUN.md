@@ -161,12 +161,14 @@ One decision spoken to the Kipps voice agent "Nod Duty Call", on the agent's tes
 no phone number is used and no phone rings. The manager's line is a recorded text-to-speech clip (`demo/voice-test/vt-01.ogg`,
 record `evidence/voice/web-test-clip.json`): 14 s of silence while the agent greets, "Yes. Approve it, please.", then silence.
 
+0. Check that the URL of `voice_decision` on the voice agent holds the real secret, not `{NOD_FN_SECRET}` (it did not on the first try).
 1. Open the request (a fictional stay, no guest number, so no guest is messaged). It refuses while another request waits:
    `set -a; . state/nod.env; set +a; npm run voice:test -- --open --try 1`. It prints the request id, `call_from` and `end_by`.
    The request is opened by this script and not from a WhatsApp chat; the evidence says so.
 2. Nobody may decide the request before the call. At or after `call_from`, start the agent's test call in a Chromium started with
    `--use-fake-ui-for-media-stream --use-fake-device-for-media-stream --use-file-for-fake-audio-capture=<absolute path of the WAV>`,
    made with `ffmpeg -i demo/voice-test/vt-01.ogg -ar 16000 -ac 1 -c:a pcm_s16le demo/voice-test/vt-01.wav` (not kept in git).
+   Without a second Chromium, a script on the test page may hand the same clip to `getUserMedia` instead (done on 22 December).
    End it when the agent has read back the recorded decision, before `end_by`. Note both UTC times.
 3. Copy the transcript to a JSON list of `{ "who": "agent" | "manager", "text": "…" }`, without numbers or links.
 4. Read it back from a copy of the database (above):

@@ -1,0 +1,126 @@
+{
+  "question": "Does a decision spoken to the Kipps voice agent close the waiting request?",
+  "kind": "web test call: the agent's test page in the Kipps dashboard, in a browser; no phone number was used and no phone rang",
+  "measured_at": "2026-12-22T01:49:22.560Z",
+  "voice_agent": "Nod Duty Call",
+  "opened_by": "this script, through the server's own function route; not by a guest in WhatsApp",
+  "manager_voice": "a recorded text-to-speech line (demo/voice-test/vt-01.ogg), not a person",
+  "call": {
+    "from": "2026-12-22T01:13:52.010Z",
+    "to": "2026-12-22T01:16:48.613Z",
+    "seconds": 177
+  },
+  "try": 1,
+  "request": {
+    "id": "esc_eacdncpkkindenif",
+    "type": "late_checkout",
+    "priority": "P2",
+    "state": "expired",
+    "outcome": "decline_with_luggage_hold"
+  },
+  "steps": [
+    {
+      "step": "opened",
+      "at": "2026-12-22T00:57:04.453Z",
+      "after_ask_s": 0
+    },
+    {
+      "step": "sent",
+      "at": "2026-12-22T00:57:04.469Z",
+      "after_ask_s": 0
+    },
+    {
+      "step": "voice_step",
+      "at": "2026-12-22T01:12:04.847Z",
+      "after_ask_s": 900.4
+    },
+    {
+      "step": "function_called",
+      "at": null,
+      "after_ask_s": null
+    },
+    {
+      "step": "decided",
+      "at": null,
+      "after_ask_s": null
+    },
+    {
+      "step": "closed",
+      "at": null,
+      "after_ask_s": null
+    }
+  ],
+  "complete": false,
+  "missing": [
+    "function_called",
+    "decided",
+    "closed"
+  ],
+  "decided_by_voice": false,
+  "decided_during_call": false,
+  "function_calls": 0,
+  "passed": false,
+  "transcript": [
+    {
+      "who": "agent",
+      "text": "You are a helpful assistant."
+    },
+    {
+      "who": "manager",
+      "text": "yes approve it please"
+    },
+    {
+      "who": "agent",
+      "text": "I apologize, but I am unable to process that approval right now because I do not have the details of the request. Could you please check the card on WhatsApp for the request details, or let me know if you would like me to assist you with anything else?"
+    },
+    {
+      "who": "manager",
+      "text": "yes approve it please"
+    },
+    {
+      "who": "agent",
+      "text": "I apologize for the confusion. I am Nod from the front desk of Nod Demo Haveli. I have a guest request waiting for your decision, and the details are available on the card on WhatsApp.\n\nCould you please confirm if you would like to approve, decline, or take over this request?"
+    },
+    {
+      "who": "manager",
+      "text": "yes approve it please"
+    },
+    {
+      "who": "agent",
+      "text": "I am sorry, but I am still unable to process that approval. As I do not have the request details, I cannot save your decision. Please check the card on WhatsApp for the request, and if you are still having trouble, please reach out to the front desk team directly. Thank you for your time."
+    },
+    {
+      "who": "manager",
+      "text": "yes approve it please"
+    },
+    {
+      "who": "agent",
+      "text": "I am sorry, but I still cannot process the approval because I do not have the specific request details to link it to. Since I cannot save your decision, the card on WhatsApp remains open for you. Thank you for your time."
+    },
+    {
+      "who": "agent",
+      "text": "I'm sorry, I seem to be having trouble reaching the system to record"
+    },
+    {
+      "who": "manager",
+      "text": "yes approve it please"
+    },
+    {
+      "who": "agent",
+      "text": "I apologize for the continued difficulty. Since I am still unable to connect to the system to record your decision, the request remains open on the WhatsApp card. Please check the card there, and thank you for"
+    }
+  ],
+  "transcript_source": "copied from the Kipps dashboard; step times are from the server's event log and function_calls",
+  "note": "The hotel, the guest and the stay are fictional.",
+  "audio": "played into the browser's microphone by a script on the test page, looped every 36 s; the agent heard it as \"yes approve it please\"",
+  "credits": 23.63,
+  "cause": {
+    "function_calls_refused": 2,
+    "refused_at": [
+      "2026-12-22T01:14:10.758Z",
+      "2026-12-22T01:15:22.942Z"
+    ],
+    "answer": "HTTP 404 not_found",
+    "why": "The address of voice_decision on the voice agent still held the placeholder {NOD_FN_SECRET} instead of the secret, so the server refused both calls (server log). The agent never said a decision was saved. Before try 2 only that address was corrected."
+  }
+}

@@ -554,7 +554,7 @@
     "templates": "Templat mesej",
     "templatesNote": "WhatsApp meluluskan kesemua lapan templat: kad pengurus, kemas kini tetamu, serta soalan penilaian dan semakan pembaikan dalam bahasa Inggeris dan Hindi. Kipps menerima satu kad dan satu soalan penilaian yang dihantar kepada pengurus bertugas. Pada 20 dan 21 Disember permintaan sebenar menolak kad, kemas kini tetamu dan soalan penilaian; Meta menolak setiap satu (ralat 131042, tetapan bil akaun WhatsApp Business).",
     "voice": "Voice Agent",
-    "voiceNote": "Bila kad tidak dijawab, pengurus boleh menjawab ejen suara dalam pelayar. Sudah dibina dan diuji; tiada telefon berdering kerana nombor suara belum dibeli.",
+    "voiceNote": "Bila kad tidak dijawab, pengurus boleh menjawab ejen suara dalam pelayar. Dalam panggilan ujian web pada 22 Disember, rakaman suara «approve» menutup satu permintaan yang menunggu. Tiada telefon berdering: nombor suara belum dibeli.",
     "n8n": "Aliran n8n",
     "n8nNote": "Jadual susulan yang sama sebagai fail n8n yang boleh diimport. Disemak oleh ujian, belum dijalankan dalam n8n.",
     "bookings": "Sistem tempahan",
@@ -580,7 +580,7 @@
     "stage": "Perubahan peringkat pada kenalan",
     "stageHow": "Medan stage kenalan, pilihan tunggal dalam Kipps, mengikut permintaan: baharu, sedang diurus, menunggu pengurus, diputuskan, ditutup atau dibuka semula. Semasa pengurus ditanya, kenalan juga diserahkan kepada ahli org. Diukur sekali dengan Kipps: kenalan fiksyen yang sama dibaca semula sebagai waiting_manager, kemudian decided.",
     "voice": "Bonus: sandaran suara bila tiada balasan WhatsApp",
-    "voiceHow": "Bila kad pengurus tidak dijawab, permintaan masuk ke langkah suara: jawapan lisan pengurus kepada ejen suara Kipps dalam pelayar boleh menyelesaikannya. Dibina dan diuji dengan Kipps palsu. Tiada telefon berdering sehingga nombor suara dibeli."
+    "voiceHow": "Bila kad pengurus tidak dijawab, permintaan masuk ke langkah suara: jawapan lisan pengurus kepada ejen suara Kipps dalam pelayar boleh menyelesaikannya. Ditunjukkan sekali di Kipps, dalam panggilan ujian web pada 22 Disember dengan rakaman suara sebagai pengurus. Tiada telefon berdering sehingga nombor suara dibeli."
   },
   "tested": {
     "title": "{passed} daripada {total} perbualan tetamu berakhir dengan betul",
