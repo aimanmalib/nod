@@ -2365,7 +2365,7 @@ closed a waiting request (`evidence/voice/20261222-web-test.json`). D120 left ro
 **Decision.** Three scenes, 13.5 seconds: the real call panel before and while the manager's recorded line plays, then the Kipps log
 with the approval. The card says it is a web test call and a recorded test voice; the badge says a script opened the request; the
 narrator says no phone has rung. The narration stays the existing recording. The line the narrator does not speak is the test clip
-itself. The first try, which failed, stays in `docs/LIMITS.md` and in its evidence file. The cut is 3:38.1.
+itself. The first try, which failed, stays in `docs/LIMITS.md` and in its evidence file. The cut is 3:38.2.
 **Not uploaded yet.** The re-run of the 20 messages is under way. Its figures go on the card about the numbers first; then one
 upload replaces the link everywhere, so the judges never meet two new links in a day.
 **Undo.** Restore `video/` from commit 45dd4cb; the fourth version is still the one linked.

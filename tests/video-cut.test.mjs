@@ -36,7 +36,8 @@ test("the narration never pauses for 3 seconds, and the film ends soon after the
   let end = 0;
   for (const line of film.suara) {
     assert.ok(line.mula >= end, `${line.id} starts before the previous line ends`);
-    assert.ok(line.mula - end < 3, `${(line.mula - end).toFixed(1)} s without voice before ${line.id}`);
+    // The recorded lines fade out up to 0.3 s before they end: 2.82 s on paper was 3.08 s of silence in a render.
+    assert.ok(line.mula - end < 2.7, `${(line.mula - end).toFixed(1)} s without voice before ${line.id}`);
     assert.ok(line.tamat > line.mula, line.id);
     end = line.tamat;
   }

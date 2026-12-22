@@ -1,6 +1,6 @@
 # Video script
 
-Length 3:38.1 (limit 5:00). Built with `video/` (see [D45](../02-DECISIONS.md), [D67](../02-DECISIONS.md), [D102](../02-DECISIONS.md),
+Length 3:38.2 (limit 5:00). Built with `video/` (see [D45](../02-DECISIONS.md), [D67](../02-DECISIONS.md), [D102](../02-DECISIONS.md),
 [D120](../02-DECISIONS.md) and [D130](../02-DECISIONS.md)); the mp4 is not in git. Every frame is a real screen: the hosted product (v1.0.10), the Kipps
 dashboard (URLs masked), a diagram in `docs/img`, a rule copied from `config/`, or a real WhatsApp chat from the runs of 19 and
 21 December (chat pane only: no number, no name, no link; crops in `video/chat.json`). The label on each chat gives the date of
@@ -38,7 +38,7 @@ fifth replaces it after the 20-message re-run is read, so that the numbers on sc
 | 2:55.7 | Card: «The manager's yes, by voice», web test call of 22 December, recorded test voice; beside it the real call panel at 11 s | Nod acts inside the rules and asks a person only for the one yes. | `evidence/voice/20261222-web-test.json` |
 | 3:01.4 | The same call panel at 15 s: the line plays, the bars move | (recorded test voice) Yes. Approve it, please. | `evidence/voice/web-test-clip.json`, `demo/voice-test/vt-01.ogg` |
 | 3:04.1 | The Kipps log of that call: «yes approve it please», `voice_decision` with outcome approved, the agent's reply | No phone has rung for the voice call: that needs a voice number. | `evidence/voice/20261222-web-test.json` |
-| 3:09.2 | Card «Not live yet»: templates refused on delivery (error 131042), the guest had to write again, no phone has rung; beside it the Kipps inbox «Delivery Failed» | What is not live yet is written down. | `evidence/live/20261221-w3e11-attempt.json`, `docs/LIMITS.md` |
+| 3:09.6 | Card «Not live yet»: templates refused on delivery (error 131042), the guest had to write again, no phone has rung; beside it the Kipps inbox «Delivery Failed» | What is not live yet is written down. | `evidence/live/20261221-w3e11-attempt.json`, `docs/LIMITS.md` |
 | 3:14.3 | Home page, «Every submission must show»: state and proof file of each item | The site lists the five things the Kipps idea sheet asks every entry to show, how real each one is today, and the file that proves it. | `messages/en.json` `must`, `data/demo.json` |
 | 3:23.0 | `/try`: send a guest message, then the manager's card | To try it, open the site, send a guest message and play the manager. In judge mode the ladder runs on a fast clock: one minute takes six seconds. | `config/nod.json` `fast_clock` |
 | 3:32.1 | End card: logo, URL, event and track | Nod. Try it at nod.sasateguh.com. | — |
