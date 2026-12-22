@@ -8,12 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- «Take the call» on the decision page: the Kipps voice agent opens in the browser, is given the room and the request, and the spoken
+  answer shows on the page without a reload. A one-time code ties the call to its request; no call without it decides anything. Not tried
+  on Kipps yet (D142).
 - `kipps/follow-up.md`: the setting and text of Kipps' AI Follow-up, so that a guest who waits hears the decision without writing again. Not
   measured on WhatsApp yet (D140).
 - `demo/photo/`: a drawn picture of a leaking air conditioner, for one live test of the photo rule.
 
 ### Changed
 - The agent's rule for a manager's typed decision holds no example code any more (D140).
+
+### Fixed
+- The decision page showed an internal id as the decider after a spoken decision; it now says who decided and that it was on the call.
 
 ## [1.0.15] - 2026-12-22
 

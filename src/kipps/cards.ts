@@ -1,6 +1,7 @@
-import { buildCard, needLabel, type Card, type CardInput } from "@/src/escalation/card";
+import { buildCard, needLabel, oneLine, type Card, type CardInput } from "@/src/escalation/card";
 import { linkUrl, signLink } from "@/src/escalation/links";
 import type { Escalation } from "@/src/escalation/store";
+import { maskPhones } from "@/src/events/mask";
 import type { CallResult, Template } from "./client";
 import type { Ctx } from "./desk";
 import type { Manager } from "./managers";
@@ -21,6 +22,14 @@ export const CHAT = "chat";
 
 /** Is this a judge-mode sandbox booking (fast clock, link in chat, D-N13)? */
 export const isJudge = (ctx: Ctx, code: string | null | undefined) => Boolean(code && code.startsWith(ctx.nod.judge.code_prefix));
+
+/** The agent's English line without links or numbers, at most `max` characters; empty when it is only the guest's own text. */
+export function agentLine(esc: Escalation, max: number): string {
+  const plain = (s: string) => oneLine(s).toLowerCase();
+  if (!esc.ask_en || plain(esc.ask_en) === plain(esc.guest_text)) return "";
+  const ask = oneLine(maskPhones(esc.ask_en).replace(/(https?:\/\/|www\.)\S+/gi, ""));
+  return ask.length > max ? `${ask.slice(0, max - 1).trimEnd()}…` : ask;
+}
 
 /** The step name of the first card, sent right after request_action answers. */
 export const FIRST = "card";

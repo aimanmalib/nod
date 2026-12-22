@@ -7,6 +7,7 @@ import { LangToggle } from "@/components/kit/lang-toggle";
 import { BriefBody, BriefHead, Outcome } from "@/components/product/decision-brief";
 import { DecisionActions } from "@/components/product/decision-actions";
 import { JudgeReturn } from "@/components/product/judge-return";
+import { VoiceCall } from "@/components/product/voice-call";
 import { DecisionTimer } from "@/components/product/decision-timer";
 
 // /d/<token>: the manager's decision page, opened from the WhatsApp card (PRD §5.4, D-N02). Phone first: it opens in WhatsApp's
@@ -80,6 +81,8 @@ export default async function DecisionPage({ params }: Props) {
                 <p className="mt-6 text-sm text-muted-foreground">{t("decide.linkUntil", { time: time(result.brief.link_until) })}</p>
               </>
             )}
+            {/* Last and always at the same place, so a decision made on the call does not cut the agent off mid-sentence. */}
+            <VoiceCall token={decodeURIComponent(token)} offered={result.brief.call} done={Boolean(result.brief.decided || result.brief.lapsed)} />
           </article>
         )}
       </main>

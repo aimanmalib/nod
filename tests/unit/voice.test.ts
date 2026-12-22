@@ -35,7 +35,9 @@ const VOICE: NodConfig["kipps"]["voice"] = {
   room: "nod-{id}",
   script: "Hello {manager}. Need {need}. Guest {guest}, room {room}. Asks {ask}. Tried {tried}. Policy {policy}. Suggested {suggested}. Say approve, decline or take over.",
   decisions: { approve: "approved", decline: "declined", take_over: "taken_over" },
-  replies: { recorded: "Recorded: {decision}.", ask_again: "Say approve, decline or take over.", closed: "Already closed.", none_waiting: "Nothing waits.", several_waiting: "{n} wait." },
+  // Frozen off: these tests are about the ladder's voice step. The page's own calls are in voice-web.test.ts.
+  embed: { ...settings.nod.kipps.voice.embed, enabled: false },
+  replies: { recorded: "Recorded: {decision}.", ask_again: "Say approve, decline or take over.", closed: "Already closed.", none_waiting: "Nothing waits.", several_waiting: "{n} wait.", no_request: "Which request?" },
 };
 
 const withVoice = (on: boolean, voice: Partial<NodConfig["kipps"]["voice"]> = {}) => (n: NodConfig): NodConfig => ({

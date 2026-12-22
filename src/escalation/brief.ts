@@ -3,6 +3,7 @@ import { statusReply } from "@/src/kipps/functions/status";
 import { fill, textsFor, type Vars } from "@/src/kipps/texts";
 import { optionsFor } from "./decide";
 import { CHAT, isJudge } from "@/src/kipps/cards";
+import { BY_VOICE, callOffered } from "@/src/kipps/voice-web";
 import { verifyLink } from "./links";
 import { isDecidable } from "./machine";
 import { ladderFor } from "./sla";
@@ -34,7 +35,9 @@ export type Brief = {
   sent_at: string | null;
   next: { action: string; due_at: string } | null;
   link_until: string;
-  decided: { outcome: string; choice: Option | null; at: string; by: string } | null;
+  decided: { outcome: string; choice: Option | null; at: string; by: string; by_voice: boolean } | null;
+  /** The manager may answer this request on a call from this page (src/kipps/voice-web.ts). */
+  call: boolean;
   /** Closed without a manager's decision (the ladder's last step). */
   lapsed: boolean;
   /** What the guest is told now, from the guest's language file, and that file's language (Hinglish reads the fallback). */
@@ -72,7 +75,9 @@ export function readBrief(ctx: Ctx, token: string, locale: string): BriefResult 
   const step = ladder[esc.ladder_step];
   const waiting = isDecidable(esc.state, esc.outcome);
   const update = statusReply(ctx, esc);
-  const by = esc.decided_by === CHAT ? CHAT : (ctx.managers.list.find((m) => m.id === esc.decided_by)?.name ?? str(esc.decided_by));
+  const by_voice = str(esc.decided_by).startsWith(BY_VOICE);
+  const decider = by_voice ? str(esc.decided_by).slice(BY_VOICE.length) : str(esc.decided_by);
+  const by = decider === CHAT ? CHAT : (ctx.managers.list.find((m) => m.id === decider)?.name ?? decider);
 
   return {
     ok: true,
@@ -97,8 +102,9 @@ export function readBrief(ctx: Ctx, token: string, locale: string): BriefResult 
       link_until: new Date(check.claims.x).toISOString(),
       decided:
         esc.decided_at && esc.outcome
-          ? { outcome: esc.choice === "answered" ? "answered" : esc.outcome, choice: esc.choice && esc.choice !== "answered" ? label(esc.choice) : null, at: esc.decided_at, by }
+          ? { outcome: esc.choice === "answered" ? "answered" : esc.outcome, choice: esc.choice && esc.choice !== "answered" ? label(esc.choice) : null, at: esc.decided_at, by, by_voice }
           : null,
+      call: callOffered(ctx, esc),
       lapsed: !waiting && !esc.decided_at,
       // What the guest is told: the notice (nod_request_notice_<lang>, request id only) asks them to reply, and the reply
       // gets this text through check_status (D44).

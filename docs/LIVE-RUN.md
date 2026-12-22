@@ -180,6 +180,9 @@ One decision spoken to the Kipps voice agent "Nod Duty Call", on the agent's tes
 no phone number is used and no phone rings. The manager's line is a recorded text-to-speech clip (`demo/voice-test/vt-01.ogg`,
 record `evidence/voice/web-test-clip.json`): 14 s of silence while the agent greets, "Yes. Approve it, please.", then silence.
 
+This dashboard test names no request, so it needs `kipps.voice.embed.enabled` false on the server (D142). With it on, open the decision
+page of a request and press «Take the call»; the recorded line is played to that browser in the same way.
+
 0. Check that the URL of `voice_decision` on the voice agent holds the real secret, not `{NOD_FN_SECRET}` (it did not on the first try).
 1. Open the request (a fictional stay, no guest number, so no guest is messaged). It refuses while another request waits:
    `set -a; . state/nod.env; set +a; npm run voice:test -- --open --try 1`. It prints the request id, `call_from` and `end_by`.

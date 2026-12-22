@@ -95,6 +95,10 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
    Test both ways in judge mode, writing nothing after the request: approve it, and the follow-up must carry the decision; leave
    it open, and the follow-up must say it is still with the manager. If one claims a decision nobody made, turn AI Follow-up off.
 
+12. «Take the call» (D142), on the voice agent "Nod Duty Call": save the welcome message and the instructions of `kipps/voice-agent.md`,
+   turn on «Start call automatically» in Embed > Web Integration, and update the description of `voice_decision` and of its
+   `escalation_id` from `kipps/functions.json`; the older text there tells the agent to leave the id out of a browser call.
+
 ## After applying
 
 - Record in `evidence/kipps-apply/README.md` the date, which steps were done, and any label that differed from this file.

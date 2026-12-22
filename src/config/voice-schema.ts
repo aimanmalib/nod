@@ -16,6 +16,10 @@ const id = z.string().regex(/^[a-z][a-z0-9_]*$/, "snake_case id");
 export const VOICE_TOKENS = ["voicebot", "campaign", "to", "manager", "room", "ref", "script"] as const;
 export type VoiceToken = (typeof VOICE_TOKENS)[number];
 
+/** The words an embed value may hold. A value that comes out empty is left out of the frame's address. */
+export const EMBED_TOKENS = ["voicebot", "room", "ask", "call", "desk"] as const;
+export type EmbedToken = (typeof EMBED_TOKENS)[number];
+
 type Json = string | number | boolean | null | Json[] | { [k: string]: Json };
 const json: z.ZodType<Json> = z.lazy(() => z.union([z.string(), z.number(), z.boolean(), z.null(), z.array(json), z.record(key, json)]));
 
@@ -31,6 +35,32 @@ const route = z.object({
   body: z.record(key, json).refine((b) => known(JSON.stringify(b)), "unknown {word} in the body"),
 });
 
+const embedText = z
+  .string()
+  .min(1)
+  .refine((v) => tokensIn(v).every((t) => (EMBED_TOKENS as readonly string[]).includes(t)), "unknown {word} in the embed");
+
+/** «Take the call» on the decision page (T5, D142): Kipps' own web frame of the voice agent, opened by the manager. */
+const embedSchema = z.object({
+  /** Off = no button; `voice_decision` then goes by the ladder's voice step alone. */
+  enabled: z.boolean(),
+  /** The frame's address as Kipps' Web Integration page gives it, with {voicebot}. */
+  url: embedText.refine((v) => v.startsWith("https://"), "an https address"),
+  /** Values passed in the address; the voice agent reads them as {{name}}. {call} is this call's one-time code. */
+  params: z.record(id, embedText).refine((p) => Object.values(p).some((v) => v.includes("{call}")), "one value must carry {call}"),
+  /** Longest English line read out as the request. */
+  ask_chars: z.number().int().min(20).max(200),
+  /** Minutes after the button is pressed during which a spoken decision counts. */
+  on_call_min: z.number().int().min(1).max(15),
+  /** Calls started in any 24 hours, and in all: the wallet has no API, so the credit limit is a count. */
+  max_per_day: z.number().int().positive(),
+  max_total: z.number().int().positive(),
+  /** How often the page looks for the decision during a call, and how long the frame stays afterwards to finish speaking. */
+  poll_ms: z.number().int().min(1000),
+  linger_ms: z.number().int().min(0),
+  height_px: z.number().int().min(200).max(900),
+});
+
 export const voiceSchema = z
   .object({
     /** Which of `routes` the ladder uses, or "web_call": no call is placed, the browser test in Kipps answers. */
@@ -42,6 +72,7 @@ export const voiceSchema = z
     campaign_id: z.string(),
     /** The config/budget.json guard use the call counts against. */
     credit_use: id,
+    embed: embedSchema,
     /** Room name with {id} (the escalation id), so the call can be matched to its request. */
     room: z.string().regex(/\{id\}/, "a room name with {id}"),
     /** What the voice agent reads: the card's slots ({need} … {suggested}) and {manager}; no link on a call. */
@@ -58,9 +89,12 @@ export const voiceSchema = z
       closed: z.string().min(1),
       none_waiting: z.string().min(1),
       several_waiting: z.string().min(1),
+      /** The page's calls are on and this one named no request. */
+      no_request: z.string().min(1),
     }),
   })
   .refine((v) => v.route === WEB_CALL || v.route in v.routes, { message: `route must name one of routes or be "${WEB_CALL}"`, path: ["route"] })
+  .refine((v) => !v.embed.enabled || (v.route === WEB_CALL && v.voicebot_id !== ""), { message: `the embed needs route "${WEB_CALL}" and voicebot_id`, path: ["embed"] })
   .refine((v) => !(WEB_CALL in v.routes), { message: `"${WEB_CALL}" places no call, so it cannot have a path and body`, path: ["routes"] });
 
 export type VoiceConfig = z.infer<typeof voiceSchema>;

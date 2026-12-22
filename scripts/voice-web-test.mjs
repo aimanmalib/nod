@@ -37,6 +37,7 @@ else read();
 async function open() {
   const secret = process.env.NOD_FN_SECRET;
   if (!secret) fail("NOD_FN_SECRET is not set; nothing opened.");
+  if (nod.kipps.voice.embed.enabled) fail("config/nod.json: kipps.voice.embed is on, so a call from the dashboard decides nothing. Press «Take the call» on the decision page instead.");
   if (nod.kipps.voice.route !== "web_call" || !nod.sla.voice_enabled) fail("config/nod.json: the voice step must be on with route web_call.");
   const site = (a.site ?? json("kit.config.json").url ?? "").replace(/\/$/, "");
   if (!site) fail("--site <https://…> is required");

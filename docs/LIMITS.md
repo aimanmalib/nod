@@ -325,12 +325,15 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   held a placeholder instead of the secret, so the server refused both calls. The agent said it could not save the decision, and the
   request ran out on its rule's fallback.
 - **What that call does not show.** The request was opened by a script, not by a guest in WhatsApp, and had no guest number, so
-  no guest was told. The manager's voice was a recording. The agent did not read the request out, because a browser call carries
-  no details, and it opened with the platform's default line "You are a helpful assistant." The welcome message was replaced
-  afterwards in the dashboard (`kipps/voice-agent.md`); no call has been made since, so the new line has not been heard.
-- **A browser call does not name its request.** Without an id, `voice_decision` records a decision only when exactly one
-  request waits at the voice step; with none or several it records nothing and says so. Judge-mode requests never count.
-  A safety request has no expiry step, so an undecided one keeps waiting there and blocks a decision without an id for others.
+  no guest was told. The manager's voice was a recording. The agent did not read the request out, because that call was given
+  no details, and it opened with the platform's default line "You are a helpful assistant." The welcome message now reads out the
+  room and the request (`kipps/voice-agent.md`).
+- **«Take the call» on the decision page is built, and no decision has been taken with it on Kipps yet (D142).** The button opens the
+  Kipps voice agent in the browser with the room and the request; a spoken approve, decline or take over then closes it. Tested with a
+  stand-in for the Kipps frame. While it is switched on, only a call started from a signed link can decide, for 5 minutes, judge mode
+  included; a call without that call's code records nothing. One call per request, 12 a day and 30 in all, because Kipps has no wallet
+  API to count credits with; past a limit the button is gone and the page's other buttons stay. It is not shown on a request with no
+  suggestion to approve. A browser that blocks the microphone uses up the one call.
 - **No outbound-call path is published.** The Kipps API schema (64 paths, read 17 Dec, `npm run kipps:schema` →
   `evidence/spikes/S10-voice-routes.json`) lists neither `/speech/phone-call/` (the official n8n node) nor
   `/speech/outbound-sip-call/`; it does list the workflow builder's webhook trigger. All three are routes in config, each a

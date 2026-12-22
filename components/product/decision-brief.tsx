@@ -86,7 +86,7 @@ export function Outcome({ b, t, when }: { b: Brief; t: T; when: string }) {
         <>
           <Stamp tone={ACCENT_OUTCOMES.has(d.outcome) ? "accent" : "ink"}>{t(`decide.stamp.${d.outcome}`)}</Stamp>
           {d.choice && <p className="mt-4 text-base font-semibold">{t("decide.choice", { choice: d.choice.label })}</p>}
-          <p className="mt-1 text-sm text-muted-foreground">{t("decide.decidedBy", { manager: d.by === CHAT ? t("decide.byChat") : d.by, time: when })}</p>
+          <p className="mt-1 text-sm text-muted-foreground">{t(d.by_voice ? "decide.decidedByVoice" : "decide.decidedBy", { manager: d.by === CHAT ? t("decide.byChat") : d.by, time: when })}</p>
         </>
       ) : (
         <p className="text-base">{t("decide.lapsed")}</p>

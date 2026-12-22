@@ -2,8 +2,7 @@ import type { AlertToken } from "@/src/config/alert-schema";
 import { needLabel, oneLine } from "@/src/escalation/card";
 import { isWaiting } from "@/src/escalation/machine";
 import type { Escalation } from "@/src/escalation/store";
-import { maskPhones } from "@/src/events/mask";
-import { cardInput, isJudge } from "./cards";
+import { agentLine, cardInput, isJudge } from "./cards";
 import type { Ctx } from "./desk";
 import { fill } from "./texts";
 
@@ -19,12 +18,7 @@ const DAY_MS = 24 * 60 * 60_000;
 
 /** What the alert says about the request: its kind, then the agent's English line unless that is the guest's own text. */
 export function alertWhat(ctx: Ctx, esc: Escalation): string {
-  const plain = (s: string) => oneLine(s).toLowerCase();
-  const own = plain(esc.guest_text);
-  const ask = !esc.ask_en || plain(esc.ask_en) === own ? "" : oneLine(maskPhones(esc.ask_en).replace(/(https?:\/\/|www\.)\S+/gi, ""));
-  const max = ctx.nod.kipps.alert.ask_chars;
-  const short = ask.length > max ? `${ask.slice(0, max - 1).trimEnd()}…` : ask;
-  return [needLabel(esc.priority, esc.type), short].filter(Boolean).join(": ");
+  return [needLabel(esc.priority, esc.type), agentLine(esc, ctx.nod.kipps.alert.ask_chars)].filter(Boolean).join(": ");
 }
 
 /** The webhook body: the contact is the manager; the request travels in the contact's custom fields. */

@@ -114,6 +114,8 @@
           "body": { "phone": "{to}", "phone_number": "{to}", "first_name": "{manager}", "custom_fields": { "nod_ref": "{ref}", "nod_call_script": "{script}" } }
         }
       },
+      "embed": {"enabled": true, "url": "https://app.kipps.ai/iframe-voice-bot/{voicebot}/call", "ask_chars": 120, "on_call_min": 5, "max_per_day": 12, "max_total": 30, "poll_ms": 2500, "linger_ms": 9000, "height_px": 500,
+        "params": {"autocall": "true", "caller_id": "nod-decision-page", "room": "{room}", "last_request": "{ask}", "nod_request": "{call}"} },
       "voicebot_id": "385920a6-9582-4d39-accb-c1c9eaca07a8",
       "campaign_id": "6d484912-7a46-4340-a21a-8c07221a7e1f",
       "credit_use": "voice_call",
@@ -122,7 +124,8 @@
       "decisions": { "approve": "approved", "decline": "declined", "take_over": "taken_over" },
       "replies": { "recorded": "Thank you. Recorded: {decision}. Nod tells the guest now.", "ask_again": "Sorry, please say approve, decline or take over.", "closed": "This request is already closed. Nothing was changed.",
         "none_waiting": "No request is waiting for a spoken answer. Nothing was changed.",
-        "several_waiting": "{n} requests are waiting for a spoken answer, so nothing was recorded. Please decide each one from its card on WhatsApp." }
+        "several_waiting": "{n} requests are waiting for a spoken answer, so nothing was recorded. Please decide each one from its card on WhatsApp.",
+        "no_request": "I cannot tell which request this call is about, so nothing was recorded. Please use the buttons on the page." }
     },
     "alert": {
       "enabled": true,

@@ -8,7 +8,8 @@ import { callWindow, checkTranscript, scoreVoiceTest, untilCallEnd } from "@/src
 import { deskCtx, settle } from "./kipps-fixture";
 
 // F3b: the browser test of the voice agent. The desk runs the real path (a request without a guest number, the ladder, the
-// decision the voice agent sends), then the reader judges it from the same database. The ladder is frozen here.
+// decision the voice agent sends), then the reader judges it from the same database. The ladder is frozen here, and the calls
+// from the decision page are off: this test starts its call in the Kipps dashboard, which names no request.
 
 type Try = Record<string, unknown> & { type: string; booking_code: string };
 const root = new URL("../../", import.meta.url);
@@ -27,7 +28,7 @@ const LADDER: NodConfig["sla"]["ladder"] = [
 const web = (n: NodConfig): NodConfig => ({
   ...n,
   sla: { ...n.sla, ladder: LADDER, voice_enabled: true, runner: "server" },
-  kipps: { ...n.kipps, voice: { ...n.kipps.voice, route: "web_call" } },
+  kipps: { ...n.kipps, voice: { ...n.kipps.voice, route: "web_call", embed: { ...n.kipps.voice.embed, enabled: false } } },
 });
 
 async function openAndWait(minutes: number) {

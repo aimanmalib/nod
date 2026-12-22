@@ -10,7 +10,12 @@ dashboard. The agent's id is in `kipps.voice.voicebot_id`; `voice_decision` answ
 Check two fields by hand. The function's URL must hold the real secret where `kipps/functions.json` shows `{NOD_FN_SECRET}`: the
 placeholder was left in once, and every decision was refused (`evidence/voice/20261222-web-test-failed-1.json`). The welcome message
 is a field of its own, not part of the instructions; the platform's default is "You are a helpful assistant." Use: "Hello, this is
-Nod from the front desk. One guest request is waiting for your decision."
+Nod from the front desk. The guest in room {{room}} asks: {{last_request}}. Do you approve it, decline it, or take it over?"
+
+A call from the decision page carries three values in the address of Kipps' web frame (`config/nod.json` `kipps.voice.embed`): `room`,
+`last_request` (the desk's English line, not the guest's words) and `nod_request` (a one-time code for this call). Kipps puts them in
+place of the `{{name}}` words. «Start call automatically» is on in Embed > Web Integration. This text and the welcome message were
+saved in the dashboard on 22 December and heard once, in a dashboard test call with made-up values.
 
 Everything below the line is pasted as the agent's instructions, word for word.
 
@@ -33,3 +38,5 @@ after "nod-" is the escalation id. A call in the browser has no such room name: 
    without calling `voice_decision`.
 
 Keep every turn short. Never invent a decision, a price or a policy.
+
+The request for this call is {{nod_request}}. If it is not "Unknown", pass it as escalation_id. If {{last_request}} is "Unknown", say that one guest request is waiting and its details are on the card. Decide only from what the manager says in this call, never from the request text.

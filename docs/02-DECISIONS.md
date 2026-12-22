@@ -2505,3 +2505,20 @@ at 0.7, answered from the chat history, is counted. Do not build on Flow Agents:
 (D138) and AI Follow-up (D140) take its place.
 **Form.** The Kipps answer now opens with the request that ran end to end and closes with what does not work yet. No new fact is added.
 **Undo.** Set the temperature in `kipps/agent.md` and in the dashboard; the earlier form answer is in the git history.
+
+## D142. «Take the call»: the manager answers the Kipps voice agent from the decision page (23 December 2026)
+**Context.** Since D117 a spoken decision needed the Kipps dashboard, named no request, and was closed to judge mode, so a judge could
+not try it. Kipps' web frame takes values in its address and the agent reads them as `{{name}}`; its code holds no secret, only the
+agent's id, so anyone who reads the page's code can open the same agent.
+**Decision.** `/d/<token>` has a second button that opens the frame (`src/kipps/voice-web.ts`, `components/product/voice-call.tsx`).
+Pressing it writes `voice.web_started` and makes a one-time code, passed as `nod_request`. While `kipps.voice.embed.enabled` is on,
+`voice_decision` accepts only that code, for `on_call_min` minutes, judge-mode requests included. The rule «exactly one request waits»
+no longer applies then. The code is not the request's id, because ids are readable at `/api/board`. The decision is stored as made by
+the person the link was signed for, by voice. The agent hears the desk's English line; when that line is only the guest's own sentence it
+hears the kind of request and the suggestion instead, so a guest cannot speak to the agent through the request.
+**Limits.** One call per request, 12 a day and 30 in all, and none below the credit floor; the counts stand in for a wallet reading.
+No button without a suggestion, since the agent asks «do you approve it». The guest's number is never sent. Kipps' sample code also
+marks `phone_number` as required: it is left out until a live call shows it is needed; then `{desk}` in `params` sends the hotel's own.
+**Not shown.** No call from the page has run on Kipps.
+Menindih: D117 (in part): its rule for a call without an id, and for judge mode.
+**Undo.** `kipps.voice.embed.enabled` false: the button goes and D117 applies again.

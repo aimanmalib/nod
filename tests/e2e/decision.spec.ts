@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import { en, expectFloor, fn, ms, token, watch } from "./helpers";
 
@@ -137,5 +138,46 @@ test("BM labels, and nothing sticks out at 320 px with a panel open", async ({ p
   await page.getByText(ms.decide.decline, { exact: true }).click();
   await expectFloor(page);
   await shot(page, "ms-320");
+  log.expectClean();
+});
+
+test("Take the call: the frame opens on the tap only, a spoken approve shows without a reload, 320 px holds (T5)", async ({ page, request }) => {
+  const log = watch(page);
+  const voice = JSON.parse(readFileSync("config/nod.json", "utf8")).kipps.voice;
+  const frames: URL[] = [];
+  // Kipps is never called from a test: its frame is replaced by a silent page.
+  await page.route(`${new URL(voice.embed.url).origin}/**`, (r) => {
+    frames.push(new URL(r.request().url()));
+    return r.fulfill({ contentType: "text/html", body: "<!doctype html><title>call</title><p>Test frame</p>" });
+  });
+  const { path } = await roomMove(request);
+  await page.goto(path);
+  const take = page.getByRole("button", { name: en.decide.call });
+  await expect(take).toBeVisible();
+  expect(frames).toHaveLength(0);
+  await shot(page, "call-offer");
+  await take.click();
+  const frame = page.locator(`iframe[title="${en.decide.callFrame}"]`);
+  await expect(frame).toBeVisible();
+  await expect(frame).toHaveAttribute("allow", "microphone; autoplay");
+  await expect.poll(() => frames.length).toBe(1);
+  const size = page.viewportSize()!;
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expectFloor(page);
+  await shot(page, "call-320");
+  await page.setViewportSize(size);
+  await shot(page, "call-on");
+
+  const code = frames[0].searchParams.get("nod_request");
+  const r = await fn(request, "voice_decision", { escalation_id: code, decision: "approve" });
+  expect(r).toMatchObject({ recorded: true });
+  const stamp = page.locator("[data-outcome=approved] [data-stamp]");
+  await expect(stamp).toHaveText(en.decide.stamp.approved);
+  await expect(stamp).toBeInViewport();
+  await expect(frame, "the agent may finish its sentence").toHaveCount(1);
+  await shot(page, "call-done");
+  await expect(frame).toHaveCount(0);
+  expect(frames, "the frame was not loaded twice").toHaveLength(1);
+  await expect(page.getByText(en.decide.decidedByVoice.split("{manager}")[1].split("{time}")[0].trim())).toBeVisible();
   log.expectClean();
 });
