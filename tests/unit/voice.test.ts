@@ -327,7 +327,8 @@ describe("voice records say a call was placed only when a phone route took it (X
   const dir = "evidence/voice";
   const records = readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => ({ f, r: JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) }));
   test("a 2xx from the workflow webhook alone is accepted, not placed", () => {
-    for (const { f, r } of records) {
+    // The browser test (web-test*.json) places no call and has its own checks in voice-web-test.test.ts.
+    for (const { f, r } of records.filter((x) => !x.f.includes("web-test"))) {
       const phone2xx = r.attempts.some((a: { route: string; http: number }) => a.route !== "flow_webhook" && a.http >= 200 && a.http < 300);
       expect(r.placed, f).toBe(phone2xx);
     }

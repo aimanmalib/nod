@@ -2289,3 +2289,14 @@ included, and a reading that notes an answer from the chat history must say whet
 **Consequence.** Later live sessions (the web voice test, the 20-message re-run) should not start in that chat, or their result
 measures its history and not the agent.
 **Undo.** None needed; this records a measurement.
+
+## D124. The browser voice test opens its own request and scores itself from the server (22 December 2026)
+**Context.** The voice step has waited for a call in the browser since D117, and no spoken decision has been recorded from Kipps.
+The test needs one request at the voice step. The old test chat answers from its history (D123), so asking there may open nothing.
+**Decision.** `npm run voice:test -- --open` opens the request through the server's own function route, for a fictional stay and
+without a guest number; the evidence says it did not come from WhatsApp. It refuses while any request waits, since a browser call
+names none. The manager speaks through a recorded text-to-speech clip in a stock voice. The result is read from the server: a pass
+needs the request closed by the voice agent during the call. Only a pass may be named `<date>-web-test.json`; other tries are kept
+as `-web-test-failed-<try>.json`. The two tries use two stays, because a decided request answers the same ask again (D80).
+**Not shown.** A pass. Rehearsed on a copy of the live database with a fake Kipps only.
+**Undo.** Remove the script and the `voice_test` block; the server does not read either.

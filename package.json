@@ -30,6 +30,7 @@
     "kipps:apply": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON kipps/apply.ts",
     "live:sends": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/live-sends.mjs",
     "live:escalation": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/live-escalation.mjs",
+    "voice:test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/voice-web-test.mjs",
     "live:reach": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/function-reach.mjs",
     "live:read": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/live-run-read.mjs",
     "s1:read": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning scripts/s1-read.mjs",

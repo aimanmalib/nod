@@ -44,6 +44,7 @@ Licences were read from each package's `package.json` in `node_modules` at insta
 | File | Made with | Used for |
 |---|---|---|
 | `demo/voice-note/vn-01.ogg` | ElevenLabs text-to-speech, stock premade voice (not anyone's own voice or a copy of one) | the one Hindi guest voice note of the live run (`evidence/live/voice-note-clip.json`) |
+| `demo/voice-test/vt-01.wav` | ElevenLabs text-to-speech, stock premade voice (not anyone's own voice or a copy of one) | the duty manager's one line in the browser test of the voice agent (`evidence/voice/web-test-clip.json`) |
 
 ## Our own earlier code
 

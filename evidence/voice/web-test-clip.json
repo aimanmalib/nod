@@ -1,0 +1,12 @@
+{
+  "id": "vt-01",
+  "made": "2026-12-22T00:31Z",
+  "file": "demo/voice-test/vt-01.wav",
+  "sha256": "7c142280504a5503f37ff8f0c80d828f467e5dd57569386f79bcde660a6c9ec1",
+  "audio": { "codec": "pcm_s16le", "container": "wav", "channels": 1, "sample_rate": 16000, "seconds": 36, "speech": "14.0 s to 15.6 s; silence before and after, so the agent can greet first" },
+  "source": "tts",
+  "speaker": "a stock text-to-speech voice (ElevenLabs premade 'River', model eleven_v3, language en); not the owner's voice nor a copy of anyone's voice",
+  "text": "Yes. Approve it, please.",
+  "round_trip": { "how": "the clip transcribed back by a speech-to-text model (ElevenLabs scribe_v1)", "language": "eng", "text": "Yes. Approve it, please." },
+  "note": "The duty manager's line in the browser test of the voice agent. A browser plays it as the microphone; no phone is used."
+}

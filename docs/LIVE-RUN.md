@@ -155,6 +155,26 @@ text from Kipps is kept. The 20-message score is not changed by the note: each m
 A rate below `target_rate` (95 %) means the agent skips calls on real messages, and the server-side fallback (watching the
 conversation and escalating from Nod) is built next.
 
+## Voice test
+
+One decision spoken to the Kipps voice agent "Nod Duty Call", on the agent's test page in the Kipps dashboard. It runs in a browser:
+no phone number is used and no phone rings. The manager's line is a recorded text-to-speech clip (`demo/voice-test/vt-01.wav`,
+record `evidence/voice/web-test-clip.json`): 14 s of silence while the agent greets, "Yes. Approve it, please.", then silence.
+
+1. Open the request (a fictional stay, no guest number, so no guest is messaged). It refuses while another request waits:
+   `set -a; . state/nod.env; set +a; npm run voice:test -- --open --try 1`. It prints the request id, `call_from` and `end_by`.
+   The request is opened by this script and not from a WhatsApp chat; the evidence says so.
+2. Nobody may decide the request before the call. At or after `call_from`, start the agent's test call in a Chromium started with
+   `--use-fake-ui-for-media-stream --use-fake-device-for-media-stream --use-file-for-fake-audio-capture=<absolute path of the clip>`.
+   End it when the agent has read back the recorded decision, before `end_by`. Note both UTC times.
+3. Copy the transcript to a JSON list of `{ "who": "agent" | "manager", "text": "…" }`, without numbers or links.
+4. Read it back from a copy of the database (above):
+   `npm run voice:test -- --db "$D/nod.db" --id <request id> --call-from <UTC> --call-to <UTC> --transcript <file> --write`.
+
+A pass (the request closed by the voice agent, during the call) writes `evidence/voice/<YYYYMMDD>-web-test.json`; anything else
+writes `<YYYYMMDD>-web-test-failed-<try>.json`. `--try 2` uses the second stay of `config/live-run.json` `voice_test`. Two tries only.
+Checks: `src/live/voice-test.ts`, `tests/unit/voice-web-test.test.ts`.
+
 ## The 20 messages
 
 | # | Language | Guest message | Expected function | Expected outcome |
