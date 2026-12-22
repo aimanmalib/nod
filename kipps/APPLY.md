@@ -20,7 +20,8 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
 
 1. Open app.kipps.ai and sign in. Open **WhatsApp Agents** and create a **WhatsApp AI Agent** named `Nod Desk` (or open it if it
    exists). Screenshot: `01-agent`.
-2. In the agent's settings, set **End Conversation After Inactivity** to `1440`. Save. Screenshot: `02-settings`.
+2. In the agent's settings, set **End Conversation After Inactivity** to `1440`. On the AI tab: Temperature `0.7`, Web Search off,
+   **Enable image understanding** on. Save. Screenshot: `02-settings`.
 3. Open the agent's instructions. Paste everything below the line in `kipps/agent.md`, unchanged, with the «Hotel facts» block and
    its two marker lines. Save. Screenshot: `03-instructions`. A changed fact in `config/` needs `npm run kipps:kb`, then steps 3 and 4 again.
    The «Photos» rule only matters while **Enable image understanding** is on.
@@ -88,6 +89,10 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
       number: the duty manager's. The file holds `{manager}` in its place; never write the number into a file.
    4. Start the campaign, then put its id into `config/nod.json` `kipps.alert.campaign_id`. The server uses its own API key; the
       webhook secret is not needed. `kipps.alert.hours` must match the hours Kipps shows for the campaign.
+
+11. The quiet guest (D140): turn on **AI Follow-up** with the two numbers in `kipps/follow-up.md` and paste the text below its line.
+   Test both ways in judge mode, writing nothing after the request: approve it, and the follow-up must carry the decision; leave
+   it open, and the follow-up must say it is still with the manager. If one claims a decision nobody made, turn AI Follow-up off.
 
 ## After applying
 

@@ -69,6 +69,22 @@ test("U4 / D134: a photo becomes a request, with nothing guessed from it", () =>
   assert.match(photo, /fire, smoke or an injury, rule 6 comes first/);
 });
 
+test("D140: the pasted instructions hold no example decision code an agent could send or repeat", () => {
+  const pasted = read("kipps/agent.md").split("\n---\n")[1];
+  assert.doesNotMatch(pasted, /\b(approve|change|decline)\s+\d/i);
+  const digits = { 4: "four" }[json("config/nod.json").decide_reply.code_digits] ?? String(json("config/nod.json").decide_reply.code_digits);
+  assert.ok(pasted.match(/^13\. .*$/m)[0].includes(`followed by a ${digits}-digit code (any case)`), "rule 13 states the length the server uses");
+});
+
+test("D140: the follow-up asks guest_context first and claims no decision without a function result", () => {
+  const file = read("kipps/follow-up.md");
+  const text = file.slice(file.indexOf("\n---\n") + 5).trim();
+  assert.match(text, /^First call guest_context /);
+  assert.match(text, /Never say a request was approved, declined or done unless a function result says so/);
+  assert.ok(json("kipps/functions.json").functions.some((f) => f.name === "guest_context" && f.gate === null));
+  assert.match(read("kipps/APPLY.md"), /kipps\/follow-up\.md/);
+});
+
 test("agent.md has rules 1 to 13, each naming the functions it needs", () => {
   const agent = read("kipps/agent.md");
   const rules = [...agent.matchAll(/^(\d+)\. /gm)].map((m) => Number(m[1]));

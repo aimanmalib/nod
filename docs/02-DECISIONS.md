@@ -2484,3 +2484,15 @@ the same moment could show the later one's details twice; this is not measured.
 **Decision.** `manager_inbox.links` false leaves out the link and the four-digit code. It stays true until an alert is measured to carry the
 link itself: before that, the list is the only way a manager gets one.
 **Undo.** Set it back to true.
+
+## D140. Kipps' AI Follow-up carries the decision to a quiet guest, and no example code stands in the instructions (22 December 2026)
+**Context.** A guest hears the manager's decision only by writing again: Meta refuses the update template (131042). Kipps can let the agent
+write once more in a chat that has gone quiet, and `guest_context` already returns a decision the guest has not heard (D137).
+**Decision.** AI Follow-up: after 3 minutes, once, with the text in `kipps/follow-up.md`: call `guest_context`, send its `reply` when it has one,
+otherwise say the request is still with the manager. Rule 13 no longer shows example codes («approve 4821»): a code in the instructions is a
+code the agent could send. It says «a four-digit code», and a test ties that to `decide_reply.code_digits`.
+**Limits.** One follow-up: a decision made after it is not told until the guest writes. If a follow-up claims a decision nobody made, the
+switch goes off the same hour.
+**Not shown.** On WhatsApp: the paste, the follow-up, the photo rule (test picture in `demo/photo/`, a drawing) and the alert wait for the
+next live session.
+**Undo.** Turn AI Follow-up off in the dashboard.
