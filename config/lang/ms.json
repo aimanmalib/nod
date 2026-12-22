@@ -78,6 +78,6 @@
     "decide_within": "Jika tiada keputusan dalam {minutes} minit selepas permintaan, tetamu menerima jawapan lalai.",
     "stays_here": "Tetamu sebenar kini akan dilayan oleh seorang petugas dan saya akan berhenti membalas. Anda dalam mod juri, jadi saya kekal di sini: teruskan menguji."
   },
-  "csat": { "thanks": "Terima kasih, penilaian anda telah disimpan.", "ask_again": "Sila balas dengan satu nombor dari 1 (lemah) hingga 5 (sangat baik)." },
+  "csat": { "ask_in_chat": "Bagaimana layanan kami? Balas 1 hingga 5.", "thanks": "Terima kasih, penilaian anda telah disimpan.", "ask_again": "Sila balas dengan satu nombor dari 1 (lemah) hingga 5 (sangat baik)." },
   "fix_check": { "thanks": "Gembira ia sudah berfungsi. Terima kasih kerana memberitahu kami.", "reopened": "Maaf, ia masih belum betul. Saya telah menghantarnya semula kepada pengurus bertugas sebagai segera, dan kami akan memaklumkan anda di sini tidak lama lagi.", "ask_again": "Sila tekan Yes jika ia sudah berfungsi, atau No jika belum." }
 }

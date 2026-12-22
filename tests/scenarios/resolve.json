@@ -12,7 +12,7 @@
       {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0002", "until_time": "18:00"}, "expect": {"result": "refused", "reason": "charged_as_full_night"}}
     ] },
     {"id": "ok-move-ac-same-type", "lang": "hi-Latn", "guest": "AC kharab hai, room badal do", "steps": [
-      {"fn": "request_action", "in": {"type": "room_move", "booking_code": "NOD-0001", "reason": "ac", "desired_room_type": "standard"}, "expect": {"result": "done"}}
+      {"fn": "request_action", "in": {"type": "room_move", "booking_code": "NOD-0001", "reason": "ac"}, "expect": {"result": "done"}}
     ] },
     {"id": "ok-move-water", "lang": "hi", "guest": "बाथरूम में पानी नहीं है, दूसरा कमरा दीजिए", "steps": [
       {"fn": "request_action", "in": {"type": "room_move", "booking_code": "NOD-0002", "reason": "water", "desired_room_type": "standard"}, "expect": {"result": "done"}}

@@ -38,6 +38,14 @@ export function fillFromText(ctx: Ctx, type: EscalationType, f: Fields, input: I
   return f;
 }
 
+/** Fields the type takes from the guest's own stay when nobody named them (config `fill_from_stay`): a guest whose AC died and who
+ * names no room type is asking for a room like the one they have, not for a question back. */
+export function fillFromStay(ctx: Ctx, type: EscalationType, f: Fields, code: string | undefined): void {
+  const booking = code ? (ctx.pms.facts(code, []).booking as Record<string, unknown> | undefined) : undefined;
+  for (const [name, from] of Object.entries(ctx.policy.escalation.types[type].fill_from_stay ?? {}))
+    if (f[name] === undefined || f[name] === null || String(f[name]).trim() === "") f[name] = text(booking?.[from]) || null;
+}
+
 /** The guest's language: what the agent passed, else the booking's, else the fallback file. */
 export function guestLang(ctx: Ctx, input: Input, code: string | undefined) {
   return text(input.lang) || text(input.guest_lang) || (code && ctx.pms.booking(code)?.lang) || ctx.nod.kipps.template_lang_fallback;
@@ -69,6 +77,7 @@ export const requestAction: Fn = (ctx, input) => {
   // already has: that sender is a judge, and is not handed to a person nobody plays (D133).
   const stay = !code && phone && ctx.nod.judge.by_phone ? stayFor(ctx, req, phone, input) : undefined;
   if (stay) req.fields.booking_code = code = stay.booking.code;
+  fillFromStay(ctx, type as EscalationType, req.fields, code);
 
   const now = ctx.now().getTime();
   const load = ctx.rate.load(code, now);
@@ -123,7 +132,7 @@ export const requestAction: Fn = (ctx, input) => {
   };
   const res = outcome();
   if (prior) {
-    const said = answerDecision(ctx, prior, "request_action");
+    const said = answerDecision(ctx, prior, "request_action", res.body.result !== "needs_info");
     res.body.answered_request = prior.id;
     // A judge asking for a person again hears «I stay here» once, not twice.
     const now = typeof res.body.reply === "string" ? res.body.reply : "";

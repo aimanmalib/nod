@@ -23,7 +23,7 @@
     "how": "Cara ia berfungsi: peraturan bertulis hotel mengasingkan setiap permintaan. Dalam peraturan, {name} bertindak. Di luar peraturan, pengurus menerima satu kad berisi permintaan, peraturan dan cadangan, lalu mengetik sekali.",
     "proofTry": "Demo: tanpa log masuk, tanpa nombor telefon, tiada apa dihantar.",
     "replay": "Main semula",
-    "frameLabel": "Tetamu meminta bilik lain di WhatsApp. Pengurus menerima satu kad keputusan, mengetik Luluskan, dan tetamu dimaklumkan.",
+    "frameLabel": "Tetamu meminta daftar keluar lewat di WhatsApp. Pengurus menerima satu kad keputusan, mengetik Luluskan, dan tetamu dimaklumkan.",
     "cardGuest": "Apa yang tetamu tulis",
     "cardManager": "Apa yang pengurus terima"
   },
@@ -432,7 +432,7 @@
     "waiting": {
       "title": "Menunggu pengurus",
       "lead": "Langkah paling awal di atas. Bar ialah tangga susulan: hitam untuk langkah yang sudah diambil, merah untuk yang seterusnya.",
-      "empty": "Tiada apa yang menunggu sekarang. Hantar «judge mode» kepada ejen WhatsApp Nod dan minta tukar bilik, atau",
+      "empty": "Tiada apa yang menunggu sekarang. Hantar «judge mode» kepada ejen WhatsApp Nod dan minta daftar keluar pada 15:00 esok, atau",
       "emptyLink": "cuba di sini",
       "ladder": "Tangga susulan"
     },
@@ -610,7 +610,7 @@
     "videoBody": "Bawah lima minit, dari mesej pertama tetamu hingga penilaian.",
     "qrLabel": "Kod QR: membuka sembang WhatsApp dengan ejen, dengan “judge mode” sudah ditaip",
     "boardChat": "Letakkan permintaan di meja ini sendiri",
-    "boardChatBody": "Hantar “judge mode” dari telefon anda, kemudian minta ejen tukar bilik. Permintaan itu muncul di bawah, dan anda memutuskannya sebagai pengurus."
+    "boardChatBody": "Hantar “judge mode” dari telefon anda, kemudian minta daftar keluar pada 15:00 esok. Permintaan itu muncul di bawah, dan anda memutuskannya sebagai pengurus."
   },
   "faq": {
     "title": "Soalan",

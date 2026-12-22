@@ -146,7 +146,10 @@
     ]
   },
   "web_chat": { "turns_per_visitor_per_day": 20 },
-  "csat": { "delay_min": 10, "template": "nod_csat_{lang}", "template_langs": ["en", "hi"], "draft_langs": ["ta"] },
+  "csat": {
+    "delay_min": 10, "template": "nod_csat_{lang}", "template_langs": ["en", "hi"], "draft_langs": ["ta"],
+    "in_chat": { "enabled": true, "outcomes": ["approved", "changed", "declined"], "skip_types": ["safety", "human_request"], "after_template": true, "open_hours": 24 }
+  },
   "fix_check": {
     "delay_min": 30,
     "template": "nod_fix_check_{lang}",

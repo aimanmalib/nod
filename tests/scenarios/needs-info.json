@@ -5,8 +5,8 @@
     {"id": "info-late-no-time", "lang": "en", "guest": "Can I check out a bit later?", "steps": [
       {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0001"}, "expect": {"result": "needs_info", "missing": ["until_time"]}}
     ] },
-    {"id": "info-move-no-type", "lang": "hi", "guest": "पानी नहीं आ रहा, कमरा बदल दीजिए", "steps": [
-      {"fn": "request_action", "in": {"type": "room_move", "booking_code": "NOD-0002", "reason": "water"}, "expect": {"result": "needs_info", "missing": ["desired_room_type"]}}
+    {"id": "info-late-no-time-hi", "lang": "hi", "guest": "कल देर से चेकआउट करना है", "steps": [
+      {"fn": "request_action", "in": {"type": "late_checkout", "booking_code": "NOD-0002"}, "expect": {"result": "needs_info", "missing": ["until_time"]}}
     ] },
     {"id": "info-waiver-no-amount", "lang": "hi-Latn", "guest": "Minibar ka charge hata do", "steps": [
       {"fn": "request_action", "in": {"type": "fee_waiver", "booking_code": "NOD-0003", "fee": "minibar"}, "expect": {"result": "needs_info", "missing": ["amount", "reason"]}}

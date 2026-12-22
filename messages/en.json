@@ -23,7 +23,7 @@
     "how": "How it works: the hotel's written rules sort every request. Inside the rules, {name} acts. Outside them, the manager gets one card with the request, the rule and a suggestion, and taps once.",
     "proofTry": "Demo: no sign-in, no phone number, nothing is sent.",
     "replay": "Play again",
-    "frameLabel": "A guest asks for another room on WhatsApp. The manager gets one decision card, taps Approve, and the guest is told.",
+    "frameLabel": "A guest asks for a late checkout on WhatsApp. The manager gets one decision card, taps Approve, and the guest is told.",
     "cardGuest": "What the guest wrote",
     "cardManager": "What the manager gets"
   },
@@ -432,7 +432,7 @@
     "waiting": {
       "title": "Waiting for a manager",
       "lead": "Oldest step first. The bar is the follow-up ladder: ink for steps already taken, red for the next one.",
-      "empty": "Nothing waits right now. Send «judge mode» to the Nod WhatsApp agent and ask for a room change, or",
+      "empty": "Nothing waits right now. Send «judge mode» to the Nod WhatsApp agent and ask to check out at 15:00 tomorrow, or",
       "emptyLink": "try it here",
       "ladder": "Follow-up ladder"
     },
@@ -610,7 +610,7 @@
     "videoBody": "Under five minutes, from the guest's first message to the rating.",
     "qrLabel": "QR code: opens the WhatsApp chat with the agent, with “judge mode” typed in",
     "boardChat": "Put a request on this desk yourself",
-    "boardChatBody": "Send “judge mode” from your phone, then ask the agent for a room change. The request appears below, and you decide it as the manager."
+    "boardChatBody": "Send “judge mode” from your phone, then ask to check out at 15:00 tomorrow. The request appears below, and you decide it as the manager."
   },
   "faq": {
     "title": "Questions",

@@ -80,6 +80,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
     Fixed in the server since (D132, with tests): a request that ran out to a person no longer blocks the next one, and guests with the
     same words are told apart by a salted hash of their number. Not yet shown on WhatsApp.
   - lr-04 and lr-19 (room moves) got a question about the room type instead of a move.
+    Fixed in the server since (D137, with tests): no type named means the type the guest has. Not yet shown on WhatsApp.
   - No request was decided. The link of lr-06 was opened, but the request ran out on the judge-mode fast clock before Approve was
     pressed; all six requests expired. The follow-up question was answered that the request was closed. No reply that was read
     claimed an approval; the text of the lr-15 reply was not captured.
@@ -277,6 +278,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   One `nod_csat_en` was sent to the duty manager's test number with the server's body and Kipps answered HTTP 200
   ([send](../evidence/templates/send-20261218.json), D57); no real guest has been asked yet. The guest's number is kept
   across restarts (D92), so a restart no longer skips the question. Malay guests get the English template.
+- **Also in the chat, not yet shown on WhatsApp.** The first answer that carries a manager's decision asks «How did we do? Reply 1 to 5.» in
+  the guest's language (D136). While `csat.in_chat.after_template` is on, a guest whose template did arrive is asked a second time.
 
 ## n8n follow-up flow: checked, not run in n8n
 

@@ -75,7 +75,7 @@ describe("answerQuestion", () => {
     expect(sent[0].body.parameters.body).toEqual([id]);
     // The answer is kept on the request (saved for others or not), so check_status can read it to the guest.
     const st = await runFunction(ctx, "check_status", { escalation_id: id });
-    expect(st.body).toMatchObject({ reply: `${ctx.langs.en.update.learned_intro} Small dogs are welcome.` });
+    expect(st.body).toMatchObject({ reply: `${ctx.langs.en.update.learned_intro} Small dogs are welcome.\n${ctx.langs.en.csat.ask_in_chat}` });
     expect((await runFunction(ctx, "answer_lookup", { question_en: "Can I bring a dog along?" })).body).toMatchObject({ found: true, source: "learned" });
   });
 

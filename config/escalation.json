@@ -11,6 +11,8 @@
     },
     "room_move": {
       "required": ["booking_code", "reason", "desired_room_type"],
+      "fill_from_text": ["reason"],
+      "fill_from_stay": { "desired_room_type": "room_type" },
       "priority": "P2",
       "raise": { "to": "P1", "field": "reason", "in": ["ac", "water", "leak"] },
       "auto": "a clean, free room of the same type",

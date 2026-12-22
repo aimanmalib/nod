@@ -5,6 +5,7 @@ import type { Ctx } from "../desk";
 import { currentStayCode, knownJudgeStay } from "./judge-stay";
 import { statusReply } from "./status";
 import { text, type Input } from "./shape";
+import { textsFor } from "../texts";
 
 // The decision back to the guest in the chat (X2a, KJ26, D80). Kipps sends a WhatsApp message only when the guest writes, and the
 // live runs showed check_status and manager_inbox never reaching this server; request_action and answer_lookup did. So the
@@ -33,8 +34,8 @@ export const hasDecision = (esc: Escalation) => FINAL.has(esc.state) && (Boolean
 
 /** Has the guest been told this request's decision? A manager deciding after an earlier answer (a request that ran out to its
  *  default and was then decided from a card) is news again, so the answer must come after the decision. */
-function told(ctx: Ctx, esc: Escalation): boolean {
-  return [ANSWERED_EVENT, SUPERSEDED_EVENT].some((kind) => {
+export function told(ctx: Ctx, esc: Escalation, kinds = [ANSWERED_EVENT, SUPERSEDED_EVENT]): boolean {
+  return kinds.some((kind) => {
     const at = ctx.store.lastEventAt(esc.id, kind);
     return at !== null && (!esc.decided_at || at >= esc.decided_at);
   });
@@ -52,10 +53,20 @@ export function unansweredDecision(ctx: Ctx, code: string, type?: string): Escal
   return same ?? waiting.sort((a, b) => decidedAt(b).localeCompare(decidedAt(a)))[0] ?? null;
 }
 
-/** Mark the request answered by `fn` and return the guest's sentence about its decision. */
-export function answerDecision(ctx: Ctx, esc: Escalation, fn: string): string {
+/** Mark the request answered by `fn` and return the guest's sentence about its decision, with the rating line under it. Pass
+ *  `rate: false` when the same reply asks the guest something else: the rating then waits for the template. */
+export function answerDecision(ctx: Ctx, esc: Escalation, fn: string, rate = true): string {
   ctx.log.append({ kind: ANSWERED_EVENT, booking_code: esc.booking_code, ref: esc.id, data: { fn, state: esc.state, outcome: esc.outcome } });
-  return statusReply(ctx, esc);
+  return [statusReply(ctx, esc), rate ? ratingLine(ctx, esc) : ""].filter(Boolean).join("\n");
+}
+
+/** «How did we do? Reply 1 to 5.» in the guest's language, once per request a manager decided (T11, D136); "" otherwise. It
+ *  opens the CSAT question, so record_csat takes the number and the template does not ask again. */
+export function ratingLine(ctx: Ctx, esc: Escalation): string {
+  const c = ctx.nod.csat.in_chat;
+  if (!c.enabled || esc.state !== "closed" || c.skip_types.includes(esc.type) || !(c.outcomes as string[]).includes(esc.outcome ?? "")) return "";
+  const q = { escalation_id: esc.id, booking_code: esc.booking_code, guest_lang: esc.guest_lang, due_at: ctx.now().toISOString() };
+  return ctx.csat.askInChat(q, c.after_template) ? textsFor(ctx.langs, esc.guest_lang, ctx.nod.kipps.template_lang_fallback).t.csat.ask_in_chat : "";
 }
 
 /**

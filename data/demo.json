@@ -16,62 +16,62 @@
       "id": "manager",
       "steps": ["asked", "checked", "sent", "decided", "told"],
       "ending": "approved",
-      "booking": { "code": "NOD-1004", "guest": "Kavya S.", "room": "104" },
+      "booking": { "code": "NOD-1004", "guest": "Kavya S.", "room": "203" },
       "lang": "hi-Latn",
-      "ask": "AC kharab hai, room badal do",
-      "ack": "Maaf kijiye. Standard room abhi khaali nahi hai, isliye manager se pooch rahe hain.",
+      "ask": "Kya kal 3 baje tak ruk sakte hain?",
+      "ack": "Maaf kijiye. 12 baje ke baad manager ki haan chahiye, isliye unse pooch rahe hain.",
       "reply": {
-        "approved": "Manager ne approve kar diya: aap usi price par Deluxe room 203 mein shift ho rahe hain, nayi chaabi desk par hai.",
-        "declined": "Manager aapko shift nahi kar paaye: aaj raat koi aur room khaali nahi hai, room 104 ka AC theek karne technician aa raha hai."
+        "approved": "Manager ne approve kar diya: aapka checkout kal 15:00 baje hai, aadhi raat ke kiraye par.",
+        "declined": "Manager iske liye haan nahi kar paaye: kal yeh kamra agle mehmaan ko chahiye. Checkout 11:00 baje hi hai."
       },
       "variants": [
         { "lang": "hi-Latn", "name": "Hinglish" },
         {
           "lang": "hi",
           "name": "हिन्दी",
-          "ask": "एसी ख़राब है, कमरा बदल दीजिए",
-          "ack": "माफ़ कीजिए. अभी कोई स्टैंडर्ड कमरा खाली नहीं है, इसलिए मैनेजर से पूछ रहे हैं.",
+          "ask": "क्या हम कल दोपहर 3 बजे तक रुक सकते हैं?",
+          "ack": "माफ़ कीजिए. 12 बजे के बाद मैनेजर की मंज़ूरी चाहिए, इसलिए उनसे पूछ रहे हैं.",
           "reply": {
-            "approved": "मैनेजर ने मंज़ूरी दे दी है: आप उसी कीमत पर डीलक्स कमरा 203 में जा रहे हैं, नई चाबी डेस्क पर है.",
-            "declined": "मैनेजर इसके लिए सहमत नहीं हो सके: आज रात कोई और कमरा खाली नहीं है, कमरा 104 का एसी ठीक करने एक तकनीशियन आ रहा है."
+            "approved": "मैनेजर ने मंज़ूरी दे दी है: आपका चेकआउट कल 15:00 बजे है, आधी रात के किराए पर.",
+            "declined": "मैनेजर इसके लिए सहमत नहीं हो सके: कल यह कमरा अगले मेहमान को चाहिए. चेकआउट 11:00 बजे ही है."
           }
         },
         {
           "lang": "ta",
           "name": "தமிழ்",
-          "ask": "ஏசி வேலை செய்யவில்லை, அறையை மாற்றுங்கள்",
-          "ack": "மன்னிக்கவும். இப்போது ஸ்டாண்டர்ட் அறை எதுவும் காலியாக இல்லை, அதனால் மேலாளரிடம் கேட்கிறோம்.",
+          "ask": "நாளை மதியம் 3 மணி வரை தங்கலாமா?",
+          "ack": "மன்னிக்கவும். 12 மணிக்குப் பிறகு மேலாளரின் ஒப்புதல் தேவை, அதனால் அவரிடம் கேட்கிறோம்.",
           "reply": {
-            "approved": "மேலாளர் இதற்கு ஒப்புதல் அளித்துள்ளார்: அதே விலையில் டீலக்ஸ் அறை 203-க்கு மாறுகிறீர்கள்; உங்கள் புதிய சாவி வரவேற்பு மேசையில் உள்ளது.",
-            "declined": "மேலாளரால் இதற்கு ஒப்புக்கொள்ள முடியவில்லை: இன்றிரவு வேறு அறை எதுவும் காலியாக இல்லை; அறை 104-இன் ஏசியைச் சரிசெய்ய ஒரு தொழில்நுட்பர் வருகிறார்."
+            "approved": "மேலாளர் இதற்கு ஒப்புதல் அளித்துள்ளார்: உங்கள் செக்-அவுட் நாளை 15:00 மணிக்கு, அரை இரவுக் கட்டணத்தில்.",
+            "declined": "மேலாளரால் இதற்கு ஒப்புக்கொள்ள முடியவில்லை: நாளை இந்த அறை அடுத்த விருந்தினருக்குத் தேவை. செக்-அவுட் 11:00 மணிக்கே."
           }
         },
         {
           "lang": "ms",
           "name": "Bahasa Melayu",
-          "ask": "Penghawa dingin rosak, tolong tukar bilik saya",
-          "ack": "Maaf. Tiada bilik Standard yang kosong sekarang, jadi kami bertanya kepada pengurus bertugas.",
+          "ask": "Boleh kami simpan bilik hingga pukul 3 petang esok?",
+          "ack": "Maaf. Selepas 12 tengah hari perlu kelulusan pengurus bertugas, jadi kami bertanya kepada beliau.",
           "reply": {
-            "approved": "Pengurus meluluskannya: anda berpindah ke bilik Deluxe 203 pada harga yang sama; kunci baharu ada di kaunter.",
-            "declined": "Pengurus tidak dapat bersetuju: tiada bilik lain yang kosong malam ini; juruteknik akan membaiki penghawa dingin di bilik 104."
+            "approved": "Pengurus meluluskannya: daftar keluar anda kini pada 15:00 esok, dengan separuh kadar semalam.",
+            "declined": "Pengurus tidak dapat bersetuju: bilik itu diperlukan untuk tetamu seterusnya esok. Daftar keluar kekal 11:00."
           }
         }
       ],
       "card": {
-        "asks": "Change room, the AC in 104 is broken",
-        "tried": "No clean Standard room is free tonight",
-        "policy": "A free upgrade needs a manager",
-        "suggested": "Deluxe 203 at the Standard price"
+        "asks": "Stay in room 203 until 15:00 tomorrow",
+        "tried": "Offered checkout at 12:00",
+        "policy": "12:00 to 16:00 needs the duty manager",
+        "suggested": "15:00 for half a night's rate"
       }
     },
     {
       "id": "auto",
       "steps": ["asked", "checked", "told"],
       "ending": "auto",
-      "booking": { "code": "NOD-1007", "guest": "Daniel R.", "room": "201" },
-      "lang": "en",
-      "ask": "Can we check out at 11:30 tomorrow?",
-      "reply": { "auto": "Yes. Checkout for room 201 is now 11:30 tomorrow, no extra charge." }
+      "booking": { "code": "NOD-1007", "guest": "Daniel R.", "room": "103" },
+      "lang": "hi-Latn",
+      "ask": "AC kharab hai, room badal do",
+      "reply": { "auto": "Ho gaya: kripya room 104 mein chale jaiye, nayi chaabi desk par hai." }
     },
     {
       "id": "silent",
@@ -110,13 +110,13 @@
   },
   "contact": {
     "booking_code": "NOD-1004",
-    "room": "104",
+    "room": "203",
     "guest_lang": "hi-Latn",
-    "last_request": "room_move",
+    "last_request": "late_checkout",
     "request_status": "approved",
     "csat": "5",
     "stage": "closed",
-    "tag": "nod:room_move:approved"
+    "tag": "nod:late_checkout:approved"
   },
   "route": [
     { "id": "ask", "from": "whatsapp", "to": "kipps" },

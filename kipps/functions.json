@@ -213,13 +213,13 @@
     {
       "name": "record_csat",
       "gate": null,
-      "description": "Save the guest's rating after the satisfaction question (template nod_csat). Call when the guest answers it with one number from 1 to 5. A low rating sends the request back to the duty manager (reopened: true, message_hint says so).",
+      "description": "Save the guest's rating. Call when the guest answers a rating question with one number from 1 to 5: the line «How did we do? Reply 1 to 5.» under a manager's decision, or the message nod_csat. recorded: false means no question was open, so the number is not a rating. A low rating sends the request back to the duty manager (reopened: true, message_hint says so).",
       "parameters": [
         {
           "name": "escalation_id",
           "type": "string",
-          "required": true,
-          "description": "The request id named in the satisfaction question."
+          "required": false,
+          "description": "The request id, only when the question names one. Leave it out otherwise: the newest open question of this phone is used."
         },
         {
           "name": "score",
@@ -429,7 +429,7 @@
     {
       "name": "guest_context",
       "gate": null,
-      "description": "Call it whenever a guest writes without a booking code: on the first message of a chat, and every time they ask how an earlier request went («any update?»), even if this chat already shows an answer. It returns what the hotel saved on this guest's Kipps contact: room, language and request stage. Never returns the booking code; anything about the booking still needs lookup_booking.",
+      "description": "Call it whenever a guest writes without a booking code: on the first message of a chat, and every time they ask how an earlier request went («any update?»), even if this chat already shows an answer. It returns what the hotel saved on this guest's Kipps contact: room, language and request stage. When a manager has decided and the guest has not heard it yet, it also returns the decision as `reply`: send that first. Never returns the booking code; anything about the booking still needs lookup_booking.",
       "parameters": [
         {
           "name": "phone",
@@ -442,7 +442,10 @@
         "result (returning, new, unknown, no_phone)",
         "room",
         "guest_lang",
-        "stage"
+        "stage",
+        "reply (the manager's decision, once)",
+        "answered_request",
+        "decision"
       ]
     }
   ]

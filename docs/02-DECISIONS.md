@@ -2436,3 +2436,31 @@ detail is written anywhere in the repository. `docs/KIPPS-FEEDBACK.md` gets row 
 the 19 December score; both stay in `evidence/` and `docs/LIMITS.md`.
 **Held by.** `tests/unit/form-sources.test.ts`.
 **Undo.** Revert the commit; no code changed.
+
+## D136. The rating question stands under the manager's decision (22 December 2026)
+**Context.** The rating question went out only as the template `nod_csat_<lang>`. Kipps accepted those sends and Meta refused every one read
+back (131042), so no guest was ever asked. The decision itself does reach the guest, in the chat, when the guest writes.
+**Decision.** The first time a chat answer carries a manager's decision, one more line asks for a rating: «How did we do? Reply 1 to 5.», from
+`config/lang/*.json`. All four ways back do it: `request_action`, `answer_lookup`, `check_status`, `guest_context`. The server opens the
+question at that moment, so the template does not follow. `record_csat` no longer needs a request id: a bare number answers the sender's
+newest question still open, asked within `csat.in_chat.open_hours` (24). With no such question the number is not a rating.
+**Not asked.** After a safety report or a request for a person, after a takeover, after a request nobody decided, and in a reply that asks
+the guest for a missing detail (a number there would mean something else); the template still follows in that last case.
+**Limits.** When the template was accepted first, the chat asks all the same (`csat.in_chat.after_template`). Once Meta delivers, that is a
+second question for some guests: set it to false then. Hinglish has no text file and gets the English line.
+**Not shown.** On WhatsApp: it waits for the next deploy and paste. Tests: `tests/unit/chat-rating.test.ts`.
+**Undo.** `csat.in_chat.enabled` false.
+
+## D137. A room move without a room type means the same type, and guest_context tells the decision (22 December 2026)
+**Context.** The first example on the site, «AC kharab hai, room badal do», was answered with a question about the room type (lr-04, lr-19).
+On 22 December a judge-mode request was approved; the guest asked for news, the agent called `guest_context`, and the guest heard that
+the request had been closed, not that it was approved.
+**Decision.** A type can take a field from the guest's own stay (`fill_from_stay` in `config/escalation.json`): `room_move` takes the room type
+of the booking, and its reason from the guest's words. `guest_context` returns a decision the guest has not heard as `reply`, once, and
+rule 12 sends it first. With two decided requests it tells one per call, the newest first.
+**The story changes with it.** Room 104 is free in the sandbox, so the broken-AC message is settled without a manager. `/stage`, `/try` and
+the home page show it as «rules cover it»; the request that goes to the manager is a checkout at 15:00. The sandbox was not changed to
+keep the old story. The language examples in rule 1 no longer say that a manager is being asked.
+**Limits.** A guest who wants a different type must say so. The recorded video and deck keep the real chat of 19 December until they are cut again.
+**Not shown.** On WhatsApp. Tests: `tests/unit/room-move-stay.test.ts`, red on the earlier code.
+**Undo.** Remove `fill_from_stay` and `fill_from_text` from `room_move`, revert `src/kipps/functions/context.ts` and `data/demo.json`.

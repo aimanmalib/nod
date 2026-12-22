@@ -6,7 +6,7 @@ import { contactTag } from "../contacts";
 import { isJudge } from "../cards";
 import { guestUpdateText } from "../effect";
 import { bad, ok, text, type Fn } from "./shape";
-import { ANSWERED_EVENT, hasDecision } from "./answered";
+import { ANSWERED_EVENT, answerDecision, hasDecision, told } from "./answered";
 
 // check_status(escalation_id | booking_code, lang): where a request stands, in words for the guest. `handover: true` when a
 // manager took it over or the card could not be delivered (the agent hands the chat to a person), never in judge mode. `contact_tag` once the
@@ -38,8 +38,7 @@ export const checkStatus: Fn = (ctx, input) => {
   const handover = !isJudge(ctx, esc.booking_code) && (esc.outcome === "taken_over" || ctx.store.hasEvent(esc.id, "kipps.handover"));
   // A decided request is answered here as well (X2a): `answered_request` names it, and the first such answer is marked.
   const decided = hasDecision(esc);
-  if (decided && !ctx.store.hasEvent(esc.id, ANSWERED_EVENT))
-    ctx.log.append({ kind: ANSWERED_EVENT, booking_code: esc.booking_code, ref: esc.id, data: { fn: "check_status", state: esc.state, outcome: esc.outcome } });
+  const reply = decided && !told(ctx, esc, [ANSWERED_EVENT]) ? answerDecision(ctx, esc, "check_status") : statusReply(ctx, esc);
   return ok({
     ...(decided ? { answered_request: esc.id } : {}),
     found: true,
@@ -50,7 +49,7 @@ export const checkStatus: Fn = (ctx, input) => {
     choice: esc.choice,
     waiting: isDecidable(esc.state, esc.outcome),
     handover,
-    reply: statusReply(ctx, esc),
+    reply,
     contact_tag: contactTag(ctx.nod.kipps.contacts, esc),
   });
 };

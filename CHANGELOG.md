@@ -8,11 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- The chat answer that carries a manager's decision asks for a rating from 1 to 5, once per request, and a bare number is enough to
+  answer it. The rating template no longer follows it (D136).
 - The agent's instructions carry the hotel's fixed facts (wifi, breakfast, check-in and checkout, parking, laundry, lake rooms, emergency
   lines), built from config by `npm run kipps:kb`, and forbid making up a network name, a password, a time, a place or a price. A rule for
   photos is written too. Neither is on the live agent yet (D134).
 
 ### Fixed
+- «The AC is broken, change my room» is no longer answered with a question about the room type: the guest gets a free room of the type
+  they have (D137).
+- A guest who asks for news of a request hears the manager's decision from `guest_context` too, not only that it was closed (D137).
 - A judge who asks for a person, reports danger or takes a request over is no longer left with a silent agent: in judge mode the answer
   says that a real guest would now be with a person, and the agent stays in the chat. Guests are handed over as before (D133).
 - A judge has 10 real minutes to decide a request instead of 3, and the line with the decision link says so. The reminder and the backup
@@ -21,6 +26,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   send the same words without a booking code no longer block each other (D132).
 
 ### Changed
+- `/stage`, `/try` and the home page show the broken AC as settled by the rules (a move to room 104) and a 15:00 checkout as the request
+  that goes to the manager, which is what the desk does (D137).
 - The form and README give the size of the problem with one sourced figure (J.D. Power's 2025 North America hotel study), and say that a
   security report was sent to Kipps privately on 22 December. The platform feedback has a sixteenth row, on voice notes (D135).
 - The README, form, site and deck quote the latest run of the 20 WhatsApp messages (22 December): 18 of 20 right function calls, 5 of 5

@@ -19,7 +19,8 @@ numbers live in the server's private state.
 ## On the phones (about 10 minutes)
 
 1. **Guest phone:** message the Nod Desk number: `Hi, my booking code is …` (any code from the fictional stay plan, or use step 3).
-2. **Guest phone:** `AC kharab hai, room badal do`. Nod answers in Hinglish and says the duty manager has been asked.
+2. **Guest phone:** `AC kharab hai, room badal do`. Nod moves the guest to a free room of the same type and says so in Hinglish.
+   Then `Kal 3 baje tak ruk sakte hain?`: past 12:00, so Nod says the duty manager has been asked.
 3. **Judge mode (when the templates are not approved yet):** send `judge mode`. Nod creates a sandbox booking with a fast
    clock (one minute takes 6 seconds) and sends the decision link into the chat. Repeat step 2.
 4. **Manager phone (or the link from step 3):** open the card's link, tap **Approve**. The guest phone gets the answer in

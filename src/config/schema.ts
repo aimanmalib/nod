@@ -148,6 +148,16 @@ export const nodSchema = z.object({
     template: z.string().regex(/^[a-z0-9_]*\{lang\}[a-z0-9_]*$/, "a template name with {lang}"),
     template_langs: z.array(z.string().min(2)).min(1),
     draft_langs: z.array(z.string().min(2)),
+    /** The same question as one line under the manager's decision, the first time the chat carries it (T11, D136). */
+    in_chat: z.object({
+      enabled: z.boolean(),
+      outcomes: z.array(z.enum(["approved", "changed", "declined"])).min(1),
+      skip_types: z.array(id),
+      /** Ask in the chat although the template was accepted by Kipps: on while Meta refuses to deliver it (error 131042). */
+      after_template: z.boolean(),
+      /** How long a bare 1–5 without a request id still answers the question. */
+      open_hours: z.number().positive(),
+    }),
   }),
   /** Event follow-up after an approved fix: «Is it working now?» with Yes / No quick replies (JG8). */
   fix_check: z.object({
@@ -241,6 +251,7 @@ export const escalationSchema = z.object({
       required: z.array(id),
       // Fields taken from the guest's own words when the agent leaves them empty, so the desk never asks for them (X3a).
       fill_from_text: z.array(id).optional(),
+      fill_from_stay: z.record(id, id).optional(),
       priority,
       raise: z.object({ to: priority, field: id, in: z.array(id).min(1) }).optional(),
       auto: z.string().min(1).nullable(),
@@ -299,7 +310,7 @@ export const guestLangSchema = z.object({
   answer: z.object({ none: text }),
   judge: z.object({ intro: text, auto_intro: text, decide_here: text, decide_within: text, stays_here: text }),
   /** record_csat: thanks for the 1–5 answer, or ask again when it was not one number from 1 to 5. */
-  csat: z.object({ thanks: text, ask_again: text }),
+  csat: z.object({ ask_in_chat: text, thanks: text, ask_again: text }),
   /** record_fix_check: the answer to «Is it working now?»; `reopened` when No sends the request back to a manager. */
   fix_check: z.object({ thanks: text, reopened: text, ask_again: text }),
 });

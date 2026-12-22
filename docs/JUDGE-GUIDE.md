@@ -7,8 +7,8 @@ account, a key or a phone number. The hotel, its guests and their bookings are f
 
 | Minute | Do this | What you should see |
 |---|---|---|
-| 1 | Open [nod.sasateguh.com/stage](https://nod.sasateguh.com/stage), story «Manager says yes», press **Play** | A Hinglish guest asks to change rooms; the rules cannot settle it; the manager's card appears; one tap; the guest is told in Hinglish; the board counts it |
-| 2 | Same page, story «Rules cover it» | The request is settled by the hotel's rules; the manager's phone stays quiet |
+| 1 | Open [nod.sasateguh.com/stage](https://nod.sasateguh.com/stage), story «Manager says yes», press **Play** | A Hinglish guest asks to stay until 15:00; past 12:00 the rules need the manager; the manager's card appears; one tap; the guest is told in Hinglish; the board counts it |
+| 2 | Same page, story «Rules cover it» | «AC kharab hai, room badal do» is settled by the hotel's rules: the guest is moved to room 104, and the manager's phone stays quiet |
 | 3 | Same page, story «Nobody answers» | A Malay guest asks for a refund; the manager is reminded, the backup is paged, and the guest is told the request stays open until office hours, the fallback the refund rule names |
 | 4 | Open [/try](https://nod.sasateguh.com/try) and play the manager | You approve or decline; the reply the guest gets changes with your decision |
 | 5 | Open [/settings](https://nod.sasateguh.com/settings) | The rules, ladder minutes and texts that drive all of the above, read from `config/` |
