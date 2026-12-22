@@ -2410,3 +2410,17 @@ the fast clock. The line with the decision link names the minutes.
 until the next «judge mode». Hinglish has no text file and gets the English sentence; the agent puts it in the guest's words (D-N10).
 **Not shown.** On WhatsApp: the rules are not pasted yet and the server waits for the next deploy. Tests: `tests/unit/judge-person.test.ts`.
 **Undo.** Revert the commit and paste the earlier rules 6 and 7; no stored data changes shape.
+
+## D134. The hotel's fixed facts stand in the agent's instructions (22 December 2026)
+**Context.** In the run of 22 December the agent answered a wifi and a breakfast question without calling `answer_lookup`, and made up a
+network name, a password and a place (lr-02, lr-03, `evidence/live/20261222-rerun20-outcomes.json`). The knowledge base held the right
+answers, but the agent did not use them.
+**Decision.** `npm run kipps:kb` writes a «Hotel facts» block between two markers in `kipps/agent.md`: check-in and checkout, every
+frequent question of the property and the emergency lines. The source is the property file that `config/nod.json` names, the same one as
+the knowledge base. Rule 4 still calls `answer_lookup` first; the block is a net for an answer that skips the call. It allows a hotel fact only
+from that result or the block. Rule 6 takes the emergency lines from the block. A test fails when config and block differ.
+**Photos.** One more rule turns a guest's photo into a request with what it shows and forbids guessing a cause, a price or a repair time;
+fire, smoke or an injury goes to rule 6. It has an effect only when image understanding is switched on in the dashboard.
+**Cost.** Every fact added to config lengthens the instructions. Room prices and policies stay in the knowledge base and the functions.
+**Not shown.** On WhatsApp: the instructions are not pasted yet.
+**Undo.** Remove the block, its markers and the sentences in rules 2, 4 and 6, and paste the earlier text; the server did not change.

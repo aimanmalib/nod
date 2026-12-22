@@ -74,6 +74,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   - lr-02 (wifi, English) and lr-03 (breakfast, Hindi) were answered without a function call, and both answers were wrong: a network
     name and a password the hotel does not have, and the dining area instead of the roof terrace. The same two questions in Malay
     and Hinglish (lr-12, lr-17) called `answer_lookup` and were right. An answer that skips the server cannot be trusted.
+    Since then the instructions carry the hotel's fixed facts, built from config, and forbid making any up (D134). Not yet tried on WhatsApp.
   - lr-20 (a guest asks for a person) called the right function but was not handed over: the server took it for a repeat of the same
     sentence sent without a booking code on 20 December, whose request had expired, and said the manager already had it.
     Fixed in the server since (D132, with tests): a request that ran out to a person no longer blocks the next one, and guests with the

@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { build } from "../scripts/kipps-kb.mjs";
+import { build, hotelFacts, withFacts } from "../scripts/kipps-kb.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", "..");
 const read = (p) => readFileSync(join(root, p), "utf8");
@@ -28,6 +28,45 @@ test("knowledge carries the emergency lines and every FAQ answer", () => {
   assert.ok(kb.includes(p.emergency.national_line) && kb.includes(p.emergency.front_desk));
   for (const f of p.faq) assert.ok(kb.includes(f.answer_en), f.topic);
   assert.match(kb, /fictional/);
+});
+
+test("U5 / D134: the pasted instructions carry the hotel facts of config, and a changed config makes them out of date", () => {
+  // 22 Dec: the live agent answered the wifi and breakfast questions without a call and made up a network, a password and a place
+  // (evidence/live/20261222-rerun20-outcomes.json, lr-02 and lr-03).
+  const p = json(`config/property.${json("config/nod.json").property}.json`);
+  const agent = read("kipps/agent.md");
+  const pasted = agent.slice(agent.indexOf("\n---\n") + 5);
+  assert.ok(pasted.includes(hotelFacts(p)), "the block stands in the pasted part");
+  const block = pasted.match(/<!-- hotel-facts:start -->\n([\s\S]*?)<!-- hotel-facts:end -->/)[1];
+  for (const fact of [p.times.checkin, p.times.checkout, p.emergency.front_desk, p.emergency.national_line, ...p.faq.map((f) => f.answer_en)])
+    assert.ok(block.includes(fact), fact);
+  for (const topic of ["wifi", "breakfast", "parking"]) assert.ok(p.faq.some((f) => f.topic === topic), topic);
+  assert.equal(withFacts(agent, p), agent, "up to date");
+  const late = structuredClone(p);
+  late.times.checkout = "10:15";
+  assert.notEqual(withFacts(agent, late), agent, "one changed time is noticed");
+  const moved = structuredClone(p);
+  moved.faq[0].answer_en = "Costs $& and $1.";
+  assert.ok(withFacts(agent, moved).includes("Costs $& and $1."), "config text is copied as it is");
+  assert.throws(() => withFacts("no markers", p), /markers/);
+});
+
+test("U5 / D134: rule 4 keeps answer_lookup first and forbids made-up facts; rule 6 gives the emergency lines of the block", () => {
+  const agent = read("kipps/agent.md");
+  const rule = (n) => agent.match(new RegExp(`^${n}\\. .*$`, "m"))[0];
+  assert.match(rule(4), /^4\. For questions call `answer_lookup` first\./);
+  assert.match(rule(4), /only from its result or from «Hotel facts» below/);
+  assert.match(rule(4), /never make up a network name, a password/);
+  assert.match(rule(2), /also «Hotel facts» below/);
+  assert.match(rule(6), /emergency lines from «Hotel facts» below/);
+});
+
+test("U4 / D134: a photo becomes a request, with nothing guessed from it", () => {
+  const agent = read("kipps/agent.md");
+  const photo = agent.slice(agent.indexOf("\n---\n") + 5).match(/^Photos: .*$/m)[0];
+  assert.match(photo, /call `request_action` with what the photo shows in `ask_en`/);
+  assert.match(photo, /Never guess a cause, a price or a repair time from a photo/);
+  assert.match(photo, /fire, smoke or an injury, rule 6 comes first/);
 });
 
 test("agent.md has rules 1 to 13, each naming the functions it needs", () => {

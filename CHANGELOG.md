@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- The agent's instructions carry the hotel's fixed facts (wifi, breakfast, check-in and checkout, parking, laundry, lake rooms, emergency
+  lines), built from config by `npm run kipps:kb`, and forbid making up a network name, a password, a time, a place or a price. A rule for
+  photos is written too. Neither is on the live agent yet (D134).
+
 ### Fixed
 - A judge who asks for a person, reports danger or takes a request over is no longer left with a silent agent: in judge mode the answer
   says that a real guest would now be with a person, and the agent stays in the chat. Guests are handed over as before (D133).

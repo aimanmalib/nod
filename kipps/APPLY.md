@@ -21,8 +21,9 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
 1. Open app.kipps.ai and sign in. Open **WhatsApp Agents** and create a **WhatsApp AI Agent** named `Nod Desk` (or open it if it
    exists). Screenshot: `01-agent`.
 2. In the agent's settings, set **End Conversation After Inactivity** to `1440`. Save. Screenshot: `02-settings`.
-3. Open the agent's instructions. Paste everything below the line in `kipps/agent.md`, unchanged. Save. Screenshot:
-   `03-instructions`.
+3. Open the agent's instructions. Paste everything below the line in `kipps/agent.md`, unchanged, with the «Hotel facts» block and
+   its two marker lines. Save. Screenshot: `03-instructions`. A changed fact in `config/` needs `npm run kipps:kb`, then steps 3 and 4 again.
+   The «Photos» rule only matters while **Enable image understanding** is on.
 4. Open the agent's knowledge base. Add `kipps/knowledge/udaipur.md` (upload the file, or paste its text as one document named
    `udaipur`). Remove any older copy. Screenshot: `04-knowledge`.
 5. Open **Function Call** and add one **API Function** for each entry of `kipps/functions.json` whose `gate` is `null`

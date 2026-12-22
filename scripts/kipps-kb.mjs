@@ -1,5 +1,6 @@
 // Builds what the Kipps dashboard is given from the one source of truth in config/ (PRD §5.2, §5.4, §5.5):
 //   kipps/knowledge/<property>.md   the agent's knowledge base, from config/property.<id>.json (every enabled property)
+//   kipps/agent.md                  only its «Hotel facts» block, from the property config/nod.json names (D134)
 //   kipps/templates/<name>.json     WhatsApp templates (UTILITY), from config/nod.json card + config/lang/<lang>.json template
 //   node scripts/kipps-kb.mjs           write the files
 //   node scripts/kipps-kb.mjs --check   exit 1 when a file is missing or differs (npm test runs it)
@@ -52,6 +53,26 @@ export function knowledge(p) {
     "",
   ];
   return lines.join("\n");
+}
+
+const FACTS = /(<!-- hotel-facts:start -->\n)[\s\S]*?(<!-- hotel-facts:end -->)/;
+
+/** The fixed facts the agent carries in its instructions, so an answer given without `answer_lookup` still has the real ones (D134). */
+export function hotelFacts(p) {
+  return [
+    `Hotel facts (${p.name}):`,
+    "",
+    `- Check-in from ${p.times.checkin}. Checkout by ${p.times.checkout}.`,
+    ...p.faq.map((f) => `- ${f.question_en} ${f.answer_en}`),
+    `- Emergency: ${p.emergency.front_desk} National emergency number: ${p.emergency.national_line}.`,
+    "",
+  ].join("\n");
+}
+
+/** agent.md with the text between its two markers replaced; everything else in the file is written by hand. */
+export function withFacts(agent, p) {
+  if (!FACTS.test(agent)) throw new Error("kipps/agent.md has no hotel-facts markers");
+  return agent.replace(FACTS, (_, start, end) => start + hotelFacts(p) + end);
 }
 
 const params = (body) => new Set(body.match(/\{\{\d+\}\}/g) ?? []).size;
@@ -112,6 +133,7 @@ export function build() {
     if (p.enabled) files[`kipps/knowledge/${p.id}.md`] = knowledge(p);
   }
   const nod = read("config/nod.json");
+  files["kipps/agent.md"] = withFacts(readFileSync(join(root, "kipps/agent.md"), "utf8"), read(`config/property.${nod.property}.json`));
   const langs = Object.fromEntries([...nod.kipps.template_langs, ...nod.kipps.draft_langs].map((l) => [l, read(`config/lang/${l}.json`)]));
   for (const [name, text] of Object.entries(templates(nod, langs))) files[`kipps/templates/${name}.json`] = text;
   return files;
