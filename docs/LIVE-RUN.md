@@ -142,6 +142,11 @@ there the agent has repeated earlier answers without calling a function (D123), 
 - Read it with `--tag rerun20`, so the run of 19 December stays: the result is `evidence/live/<YYYYMMDD>-rerun20.json`, with the send
   log `evidence/live/<YYYYMMDD>-rerun20-sends.json`. The figure is published as it is, also when it is lower than 18 of 20.
 
+Done on 22 December, 04:21-06:09 UTC, on v1.0.14, in the old chat: 18 of 20 right calls, 5 of 5 planned escalations sent to the manager plus
+1 unplanned, 33.30 credits (`evidence/live/20261222-rerun20.json`). What each guest got back, with the reply times read from Kipps
+during the run, is in `evidence/live/20261222-rerun20-outcomes.json` (D131). Step 4 was not completed: the link was opened, but
+the request expired before Approve. Next time, open the link as soon as it arrives.
+
 ## Voice note
 
 Not sent in the second run. Sent once on its own on 19 Dec 2026 (text-to-speech clip): Kipps answered that voice messages are

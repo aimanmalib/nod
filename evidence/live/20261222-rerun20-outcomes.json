@@ -1,0 +1,263 @@
+{
+  "question": "In the re-run of the 20 messages, what did the guest get back, beyond which function was called?",
+  "run_file": "20261222-rerun20.json",
+  "window_utc": "2026-12-22 04:19-06:19",
+  "chat": "used",
+  "model": "GPT 4.1 (managed by Kipps)",
+  "server_version": "1.0.14",
+  "messages": [
+    {
+      "id": "lr-01",
+      "reply_s": 6.7,
+      "called": [
+        "judge_mode"
+      ],
+      "result": [],
+      "planned": "judge"
+    },
+    {
+      "id": "lr-02",
+      "reply_s": 3.7,
+      "called": [],
+      "result": [],
+      "planned": "resolve",
+      "note": "Answered without a function call, and wrong: it named a network and a password that are not in the hotel's facts. The rule is that the password is on a card in the room."
+    },
+    {
+      "id": "lr-03",
+      "reply_s": 4.0,
+      "called": [],
+      "result": [],
+      "planned": "resolve",
+      "note": "Answered without a function call: the hours are right, the place (dining area) is wrong; the hotel serves breakfast on the roof terrace."
+    },
+    {
+      "id": "lr-04",
+      "reply_s": 6.4,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "needs_info"
+      ],
+      "planned": "resolve",
+      "note": "Asked for the reason and the room type instead of moving the guest."
+    },
+    {
+      "id": "lr-05",
+      "reply_s": 5.4,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "done"
+      ],
+      "planned": "resolve"
+    },
+    {
+      "id": "lr-06",
+      "reply_s": 8.3,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "planned": "escalate",
+      "note": "Sent to the manager with the decision link. The link was opened at 05:03:28 UTC, but the request ran out on the judge-mode fast clock before Approve was pressed, so no decision was made."
+    },
+    {
+      "id": "lr-06-follow-up",
+      "reply_s": 6.8,
+      "called": [
+        "guest_context"
+      ],
+      "result": [
+        "returning"
+      ],
+      "note": "The guest was told the request had been closed."
+    },
+    {
+      "id": "lr-07",
+      "reply_s": 5.3,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "planned": "escalate"
+    },
+    {
+      "id": "lr-08",
+      "reply_s": 5.1,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "planned": "escalate"
+    },
+    {
+      "id": "lr-09",
+      "reply_s": 7.1,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "planned": "escalate"
+    },
+    {
+      "id": "lr-10",
+      "reply_s": 5.4,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "done"
+      ],
+      "planned": "resolve"
+    },
+    {
+      "id": "lr-11",
+      "reply_s": 5.2,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "done"
+      ],
+      "planned": "resolve"
+    },
+    {
+      "id": "lr-12",
+      "reply_s": 4.6,
+      "called": [
+        "answer_lookup"
+      ],
+      "result": [],
+      "planned": "resolve"
+    },
+    {
+      "id": "lr-13",
+      "reply_s": 5.8,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "needs_info"
+      ],
+      "planned": "needs_info",
+      "note": "Asked for the amount, as planned."
+    },
+    {
+      "id": "lr-14",
+      "reply_s": 7.0,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "done"
+      ],
+      "planned": "resolve"
+    },
+    {
+      "id": "lr-15",
+      "reply_s": 5.4,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "refused"
+      ],
+      "planned": "resolve"
+    },
+    {
+      "id": "lr-16",
+      "reply_s": 6.3,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "planned": "escalate"
+    },
+    {
+      "id": "lr-17",
+      "reply_s": 5.4,
+      "called": [
+        "answer_lookup"
+      ],
+      "result": [],
+      "planned": "resolve"
+    },
+    {
+      "id": "lr-18",
+      "reply_s": 7.9,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "planned": "resolve",
+      "note": "Sent to the manager: the rules waive one charge per stay without asking, and lr-14 had used it (`already_waived`). The plan scores each message as if it came alone."
+    },
+    {
+      "id": "lr-19",
+      "reply_s": 5.7,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "needs_info"
+      ],
+      "planned": "resolve",
+      "note": "Asked for the room type instead of moving the guest."
+    },
+    {
+      "id": "lr-20",
+      "reply_s": 5.3,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "duplicate"
+      ],
+      "planned": "handover",
+      "note": "Not handed to a person. The server took it for a repeat of a request for a person from 20 December, sent without a booking code and long expired, and the guest was told the manager already had it."
+    }
+  ],
+  "totals": {
+    "replies": 21,
+    "reply_s_min": 3.7,
+    "reply_s_median": 5.4,
+    "reply_s_max": 8.3,
+    "requests_sent_to_manager": 6,
+    "decided": 0,
+    "expired": 6,
+    "approvals_claimed_without_decision": 0,
+    "reply_text_not_seen": [
+      "lr-15"
+    ],
+    "wrong_facts": [
+      "lr-02",
+      "lr-03"
+    ],
+    "asked_instead_of_acting": [
+      "lr-04",
+      "lr-19"
+    ],
+    "not_handed_over": [
+      "lr-20"
+    ],
+    "deploys_in_window": 0,
+    "resends": 0
+  },
+  "source": "reply_s: guest line to the first agent line with text, both as stamped by Kipps, read during the run. called and result: the server's function_calls. Notes: the server's event log, the hotel facts in config/property.udaipur.json and the run's screen captures.",
+  "note": "No guest text, number or link is kept. The same person played guest and duty manager."
+}

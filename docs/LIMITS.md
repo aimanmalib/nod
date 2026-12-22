@@ -66,6 +66,21 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   requests that needed the manager three reached the list: lr-07 (refund, Hindi) and lr-08 did not. lr-18 (a laundry charge,
   Malay) went up although the rules cover it. After fixes lr-07, lr-08, lr-15 and lr-20 were asked again on 20 December and all
   four got the right call (`evidence/live/20261220-rerun.json`).
+- **The 20 messages again (22 December, 04:21-06:09 UTC, v1.0.14).** 18 of 20 got the expected function call, the same count as on
+  19 December, and all five planned escalations were sent to the manager, up from three (`evidence/live/20261222-rerun20.json`).
+  Every call that left Kipps arrived; Nod answered in 18 ms at the median, 1.7 s at the slowest, and the guest had a first reply
+  in 3.7 to 8.3 s. The chat was the old one, because no chat without earlier answers exists. What went wrong, message by message, is in
+  `evidence/live/20261222-rerun20-outcomes.json`:
+  - lr-02 (wifi, English) and lr-03 (breakfast, Hindi) were answered without a function call, and both answers were wrong: a network
+    name and a password the hotel does not have, and the dining area instead of the roof terrace. The same two questions in Malay
+    and Hinglish (lr-12, lr-17) called `answer_lookup` and were right. An answer that skips the server cannot be trusted.
+  - lr-20 (a guest asks for a person) called the right function but was not handed over: the server took it for a repeat of the same
+    sentence sent without a booking code on 20 December, whose request had expired, and said the manager already had it.
+  - lr-04 and lr-19 (room moves) got a question about the room type instead of a move.
+  - No request was decided. The link of lr-06 was opened, but the request ran out on the judge-mode fast clock before Approve was
+    pressed; all six requests expired. The follow-up question was answered that the request was closed. No reply that was read
+    claimed an approval; the text of the lr-15 reply was not captured.
+  - lr-18 (a ₹150 charge) went up, against the plan but by the rules: one waiver per stay is automatic, and lr-14 had used it.
 - **One phone played guest and manager.** The second run's guest messages came from the number listed as the duty manager
   (`evidence/spikes/S1.json` counts the sender as `manager`). «Reached the manager» means the request was sent to that list,
   so it was tested with the same phone that asked; a separate manager phone has not been tried.

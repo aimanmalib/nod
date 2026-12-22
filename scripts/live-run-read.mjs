@@ -133,7 +133,7 @@ const fresh = {
   conversation_found: conv.found,
   conversation_truncated: conv.truncated,
   function_calls_read: calls.length,
-  credits: { before, after, spent: before !== null && after !== null ? before - after : null, cap: json("config/budget.json").allocations.live_suite },
+  credits: { before, after, spent: before !== null && after !== null ? Math.round((before - after) * 100) / 100 : null, cap: json("config/budget.json").allocations.live_suite },
   server_ms: summariseTiming(calls, plan.function_ms_limit),
   ...score,
   note: "Message texts are config/live-run.json; no text, number or id from Kipps is kept. The guest number is a salted sha256.",

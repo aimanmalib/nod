@@ -7,10 +7,10 @@
 <a href="https://youtu.be/VI-k20uzGm8"><b>▶︎ Demo video, 3 min 28 s</b></a> · <a href="https://nod.sasateguh.com"><b>Live demo</b></a> · <a href="https://nod.sasateguh.com/stage">All three screens</a> · <a href="#judges-quick-start">Judges: quick start</a> · <a href="docs/deck.pdf">Pitch deck (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-On WhatsApp, 19 to 21 December, with us playing the guest:
+On WhatsApp, 21 and 22 December, with us playing the guest:
 - A late checkout approved with one tap 139 seconds after the ask; the guest got the answer in the same chat ([21 December](evidence/live/20261221-w3e11-attempt.json)).
 - That guest's Kipps contact, read back from Kipps: stage `closed`, tag `nod:late_checkout:approved` ([reading](evidence/live/20261221-contact-after.json)).
-- 18 of 20 planned guest messages, in four languages, got the right function call ([19 December](evidence/live/20261219.json); [what missed](#limits)).
+- 18 of 20 planned guest messages, in four languages, got the right function call, and 5 of 5 planned escalations reached the manager ([22 December](evidence/live/20261222-rerun20.json); [what missed](#limits)).
 
 **Judges, two minutes:** press **Play** on [/stage](https://nod.sasateguh.com/stage), then play the manager in [/try](https://nod.sasateguh.com/try).
 
@@ -135,7 +135,7 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 
 ## Limits
 
-- **Live calls:** on 19 December 2 of 20 calls were wrong, 2 of 5 escalations never reached the manager and 1 was sent up needlessly; four asks repeated after fixes were right ([re-run](evidence/live/20261220-rerun.json)).
+- **Live calls:** on 22 December the agent answered 2 of 20 messages without calling the server, and both answers were wrong: a made-up wifi password and the wrong breakfast place. A guest who asked for a person was not handed over, and nobody approved in time, so no request was decided in that run ([what each guest got back](evidence/live/20261222-rerun20-outcomes.json)). On 19 December it was also 18 of 20, with 3 of 5 escalations ([run](evidence/live/20261219.json)).
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
 - **Voice:** one web test call, with a recorded voice as the manager, on the second try. No voice number is bought and no phone rang.
 - **Reading the contact in a chat:** seen once: [`guest_context` answered from the guest's contact](evidence/live/20261221-contact-read.json) on 21 December.

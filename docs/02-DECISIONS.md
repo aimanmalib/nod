@@ -2369,3 +2369,15 @@ itself, a sound of its scene and not in the narration script. The first try, whi
 **Not uploaded yet.** The re-run of the 20 messages is under way. Its figures go on the card about the numbers first; then one
 upload replaces the link everywhere, so the judges never meet two new links in a day.
 **Undo.** Restore `video/` from commit 45dd4cb; the fourth version is still the one linked.
+
+## D131. The latest run of the 20 messages is the one quoted, with its wrong answers (22 December 2026)
+**Context.** The 20 messages were sent again on the configuration the judges get. The score is the same, 18 of 20, and all five planned
+escalations were sent to the manager instead of three. The score counts function calls only: read message by message, the two replies
+without a call gave wrong hotel facts, a guest who asked for a person was not handed over, and no request was decided.
+**Decision.** README, form, site, deck and talk quote 22 December and say that the two replies without a call were wrong. What each guest got
+back has its own file, `evidence/live/20261222-rerun20-outcomes.json`, next to the score. A test holds the public texts to the latest full run.
+The form no longer says that a guest who asks for a person gets one; it lists Assign to Human Agent as part of the setup.
+**Not fixed here.** A request for a person without a booking code is compared by its words alone, so an expired one from any chat blocks
+the same sentence later. That is a server change with a test and a deploy of its own.
+**Not shown.** The rate in a chat without older answers: none exists. The video still quotes 19 December until its next render.
+**Undo.** Put back the earlier sentences; the server did not change.

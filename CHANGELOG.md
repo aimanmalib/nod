@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Changed
+- The README, form, site and deck quote the latest run of the 20 WhatsApp messages (22 December): 18 of 20 right function calls, 5 of 5
+  planned escalations sent to the manager. The limits name the two wrong answers given without a call, the guest who was not handed
+  to a person, and that no request was decided in that run (D131).
 - The fifth video cut shows the web test call of 22 December: the call panel while the recorded line plays, then the Kipps log with
   the approval. The linked video is still the fourth until the 20-message re-run is read (D130).
 - The limits record the trial of an own-key model on the live agent: the Hindi voice note was understood, none of the five typed

@@ -102,6 +102,12 @@
       "balance": 788.5,
       "source": "dashboard",
       "note": "Kipps Billing «Available Credits» after the model trial, when the managed model was put back (evidence/live/voice-note-20261222-model-trial.json, evidence/live/20261222-model-back.json)."
+    },
+    {
+      "at": "2026-12-22T06:19Z",
+      "balance": 755.2,
+      "source": "dashboard",
+      "note": "Kipps Billing «Available Credits» after the 20 messages were sent again (evidence/live/20261222-rerun20.json)."
     }
   ],
   "spent": [
@@ -152,6 +158,12 @@
       "use": "development",
       "credits": 30.11,
       "what": "F3b: two web test calls of the voice agent, 23.63 and 6.48 in the Kipps call log; the wallet fell by 32.11 since the reading of 21 December 23:07 UTC, the other 2.00 is not explained by the call log"
+    },
+    {
+      "at": "2026-12-22T06:19Z",
+      "use": "live run",
+      "credits": 33.3,
+      "what": "F8: the 20 messages again on WhatsApp plus one follow-up: 788.50 before, 755.20 after (evidence/live/20261222-rerun20.json)"
     }
   ]
 }
