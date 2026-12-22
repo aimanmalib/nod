@@ -130,6 +130,18 @@ called `request_action` (4 of 4; in the second run 2 of 4), counted apart from t
 `judge_mode`. Step 4 got as far as a decision from a link `manager_cards` returned, with no answer back to the guest
 (`evidence/live/20261220-escalation-w3e7.json`, `evidence/live/20261220-w3e7-attempt.json`, D89).
 
+### All 20 messages again
+
+After the fixes of 20-22 December the 20 messages are sent once more, on the configuration the judges get, in table order. Use a chat
+with no older answers if one already exists; no new number is registered for it. If only an old chat is left, use it and say so:
+there the agent has repeated earlier answers without calling a function (D123), and it answered the wifi question without one
+(`evidence/live/20261222-model-back.json`). Steps 1-6 above apply, with these differences:
+
+- Do not repeat a message to improve its score. The only resend is the one after a delivery error (above).
+- Nothing is deployed between the first message and the last read.
+- Read it with `--tag rerun20`, so the run of 19 December stays: the result is `evidence/live/<YYYYMMDD>-rerun20.json`, with the send
+  log `evidence/live/<YYYYMMDD>-rerun20-sends.json`. The figure is published as it is, also when it is lower than 18 of 20.
+
 ## Voice note
 
 Not sent in the second run. Sent once on its own on 19 Dec 2026 (text-to-speech clip): Kipps answered that voice messages are

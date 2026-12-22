@@ -7,6 +7,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- The limits record the trial of an own-key model on the live agent: the Hindi voice note was understood, none of the five typed
+  messages called a function, and the managed model was put back (D128).
+
 ## [1.0.14] - 2026-12-22
 
 ### Fixed

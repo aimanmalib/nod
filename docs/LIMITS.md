@@ -70,7 +70,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (`evidence/spikes/S1.json` counts the sender as `manager`). «Reached the manager» means the request was sent to that list,
   so it was tested with the same phone that asked; a separate manager phone has not been tried.
 
-## Hindi and Hinglish on the live chat: answered in Hindi; a voice note is not understood
+## Hindi and Hinglish on the live chat: answered in Hindi; the live agent does not understand a voice note
 
 - **What was measured.** In the second run, all 10 Hindi and Hinglish messages were answered in Hindi
   (`evidence/live/20261219-languages.json`, labels read from the run's screen captures; no reply text kept). The 5 Hindi
@@ -93,11 +93,19 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   (Agents > Nod Desk > AI) was read without changing anything: it has no separate speech-to-text provider list. The
   voice-notes switch was turned on on 20 December and says the agent's own model transcribes voice notes; the model choices
   are openai (GPT 5 Mini, GPT 4.1) and gemini, and the agent was already on openai GPT 4.1 with no own key, the model Kipps
-  runs and bills in platform credits. The only other choice is "Add API Key", an own OpenAI or Gemini key, which Nod does
-  not add (D97, D112). The same clip, sent once at 10:05 UTC, got the same platform line in about 10 seconds, no transcript
+  runs and bills in platform credits. The only other choice is "Add API Key", an own OpenAI or Gemini key, which Nod did
+  not add then (D97, D112). The same clip, sent once at 10:05 UTC, got the same platform line in about 10 seconds, no transcript
   in the inbox and no function call (`evidence/live/voice-note-20261221.json`; the reply and inbox are read from the
   tester's captures because the Kipps conversation read keeps only the latest ten lines). So a guest who speaks rather than
   types is asked to type.
+- **Voice note: understood once by a trial model, which was not kept.** On 22 December the live agent ran for one session on
+  `gemini-3.5-flash-lite` with an own free key (500 requests a day). The same clip then reached Nod as a `request_action` call for
+  4 pm, the hour that is only spoken in it, and a request was opened. But none of the five typed messages sent next (judge mode, a
+  late checkout, a status question, one in Hindi, one in Tamil) called a function: 0 of 5
+  (`evidence/live/voice-note-20261222-model-trial.json`). They were sent in a chat with older answers in its history. The managed
+  model was put back in the same session (D128), and in that chat it then answered "What's the wifi?" without a function call too
+  (`evidence/live/20261222-model-back.json`). So the trial does not show whether the model or the chat was the cause. On the live
+  number a voice note is still not understood.
 - **Tamil notices: drafted, not submitted.** The Kipps template form offers English and Hindi only, so the Tamil notices
   stay drafts in `config/lang/ta.json` (`config/nod.json` `draft_langs`); a Tamil guest's notice goes out on the English
   template, and inside the chat the agent answers in Tamil (`kipps/agent.md` rule 1).
@@ -280,7 +288,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   request ran out on its rule's fallback.
 - **What that call does not show.** The request was opened by a script, not by a guest in WhatsApp, and had no guest number, so
   no guest was told. The manager's voice was a recording. The agent did not read the request out, because a browser call carries
-  no details, and it opened with the platform's default line "You are a helpful assistant."
+  no details, and it opened with the platform's default line "You are a helpful assistant." The welcome message was replaced
+  afterwards in the dashboard (`kipps/voice-agent.md`); no call has been made since, so the new line has not been heard.
 - **A browser call does not name its request.** Without an id, `voice_decision` records a decision only when exactly one
   request waits at the voice step; with none or several it records nothing and says so. Judge-mode requests never count.
   A safety request has no expiry step, so an undecided one keeps waiting there and blocks a decision without an id for others.

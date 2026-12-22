@@ -1,0 +1,30 @@
+{
+  "question": "After the model trial, is the live agent back on the managed model, and does that model call the server in the same chat?",
+  "measured_at": "2026-12-22T03:55:51Z",
+  "agent": {
+    "name": "Nod Desk",
+    "model": "GPT 4.1",
+    "own_key": false,
+    "updated_at": "2026-12-22T03:12:18Z",
+    "read_from": "GET /kipps/agents/ (no credits)"
+  },
+  "check": {
+    "text": "What's the wifi?",
+    "at": "2026-12-22T03:15:21Z",
+    "reply_s": 5,
+    "reply": "answer",
+    "called": [],
+    "expected_fn": "answer_lookup"
+  },
+  "agent_claimed_decision": false,
+  "trial_replies": {
+    "mt-02": "The late-checkout ask was answered with a line about judge mode being on, although no judge_mode call reached the server.",
+    "mt-03": "The status question, written in English, was answered in Hinglish that the manager's status was being checked, although no call reached the server."
+  },
+  "reading": "The managed model answered the wifi question from what it already knew, without calling answer_lookup, in the chat of the trial. So skipped calls in this chat are not particular to the trial model.",
+  "chats": {
+    "guest_chats_in_kipps": 1,
+    "note": "The one other conversation Kipps lists is an account notice from WhatsApp Business. No tester chat without older answers exists."
+  },
+  "note": "Times and replies are from the Kipps conversation read, calls from a copy of the server's database (no row between 03:11 and 03:55 UTC). No number is kept."
+}

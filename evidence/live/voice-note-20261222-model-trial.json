@@ -1,0 +1,99 @@
+{
+  "question": "With an own-key model that takes audio, does the live agent understand a Hindi voice note, and does it still call the server for typed messages?",
+  "measured_at": "2026-12-22T03:55:08.176Z",
+  "session": {
+    "from": "2026-12-22T02:47:00.000Z",
+    "to": "2026-12-22T03:11:10.000Z"
+  },
+  "chat": "used",
+  "model": "gemini-3.5-flash-lite",
+  "key": "an own key without billing; never written down here",
+  "daily_requests": 500,
+  "billing_asked": false,
+  "voice_source": "tts",
+  "clip": "evidence/live/voice-note-clip.json",
+  "voice_note": {
+    "sent": true,
+    "called": [
+      "request_action"
+    ],
+    "transcript_overlap": 0,
+    "understood_by": "request",
+    "reply": "answer",
+    "understood": true
+  },
+  "messages": [
+    {
+      "id": "mt-01",
+      "lang": "en",
+      "expect_fn": [
+        "judge_mode"
+      ],
+      "sent": true,
+      "called": [],
+      "correct": false,
+      "reply": "answer",
+      "ok": false
+    },
+    {
+      "id": "mt-02",
+      "lang": "en",
+      "expect_fn": [
+        "request_action"
+      ],
+      "sent": true,
+      "called": [],
+      "correct": false,
+      "reply": "answer",
+      "ok": false
+    },
+    {
+      "id": "mt-03",
+      "lang": "en",
+      "expect_fn": [
+        "guest_context",
+        "check_status"
+      ],
+      "sent": true,
+      "called": [],
+      "correct": false,
+      "reply": "answer",
+      "ok": false
+    },
+    {
+      "id": "mt-04",
+      "lang": "hi",
+      "expect_fn": [
+        "answer_lookup"
+      ],
+      "sent": true,
+      "called": [],
+      "correct": false,
+      "reply": "answer",
+      "ok": false
+    },
+    {
+      "id": "mt-05",
+      "lang": "ta",
+      "expect_fn": [
+        "answer_lookup"
+      ],
+      "sent": true,
+      "called": [],
+      "correct": false,
+      "reply": "answer",
+      "ok": false
+    }
+  ],
+  "messages_ok": 0,
+  "keep": false,
+  "reasons": [
+    "mt-01 failed",
+    "mt-02 failed",
+    "mt-03 failed",
+    "mt-04 failed",
+    "mt-05 failed"
+  ],
+  "left_on": "managed",
+  "note": "Reply kinds, the daily limit and the note's transcript are read by the tester from the dashboard and the chat; calls and opened requests are from the server. Message texts are config/live-run.json model_trial. The guest and the requests are fictional."
+}

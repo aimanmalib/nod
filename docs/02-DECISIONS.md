@@ -2333,3 +2333,13 @@ a script opened the request. Slide 6 names the five false approvals and the miss
 the talk to the voice evidence, and the committed PDF to the slide source it was built from.
 **Not shown.** A voice note or a new 20-message run: neither has a result on file, so the deck says nothing about them.
 **Undo.** Put back the earlier `deck/kandungan.json` and rebuild the PDF.
+
+## D128. The trial model is not kept; the live agent stays on the managed model (22 December 2026)
+**Context.** The trial of D125 ran once, on `gemini-3.5-flash-lite` with an own free key and a limit of 500 requests a day. The Hindi
+voice note opened a request for 4 pm, the hour that is only spoken. The five typed messages after it got replies, but the server
+recorded no function call for any of them (`evidence/live/voice-note-20261222-model-trial.json`).
+**Decision.** Go back, as D125 says: a model that answers without calling the server cannot carry judge mode or an escalation. No second
+trial, and no claim in the README, the form, the site or the video that Nod understands voice notes. D97 and D112 stand.
+**Not shown.** Whether the model or the chat caused the missing calls: the chat held older answers, and the managed model, put back,
+skipped the call for "What's the wifi?" in it as well (`evidence/live/20261222-model-back.json`; D123).
+**Undo.** Repeat the recipe in `docs/LIVE-RUN.md` (Model trial) in a chat with no history.
