@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.15] - 2026-12-22
+
 ### Added
 - The duty manager is alerted on their own WhatsApp through a Kipps workflow when a card is sent and again five minutes later; none after a
   decision, none in judge mode, none outside the hours Kipps delivers. Arrival is not measured yet (D138).
