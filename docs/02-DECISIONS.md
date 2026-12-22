@@ -2324,3 +2324,12 @@ left no room, so the ladder and the offline-suite sentences were shortened; no f
 the end of the test call is now left out, with a test.
 **Not shown.** A phone call, a request read out by the agent, or a guest told by this route.
 **Undo.** Put back the earlier sentences; the server did not change.
+
+## D127. The deck shows the browser voice test and names the false approvals (22 December 2026)
+**Context.** Slide 6 and the talk still said the voice call was switched off. Since D117 the voice step is on, as a browser test,
+and D126 has a pass on file. The slide also left out the false approvals the README counts (D123).
+**Decision.** Slide 5 gains the 18 seconds of the web test call; its footnote says the test ran in a browser, not on WhatsApp, and that
+a script opened the request. Slide 6 names the five false approvals and the missing voice number. A test ties the slides and
+the talk to the voice evidence, and the committed PDF to the slide source it was built from.
+**Not shown.** A voice note or a new 20-message run: neither has a result on file, so the deck says nothing about them.
+**Undo.** Put back the earlier `deck/kandungan.json` and rebuild the PDF.

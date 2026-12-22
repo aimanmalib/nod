@@ -13,7 +13,8 @@
     "docs/LIMITS.md",
     "evidence/live/20261221-escalation-complete.json",
     "evidence/live/20261221-contact-after.json",
-    "evidence/live/20261221-function-host.json"
+    "evidence/live/20261221-function-host.json",
+    "evidence/voice/20261222-web-test.json"
   ],
   "tema": [
     "app/tokens.css",
@@ -96,24 +97,28 @@
         {
           "nilai": "closed",
           "label": "the guest's Kipps contact afterwards, tagged with the approval"
+        },
+        {
+          "nilai": "18 s",
+          "label": "into a web test call on 22 December, a recorded «approve» closed a waiting request; no phone rang"
         }
       ],
       "kaki": [
-        "Offline support, against a fake Kipps: 47 of 47 guest scenarios pass, 17 of 17 that need a manager reach one, 0 wrong escalations. The hotel and guest are fictional (judge mode). Sources: evidence/live/20261221-escalation-complete.json, evidence/live/20261221-contact-after.json, evidence/suite/offline-202612191819.json"
+        "The voice test ran in a browser, not on WhatsApp; a script opened its request. Offline, against a fake Kipps: 47 of 47 guest scenarios pass, 17 of 17 that need a manager reach one, 0 wrong escalations. Fictional hotel and guests; judge mode. Sources: evidence/live/20261221-escalation-complete.json, evidence/live/20261221-contact-after.json, evidence/voice/20261222-web-test.json, evidence/suite/offline-202612191819.json"
       ]
     },
     {
       "jenis": "seterusnya",
       "tajuk": "Honest limits, and what lifts them",
       "jalan": [
-        "WhatsApp number connected; on 21 December every call of the run reached the server",
+        "On a DNS-only host 4 of 4 function calls reached the server; behind the Cloudflare proxy calls failed",
         "All eight templates approved by Meta; one card and one rating message accepted by Kipps",
         "Second live run: 18 of 20 right calls"
       ],
       "had": [
-        "Meta refuses every template (error 131042), so nothing arrives by itself; the guest hears a decision by writing again",
-        "Behind the Cloudflare proxy calls failed; on a DNS-only host 4 of 4 got through",
-        "Voice call to the manager built and tested, switched off"
+        "Meta refuses every template (error 131042); the guest hears a decision by writing again",
+        "In one old chat the agent wrote a false approval five times; the server changed nothing",
+        "No voice number is bought; no phone rings"
       ],
       "langkah": [
         {

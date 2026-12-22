@@ -2,16 +2,16 @@
   "enjin": "pakej-juri",
   "versi": "855a7dd15cd9",
   "rupa": "studio",
-  "masa": "2026-12-21T09:56:53Z",
+  "masa": "2026-12-22T02:49:35Z",
   "pdf": "docs/deck.pdf",
-  "sha256_pdf": "9e0377cf1c70b1978f9c7b836fa2ad3cf4268cfa0a39de6b3c726c6540752ee9",
-  "bait_pdf": 434264,
+  "sha256_pdf": "fd4fddf56a960b3580e71a4bd66a62749089f78f1c9ab35fc59f3332688ed4fc",
+  "bait_pdf": 438089,
   "html": "deck/index.html",
   "slaid": 6,
   "pptx": null,
   "kandungan": {
     "fail": "deck/kandungan.json",
-    "sha256": "a6ab39be195c918cea44245e6f46b3df2847e232d6701e5fbc7a6ab0f93965ce"
+    "sha256": "3210f17671f10cc5ce9eb09c82fee413fe9ea05ccb7bfd8e419f1bb08ebb3823"
   },
   "sumber": [
     "README.md",
@@ -24,7 +24,8 @@
     "docs/LIMITS.md",
     "evidence/live/20261221-escalation-complete.json",
     "evidence/live/20261221-contact-after.json",
-    "evidence/live/20261221-function-host.json"
+    "evidence/live/20261221-function-host.json",
+    "evidence/voice/20261222-web-test.json"
   ],
   "tema": {
     "fail": [
