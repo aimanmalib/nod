@@ -163,7 +163,7 @@
       "held": "Half an hour passes and nobody has answered."
     },
     "end": {
-      "approved": "One tap. The room is changed and the guest knows.",
+      "approved": "One tap. The new checkout time is booked and the guest knows.",
       "auto": "Settled inside the rules. No manager was asked.",
       "open": "The request stays open, and the guest has been told so."
     },

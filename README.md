@@ -29,7 +29,7 @@ The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PART
 | The Kipps idea sheet asks for | What Nod does | State | Proof |
 |---|---|---|---|
 | A contact created or updated in Kipps, with tags or custom fields | Saves the guest with seven custom fields and a tag, updates it on every status change | Live, from a guest chat | [contact read back](evidence/live/20261221-contact-after.json) |
-| At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Late checkout live; the rest offline, 47 of 47 | [live try](evidence/live/20261221-w3e11-attempt.json), [suite](evidence/suite/offline-202612191819.json) |
+| At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Late checkout live; the rest offline, 47 of 47 | [live try](evidence/live/20261221-w3e11-attempt.json), [suite](evidence/suite/offline-202612222051.json) |
 | At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts) |
 | A stage change on the contact | Single-select `stage` follows the request (new, waiting_manager, decided, closed) | Live | [to waiting](evidence/live/20261220-contact.json), [to closed](evidence/live/20261221-contact-after.json) |
 | Bonus: voice fallback when there's no WhatsApp reply | A spoken «approve» to the Kipps voice agent closed a waiting request | Live as a web test call, 22 December; no phone rang | [web test call](evidence/voice/20261222-web-test.json), [`voice.test.ts`](tests/unit/voice.test.ts) |
@@ -131,7 +131,7 @@ npm run e2e            # WebKit on iPhone 13 and Chromium at 1440 px (needs a bu
 ```
 
 The offline suite plays 47 guest conversations against a fake Kipps: 47 pass, all 17 that must reach a manager do, and none
-escalates wrongly ([result](evidence/suite/offline-202612191819.json)).
+escalates wrongly ([result](evidence/suite/offline-202612222051.json)).
 
 Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [docs/KIPPS-FEEDBACK.md](docs/KIPPS-FEEDBACK.md).
 

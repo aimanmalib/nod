@@ -58,7 +58,7 @@
         }
       ],
       "card": {
-        "asks": "Stay in room 203 until 15:00 tomorrow",
+        "asks": "Stay until 15:00 tomorrow",
         "tried": "Offered checkout at 12:00",
         "policy": "12:00 to 16:00 needs the duty manager",
         "suggested": "15:00 for half a night's rate"
@@ -139,7 +139,7 @@
   ],
   "mustShow": [
     { "id": "contact", "state": "live", "evidence": ["evidence/contacts/live-20261217.json", "evidence/contacts/live-20261217-stage.json"] },
-    { "id": "action", "state": "tested", "evidence": ["evidence/suite/offline-202612191819.json"] },
+    { "id": "action", "state": "tested", "evidence": ["evidence/suite/offline-202612222051.json"] },
     { "id": "followups", "state": "tested", "evidence": ["tests/unit/sla.test.ts", "tests/unit/csat.test.ts", "tests/unit/fixcheck.test.ts"] },
     { "id": "stage", "state": "live", "evidence": ["evidence/contacts/live-20261217-stage.json"] },
     { "id": "voice", "state": "live", "evidence": ["evidence/voice/20261222-web-test.json", "tests/unit/voice.test.ts"] }
