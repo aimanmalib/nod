@@ -9,8 +9,8 @@ its run, and says that the hotel, guests and bookings are fictional.
 This cut is the fifth version ([D130](../02-DECISIONS.md)): the fourth ([D120](../02-DECISIONS.md)) plus the voice test of 22 December.
 It opens with the problem over a real guest message, then the escalation that went all the way round on WhatsApp on 21 December.
 The dashboard part is labelled «UI», the server part «Backend». The narration is the same recording as before; six lines are cut
-out of longer ones (`scripts/video-trim-line.py`), and no pause reaches 3 seconds. One line is not the narrator: at 3:01 the
-recorded test voice of the voice test is heard (`scripts/video-test-line.py`), and the card beside it says so.
+out of longer ones (`scripts/video-trim-line.py`), and no pause reaches 3 seconds. At 3:01 another voice is heard:
+the recorded test voice of the voice test (`scripts/video-test-line.py`), a sound of that scene and not narration; the card says so.
 
 The version on YouTube, linked from the README, the form and the site, is still the fourth: https://youtu.be/VI-k20uzGm8 (3:28). The
 fifth replaces it after the 20-message re-run is read, so that the numbers on screen are the newest ones.

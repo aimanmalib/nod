@@ -2362,10 +2362,10 @@ Menindih: D120 (order of the scenes after the languages card, and its count of c
 
 **Context.** The fourth cut only says that no phone has rung. Since D126 there is a pass on file: a decision spoken in a web test call
 closed a waiting request (`evidence/voice/20261222-web-test.json`). D120 left room for that scene.
-**Decision.** Three scenes, 13.5 seconds: the real call panel before and while the manager's recorded line plays, then the Kipps log
+**Decision.** Two scenes, 13.5 seconds: the real call panel before and while the manager's recorded line plays, then the Kipps log
 with the approval. The card says it is a web test call and a recorded test voice; the badge says a script opened the request; the
-narrator says no phone has rung. The narration stays the existing recording. The line the narrator does not speak is the test clip
-itself. The first try, which failed, stays in `docs/LIMITS.md` and in its evidence file. The cut is 3:38.2.
+narrator says no phone has rung. The narration stays the existing recording. The manager's line is the test clip
+itself, a sound of its scene and not in the narration script. The first try, which failed, stays in `docs/LIMITS.md` and in its evidence file. The cut is 3:38.2.
 **Not uploaded yet.** The re-run of the 20 messages is under way. Its figures go on the card about the numbers first; then one
 upload replaces the link everywhere, so the judges never meet two new links in a day.
 **Undo.** Restore `video/` from commit 45dd4cb; the fourth version is still the one linked.

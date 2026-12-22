@@ -1,5 +1,5 @@
 {
- "_nota": "Narration. sari = caption on screen, baca = text read (optional), dari = a line cut out of an earlier recorded line (scripts/video-trim-line.py: same recording, no new voice). The line panggil is the recorded test voice of the 22 December web test call (scripts/video-test-line.py), not the narrator. Every claim traces to a file: the opening chat, decision page and contact = the eleventh try at one full escalation, evidence/live/20261221-w3e11-attempt.json + 20261221-escalation-complete.json + 20261221-contact-after.json (crops: video/chat.json); template delivery refused (Meta 131042) = the same attempt file; suite numbers = evidence/suite/offline-202612191819.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; voice test = evidence/voice/20261222-web-test.json; second live run = evidence/live/20261219.json (chat crops: video/chat.json); human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen and fast clock = config/nod.json fix_check, reopen, fast_clock; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the demo-site scenes replay the server's states.",
+ "_nota": "Narration. sari = caption on screen, baca = text read (optional), dari = a line cut out of an earlier recorded line (scripts/video-trim-line.py: same recording, no new voice). The manager heard at 3:01 is not narration and not in this list: it is the recorded test voice of the 22 December web test call (video/index.tmpl bunyi-panggil, scripts/video-test-line.py). Every claim traces to a file: the opening chat, decision page and contact = the eleventh try at one full escalation, evidence/live/20261221-w3e11-attempt.json + 20261221-escalation-complete.json + 20261221-contact-after.json (crops: video/chat.json); template delivery refused (Meta 131042) = the same attempt file; suite numbers = evidence/suite/offline-202612191819.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; voice test = evidence/voice/20261222-web-test.json; second live run = evidence/live/20261219.json (chat crops: video/chat.json); human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen and fast clock = config/nod.json fix_check, reopen, fast_clock; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the demo-site scenes replay the server's states.",
  "baris": [
   {
    "id": "masalah",
@@ -82,11 +82,6 @@
    "id": "satuya",
    "sari": "Nod acts inside the rules and asks a person only for the one yes.",
    "dari": "masalah"
-  },
-  {
-   "id": "panggil",
-   "sari": "Yes. Approve it, please.",
-   "dari": "demo/voice-test/vt-01.ogg"
   },
   {
    "id": "suara3",

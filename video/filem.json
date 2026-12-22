@@ -4,8 +4,7 @@
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
-   "tutup",
-   "panggil"
+   "tutup"
   ]
  },
  "suara": [
@@ -105,11 +104,6 @@
    "tamat": 180.38
   },
   {
-   "id": "panggil",
-   "mula": 181.38,
-   "tamat": 183.13
-  },
-  {
    "id": "suara3",
    "mula": 184.13,
    "tamat": 187.66
@@ -165,7 +159,7 @@
   "templat_e": "Read 21 December: evidence/templates.json. Delivery is still refused, see «Not live yet».",
   "langsung2": "Live on WhatsApp, 21 December 2026, 21:58 UTC. Fictional hotel, guest and booking.",
   "panggil_t": "The manager's yes, by voice",
-  "panggil_a": "Web test call to the Kipps voice agent, 22\u00a0December\u00a02026",
+  "panggil_a": "Web test call to the Kipps voice agent, 22 December 2026",
   "panggil_b": "The manager's line is a recorded test voice, played into the browser",
   "panggil_e": "evidence/voice/20261222-web-test.json",
   "panggil_l": "18 s into the call the waiting request closed. A script had opened it; the booking is fictional."

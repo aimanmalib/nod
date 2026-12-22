@@ -34,7 +34,10 @@ test("scenes, narration lines and start times line up", () => {
 
 test("the narration never pauses for 3 seconds, and the film ends soon after the last word", () => {
   let end = 0;
-  for (const line of film.suara) {
+  // The recorded line of the voice test is a sound of its scene, not narration, but it breaks the silence like one.
+  const sounds = [...tmpl.matchAll(/<audio id="([\w-]+)"[^>]*data-start="([\d.]+)" data-duration="([\d.]+)"/g)]
+    .map((m) => ({ id: m[1], mula: Number(m[2]), tamat: Number(m[2]) + Number(m[3]) }));
+  for (const line of [...film.suara, ...sounds].sort((a, b) => a.mula - b.mula)) {
     assert.ok(line.mula >= end, `${line.id} starts before the previous line ends`);
     // The recorded lines fade out up to 0.3 s before they end: 2.82 s on paper was 3.08 s of silence in a render.
     assert.ok(line.mula - end < 2.7, `${(line.mula - end).toFixed(1)} s without voice before ${line.id}`);
@@ -123,10 +126,9 @@ test("the voice scenes show the web test call as recorded, and say that no phone
   assert.match(t.panggil_l, /script/, "the request was opened by a script, not by a guest");
   assert.match(t.panggil_a, /Web test call/);
   assert.match(t.panggil_b, /recorded test voice/);
-  const line = script.baris.find((b) => b.id === "panggil");
-  assert.equal(line.sari, clip.text);
   assert.equal(t.panggil_s, clip.text);
-  assert.equal(line.dari, clip.file);
+  assert.ok(!script.baris.some((b) => b.sari.includes(clip.text)), "the manager's line is not the narrator's");
+  assert.match(tmpl, /<audio id="bunyi-panggil"[^>]*src="work\/suara\/panggil\.mp3"/);
   const log = tmpl.match(/<div id="s-suara3"[\s\S]*?<img src="work\/ui\/([\w-]+)\.png"/)[1];
   assert.equal(log, "k-call-log");
   assert.match(script.baris.find((b) => b.id === "suara3").sari, /No phone has rung/);

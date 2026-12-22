@@ -144,15 +144,11 @@
         <div id="larian2-0" class="frame chat" style="opacity:1;transform-origin:50% 50%"><img src="work/ui/wa-f.png" width="966" height="565" alt="" /></div>
         <div id="larian2-1" class="frame wide" style="opacity:0;transform-origin:50% 50%"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/wa-d.png" width="2756" height="922" alt="" /></div>
         </div>
-        <div id="s-satuya" class="clip scene card panggil" data-start="175.4" data-duration="5.48" data-track-index="1" data-track-kind="graphics">
+        <div id="s-satuya" class="clip scene card panggil" data-start="175.4" data-duration="8.13" data-track-index="1" data-track-kind="graphics">
           <div class="slogan">{{panggil_t}}</div>
           <ul id="satuya-f" class="fakta"><li>{{panggil_a}}</li><li>{{panggil_b}}</li></ul><div class="url kecil">{{panggil_e}}</div>
           <img class="tepi lebar" src="work/ui/k-call-wait.png" alt="" />
-        </div>
-        <div id="s-panggil" class="clip scene card panggil" data-start="180.88" data-duration="2.65" data-track-index="1" data-track-kind="graphics">
-          <div class="slogan">{{panggil_t}}</div>
-          <ul class="fakta"><li>{{panggil_a}}</li><li>{{panggil_b}}</li></ul><div class="url kecil">{{panggil_e}}</div>
-          <img class="tepi lebar" src="work/ui/k-call-speak.png" alt="" />
+          <img id="satuya-1" class="tepi lebar" src="work/ui/k-call-speak.png" alt="" style="opacity:0" />
         </div>
         <div id="s-suara3" class="clip scene dark" data-start="183.53" data-duration="5.33" data-track-index="1" data-track-kind="graphics">
         <div id="suara3-0" class="frame wide" style="opacity:1;transform-origin:50% 50%"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/k-call-log.png" width="1710" height="686" alt="" /></div>
@@ -184,6 +180,8 @@
         <div id="cap-panggil" class="clip cap" data-start="181.39" data-duration="1.9" data-track-index="30"><span>{{panggil_s}}</span></div>
         <!--SARI-->
       </div>
+      <!-- Not narration: the manager's recorded line from the voice test (scripts/video-test-line.py) -->
+      <audio id="bunyi-panggil" class="clip" src="work/suara/panggil.mp3" data-start="181.38" data-duration="1.72" data-volume="1" data-track-index="21"></audio>
       <!--SUARA-->
     </div>
     <script>
@@ -239,6 +237,7 @@
       tl.to("#larian2-0",{opacity:0,duration:0.3,ease:"power2.in"},170.09);
       tl.fromTo("#larian2-1",{scale:1},{scale:1.03,duration:5.46,ease:"none"},169.94);
       tl.fromTo("#satuya-f li",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4,stagger:0.7},175.4+0.5);
+      tl.set("#satuya-1",{opacity:1},181.38);
       tl.fromTo("#suara3-0",{scale:1},{scale:1.03,duration:5.33,ease:"none"},183.53);
       tl.fromTo("#had-t",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.5,ease:"power3.out"},188.86+0.1);tl.fromTo("#had-f li",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4,stagger:0.6},188.86+0.7);tl.fromTo("#had-k",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"expo.out"},188.86+1.2);tl.fromTo("#had-e",{opacity:0},{opacity:1,duration:0.4},188.86+2.6);
       tl.fromTo("#wajib-0",{scale:1},{scale:1.08,duration:8.69,ease:"none"},194.06);
