@@ -261,7 +261,7 @@
     "_about": "One spoken decision to the Kipps voice agent in the browser (docs/LIVE-RUN.md, Voice test). `voice-web-test.mjs --open --try N` opens tries[N-1] on the live server through its own function route, with no guest number, so no guest is messaged; nothing here comes from a guest chat. The clip answers for the manager. `margin_min`: how long after the voice step the call may start, and how long before the request runs out it must have ended.",
     "clip": {
       "id": "vt-01",
-      "file": "demo/voice-test/vt-01.wav",
+      "file": "demo/voice-test/vt-01.ogg",
       "text": "Yes. Approve it, please.",
       "speech_starts_s": 14
     },
