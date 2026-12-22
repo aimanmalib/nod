@@ -1,17 +1,19 @@
 # Video script
 
-Length 3:28.0 (limit 5:00). Built with `video/` (see [D45](../02-DECISIONS.md), [D67](../02-DECISIONS.md), [D102](../02-DECISIONS.md) and
-[D120](../02-DECISIONS.md)); the mp4 is not in git. Every frame is a real screen: the hosted product (v1.0.10), the Kipps
+Length 3:38.1 (limit 5:00). Built with `video/` (see [D45](../02-DECISIONS.md), [D67](../02-DECISIONS.md), [D102](../02-DECISIONS.md),
+[D120](../02-DECISIONS.md) and [D130](../02-DECISIONS.md)); the mp4 is not in git. Every frame is a real screen: the hosted product (v1.0.10), the Kipps
 dashboard (URLs masked), a diagram in `docs/img`, a rule copied from `config/`, or a real WhatsApp chat from the runs of 19 and
 21 December (chat pane only: no number, no name, no link; crops in `video/chat.json`). The label on each chat gives the date of
 its run, and says that the hotel, guests and bookings are fictional.
 
-This cut is the fourth version ([D120](../02-DECISIONS.md)). It opens with the problem over a real guest message, then the
-escalation that went all the way round on WhatsApp on 21 December. The dashboard part is labelled «UI», the server part
-«Backend». The narration is the same recording as before, reordered; three lines are cut out of longer ones
-(`scripts/video-trim-line.py`), and no pause reaches 3 seconds. The fourth version is unlisted on YouTube at
-https://youtu.be/VI-k20uzGm8 (3:28) and is the one the README, the form and the site link; the earlier versions stay
-unlisted and are linked from nowhere.
+This cut is the fifth version ([D130](../02-DECISIONS.md)): the fourth ([D120](../02-DECISIONS.md)) plus the voice test of 22 December.
+It opens with the problem over a real guest message, then the escalation that went all the way round on WhatsApp on 21 December.
+The dashboard part is labelled «UI», the server part «Backend». The narration is the same recording as before; six lines are cut
+out of longer ones (`scripts/video-trim-line.py`), and no pause reaches 3 seconds. One line is not the narrator: at 3:01 the
+recorded test voice of the voice test is heard (`scripts/video-test-line.py`), and the card beside it says so.
+
+The version on YouTube, linked from the README, the form and the site, is still the fourth: https://youtu.be/VI-k20uzGm8 (3:28). The
+fifth replaces it after the 20-message re-run is read, so that the numbers on screen are the newest ones.
 
 | Starts | Screen | Narration | Proof |
 |---|---|---|---|
@@ -32,15 +34,18 @@ unlisted and are linked from nowhere.
 | 2:14.9 | Kipps flow `nod-manager-no-answer`, then the n8n canvas | The same ladder is saved as a flow in the Kipps flow builder, and exported as an n8n workflow that uses the Kipps node. | `evidence/flow/nod-manager-no-answer.json`, `n8n/` |
 | 2:23.0 | Real WhatsApp chat, 19 December (chat pane only): Hindi breakfast answer, Hinglish room change, English and Hindi pickups booked, Malay checkout settled | A real WhatsApp chat with the Nod Desk agent on Kipps, from the second test run. The guest writes in Hindi, Hinglish and Malay, and the agent answers in the same language. A late checkout inside the rules is settled on the spot. | `evidence/live/20261219.json` lr-03 to lr-05, lr-10, lr-11 |
 | 2:36.5 | Card: 47 / 47 with the five languages, 17 of 17 escalations | All 47 offline guest scenarios pass, in English, Hindi, Hinglish, Malay and Tamil. All 17 that must reach a manager do. | `evidence/suite/offline-202612191819.json` |
-| 2:46.7 | Real WhatsApp chat, 19 December: a Hinglish compensation request and two Malay requests sent to the duty manager | What is not live yet is written down. In the second WhatsApp run, eighteen of twenty test messages called the right function, and three of the five planned escalations reached the manager. | `evidence/live/20261219.json`, `docs/LIMITS.md` |
-| 2:58.0 | Card «Not live yet»: templates refused on delivery (error 131042), the guest had to write again, no phone has rung; beside it the Kipps inbox «Delivery Failed» | No phone has rung for the voice call: that needs a voice number. | `evidence/live/20261221-w3e11-attempt.json`, `docs/LIMITS.md` |
-| 3:04.2 | Home page, «Every submission must show»: state and proof file of each item | The site lists the five things the Kipps idea sheet asks every entry to show, how real each one is today, and the file that proves it. | `messages/en.json` `must`, `data/demo.json` |
-| 3:12.9 | `/try`: send a guest message, then the manager's card | To try it, open the site, send a guest message and play the manager. In judge mode the ladder runs on a fast clock: one minute takes six seconds. | `config/nod.json` `fast_clock` |
-| 3:22.0 | End card: logo, URL, event and track | Nod. Try it at nod.sasateguh.com. | — |
+| 2:46.7 | Real WhatsApp chat, 19 December: a Hinglish compensation request and two Malay requests sent to the duty manager | In the second WhatsApp run, eighteen of twenty test messages called the right function, and three of the five planned escalations reached the manager. | `evidence/live/20261219.json`, `docs/LIMITS.md` |
+| 2:55.7 | Card: «The manager's yes, by voice», web test call of 22 December, recorded test voice; beside it the real call panel at 11 s | Nod acts inside the rules and asks a person only for the one yes. | `evidence/voice/20261222-web-test.json` |
+| 3:01.4 | The same call panel at 15 s: the line plays, the bars move | (recorded test voice) Yes. Approve it, please. | `evidence/voice/web-test-clip.json`, `demo/voice-test/vt-01.ogg` |
+| 3:04.1 | The Kipps log of that call: «yes approve it please», `voice_decision` with outcome approved, the agent's reply | No phone has rung for the voice call: that needs a voice number. | `evidence/voice/20261222-web-test.json` |
+| 3:09.2 | Card «Not live yet»: templates refused on delivery (error 131042), the guest had to write again, no phone has rung; beside it the Kipps inbox «Delivery Failed» | What is not live yet is written down. | `evidence/live/20261221-w3e11-attempt.json`, `docs/LIMITS.md` |
+| 3:14.3 | Home page, «Every submission must show»: state and proof file of each item | The site lists the five things the Kipps idea sheet asks every entry to show, how real each one is today, and the file that proves it. | `messages/en.json` `must`, `data/demo.json` |
+| 3:23.0 | `/try`: send a guest message, then the manager's card | To try it, open the site, send a guest message and play the manager. In judge mode the ladder runs on a fast clock: one minute takes six seconds. | `config/nod.json` `fast_clock` |
+| 3:32.1 | End card: logo, URL, event and track | Nod. Try it at nod.sasateguh.com. | — |
 
 ## Live WhatsApp chat
 
-The chats come from two runs: 19 December (`evidence/live/20261219.json`) and 21 December (`evidence/live/20261221-w3e11-attempt.json`,
+The WhatsApp chats come from two runs: 19 December (`evidence/live/20261219.json`) and 21 December (`evidence/live/20261221-w3e11-attempt.json`,
 and the Kipps inbox of `evidence/live/20261221-contact-read.json`).
 The crops come from the runs' WhatsApp Web captures, which stay outside git because they show the tester's own chat list:
 `python3 scripts/video-chat-crop.py <frames dir>` writes them to `video/work/ui`. Later runs reused the frame names, so

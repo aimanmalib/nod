@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Changed
+- The fifth video cut shows the web test call of 22 December: the call panel while the recorded line plays, then the Kipps log with
+  the approval. The linked video is still the fourth until the 20-message re-run is read (D130).
 - The limits record the trial of an own-key model on the live agent: the Hindi voice note was understood, none of the five typed
   messages called a function, and the managed model was put back (D128).
 - The judge credit reserve is 300 again, because no voice number is bought; the limits give its price and what would be left (D129).

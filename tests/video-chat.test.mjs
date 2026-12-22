@@ -37,7 +37,7 @@ test("each crop is a box below the chat header row", () => {
     assert.ok(Number.isInteger(l) && l >= 0 && r > l && b > t, c.name);
     // Second-run frames are full WhatsApp Web captures: the crop starts below the header that holds the bot number.
     // Eleventh-try frames were captured as the chat pane or one dialog only, with numbers and links masked.
-    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+|fs-inbox)\.png$/);
+    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+|fs-inbox|f3b-[a-z0-9-]+)\.png$/);
     if (c.frame.startsWith("lr-")) assert.ok(t >= 192, `${c.name} starts inside the header, which holds the bot number`);
   }
 });

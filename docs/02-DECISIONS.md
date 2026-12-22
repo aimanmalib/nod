@@ -2356,3 +2356,16 @@ rests on the web test call (D126), and no phone call to the manager is attempted
 **Not deployed yet.** The hosted demo still holds 200 until its next deploy, which waits for the 20-message re-run. The balance is
 far above both floors, so the guard answers the same either way.
 **Undo.** After a purchase: `outcome.bought` true, reserve 200 and the price back in the config, if the balance allows it.
+
+## D130. The fifth video cut shows the voice test; it is uploaded once, after the re-run (22 December 2026)
+Menindih: D120 (order of the scenes after the languages card, and its count of cut lines).
+
+**Context.** The fourth cut only says that no phone has rung. Since D126 there is a pass on file: a decision spoken in a web test call
+closed a waiting request (`evidence/voice/20261222-web-test.json`). D120 left room for that scene.
+**Decision.** Three scenes, 13.5 seconds: the real call panel before and while the manager's recorded line plays, then the Kipps log
+with the approval. The card says it is a web test call and a recorded test voice; the badge says a script opened the request; the
+narrator says no phone has rung. The narration stays the existing recording. The line the narrator does not speak is the test clip
+itself. The first try, which failed, stays in `docs/LIMITS.md` and in its evidence file. The cut is 3:38.1.
+**Not uploaded yet.** The re-run of the 20 messages is under way. Its figures go on the card about the numbers first; then one
+upload replaces the link everywhere, so the judges never meet two new links in a day.
+**Undo.** Restore `video/` from commit 45dd4cb; the fourth version is still the one linked.

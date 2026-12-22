@@ -108,3 +108,25 @@ test("every framed image carries its size", () => {
   assert.ok(frames.length >= 15);
   for (const img of frames) assert.match(img, /width="\d+" height="\d+"/);
 });
+
+// The voice scenes: a real web test call, its recorded line, and what the server measured.
+test("the voice scenes show the web test call as recorded, and say that no phone rang", () => {
+  const ev = JSON.parse(readFileSync("evidence/voice/20261222-web-test.json", "utf8"));
+  const clip = JSON.parse(readFileSync("evidence/voice/web-test-clip.json", "utf8"));
+  const t = film.teks;
+  assert.equal(ev.passed, true);
+  assert.equal(t.panggil_e, "evidence/voice/20261222-web-test.json");
+  const called = ev.steps.find((s) => s.step === "function_called");
+  const seconds = Math.round((Date.parse(called.at) - Date.parse(ev.call.from)) / 1000);
+  assert.match(t.panggil_l, new RegExp(`^${seconds} s into the call`));
+  assert.match(t.panggil_l, /script/, "the request was opened by a script, not by a guest");
+  assert.match(t.panggil_a, /Web test call/);
+  assert.match(t.panggil_b, /recorded test voice/);
+  const line = script.baris.find((b) => b.id === "panggil");
+  assert.equal(line.sari, clip.text);
+  assert.equal(t.panggil_s, clip.text);
+  assert.equal(line.dari, clip.file);
+  const log = tmpl.match(/<div id="s-suara3"[\s\S]*?<img src="work\/ui\/([\w-]+)\.png"/)[1];
+  assert.equal(log, "k-call-log");
+  assert.match(script.baris.find((b) => b.id === "suara3").sari, /No phone has rung/);
+});

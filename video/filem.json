@@ -1,10 +1,11 @@
 {
- "_nota": "Film values (method v2, video v4): total length, start and end second of each voice line, caption limits, template text. Every scene has a voice line; the gap between two lines stays under 3 s. Rebuild with the video engine (pakej video bina).",
- "tempoh": 208.03,
+ "_nota": "Film values (method v2, video v5): total length, start and end second of each voice line, caption limits, template text. Every scene has a voice line; the gap between two lines stays under 3 s. Rebuild with the video engine (pakej video bina).",
+ "tempoh": 218.14,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
-   "tutup"
+   "tutup",
+   "panggil"
   ]
  },
  "suara": [
@@ -94,32 +95,48 @@
    "tamat": 165.37
   },
   {
-   "id": "jujur2",
+   "id": "larian2",
    "mula": 166.67,
-   "tamat": 177.22
+   "tamat": 174.9
+  },
+  {
+   "id": "satuya",
+   "mula": 175.7,
+   "tamat": 180.38
+  },
+  {
+   "id": "panggil",
+   "mula": 181.38,
+   "tamat": 183.13
   },
   {
    "id": "suara3",
-   "mula": 178.02,
-   "tamat": 181.55
+   "mula": 184.13,
+   "tamat": 187.66
+  },
+  {
+   "id": "jujur3",
+   "mula": 189.16,
+   "tamat": 191.54
   },
   {
    "id": "wajib",
-   "mula": 184.25,
-   "tamat": 192.14
+   "mula": 194.36,
+   "tamat": 202.25
   },
   {
    "id": "juri",
-   "mula": 192.94,
-   "tamat": 201.14
+   "mula": 203.05,
+   "tamat": 211.25
   },
   {
    "id": "tutup",
-   "mula": 202.04,
-   "tamat": 205.83
+   "mula": 212.15,
+   "tamat": 215.94
   }
  ],
  "teks": {
+  "panggil_s": "Yes. Approve it, please.",
   "tajuk": "Nod",
   "slogan": "A WhatsApp front desk for small hotels that asks the manager only for the one yes.",
   "url": "nod.sasateguh.com",
@@ -146,7 +163,12 @@
   "hook_b": "A guest writes in Hinglish. Who is allowed to say yes?",
   "templat_t": "8 templates approved by Meta",
   "templat_e": "Read 21 December: evidence/templates.json. Delivery is still refused, see «Not live yet».",
-  "langsung2": "Live on WhatsApp, 21 December 2026, 21:58 UTC. Fictional hotel, guest and booking."
+  "langsung2": "Live on WhatsApp, 21 December 2026, 21:58 UTC. Fictional hotel, guest and booking.",
+  "panggil_t": "The manager's yes, by voice",
+  "panggil_a": "Web test call to the Kipps voice agent, 22\u00a0December\u00a02026",
+  "panggil_b": "The manager's line is a recorded test voice, played into the browser",
+  "panggil_e": "evidence/voice/20261222-web-test.json",
+  "panggil_l": "18 s into the call the waiting request closed. A script had opened it; the booking is fictional."
  },
  "senyap": []
 }

@@ -1,5 +1,5 @@
 {
-  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a, wa-b, wa-c, wa-d, wa-f, wa-g) and the eleventh try at one full escalation (21 Dec 2026, wa-e and k-*); k-contact-read = the Kipps inbox of the contact reading later that day. Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; size + sha256 = the frame the box was measured on: later runs reuse frame names, and the crop script stops when the file is another one or a box leaves it; scale enlarges 1x captures. relabel = a masked span redrawn in English (text after it on the line slides left to close the gap). Run: python3 scripts/video-chat-crop.py <frames dir> [font.ttf].",
+  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a, wa-b, wa-c, wa-d, wa-f, wa-g) and the eleventh try at one full escalation (21 Dec 2026, wa-e and k-*); k-call-* = the voice test of 22 Dec in the Kipps dashboard; k-contact-read = the Kipps inbox of the contact reading later that day. Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; size + sha256 = the frame the box was measured on: later runs reuse frame names, and the crop script stops when the file is another one or a box leaves it; scale enlarges 1x captures. relabel = a masked span redrawn in English (text after it on the line slides left to close the gap). Run: python3 scripts/video-chat-crop.py <frames dir> [font.ttf].",
   "out": "video/work/ui",
   "crops": [
     {
@@ -106,6 +106,33 @@
       "autocontrast": true,
       "size": [1024, 678],
       "sha256": "60b7bbd1e16c7b56cec468bf0b029d880848052b4ebc39b9add8dd1bc05e167a"
+    },
+    {
+      "name": "k-call-wait",
+      "frame": "f3b-call-11s.png",
+      "box": [10, 730, 246, 886],
+      "scale": 4,
+      "shows": "Kipps web test call, 11 s in: timer running, nobody speaking (22 Dec)",
+      "size": [1440, 900],
+      "sha256": "363c613a792e724c5cdf8776ad8ce9fcc4e27d91553db224b8a07175ad091d8a"
+    },
+    {
+      "name": "k-call-speak",
+      "frame": "f3b-call-15s.png",
+      "box": [10, 730, 246, 886],
+      "scale": 4,
+      "shows": "the same call at 15 s, while the manager's recorded line plays (22 Dec)",
+      "size": [1440, 900],
+      "sha256": "c4ebb138cd20c078b59a6353e5474017b434d70825adca2c65c3a9c3157be2bd"
+    },
+    {
+      "name": "k-call-log",
+      "frame": "f3b-log.png",
+      "box": [140, 345, 900, 650],
+      "scale": 2.25,
+      "shows": "Kipps call log of that call: the spoken approval, voice_decision with outcome approved, the reply (22 Dec)",
+      "size": [1600, 1000],
+      "sha256": "157c63c00c1d550e4fe94efd26fe82beec210156b8a6bc0e1706f93843f1e8f1"
     }
   ]
 }
