@@ -2464,3 +2464,23 @@ keep the old story. The language examples in rule 1 no longer say that a manager
 **Limits.** A guest who wants a different type must say so. The recorded video and deck keep the real chat of 19 December until they are cut again.
 **Not shown.** On WhatsApp. Tests: `tests/unit/room-move-stay.test.ts`, red on the earlier code.
 **Undo.** Remove `fill_from_stay` and `fill_from_text` from `room_move`, revert `src/kipps/functions/context.ts` and `data/demo.json`.
+
+## D138. The duty manager is alerted through a Kipps workflow (22 December 2026)
+**Context.** Meta refuses the card templates sent from the hotel's number (131042), so a manager learns of a request only by writing «cards».
+Kipps' WhatsApp Notification step sends from Kipps' own number with Kipps' own approved template.
+**Decision.** The server posts to the webhook of the workflow `nod-manager-alert` when a card is sent and at minute 5
+(`config/nod.json` `kipps.alert`). A timer of its own reads the waiting requests; the event log (`alert.sent`, `alert.failed`,
+`alert.skipped`) is its memory, so a restart repeats nothing. It goes to the primary manager only, and not for a judge's request. It
+carries the kind of request and the agent's English line, without links or numbers, and leaves that line out when it is the guest's text word for word.
+**Hours.** Kipps holds notices outside 09:00 to 20:00 India time until morning. An alert about a request that ran out at night would
+be wrong by then, so none is sent outside those hours.
+**Cost.** One credit a message is Kipps' documented price; `max_per_day` 30, and the budget guard stops it at the judge reserve.
+**Not shown.** The message on a manager's phone. The request details travel in fields of the manager's own contact, so two requests in
+the same moment could show the later one's details twice; this is not measured.
+**Undo.** `kipps.alert.enabled` false.
+
+## D139. The «cards» list can be served without links (22 December 2026)
+**Context.** The server trusts the sender number the agent passes, so a list of cards with links is only as safe as the agent.
+**Decision.** `manager_inbox.links` false leaves out the link and the four-digit code. It stays true until an alert is measured to carry the
+link itself: before that, the list is the only way a manager gets one.
+**Undo.** Set it back to true.

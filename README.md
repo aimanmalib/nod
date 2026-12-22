@@ -60,9 +60,9 @@ decides. Every request goes through three steps:
 |---|---|---|---|
 | `SAVE` | `lookup_booking` finds the stay, and the server saves the guest as a Kipps contact with seven custom fields (`booking_code`, `room`, `guest_lang`, `last_request`, `request_status`, `csat`, `stage`). | Contacts API, custom fields, Tag Contact | `src/kipps/contacts.ts` |
 | `ACTION` | `request_action` runs the request through the hotel's rules. Inside them (check-out at 12:00 when the hotel is not full, a small fee waived once per stay) Nod acts and says what it did. Outside them, the duty manager gets one card: who asks, what they want, what was tried, which rule applies, a suggestion. One tap on a signed page decides; the server carries it out. | API Functions, `send-template`, Assign to Human Agent | `src/policy/`, `src/escalation/` |
-| `FOLLOW-UP` | A silent manager is reminded at 5 minutes; at 10 the backup is paged and the guest updated; at 30 the rule's fallback applies and the guest is told. A closed request gets one question: how was it, 1 to 5? | `send-template`, `record_csat`, n8n | `src/escalation/sla.ts`, `src/csat/`, `n8n/` |
+| `FOLLOW-UP` | A silent manager is reminded at 5 minutes; at 10 the backup is paged and the guest updated; at 30 the rule's fallback applies and the guest is told. A closed request gets one question: how was it, 1 to 5? | `send-template`, `record_csat`, n8n (offline) | `src/escalation/sla.ts`, `src/csat/`, `n8n/` |
 
-<p align="center"><img src="docs/img/architecture.png" width="820" alt="Architecture: guest and manager on WhatsApp, the Kipps agent and its functions, the Nod server, optional n8n"></p>
+<p align="center"><img src="docs/img/architecture.png" width="820" alt="Architecture: guest and manager on WhatsApp, the Kipps agent and its functions, the Nod server, n8n (offline)"></p>
 
 ## How Nod uses Kipps
 
@@ -74,7 +74,7 @@ decides. Every request goes through three steps:
 | Message templates | 12 files in `kipps/templates/`: manager cards, guest notice, rating question, fix check. | 8 submitted, 8 approved ([reading](evidence/templates.json)) |
 | Contacts API | One contact per guest number, updated on every status change. | Live: saved 24 times from one chat ([events](evidence/live/20261219-events.json)) |
 | `send-template` | Cards, reminders, guest updates and the rating question. | Kipps accepted the live sends; Meta refused delivery ([Limits](#limits)) |
-| n8n | `n8n/nod-follow-up.json` sends the ladder from n8n instead of the server's timer. | Checked by tests, not run inside n8n |
+| n8n | `n8n/nod-follow-up.json` sends the ladder from n8n, not the server's timer. | Offline: checked by tests, not run inside n8n |
 | Workflow builder | Flow `nod-manager-no-answer`: webhook trigger, reminder template, voice call ([file](kipps/flows/nod-manager-no-answer.json)). | Saved in Kipps ([check](evidence/flow/nod-manager-no-answer.json)); one trigger refused ([record](evidence/voice/20261218.json)) |
 
 A security report was [sent to Kipps privately](evidence/security-report-sent.json) on 22 December.
@@ -141,7 +141,7 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
 - **Voice:** one web test call, with a recorded voice as the manager, on the second try. No voice number is bought and no phone rang.
 - **Reading the contact in a chat:** seen once: [`guest_context` answered from the guest's contact](evidence/live/20261221-contact-read.json) on 21 December.
-- **Follow-up ladder, rating and n8n flow:** tested against a fake Kipps, not run inside n8n.
+- **Follow-up ladder, rating and n8n flow:** offline: tested against a fake Kipps, not run inside n8n.
 
 [Every limit, its measurement and what lifts it](docs/LIMITS.md).
 

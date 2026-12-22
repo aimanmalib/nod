@@ -20,11 +20,11 @@
   "links": []
  },
  {
-  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nKIPPS USAGE\nHOW NOD USES KIPPS\nAgent Nod Desk, rules kept as files in the repo\nTen API functions call the Nod server\nAssign to Human Agent and Tag Contact\nContacts with custom fields, written live\nsend-template, and the ladder as an n8n flow",
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nKIPPS USAGE\nHOW NOD USES KIPPS\nAgent Nod Desk, rules kept as files in the repo\nTen API functions call the Nod server\nAssign to Human Agent and Tag Contact\nContacts with custom fields, written live\nsend-template; an n8n flow, offline: tests only",
   "links": []
  },
  {
-  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nESCALATION DESIGN\nESCALATION, LIVE ON WHATSAPP\n139 s\nfrom a guest's late-checkout ask to the duty manager's approval from the link, 21 December\n505 s\nuntil the guest had the answer, in the same WhatsApp chat, after writing again\nclosed\nthe guest's Kipps contact afterwards, tagged with the approval\n18 s\ninto a web test call on 22 December, a recorded «approve» closed a waiting request; no phone rang\n\nThe voice test ran in a browser, not on WhatsApp; a script opened its request. Offline, against a fake Kipps: 47 of 47 guest scenarios pass, 17 of 17 that need a manager reach one, 0 wrong escalations. Fictional hotel and guests; judge mode. Sources: evidence/live/20261221-escalation-complete.json, evidence/live/20261221-contact-after.json, evidence/voice/20261222-web-test.json, evidence/suite/offline-202612191819.json",
+  "text": "KIPPS.AI DEVELOPER HACKATHON SEASON 2\nESCALATION DESIGN\nESCALATION, LIVE ON WHATSAPP\n139 s\nfrom a guest's late-checkout ask to the duty manager's approval from the link, 21 December\n505 s\nuntil the guest had the answer, in the same WhatsApp chat, after writing again\nclosed\nthe guest's Kipps contact afterwards, tagged with the approval\n18 s\ninto a web test call on 22 December, a recorded «approve» closed a waiting request; no phone rang\n\nThe voice test ran in a browser, not on WhatsApp; a script opened its request. Offline, against a fake Kipps: 47 of 47 guest scenarios pass, 17 of 17 that need a manager reach one, 0 wrong escalations. Fictional hotel and guests; judge mode. Sources: evidence/live/20261221-escalation-complete.json, evidence/live/20261221-contact-after.json, evidence/voice/20261222-web-test.json, evidence/suite/offline-202612222051.json",
   "links": []
  },
  {

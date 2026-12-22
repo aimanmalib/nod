@@ -146,6 +146,15 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   waiting for a decision in the same chat, each with a decision link signed for them: the function `manager_inbox` (D36).
   It needs no approved template and no message the manager did not start. Anyone else gets `not_manager` and nothing about
   other guests. Tested against a fake Kipps (`tests/unit/manager-inbox.test.ts`).
+- **Who may read the list.** The server knows the sender only by the number the agent passes, and it trusts that number. An agent
+  talked into passing a listed manager's number would show that manager's waiting cards, links included. What bounds it: the sender
+  must know a listed number, each link works once and for two hours (`links.ttl_min`), and it decides one request. With
+  `manager_inbox.links` false the list carries no link and no code (D139); it is true now, because the list is how the manager gets a link.
+- **Alert to the manager's own WhatsApp: built, arrival not measured.** When a card is sent, and again at minute 5, the server calls
+  the Kipps workflow `nod-manager-alert`, whose WhatsApp Notification step writes to the manager from Kipps' own number (D138).
+  Tested against a fake Kipps (`tests/unit/manager-alert.test.ts`). Kipps delivers these notices from 09:00 to 20:00 India time only, so
+  outside those hours none is sent. `alert.sent` in the log means Kipps accepted the call. The alert has no link; it asks the
+  manager to write «cards». Judge-mode requests send none.
 - **Deciding by a reply in the chat: built and tested, not shown live.** Nothing the bot sends asks for it: the
   signed decision link is the way to decide (D114, since v1.0.10; v1.0.9 still printed the invitation). Each
   request listed for a manager carries a four-digit code, and a manager on the list, or the judge-mode chat that opened the
@@ -281,7 +290,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
 - **Also in the chat, not yet shown on WhatsApp.** The first answer that carries a manager's decision asks «How did we do? Reply 1 to 5.» in
   the guest's language (D136). While `csat.in_chat.after_template` is on, a guest whose template did arrive is asked a second time.
 
-## n8n follow-up flow: checked, not run in n8n
+## n8n follow-up flow: offline, checked by tests, not run in n8n
 
 - **What works.** `n8n/nod-follow-up.json` reads `GET /api/followup/due`, sends each ladder step through Kipps and reports on
   `POST /api/followup/ack` (D-N16). The endpoints are tested on the real route handlers; the flow file is tested for node

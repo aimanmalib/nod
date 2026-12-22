@@ -1,9 +1,9 @@
 // The Kipps workflow builder flow kept as code (JG13, KJ14): kipps/flows/<name>.json holds the campaign settings and the
-// builder's workflow graph with {campaign} {secret} {agent} {number} {voicebot} slots; scripts/kipps-flow.mjs fills them,
+// builder's workflow graph with {campaign} {secret} {agent} {number} {voicebot} {manager} slots; scripts/kipps-flow.mjs fills them,
 // asks Kipps to check the graph, saves it, and writes evidence. These helpers have no imports so that plain Node can load
 // them from the script (type stripping) and vitest can test them.
 
-export const FLOW_SLOTS = ["campaign", "secret", "agent", "number", "voicebot"] as const;
+export const FLOW_SLOTS = ["campaign", "secret", "agent", "number", "voicebot", "manager"] as const;
 export type FlowIds = Record<(typeof FLOW_SLOTS)[number], string>;
 
 type FlowNode = { id: string; type: string; position: { x: number; y: number }; data: Record<string, unknown> };
@@ -24,7 +24,7 @@ export function fillWorkflow(workflow: Workflow, ids: Partial<FlowIds>): Workflo
 export const flowPath = (flow: FlowFile, key: string, campaign: string) => (flow.paths[key] ?? "").replace("{campaign}", campaign);
 
 // Data keys that hold ids, secrets or numbers. Evidence keeps only whether they are set, never their values.
-const PRIVATE_KEYS = new Set(["campaignUuid", "webhookSecret", "agentId", "numberId", "phoneNumber", "integrationId", "numberLabel"]);
+const PRIVATE_KEYS = new Set(["campaignUuid", "webhookSecret", "agentId", "numberId", "phoneNumber", "integrationId", "numberLabel", "notifyNumbers"]);
 
 /** What the evidence file may hold about a saved graph: node kinds, names, settings and connections; ids only as set / unset. */
 export function describeWorkflow(workflow: Workflow) {

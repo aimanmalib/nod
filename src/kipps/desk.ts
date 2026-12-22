@@ -18,6 +18,7 @@ import { policyConfig } from "@/src/policy/engine";
 import { HourWindow } from "@/src/policy/rate";
 import type { PolicyConfig } from "@/src/policy/types";
 import { SqlitePms } from "@/src/pms/sqlite";
+import { startAlerts } from "./alert";
 import { BudgetGuard } from "./budget";
 import { KippsClient, kippsEnv } from "./client";
 import { loadManagers, Managers } from "./managers";
@@ -106,6 +107,7 @@ export function nodContext(): Ctx {
   slot.__nodCtx = ctx;
   startCsat(ctx);
   startWatch(ctx);
+  startAlerts(ctx);
   return ctx;
 }
 

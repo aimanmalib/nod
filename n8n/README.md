@@ -3,6 +3,8 @@
 `nod-follow-up.json` is an n8n workflow that sends Nod's SLA follow-up messages through Kipps. Nod decides **what** is due and
 **when** (one ladder in `src/escalation/sla.ts`); the flow only delivers it and reports back. Decision: D-N16.
 
+**State: offline.** Checked by tests, not run inside n8n. The running Nod sends the ladder from its own timer.
+
 ## What it does
 
 1. **Every minute**: a schedule trigger.

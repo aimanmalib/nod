@@ -255,7 +255,8 @@
         "live_suite": "suite ujian langsung",
         "development": "pembinaan langsung",
         "web_chat": "sembang web di /try",
-        "voice_call": "panggilan suara kepada pengurus bertugas"
+        "voice_call": "panggilan suara kepada pengurus bertugas",
+        "manager_alert": "amaran ke WhatsApp pengurus bertugas"
       }
     },
     "langs": {
@@ -556,7 +557,7 @@
     "voice": "Voice Agent",
     "voiceNote": "Bila kad tidak dijawab, pengurus boleh menjawab ejen suara dalam pelayar. Dalam panggilan ujian web pada 22 Disember, rakaman suara «approve» menutup satu permintaan yang menunggu. Tiada telefon berdering: nombor suara belum dibeli.",
     "n8n": "Aliran n8n",
-    "n8nNote": "Jadual susulan yang sama sebagai fail n8n yang boleh diimport. Disemak oleh ujian, belum dijalankan dalam n8n.",
+    "n8nNote": "Jadual susulan yang sama sebagai fail n8n yang boleh diimport. Luar talian: disemak oleh ujian, tidak dijalankan dalam n8n.",
     "bookings": "Sistem tempahan",
     "bookingsNote": "Tempahan rekaan yang dibaca dan diubah oleh fungsi. Bukan sambungan ke hotel sebenar.",
     "walkthrough": "Halaman di laman ini",

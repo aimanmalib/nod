@@ -255,7 +255,8 @@
         "live_suite": "live test suite",
         "development": "live building",
         "web_chat": "web chat on /try",
-        "voice_call": "voice call to the duty manager"
+        "voice_call": "voice call to the duty manager",
+        "manager_alert": "alert to the duty manager's WhatsApp"
       }
     },
     "langs": {
@@ -556,7 +557,7 @@
     "voice": "Voice Agent",
     "voiceNote": "When the card stays unanswered, the manager can answer the voice agent in the browser. In a web test call on 22 December a recorded «approve» closed a waiting request. No phone rang: no voice number has been bought.",
     "n8n": "n8n flow",
-    "n8nNote": "The same follow-up schedule as an importable n8n file. Checked by tests, not yet run inside n8n.",
+    "n8nNote": "The same follow-up schedule as an importable n8n file. Offline: checked by tests, not run inside n8n.",
     "bookings": "Booking system",
     "bookingsNote": "Fictional bookings that the functions read and change. Not a connection to a real hotel.",
     "walkthrough": "The pages on this site",

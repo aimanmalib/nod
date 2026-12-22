@@ -26,14 +26,18 @@ export const managerInbox: Fn = (ctx, input) => {
   const waiting = ctx.store.decidable();
   if (!waiting.length) return ok({ result: "none", count: 0, total: 0, reply: cfg.none });
   const shown = waiting.slice(0, cfg.max_cards);
+  // Kipps passes the sender's number through the agent, so an agent talked into another number lists that manager's requests.
+  // With links false such a list decides nothing: no link and no code (T18, D139).
+  const words = cfg.links ? cfg : cfg.without_links;
   const lines = shown.map((esc) => {
+    const c = cardInput(ctx, esc, "");
+    if (!cfg.links) return oneLine(fill(words.line, { need: c.need, guest: c.guest, room: c.room, ask: c.ask }));
     const { link } = cardFor(ctx, esc, m.id);
-    const c = cardInput(ctx, esc, link);
     const code = codeFor(esc, { secret: ctx.secret, digits: ctx.nod.decide_reply.code_digits, ttlMin: ctx.nod.links.ttl_min });
-    return oneLine(fill(cfg.line, { need: c.need, guest: c.guest, room: c.room, ask: c.ask, link, code }));
+    return oneLine(fill(words.line, { need: c.need, guest: c.guest, room: c.room, ask: c.ask, link, code }));
   });
   const more = waiting.length - shown.length;
   ctx.log.append({ kind: "kipps.inbox_read", data: { manager: m.id, listed: shown.length, waiting: waiting.length } });
-  const reply = [fill(cfg.head, { count: shown.length, total: waiting.length }), ...lines, ...(more > 0 ? [fill(cfg.more, { more })] : [])].join("\n");
+  const reply = [fill(words.head, { count: shown.length, total: waiting.length }), ...lines, ...(more > 0 ? [fill(cfg.more, { more })] : [])].join("\n");
   return ok({ result: "listed", count: shown.length, total: waiting.length, escalation_ids: shown.map((e) => e.id), reply });
 };

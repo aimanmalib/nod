@@ -80,6 +80,15 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
    and their custom fields through the Contacts API (D-N17); `config/nod.json` `kipps.contacts.enabled` switches it on
    (`docs/LIMITS.md`).
 
+10. The manager's alert (D138): open the workflow builder and create a campaign named `nod-manager-alert` with the two steps in
+   `kipps/flows/nod-manager-alert.json`.
+   1. In Contacts, add the custom field `nod_request` (Text); `room` and `last_request` exist already.
+   2. **API / Webhook** trigger: map `phone`, `first_name` and the three `custom_fields` as the file's `fieldMapping` shows.
+   3. **WhatsApp Notification**: «Kipps.AI number», template `account_event_alert_v1`, the two values under `parameters`, and one
+      number: the duty manager's. The file holds `{manager}` in its place; never write the number into a file.
+   4. Start the campaign, then put its id into `config/nod.json` `kipps.alert.campaign_id`. The server uses its own API key; the
+      webhook secret is not needed. `kipps.alert.hours` must match the hours Kipps shows for the campaign.
+
 ## After applying
 
 - Record in `evidence/kipps-apply/README.md` the date, which steps were done, and any label that differed from this file.

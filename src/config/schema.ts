@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { alertSchema } from "./alert-schema";
 import { apiPath } from "./atoms";
 import { contactsSchema } from "./contacts-schema";
 import { decideReplySchema } from "./reply-schema";
@@ -124,6 +125,8 @@ export const nodSchema = z.object({
     contacts: contactsSchema,
     /** Kipps Voice Agent call to the duty manager (G-v, J9, JG11): ./voice-schema.ts. */
     voice: voiceSchema,
+    /** The alert to the duty manager through a Kipps workflow (T4, D138): ./alert-schema.ts. */
+    alert: alertSchema,
   }),
   learn: z.object({ jaccard_min: z.number().gt(0).max(1), stopwords: z.array(z.string().min(1)) }),
   judge: z.object({
@@ -190,6 +193,10 @@ export const nodSchema = z.object({
     line: z.string().includes("{link}"),
     /** Added when more are waiting than max_cards: {more}. */
     more: z.string().includes("{more}"),
+    /** false = the list carries no decision link and no code: a link then reaches the manager only on the card or alert (T18, D139). */
+    links: z.boolean().default(true),
+    /** What the list says when links is false: the same words, without a way to decide. */
+    without_links: z.object({ head: z.string().includes("{count}"), line: z.string().refine((l) => !/\{(link|code)\}/.test(l), "no {link} or {code} here") }),
   }),
   /** Server-side fallback when the agent misses a function call (J20, D51): ./watch-schema.ts. */
   watch: watchSchema,

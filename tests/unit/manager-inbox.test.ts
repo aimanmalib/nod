@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { codeFor } from "@/src/escalation/reply-code";
 import { runFunction } from "@/src/kipps/functions";
 import { callsSince } from "@/src/live/calls";
 import { summariseS1 } from "@/src/live/s1";
@@ -21,7 +22,7 @@ async function escalate(ctx: Parameters<typeof runFunction>[0], ask: keyof typeo
 
 describe("manager_inbox", () => {
   test("a listed manager gets every waiting request, oldest first, with a link signed for them", async () => {
-    const { ctx } = deskCtx();
+    const { ctx } = deskCtx({ nod: (n) => ({ ...n, manager_inbox: { ...n.manager_inbox, links: true } }) });
     const a = await escalate(ctx);
     const r = await runFunction(ctx, "manager_inbox", { phone: PRIMARY.phone });
     expect(r.body).toMatchObject({ ok: true, result: "listed", count: 1, total: 1, escalation_ids: [a.body.escalation_id] });
@@ -55,6 +56,33 @@ describe("manager_inbox", () => {
     const r = await runFunction(ctx, "manager_inbox", { phone: PRIMARY.phone });
     expect(r.body).toMatchObject({ result: "listed", count: 1, total: 2, escalation_ids: [first.body.escalation_id] });
     expect(String(r.body.reply).split("\n").at(-1)).toBe(ctx.nod.manager_inbox.more.replace("{more}", "1"));
+  });
+});
+
+describe("manager_inbox.links (T18, D139)", () => {
+  const list = async (links: boolean) => {
+    const { ctx } = deskCtx({ nod: (n) => ({ ...n, manager_inbox: { ...n.manager_inbox, links } }) });
+    const a = await escalate(ctx);
+    const r = await runFunction(ctx, "manager_inbox", { phone: PRIMARY.phone });
+    const esc = ctx.store.get(String(a.body.escalation_id))!;
+    const code = codeFor(esc, { secret: ctx.secret, digits: ctx.nod.decide_reply.code_digits, ttlMin: ctx.nod.links.ttl_min });
+    return { ctx, r, reply: String(r.body.reply), code };
+  };
+
+  test("true: each line has its decision link and its code", async () => {
+    const { ctx, reply, code } = await list(true);
+    expect(reply).toContain(`${ctx.origin}${ctx.nod.links.path}`);
+    expect(reply).toContain(code);
+  });
+
+  test("false: the same requests are listed, and nothing in the answer can decide one", async () => {
+    const { ctx, r, reply, code } = await list(false);
+    expect(r.body).toMatchObject({ result: "listed", count: 1, total: 1 });
+    expect(reply).toContain("NOD-0001");
+    expect(JSON.stringify(r.body)).not.toContain(ctx.nod.links.path);
+    expect(JSON.stringify(r.body)).not.toContain("http");
+    expect(reply).not.toContain(code);
+    expect(reply).not.toMatch(/\{\w+\}/);
   });
 });
 

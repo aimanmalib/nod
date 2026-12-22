@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Added
+- The duty manager is alerted on their own WhatsApp through a Kipps workflow when a card is sent and again five minutes later; none after a
+  decision, none in judge mode, none outside the hours Kipps delivers. Arrival is not measured yet (D138).
+- A switch, `manager_inbox.links`, takes decision links and codes out of the «cards» list. It is on, so nothing changes yet (D139).
 - The chat answer that carries a manager's decision asks for a rating from 1 to 5, once per request, and a bare number is enough to
   answer it. The rating template no longer follows it (D136).
 - The agent's instructions carry the hotel's fixed facts (wifi, breakfast, check-in and checkout, parking, laundry, lake rooms, emergency

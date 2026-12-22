@@ -86,3 +86,33 @@ describe("the flow file", () => {
     expect(flowPath(flow, "check", "C")).toBe("/campaign/campaigns/C/workflow/check/");
   });
 });
+
+describe("the alert flow file (T4)", () => {
+  const flow = JSON.parse(readFileSync("kipps/flows/nod-manager-alert.json", "utf8")) as FlowFile;
+  const trigger = flow.workflow.nodes.find((n) => n.type === "apiTriggerNode")!;
+  const notify = flow.workflow.nodes.find((n) => n.type === "whatsappNotificationNode")!;
+
+  test("the webhook leads to one WhatsApp Notification from Kipps' own number, to the manager slot only", () => {
+    expect(flow.workflow.nodes).toHaveLength(2);
+    expect(flow.workflow.edges.map((e) => [e.source, e.target, e.sourceHandle])).toEqual([[trigger.id, notify.id, "success"]]);
+    expect(notify.data).toMatchObject({ useKippsNumber: true, notifyNumbers: ["{manager}"] });
+  });
+
+  test("it holds no org id, secret or number, and evidence would not show the manager's number either", () => {
+    expect(JSON.stringify(flow)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-|\d{8,}/);
+    const filled = fillWorkflow(flow.workflow, { campaign: "C", secret: "S", manager: "the-number" });
+    expect(JSON.stringify(filled)).toContain("the-number");
+    expect(JSON.stringify(describeWorkflow(filled))).not.toContain("the-number");
+  });
+
+  test("every contact field the message reads is mapped by the trigger and sent by the server", () => {
+    const cfg = JSON.parse(readFileSync("config/nod.json", "utf8")).kipps.alert as { fields: Record<string, string> };
+    const read = [...JSON.stringify(notify.data.parameters).matchAll(/\{\{(\w+)\}\}/g)].map((m) => m[1]);
+    const mapped = trigger.data.fieldMapping as { contactField: string; payloadField: string }[];
+    expect(read.length).toBeGreaterThan(0);
+    for (const f of read) {
+      expect(mapped).toContainEqual({ contactField: f, payloadField: `custom_fields.${f}` });
+      expect(Object.keys(cfg.fields)).toContain(f);
+    }
+  });
+});

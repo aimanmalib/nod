@@ -1,0 +1,65 @@
+{
+  "name": "nod-manager-alert",
+  "purpose": "Kipps workflow that writes to the duty manager's own WhatsApp when a guest request needs a decision (D138). Nod calls its API / Webhook trigger (config/nod.json kipps.alert) with the manager as the contact and the request in custom fields; the WhatsApp Notification step sends Kipps' template from Kipps' own number. This is the graph read back from Kipps on 22 December 2026, with ids, the webhook secret and the manager's number replaced by slots.",
+  "campaign": {
+    "timezone": "Asia/Kolkata"
+  },
+  "paths": {
+    "campaigns": "/campaign/campaigns/",
+    "campaign": "/campaign/campaigns/{campaign}/",
+    "check": "/campaign/campaigns/{campaign}/workflow/check/"
+  },
+  "workflow": {
+    "nodes": [
+      {
+        "id": "nod_alert_trigger",
+        "type": "apiTriggerNode",
+        "position": { "x": 0, "y": 80 },
+        "data": {
+          "label": "apiTriggerNode node",
+          "customName": "Nod request needs the manager",
+          "campaignUuid": "{campaign}",
+          "webhookSecret": "{secret}",
+          "fieldMapping": [
+            { "contactField": "phone_number", "payloadField": "phone" },
+            { "contactField": "first_name", "payloadField": "first_name" },
+            { "contactField": "room", "payloadField": "custom_fields.room" },
+            { "contactField": "last_request", "payloadField": "custom_fields.last_request" },
+            { "contactField": "nod_request", "payloadField": "custom_fields.nod_request" }
+          ]
+        }
+      },
+      {
+        "id": "nod_alert_notify",
+        "type": "whatsappNotificationNode",
+        "position": { "x": 360, "y": 80 },
+        "data": {
+          "label": "whatsappNotificationNode node",
+          "customName": "Alert the duty manager",
+          "campaignUuid": "{campaign}",
+          "webhookSecret": "{secret}",
+          "useKippsNumber": true,
+          "notifyNumbers": ["{manager}"],
+          "templateName": "account_event_alert_v1",
+          "components": [
+            {
+              "type": "BODY",
+              "text": "An event you requested to track on your account has occurred:\n\n*Alert:* {{1}}\n\n*Details:* {{2}}\n\nThis notification was sent because this alert is enabled in your workspace. Please check your Kipps.AI dashboard if any action is required."
+            },
+            { "type": "FOOTER", "text": "Sent via Kipps.AI" }
+          ],
+          "parameters": {
+            "BODY": [
+              { "id": "1", "key": "1", "value": "Room {{room}} needs your decision", "useValue": true },
+              { "id": "2", "key": "2", "value": "{{last_request}} (request {{nod_request}})", "useValue": true }
+            ]
+          }
+        }
+      }
+    ],
+    "edges": [
+      { "id": "nod_alert_e1", "source": "nod_alert_trigger", "target": "nod_alert_notify", "sourceHandle": "success", "type": "default", "animated": true, "markerEnd": { "type": "arrowclosed" }, "style": { "strokeWidth": 2 } }
+    ],
+    "viewport": { "x": 0, "y": 0, "zoom": 1 }
+  }
+}

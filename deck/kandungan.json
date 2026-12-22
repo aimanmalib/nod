@@ -4,7 +4,7 @@
   "label": "Kipps.AI Developer Hackathon Season 2",
   "sumber": [
     "README.md",
-    "evidence/suite/offline-202612191819.json",
+    "evidence/suite/offline-202612222051.json",
     "evidence/templates.json",
     "evidence/whatsapp.json",
     "evidence/contacts/live-20261217.json",
@@ -78,7 +78,7 @@
         "Ten API functions call the Nod server",
         "Assign to Human Agent and Tag Contact",
         "Contacts with custom fields, written live",
-        "send-template, and the ladder as an n8n flow"
+        "send-template; an n8n flow, offline: tests only"
       ],
       "gambar": "../docs/img/architecture.png"
     },
@@ -105,7 +105,7 @@
         }
       ],
       "kaki": [
-        "The voice test ran in a browser, not on WhatsApp; a script opened its request. Offline, against a fake Kipps: 47 of 47 guest scenarios pass, 17 of 17 that need a manager reach one, 0 wrong escalations. Fictional hotel and guests; judge mode. Sources: evidence/live/20261221-escalation-complete.json, evidence/live/20261221-contact-after.json, evidence/voice/20261222-web-test.json, evidence/suite/offline-202612191819.json"
+        "The voice test ran in a browser, not on WhatsApp; a script opened its request. Offline, against a fake Kipps: 47 of 47 guest scenarios pass, 17 of 17 that need a manager reach one, 0 wrong escalations. Fictional hotel and guests; judge mode. Sources: evidence/live/20261221-escalation-complete.json, evidence/live/20261221-contact-after.json, evidence/voice/20261222-web-test.json, evidence/suite/offline-202612222051.json"
       ]
     },
     {

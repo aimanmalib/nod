@@ -123,6 +123,23 @@
       "replies": { "recorded": "Thank you. Recorded: {decision}. Nod tells the guest now.", "ask_again": "Sorry, please say approve, decline or take over.", "closed": "This request is already closed. Nothing was changed.",
         "none_waiting": "No request is waiting for a spoken answer. Nothing was changed.",
         "several_waiting": "{n} requests are waiting for a spoken answer, so nothing was recorded. Please decide each one from its card on WhatsApp." }
+    },
+    "alert": {
+      "enabled": true,
+      "campaign_id": "08c204bd-aa72-4abc-bb0b-b8c1ea9ec182",
+      "path": "/campaign/webhook/{campaign}/inbound/",
+      "at_min": [0, 5],
+      "late_max_min": 3,
+      "max_per_day": 30,
+      "hours": { "from": "09:00", "to": "20:00", "timezone": "Asia/Kolkata" },
+      "poll_ms": 5000,
+      "credit_use": "manager_alert",
+      "ask_chars": 90,
+      "fields": {
+        "room": "{room}",
+        "last_request": "{what}. To decide, write cards in the Nod Desk chat",
+        "nod_request": "{ref}"
+      }
     }
   },
   "learn": {
@@ -185,7 +202,12 @@
     "none": "No guest requests are waiting for your decision.",
     "head": "{count} of {total} guest requests waiting for your decision. Open a link to decide:",
     "line": "• {need} · {guest} · room {room}: {ask} {link} (code {code})",
-    "more": "{more} more are waiting; ask again after deciding these."
+    "more": "{more} more are waiting; ask again after deciding these.",
+    "links": true,
+    "without_links": {
+      "head": "{count} of {total} guest requests waiting for your decision. Each one is decided with the link you were sent for it:",
+      "line": "• {need} · {guest} · room {room}: {ask}"
+    }
   },
   "watch": {
     "enabled": true,
