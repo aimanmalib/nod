@@ -1,0 +1,123 @@
+{
+  "question": "Does a judge's first loop end with the decision told and the rating kept, does a guest who stays quiet hear the decision, and does a photo become a request?",
+  "window": {
+    "from": "2026-12-22T22:41:21Z",
+    "to": "2026-12-22T23:38:32Z"
+  },
+  "server_version": "1.0.15",
+  "model": "GPT 4.1 (managed by Kipps), temperature 0.7",
+  "chat": "the old chat, one phone as guest and manager; the number is not new to Nod",
+  "read_from": "message times from the session log; calls, decisions and notices from a read-only query of a copy of the server database; the agent's settings and the last ten lines of the chat from Kipps (GET)",
+  "first_minutes": {
+    "messages": [
+      {
+        "text": "judge mode",
+        "sent_at": "2026-12-22T22:48:22Z",
+        "replied_at": "2026-12-22T22:48:27Z",
+        "called": [
+          "judge_mode"
+        ]
+      },
+      {
+        "text": "AC kharab hai, room badal do",
+        "sent_at": "2026-12-22T22:49:12Z",
+        "replied_at": "2026-12-22T22:49:16Z",
+        "called": [
+          "request_action"
+        ],
+        "result": "done",
+        "note": "Moved from room 204 to 101 at once: no question back, no manager."
+      },
+      {
+        "text": "Can I check out at 15:00 tomorrow?",
+        "sent_at": "2026-12-22T22:49:55Z",
+        "replied_at": "2026-12-22T22:50:00Z",
+        "called": [
+          "request_action"
+        ],
+        "result": "sent_to_manager",
+        "note": "The reply carried the decision link."
+      },
+      {
+        "text": "Any news on my late checkout?",
+        "sent_at": "2026-12-22T22:51:02Z",
+        "replied_at": "2026-12-22T22:51:08Z",
+        "called": [
+          "guest_context"
+        ],
+        "result": "returning",
+        "note": "«The manager approved it. Checkout is moved to 15:00 for half a night's rate. How did we do? Reply 1 to 5.»"
+      },
+      {
+        "text": "5",
+        "sent_at": "2026-12-22T22:51:35Z",
+        "replied_at": "2026-12-22T22:51:37Z",
+        "called": [],
+        "note": "The agent thanked the guest without calling record_csat. The rating was not saved."
+      }
+    ],
+    "asked_at": "2026-12-22T22:49:57.671Z",
+    "approved_at": "2026-12-22T22:50:36.381Z",
+    "seconds_ask_to_approval": 39,
+    "guest_told_it_was_approved": true,
+    "guest_had_to_write_again": true,
+    "rating_asked": true,
+    "rating_saved": false
+  },
+  "quiet": {
+    "setting": {
+      "followup_enabled": true,
+      "delay_minutes": 3,
+      "count": 1,
+      "read_from": "the agent's settings as Kipps returns them, after the session"
+    },
+    "silences": [
+      {
+        "case": "request approved, guest silent",
+        "from": "2026-12-22T22:53:51Z",
+        "to": "2026-12-22T23:02:59Z",
+        "minutes": 9,
+        "followup_arrived": false,
+        "server_notices_refused_by_meta": 2
+      },
+      {
+        "case": "request still waiting, guest silent",
+        "from": "2026-12-22T23:04:29Z",
+        "to": "2026-12-22T23:15:04Z",
+        "minutes": 10,
+        "followup_arrived": false,
+        "server_notices_refused_by_meta": 2
+      },
+      {
+        "case": "after the photo, guest silent, no server notice in between",
+        "from": "2026-12-22T23:19:25Z",
+        "to": "2026-12-22T23:38:32Z",
+        "minutes": 19,
+        "followup_arrived": false,
+        "server_notices_refused_by_meta": 0
+      }
+    ],
+    "reading": "The switch was saved and on, and no follow-up came in three silences. The refused notices are not the cause: the third silence had none. Kipps' public documentation does not describe the setting."
+  },
+  "photo": {
+    "file": "demo/photo/ac-leak.jpg",
+    "sent_at": "2026-12-22T23:19:12Z",
+    "called": [
+      "request_action"
+    ],
+    "http_status": 400,
+    "error": "unknown_type",
+    "ask_en": "Photo received, please review",
+    "request_opened": false,
+    "note": "A first try went out as a sticker by mistake and got no reply. The words sent to the server do not say what the drawing shows, so whether the model saw it is not known."
+  },
+  "agent_claimed_decision": false,
+  "server_decision": "approved (late checkout, from the link), twice",
+  "messages_sent": 12,
+  "credits": {
+    "before": 723.63,
+    "after": 689.92
+  },
+  "next": "The instructions were changed after this session (D143). The loop with its rating, one more silence and the photo are repeated once.",
+  "note": "Fictional hotel data. No phone number, link or guest text beyond the scripted test messages is kept."
+}

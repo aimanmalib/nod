@@ -2522,3 +2522,16 @@ marks `phone_number` as required: it is left out until a live call shows it is n
 **Not shown.** No call from the page has run on Kipps.
 Menindih: D117 (in part): its rule for a call without an id, and for judge mode.
 **Undo.** `kipps.voice.embed.enabled` false: the button goes and D117 applies again.
+
+## D143. A bare number is a rating, and a photo always carries a request type (22 December 2026)
+**Context.** First session on v1.0.15 (`evidence/live/20261222-judge-minutes-attempt.json`). The guest heard «approved» with the rating
+question, answered «5», and the agent thanked them without calling `record_csat`. A photo reached `request_action` with a type the server
+does not know (400) and an ask that did not say what the photo shows. AI Follow-up sent nothing in three silences.
+**Decision.** The rating becomes rule 14, in the form of rules 9, 11 and 13 («first and only action»), and leaves the notes at the end of the
+instructions, where it was missed. The photo rule names the type: the guest's words decide; a fault without words is a
+`complaint_compensation` that asks for a repair, which no rule settles alone, so a photo never changes a booking by itself. A photo the
+agent cannot read opens nothing: it asks for words. The server keeps refusing an unknown type.
+**AI Follow-up.** The setting stays on, because it claimed nothing false, and gets one more silence after being saved again. If that is
+quiet too, the public texts keep saying that the guest hears the decision when they next write.
+**Not shown.** Neither rule has run on WhatsApp yet.
+**Undo.** The earlier text is in the git history; paste it again.

@@ -1,6 +1,6 @@
 // kipps/ is what the Kipps dashboard is given (PRD §5.2, §5.4): it must match config/ and the functions the server answers.
 //  1. kipps/knowledge + kipps/templates are exactly what `npm run kipps:kb` builds from config/ (same bytes).
-//  2. agent.md carries the thirteen numbered rules; functions.json types match config/escalation.json; served functions exist.
+//  2. agent.md carries the fourteen numbered rules; functions.json types match config/escalation.json; served functions exist.
 //  3. Templates follow the WhatsApp limits the card relies on.
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -67,6 +67,22 @@ test("U4 / D134: a photo becomes a request, with nothing guessed from it", () =>
   assert.match(photo, /call `request_action` with what the photo shows in `ask_en`/);
   assert.match(photo, /Never guess a cause, a price or a repair time from a photo/);
   assert.match(photo, /fire, smoke or an injury, rule 6 comes first/);
+  // 22 Dec: a photo reached request_action with a type the server does not know (evidence/live/20261222-judge-minutes-attempt.json).
+  assert.match(photo, /Always fill `type`/);
+  const type = json("config/escalation.json").types[photo.match(/a fault in the photo, `(\w+)`/)[1]];
+  assert.equal(type.auto, null, "a photo without words goes to a person; nothing changes by itself");
+  for (const f of type.required.filter((r) => r !== "booking_code")) assert.ok(photo.includes(`\`${f}\` =`), f);
+  assert.match(photo, /cannot tell what the photo shows, call nothing/);
+});
+
+test("D143: a bare number from 1 to 5 calls record_csat before any thanks", () => {
+  // 22 Dec: «5» under the rating line was thanked with no call, so the rating was lost.
+  const pasted = read("kipps/agent.md").split("\n---\n")[1];
+  const r14 = pasted.match(/^14\. .*$/m)[0];
+  assert.match(r14, /your first and only action is to call `record_csat` with `score` and `phone`, before any thanks/);
+  assert.match(r14, /never thank a guest for a rating before it returns/);
+  assert.match(r14, /unless your own last message asked for another number/);
+  assert.match(pasted.match(/^Before all the rules.*$/m)[0], /a bare number is neither \(rule 14\)/);
 });
 
 test("D140: the pasted instructions hold no example decision code an agent could send or repeat", () => {
@@ -85,10 +101,10 @@ test("D140: the follow-up asks guest_context first and claims no decision withou
   assert.match(read("kipps/APPLY.md"), /kipps\/follow-up\.md/);
 });
 
-test("agent.md has rules 1 to 13, each naming the functions it needs", () => {
+test("agent.md has rules 1 to 14, each naming the functions it needs", () => {
   const agent = read("kipps/agent.md");
   const rules = [...agent.matchAll(/^(\d+)\. /gm)].map((m) => Number(m[1]));
-  assert.deepEqual(rules, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+  assert.deepEqual(rules, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
   for (const name of ["lookup_booking", "answer_lookup", "request_action", "judge_mode", "manager_cards", "decide_request", "guest_context", "Assign to Human Agent", "auto_done", "eta_min", "message_hint"])
     assert.ok(agent.includes(name), name);
   assert.match(agent, /End Conversation After Inactivity = 1440/);
@@ -317,7 +333,7 @@ test("R11a / D108: rule 12 reads guest_context first for a known number and neve
   const r12 = rule(12);
   assert.match(r12, /^12\. First message of a chat that carries no booking code → your first action is to call `guest_context` with `phone`, before any answer or question/);
   // The rules whose first action is fixed (safety, a person, judge mode, cards, a manager's decision) still come first.
-  assert.match(r12, /unless rule 6, 7, 9, 11 or 13 applies/);
+  assert.match(r12, /unless rule 6, 7, 9, 11, 13 or 14 applies/);
   assert.match(r12, /On `returning` with a `room`, .*never ask for the booking code or last name/);
   assert.match(r12, /answer in its `guest_lang`/);
   assert.match(r12, /call `request_action` with `phone` and no booking code/);

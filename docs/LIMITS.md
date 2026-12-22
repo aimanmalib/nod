@@ -80,7 +80,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
     Fixed in the server since (D132, with tests): a request that ran out to a person no longer blocks the next one, and guests with the
     same words are told apart by a salted hash of their number. Not yet shown on WhatsApp.
   - lr-04 and lr-19 (room moves) got a question about the room type instead of a move.
-    Fixed in the server since (D137, with tests): no type named means the type the guest has. Not yet shown on WhatsApp.
+    Fixed in the server since (D137, with tests): no type named means the type the guest has. Shown on WhatsApp the same evening
+    ([reading](../evidence/live/20261222-judge-minutes-attempt.json)).
   - No request was decided. The link of lr-06 was opened, but the request ran out on the judge-mode fast clock before Approve was
     pressed; all six requests expired. The follow-up question was answered that the request was closed. No reply that was read
     claimed an approval; the text of the lr-15 reply was not captured.
@@ -189,8 +190,18 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   answered from the chat history ([reading](../evidence/live/20261222-same-chat.json)). Sent again, «judge mode» reached the server
   and the late-checkout ask returned its link. The manager approved it 93 seconds after the ask. When the guest wrote again they
   were told the request «has been closed»: the guest was not told it was approved. The server has said the decision itself since
-  v1.0.15 (D137); that is not yet shown on WhatsApp. An inactivity limit of 5 minutes, with silences of 6 minutes and more, did
+  v1.0.15 (D137); shown on WhatsApp in the next session (below). An inactivity limit of 5 minutes, with silences of 6 minutes and more, did
   not start a new conversation, so a tester cannot clear an old chat that way.
+- **A judge's first minutes, 22 December (22:48 UTC, v1.0.15, the same old chat).** «judge mode», then the broken air conditioning:
+  the guest was moved to a free room at once. The late checkout went to the manager, who approved it 39 seconds after the ask, and
+  «Any news on my late checkout?» was answered «The manager approved it», with the rating question under it. The guest still had
+  to write again to hear it, and their «5» was thanked but not saved: the agent did not call `record_csat`
+  ([reading](../evidence/live/20261222-judge-minutes-attempt.json)). Rule 14 now covers that (D143), not yet tried on WhatsApp.
+- **A guest who stays quiet is not told.** Kipps' AI Follow-up was on (3 minutes, once; D140) and sent nothing in three silences of
+  9, 10 and 19 minutes in that session. Kipps returns the setting as saved, and the longest silence had no other message in it, so the
+  cause is not known. Until one arrives, a guest hears the decision when they next write.
+- **A photo did not become a request.** The one test photo reached `request_action` without a request type the server knows and was
+  refused; the agent asked the guest what they wanted. The photo rule now names the type (D143), not yet tried.
 - **What the live runs show.** It works only if the sender's number reaches the function (spike S1). In the first live run
   (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager
@@ -294,7 +305,7 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   One `nod_csat_en` was sent to the duty manager's test number with the server's body and Kipps answered HTTP 200
   ([send](../evidence/templates/send-20261218.json), D57); no real guest has been asked yet. The guest's number is kept
   across restarts (D92), so a restart no longer skips the question. Malay guests get the English template.
-- **Also in the chat, not yet shown on WhatsApp.** The first answer that carries a manager's decision asks «How did we do? Reply 1 to 5.» in
+- **Also in the chat: asked on WhatsApp, the answer not yet saved there** ([reading](../evidence/live/20261222-judge-minutes-attempt.json)). The first answer that carries a manager's decision asks «How did we do? Reply 1 to 5.» in
   the guest's language (D136). While `csat.in_chat.after_template` is on, a guest whose template did arrive is asked a second time.
 
 ## n8n follow-up flow: offline, checked by tests, not run in n8n
