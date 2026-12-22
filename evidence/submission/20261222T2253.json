@@ -1,0 +1,59 @@
+{
+  "taken_at": "2026-12-22T22:53:37.953Z",
+  "commit": "2de388c",
+  "form": "docs/submission/FORM.md",
+  "answers": [
+    {
+      "id": "problem",
+      "field": "Problem",
+      "words": 247,
+      "min_words": 120,
+      "max_words": 250,
+      "ok": true,
+      "text": "Room 12 of a small heritage hotel in Udaipur. It is 11 at night and the AC has stopped. The guest writes on WhatsApp: \"AC kharab hai, room badal do.\" The night staff can't move a guest to a better room or give money back. Only the manager can say yes to that, and the manager is asleep. So the guest waits, and the hotel hears about it the next morning in a review. In J.D. Power's 2025 North America hotel study, 12% of stays had a problem, and satisfaction fell from 677 to 460 out of 1,000 when one did.\n\nMost guest messages are easy. Checkout time and the Wi-Fi password are already in the house rules, so they can be answered at any hour in the guest's own language. The hard part is the few requests that need the manager's yes, like a room move or a refund. Send all of them up and the manager is woken for nothing. Send none and the guest is stuck until morning.\n\nI built Nod for that night. It settles on WhatsApp what the house rules already allow. For the rest it asks the duty manager one question on one card, with what the guest asked and the rule that stops the front desk. The guest is told the manager has been asked and roughly how long it will take. The hotel in my demo is fictional. The Kipps agent and the WhatsApp number behind it are real."
+    },
+    {
+      "id": "kipps",
+      "field": "How you used Kipps to solve the problem",
+      "words": 449,
+      "min_words": 200,
+      "max_words": 450,
+      "ok": true,
+      "text": "On 21 December one late checkout ran end to end. The guest asked on WhatsApp, the house rules said the front desk could not decide it, so it went up to the duty manager. The manager approved it 139 seconds after the ask, the guest's Kipps contact closed with the approval tag, and the guest got the answer in the same WhatsApp chat when they next wrote. You can play both sides at nod.sasateguh.com/try.\n\nNod runs on a Kipps WhatsApp agent, Nod Desk, on a real business number. It answers in English, Hindi, Hinglish, Malay and Tamil. When an answer depends on the booking or the house rules, it calls one of ten API functions on my server.\n\nSave. When a guest gives a booking code, lookup_booking finds the stay and writes seven custom fields to the guest's Kipps contact: booking code, room, language, last request, request status, CSAT and stage. The stage moves from new to waiting_manager to decided to closed, and an outcome tag goes on.\n\nAction. request_action checks the request against the hotel's written rules. A 12:00 checkout when the hotel is not full is inside them, so Nod does it. A refund is outside them, so it goes up. In my offline suite all 47 guest conversations come out right, and only the 17 that must reach a manager do.\n\nEscalation. The duty manager gets one card: what the guest asked, the rule that stops the front desk and a suggested answer. One tap on a signed link decides it, and the link works once. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked. At 15 the request waits for a Kipps Voice Agent, and at 30 it closes. I tested the voice step on 22 December in a web call: a recorded voice said approve and the agent closed the request. No phone rang.\n\nFollow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change, Nod asks if the problem is fixed. A \"no\" reopens the request.\n\nOn 22 December I sent 20 scripted guest messages. The agent made the right function call for 18 and got two wrong. All 5 planned escalations reached the manager. Meta still blocks my own templates over a billing setting (error 131042), so the card, the reminders and the rating question don't arrive on their own yet.\n\nI sent Kipps a private security report on 22 December. The 16 platform issues I hit are in docs/KIPPS-FEEDBACK.md.",
+      "suffix": "Message {number} with the words judge mode: you play the guest and the duty manager in one chat; the decision link arrives in the reply."
+    }
+  ],
+  "files": [
+    {
+      "id": "video",
+      "path": "video/demo.mp4",
+      "ok": true,
+      "sha256": "2f97364ba4e64f512faca5b2130188903b97ff6b0431bb8402ec96e630f6097e",
+      "bytes": 124275149,
+      "seconds": 218.14
+    },
+    {
+      "id": "thumbnail",
+      "path": "video/thumbnail.jpg",
+      "ok": true,
+      "sha256": "3e6582c4066b81be5c896de8f3c164dcd46fa693d13af83de5f957b72aed1a99",
+      "bytes": 113147
+    },
+    {
+      "id": "deck",
+      "path": "docs/deck.pdf",
+      "ok": true,
+      "sha256": "a7fc291fd76b080d7a242b0b93ccf16412c40f45eafc09c481a2effcce032daf",
+      "bytes": 438924
+    }
+  ],
+  "links": {
+    "demo": "https://nod.sasateguh.com",
+    "youtube": "https://youtu.be/VI-k20uzGm8",
+    "repo": null
+  },
+  "missing": [
+    "link:repo"
+  ],
+  "ready": false
+}

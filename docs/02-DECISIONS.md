@@ -2496,3 +2496,12 @@ switch goes off the same hour.
 **Not shown.** On WhatsApp: the paste, the follow-up, the photo rule (test picture in `demo/photo/`, a drawing) and the alert wait for the
 next live session.
 **Undo.** Turn AI Follow-up off in the dashboard.
+
+## D141. Temperature stays 0.7, and the Flow Agent is not used (22 December 2026)
+**Context.** One session in the old WhatsApp chat compared two temperatures and tried a Kipps Flow Agent as a way to bring the manager's
+decision into the chat (`evidence/live/20261222-same-chat.json`).
+**Decision.** Keep 0.7: 8 of 9 messages reached the server at 0.7 and 5 of 6 at 0.2, which does not separate them. The first «judge mode»
+at 0.7, answered from the chat history, is counted. Do not build on Flow Agents: the agent never started the test flow. The alert workflow
+(D138) and AI Follow-up (D140) take its place.
+**Form.** The Kipps answer now opens with the request that ran end to end and closes with what does not work yet. No new fact is added.
+**Undo.** Set the temperature in `kipps/agent.md` and in the dashboard; the earlier form answer is in the git history.

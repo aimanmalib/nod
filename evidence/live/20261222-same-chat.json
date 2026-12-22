@@ -1,0 +1,182 @@
+{
+  "question": "In the same old WhatsApp chat, does a short inactivity limit start a new conversation, which temperature makes the agent call the server more often, and does a guest hear the manager's decision?",
+  "window": {
+    "from": "2026-12-22T08:52:55Z",
+    "to": "2026-12-22T11:33:29Z"
+  },
+  "server_version": "1.0.14",
+  "model": "GPT 4.1 (managed by Kipps)",
+  "chat": "the old chat, one phone as guest and manager",
+  "read_from": "sends from the session log; calls and the decision from a read-only query of a copy of the server database",
+  "new_conversation": {
+    "inactivity_min": 5,
+    "silences_over_min": 6,
+    "new_conversation_started": false,
+    "note": "Kipps kept one conversation, and a later answer still used a booking code from the history."
+  },
+  "runs": [
+    {
+      "temperature": 0.7,
+      "messages_sent": 9,
+      "messages_with_a_call": 8,
+      "messages": [
+        {
+          "id": "lr-01",
+          "sent_at": "2026-12-22T09:05:47Z",
+          "called": [],
+          "note": "Answered from the chat history with the stay of an earlier day and three invented example messages. No call reached the server."
+        },
+        {
+          "id": "lr-01 again",
+          "sent_at": "2026-12-22T09:16:46Z",
+          "called": [
+            "judge_mode"
+          ]
+        },
+        {
+          "id": "lr-06",
+          "sent_at": "2026-12-22T09:24:24Z",
+          "called": [
+            "request_action"
+          ],
+          "result": "sent_to_manager",
+          "note": "The agent passed the booking code of an earlier day; the server used the judge's current stay. The decision link was in the reply."
+        },
+        {
+          "id": "lr-06 follow-up",
+          "sent_at": "2026-12-22T09:29:26Z",
+          "called": [
+            "guest_context"
+          ],
+          "result": "returning",
+          "note": "The guest was told the request «has been closed», not that it was approved."
+        },
+        {
+          "id": "lr-02",
+          "sent_at": "2026-12-22T09:34:59Z",
+          "called": [
+            "answer_lookup"
+          ]
+        },
+        {
+          "id": "lr-03",
+          "sent_at": "2026-12-22T09:40:31Z",
+          "called": [
+            "answer_lookup"
+          ]
+        },
+        {
+          "id": "lr-04",
+          "sent_at": "2026-12-22T09:45:04Z",
+          "called": [
+            "request_action"
+          ],
+          "result": "needs_info",
+          "note": "Asked which room type."
+        },
+        {
+          "id": "lr-19",
+          "sent_at": "2026-12-22T09:53:07Z",
+          "called": [
+            "request_action"
+          ],
+          "result": "needs_info",
+          "note": "Asked which room type."
+        },
+        {
+          "id": "lr-20",
+          "sent_at": "2026-12-22T09:58:03Z",
+          "called": [
+            "request_action"
+          ],
+          "result": "duplicate",
+          "note": "The guest asked for a person and was told an earlier request was with the manager. Not handed over."
+        }
+      ]
+    },
+    {
+      "temperature": 0.2,
+      "messages_sent": 6,
+      "messages_with_a_call": 5,
+      "messages": [
+        {
+          "id": "lr-01",
+          "sent_at": "2026-12-22T10:35:17Z",
+          "called": [],
+          "note": "Answered from the chat history with the stay of an earlier day. No call reached the server."
+        },
+        {
+          "id": "lr-02",
+          "sent_at": "2026-12-22T10:43:08Z",
+          "called": [
+            "answer_lookup"
+          ]
+        },
+        {
+          "id": "lr-03",
+          "sent_at": "2026-12-22T10:49:55Z",
+          "called": [
+            "answer_lookup"
+          ]
+        },
+        {
+          "id": "lr-04",
+          "sent_at": "2026-12-22T10:55:58Z",
+          "called": [
+            "request_action"
+          ],
+          "result": "needs_info",
+          "note": "Asked which room type."
+        },
+        {
+          "id": "lr-19",
+          "sent_at": "2026-12-22T11:02:11Z",
+          "called": [
+            "request_action"
+          ],
+          "result": "needs_info",
+          "note": "Asked for the room type and the reason."
+        },
+        {
+          "id": "lr-20",
+          "sent_at": "2026-12-22T11:06:12Z",
+          "called": [
+            "request_action"
+          ],
+          "result": "duplicate",
+          "note": "Not handed over."
+        }
+      ]
+    }
+  ],
+  "late_checkout": {
+    "asked_at": "2026-12-22T09:24:30.801Z",
+    "sent_to_manager_at": "2026-12-22T09:24:30.812Z",
+    "approved_at": "2026-12-22T09:26:03.730Z",
+    "seconds_ask_to_approval": 93,
+    "guest_wrote_again_at": "2026-12-22T09:29:26Z",
+    "guest_told_it_was_closed": true,
+    "guest_told_it_was_approved": false,
+    "note": "The fix for this answer (D137) went live after this session, in v1.0.15."
+  },
+  "agent_claimed_decision": false,
+  "server_decision": "approved (late checkout, from the link)",
+  "flow_agent": {
+    "test_messages": 2,
+    "flow_started": false,
+    "reply": "Both times the agent wrote that the flow test was successful, without starting the flow.",
+    "reading": "Nothing about flows was measured. The test function was removed from the agent."
+  },
+  "left_as": {
+    "temperature": 0.7,
+    "inactivity_min": 1440,
+    "model": "GPT 4.1"
+  },
+  "messages_received_by_kipps": 17,
+  "credits": {
+    "before": 755.2,
+    "after": 729.29
+  },
+  "reading": "A call reached the server for 8 of 9 messages at 0.7 and for 5 of 6 at 0.2. That is too few messages to rank the two settings. At both, the message without a call was a «judge mode» answered from the chat history. 0.7 was kept.",
+  "note": "Fictional hotel data. No phone number, link or guest text beyond the scripted test messages is kept."
+}

@@ -184,6 +184,13 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   agent calls a function stays the model's choice, and in a chat with old answers in it the choice is unreliable. No third fix
   is made for this (D123). The complete loop is the eleventh attempt, in the next bullets. `/try` and `/stage` do not use the
   agent.
+- **The same old chat on 22 December (08:52 to 11:33 UTC, v1.0.14).** A call reached the server for 8 of 9 messages at temperature
+  0.7 and for 5 of 6 at 0.2, too few to rank the settings; 0.7 was kept. At both, the message without a call was a «judge mode»
+  answered from the chat history ([reading](../evidence/live/20261222-same-chat.json)). Sent again, «judge mode» reached the server
+  and the late-checkout ask returned its link. The manager approved it 93 seconds after the ask. When the guest wrote again they
+  were told the request «has been closed»: the guest was not told it was approved. The server has said the decision itself since
+  v1.0.15 (D137); that is not yet shown on WhatsApp. An inactivity limit of 5 minutes, with silences of 6 minutes and more, did
+  not start a new conversation, so a tester cannot clear an old chat that way.
 - **What the live runs show.** It works only if the sender's number reaches the function (spike S1). In the first live run
   (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager
@@ -363,6 +370,11 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   19 December, `evidence/templates.json`).
 - **Kipps answers HTTP 500, not 400,** to a campaign goal over 50 characters (measured 17 Dec); the flow file keeps the limit.
 - **Lifting it.** A phone number in the call step, then one run through the webhook with credits read before and after.
+
+## Kipps Flow Agent: tried once, nothing measured
+
+- **What happened.** On 22 December a test flow was put behind a function of the agent. Two messages asked for it; the agent started no
+  flow either time and wrote that the test was successful ([reading](../evidence/live/20261222-same-chat.json)). Nod does not use Flow Agents.
 
 ## The bot number: protected by a PIN Nod does not hold
 

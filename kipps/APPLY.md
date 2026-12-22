@@ -21,7 +21,8 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
 1. Open app.kipps.ai and sign in. Open **WhatsApp Agents** and create a **WhatsApp AI Agent** named `Nod Desk` (or open it if it
    exists). Screenshot: `01-agent`.
 2. In the agent's settings, set **End Conversation After Inactivity** to `1440`. On the AI tab: Temperature `0.7`, Web Search off,
-   **Enable image understanding** on. Save. Screenshot: `02-settings`.
+   **Enable image understanding** on. Save. Screenshot: `02-settings`. `0.7` was kept after a short comparison with `0.2` that was too
+   small to rank them (`evidence/live/20261222-same-chat.json`). A shorter inactivity limit did not start a new conversation in an old chat.
 3. Open the agent's instructions. Paste everything below the line in `kipps/agent.md`, unchanged, with the «Hotel facts» block and
    its two marker lines. Save. Screenshot: `03-instructions`. A changed fact in `config/` needs `npm run kipps:kb`, then steps 3 and 4 again.
    The «Photos» rule only matters while **Enable image understanding** is on.
