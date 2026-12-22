@@ -391,11 +391,11 @@ No phone has rung for the voice
 call: that needs a voice number.
 
 99
-00:03:09,110 --> 00:03:10,580
+00:03:09,510 --> 00:03:10,980
 What is not live yet is written
 
 100
-00:03:10,590 --> 00:03:11,730
+00:03:10,990 --> 00:03:12,130
 down.
 
 101
