@@ -8,7 +8,7 @@ import type { Escalation, EscalationStore } from "./store";
 // nothing: the first tick after boot fires every step that came due while the container was down, in order, once each.
 
 export type LadderStep = NodConfig["sla"]["ladder"][number];
-export type SlaConfig = Pick<NodConfig, "sla" | "fast_clock">;
+export type SlaConfig = Pick<NodConfig, "sla" | "fast_clock" | "judge">;
 
 export type Fired = {
   escalation_id: string;
@@ -30,6 +30,17 @@ export const ladderFor = (priority: string, sla: SlaConfig["sla"]) => (priority 
 export const minuteMs = (fast: boolean, cfg: SlaConfig) => (fast ? cfg.fast_clock.real_ms_per_minute : 60_000);
 
 export const dueAt = (sentAt: string, step: LadderStep, ms: number) => new Date(Date.parse(sentAt) + step.at_min * ms).toISOString();
+
+/**
+ * When a step of this request comes due. In judge mode the ladder runs on the fast clock so it can be watched on /board, but the
+ * last step waits judge.expire_real_min real minutes: a judge needs time to read the card and decide (D133). Counted from
+ * sent_at, so a restart neither shortens nor lengthens it.
+ */
+export function stepDueAt(esc: Pick<Escalation, "booking_code" | "fast_clock">, sentAt: string, step: LadderStep, cfg: SlaConfig): string {
+  if (step.action === "expire" && esc.booking_code?.startsWith(cfg.judge.code_prefix))
+    return new Date(Date.parse(sentAt) + cfg.judge.expire_real_min * 60_000).toISOString();
+  return dueAt(sentAt, step, minuteMs(esc.fast_clock, cfg));
+}
 
 export class Sla {
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -65,7 +76,7 @@ export class Sla {
     return this.store.move(
       id,
       "sent",
-      { sent_at: sentAt, ladder_step: 0, next_due_at: dueAt(sentAt, first, minuteMs(esc.fast_clock, this.cfg)) },
+      { sent_at: sentAt, ladder_step: 0, next_due_at: stepDueAt(esc, sentAt, first, this.cfg) },
       { template: card.template, words: card.words, fast_clock: esc.fast_clock },
     );
   }
@@ -77,12 +88,11 @@ export class Sla {
     for (const start of this.store.due(now)) {
       let esc: Escalation = start;
       const ladder = ladderFor(esc.priority, this.cfg.sla);
-      const ms = minuteMs(esc.fast_clock, this.cfg);
       while (esc.sent_at && esc.next_due_at && esc.next_due_at <= now.toISOString() && isWaiting(esc.state) && esc.ladder_step < ladder.length) {
         const step = ladder[esc.ladder_step];
         const nextStep = ladder[esc.ladder_step + 1];
         const due = esc.next_due_at;
-        const patch = { ladder_step: esc.ladder_step + 1, next_due_at: nextStep ? dueAt(esc.sent_at, nextStep, ms) : null };
+        const patch = { ladder_step: esc.ladder_step + 1, next_due_at: nextStep ? stepDueAt(esc, esc.sent_at, nextStep, this.cfg) : null };
         const data = { action: step.action, at_min: step.at_min, due_at: due };
         const to = forwardOnly(esc.state, stateAfter(step.action, this.cfg.sla.voice_enabled));
         if (to === "expired") {

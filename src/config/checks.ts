@@ -83,6 +83,12 @@ export function crossCheck(c: ConfigSet): string[] {
   if (b.judge_reserve < 300 && b.voice_number_credits_per_month === undefined)
     say("config/budget.json", "judge_reserve under 300 needs voice_number_credits_per_month (the price read on the dashboard)");
 
+  // A judge's request must not run out before the steps that come first on its clock (src/escalation/sla.ts stepDueAt).
+  const { judge, sla, fast_clock } = c.nod;
+  const before = Math.max(0, ...sla.ladder.filter((s) => s.action !== "expire").map((s) => s.at_min));
+  if (before * (judge.fast_clock ? fast_clock.real_ms_per_minute : 60_000) >= judge.expire_real_min * 60_000)
+    say("config/nod.json", `judge.expire_real_min ${judge.expire_real_min} ends a judge's request before the ladder step at minute ${before}`);
+
   const [base, ...others] = Object.entries(c.lang);
   if (base) {
     const ref = new Map(leaves(base[1]));

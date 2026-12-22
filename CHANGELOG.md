@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ## [Unreleased]
 
 ### Fixed
+- A judge who asks for a person, reports danger or takes a request over is no longer left with a silent agent: in judge mode the answer
+  says that a real guest would now be with a person, and the agent stays in the chat. Guests are handed over as before (D133).
+- A judge has 10 real minutes to decide a request instead of 3, and the line with the decision link says so. The reminder and the backup
+  step still run on the fast clock (D133).
 - A guest who asks for a person again, or reports danger again, is handed over again once the earlier request has run out. Two guests who
   send the same words without a booking code no longer block each other (D132).
 

@@ -42,7 +42,8 @@ is the text file `evidence/kipps-apply/README.md` (see «After applying»).
       four parameters: `choice` (Required, values approve / change / decline in the description), `code` (Required), `note`
       and `phone` (both Required No). Paste the instructions again afterwards: rule 13 names it (D100).
    Screenshot each function with the URL covered: `05-<function name>`.
-6. Turn on the built-in functions **Assign to Human Agent** (assignee: the owner's Kipps account), **Send WhatsApp
+6. Turn on the built-in functions **Assign to Human Agent** (assignee: the owner's Kipps account; description: «Call
+   `Assign to Human Agent` only when the function returned `handover: true`, or when the call failed.», D133), **Send WhatsApp
    Notification** (template `nod_manager_card_short_en`, number list: the duty managers only) and **Tag Contact**. Screenshot:
    `06-built-in`.
 7. Templates: submit exactly these seven, each as a WhatsApp template with the file's `name`, `category` (Utility), `body`,

@@ -8,7 +8,7 @@ import { fill, hintText, textsFor } from "../texts";
 import { act, toManager } from "./act";
 import { answerDecision, sameAskAgain, supersede, unansweredDecision } from "./answered";
 import { escalate, judgeLink } from "./escalate";
-import { currentStayCode, judgeStayFor } from "./judge-stay";
+import { currentStayCode, judgeStayFor, knownJudgeStay } from "./judge-stay";
 import { bad, META, ok, text, type Fn, type FnResult, type Input } from "./shape";
 
 // request_action(type, booking_code, details{} or flat fields, guest_lang | lang, guest_text, ask_en, tried, sentiment, phone): the one function that changes
@@ -43,6 +43,13 @@ export function guestLang(ctx: Ctx, input: Input, code: string | undefined) {
   return text(input.lang) || text(input.guest_lang) || (code && ctx.pms.booking(code)?.lang) || ctx.nod.kipps.template_lang_fallback;
 }
 
+function stayFor(ctx: Ctx, req: Request, phone: string, input: Input) {
+  if (missingFields(req, ctx.policy).includes("booking_code"))
+    return judgeStayFor(ctx, phone, text(input.lang) || text(input.guest_lang) || ctx.nod.kipps.template_lang_fallback);
+  const booking = knownJudgeStay(ctx, phone);
+  return booking && { booking, started: false };
+}
+
 export const requestAction: Fn = (ctx, input) => {
   const type = text(input.type);
   const types = Object.keys(ctx.policy.escalation.types);
@@ -58,10 +65,9 @@ export const requestAction: Fn = (ctx, input) => {
     req.fields.booking_code = currentStayCode(ctx, req.fields.booking_code, phone);
   let code = text(req.fields.booking_code) || undefined;
   // No booking code but the sender's number: in judge mode by phone the sender gets a sandbox stay instead of «booking code?» (D49).
-  const stay =
-    !code && phone && ctx.nod.judge.by_phone && missingFields(req, ctx.policy).includes("booking_code")
-      ? judgeStayFor(ctx, phone, text(input.lang) || text(input.guest_lang) || ctx.nod.kipps.template_lang_fallback)
-      : undefined;
+  // A request that needs no booking code (a person, safety, a question) never starts a stay, but it belongs to the one the sender
+  // already has: that sender is a judge, and is not handed to a person nobody plays (D133).
+  const stay = !code && phone && ctx.nod.judge.by_phone ? stayFor(ctx, req, phone, input) : undefined;
   if (stay) req.fields.booking_code = code = stay.booking.code;
 
   const now = ctx.now().getTime();
@@ -119,7 +125,9 @@ export const requestAction: Fn = (ctx, input) => {
   if (prior) {
     const said = answerDecision(ctx, prior, "request_action");
     res.body.answered_request = prior.id;
-    res.body.reply = typeof res.body.reply === "string" ? `${said}\n${res.body.reply}` : said;
+    // A judge asking for a person again hears «I stay here» once, not twice.
+    const now = typeof res.body.reply === "string" ? res.body.reply : "";
+    res.body.reply = now.includes(said) ? now : `${said}\n${now}`.trimEnd();
   }
   if (!stay) return res;
   // The guest learns the stay once, in front of the answer; the agent gets the code to use from here on.

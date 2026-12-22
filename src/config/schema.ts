@@ -133,6 +133,8 @@ export const nodSchema = z.object({
     nights: z.number().int().positive(),
     seeded_issue: id,
     fast_clock: z.boolean(),
+    /** Real minutes a judge has to decide before the request runs out; the steps before it stay on the fast clock (D133). */
+    expire_real_min: z.number().min(5).max(60),
     /** A request with the sender's number and no booking code gets that sender's sandbox stay (D49); false = ask for the code. */
     by_phone: z.boolean(),
     /** Minutes in which the same ask again means «how did it go?»; after them it opens a new request with a new link (D121). */
@@ -295,7 +297,7 @@ export const guestLangSchema = z.object({
   done: z.partialRecord(escalationType, text),
   lookup: z.object({ found: text, not_found: text }),
   answer: z.object({ none: text }),
-  judge: z.object({ intro: text, auto_intro: text, decide_here: text }),
+  judge: z.object({ intro: text, auto_intro: text, decide_here: text, decide_within: text, stays_here: text }),
   /** record_csat: thanks for the 1–5 answer, or ask again when it was not one number from 1 to 5. */
   csat: z.object({ thanks: text, ask_again: text }),
   /** record_fix_check: the answer to «Is it working now?»; `reopened` when No sends the request back to a manager. */

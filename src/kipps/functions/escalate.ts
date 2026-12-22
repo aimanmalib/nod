@@ -15,6 +15,7 @@ import { codeFor } from "@/src/escalation/reply-code";
 // agent, and only then send the card through Kipps. The answer says `handover: true` when the chat must go to a person now
 // (safety, a guest asking for a person, or nobody to send the card to), so the agent calls Assign to Human Agent.
 // Judge mode (D-N13): the judge plays the manager, so the decision link comes back in the same chat and no manager is messaged.
+// Nobody would answer a judge who is handed over, so in judge mode `handover` stays false and the answer says so (D133).
 
 type Manager = Extract<Decision, { kind: "manager" }>;
 
@@ -65,13 +66,13 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
     // H3: no card with an empty slot. The agent is asked for the missing detail; its next call fills this escalation.
     const missing = sent.missing.map((slot) => SLOT_PARAM[slot] ?? slot);
     const reply = fill(a.t.hint.needs_info, { field: missing.join(", ").replace(/_/g, " ") });
-    return ok({ result: "needs_info", escalation_id: esc.id, state: sent.state, missing, handover: d.assign_human_now, reply });
+    return ok({ result: "needs_info", escalation_id: esc.id, state: sent.state, missing, handover: !judge && d.assign_human_now, reply });
   }
 
   const nobody = !judge && !primary;
   if (nobody) ctx.log.append({ kind: "kipps.handover", booking_code: code, ref: esc.id, data: { reason: "no_manager", step: FIRST } });
   const guestStep = ladderFor(d.priority, ctx.nod.sla).find((s) => s.action === "update_guest");
-  const said = a.reply({ etaMin: guestStep?.at_min, escalationId: esc.id });
+  const said = judge && d.assign_human_now ? judgeStays(ctx, d.hint === "safety", a.t) : a.reply({ etaMin: guestStep?.at_min, escalationId: esc.id });
   // Judge mode: the judge plays the duty manager, so the reply itself carries the decision link. A second function call for the
   // link (manager_cards) is not needed; Kipps failed to deliver it in three live tries (D78).
   const body = {
@@ -83,10 +84,10 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
     offers: d.offers,
     state: sent.state,
     eta_min: guestStep?.at_min ?? null,
-    handover: d.assign_human_now || nobody,
+    handover: !judge && (d.assign_human_now || nobody),
     ...(judge ? { decision_link: link } : {}),
     // ...and decide_reply.code_line when it is set; it is empty since two live tries never reached decide_request (D114).
-    reply: judge ? `${said}\n${fill(a.t.judge.decide_here, { link })} ${fill(ctx.nod.decide_reply.code_line, { code: judgeCode(ctx, sent) })}`.trimEnd() : said,
+    reply: judge ? `${said}\n${decideLine(ctx, sent, link, a.t)} ${fill(ctx.nod.decide_reply.code_line, { code: judgeCode(ctx, sent) })}`.trimEnd() : said,
   };
   // The card first, then the guest's contact carries the open request (D-N17).
   const save = contactsOn(ctx, ctx.phones.get(esc.id));
@@ -97,6 +98,19 @@ export function escalate(ctx: Ctx, a: EscalateArgs): FnResult {
   return ok(body, later);
 }
 
+/** What a judge hears where a guest would be handed to a person: the chat stays with the agent. A safety word still gets the emergency lines first. */
+function judgeStays(ctx: Ctx, safety: boolean, t: GuestLang): string {
+  const { front_desk, national_line } = ctx.policy.property.emergency;
+  return safety ? `${front_desk} · ${national_line}\n${t.judge.stays_here}` : t.judge.stays_here;
+}
+
+/** The judge's line with the decision link: how long there is to decide (when this ladder has an end), then the link. One line, because the agent sends it unchanged. */
+function decideLine(ctx: Ctx, esc: Escalation, link: string, t: GuestLang): string {
+  const ends = ladderFor(esc.priority, ctx.nod.sla).some((s) => s.action === "expire");
+  const time = ends ? `${fill(t.judge.decide_within, { minutes: ctx.nod.judge.expire_real_min })} ` : "";
+  return `${time}${fill(t.judge.decide_here, { link })}`;
+}
+
 const judgeCode = (ctx: Ctx, esc: Escalation) =>
   codeFor(esc, { secret: ctx.secret, digits: ctx.nod.decide_reply.code_digits, ttlMin: ctx.nod.links.ttl_min });
 
@@ -105,5 +119,5 @@ export function judgeLink(ctx: Ctx, id: string, reply: string, t: GuestLang): { 
   const esc = ctx.store.get(id);
   if (!esc || !isJudge(ctx, esc.booking_code) || !isDecidable(esc.state, esc.outcome)) return { reply };
   const { link } = cardFor(ctx, esc, CHAT);
-  return { decision_link: link, reply: `${reply}\n${fill(t.judge.decide_here, { link })}` };
+  return { decision_link: link, reply: `${reply}\n${decideLine(ctx, esc, link, t)}` };
 }

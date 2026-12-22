@@ -2394,3 +2394,19 @@ first one waits, the same guest's repeat is still a duplicate. Requests kept for
 first request waits. The hash is stored with the request in place of the guest's words; no number is stored in it.
 **Not shown.** On WhatsApp: the fix is tested offline (`tests/unit/human-request-again.test.ts`) and waits for the next deploy.
 **Undo.** Revert the commit; no stored data changes shape.
+
+## D133. A judge is never handed to a person, and has ten real minutes to decide (22 December 2026)
+**Context.** In judge mode a request for a person, or a safety word, came back with `handover: true`. The agent then assigned the chat to a
+human and stopped replying, but nobody is on duty for a judge, so the next message met silence. The judge guide said no one waits in
+silence. A judge's request also ran out after 30 fast-clock minutes, which is 3 real ones: too short to read the card and decide.
+**Decision.** For a judge's stay `handover` is false, also after the judge takes the request over as the manager. The reply says
+that a real guest would now be with a person and that the agent stays (`judge.stays_here`); a safety word gets the emergency lines
+first. A sender who already has a judge's stay is known by number, so a request without a booking code belongs to that stay. The
+agent's rules 6 and 7 assign the chat only when the function returned `handover: true` or the call failed. `judge.expire_real_min`
+(10) sets when a judge's request runs out, counted from the time it was sent, so a restart changes nothing. The steps before it keep
+the fast clock. The line with the decision link names the minutes.
+**Unchanged.** A guest without a judge's stay is handed over at once, with or without a booking code. A safety request never runs out.
+**Limits.** The link between a number and its stay is in memory: after a restart, a judge who gives no booking code is treated as a guest
+until the next «judge mode». Hinglish has no text file and gets the English sentence; the agent puts it in the guest's words (D-N10).
+**Not shown.** On WhatsApp: the rules are not pasted yet and the server waits for the next deploy. Tests: `tests/unit/judge-person.test.ts`.
+**Undo.** Revert the commit and paste the earlier rules 6 and 7; no stored data changes shape.

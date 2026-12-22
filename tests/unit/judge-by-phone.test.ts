@@ -45,13 +45,19 @@ describe("judge mode by phone", () => {
     expect(stayOf((await run(ctx, "request_action", refund({ phone: GUEST }))).body)).toMatchObject({ booking_code: code, started: false });
   });
 
-  test("a booking code, no number, a type without a booking, or judge.by_phone false → unchanged", async () => {
+  test("a booking code, no number, a guest with no stay whose type needs no booking, or judge.by_phone false → unchanged", async () => {
     const { ctx } = deskCtx();
     const withCode = await run(ctx, "request_action", refund({ phone: GUEST, booking_code: "NOD-0002" }));
     expect(withCode.body.judge_stay).toBeUndefined();
     expect((await run(ctx, "request_action", refund())).body).toMatchObject({ result: "needs_info", missing: ["booking_code"] });
     const safety = await run(ctx, "request_action", { type: "safety", location: "lobby", issue: "smoke", phone: GUEST });
     expect(safety.body.judge_stay).toBeUndefined();
+    expect(safety.body.handover).toBe(true);
+    // Once the sender has a stay, a request that needs no booking belongs to it (D133).
+    const stay = stayOf((await run(ctx, "request_action", refund({ phone: GUEST }))).body);
+    const later = await run(ctx, "request_action", { type: "safety", location: "terrace", issue: "smoke", phone: GUEST });
+    expect(stayOf(later.body)).toMatchObject({ booking_code: stay.booking_code, started: false });
+    expect(later.body.handover).toBe(false);
 
     const off = deskCtx({ nod: (n) => ({ ...n, judge: { ...n.judge, by_phone: false } }) }).ctx;
     const r = await run(off, "request_action", refund({ phone: GUEST }));

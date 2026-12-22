@@ -84,7 +84,7 @@ test("Decline: a reason chip, and the guest is told in their language file", asy
   log.expectClean();
 });
 
-test("Take over: the agent is told to hand the chat to a person", async ({ page, request }) => {
+test("Take over in judge mode: the agent is told to stay in the chat (D133)", async ({ page, request }) => {
   const log = watch(page);
   const { path, id } = await roomMove(request);
   await page.goto(path);
@@ -92,7 +92,7 @@ test("Take over: the agent is told to hand the chat to a person", async ({ page,
   await page.getByRole("button", { name: en.decide.takeOverSubmit }).click();
   await expect(page.locator("[data-outcome=taken_over] [data-stamp]")).toHaveText(en.decide.stamp.taken_over);
   const status = await fn(request, "check_status", { escalation_id: id });
-  expect(status.handover).toBe(true);
+  expect(status.handover).toBe(false);
   log.expectClean();
 });
 

@@ -136,6 +136,7 @@
     "nights": 2,
     "seeded_issue": "ac_broken",
     "fast_clock": true,
+    "expire_real_min": 10,
     "by_phone": true,
     "decision_fresh_min": 15,
     "try_messages": [

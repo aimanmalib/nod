@@ -1,19 +1,22 @@
-import { isDecidable } from "@/src/escalation/machine";
+import { isDecidable, WITH_PERSON } from "@/src/escalation/machine";
 import type { Escalation } from "@/src/escalation/store";
 import type { Ctx } from "../desk";
 import { fill, textsFor } from "../texts";
 import { contactTag } from "../contacts";
+import { isJudge } from "../cards";
 import { guestUpdateText } from "../effect";
 import { bad, ok, text, type Fn } from "./shape";
 import { ANSWERED_EVENT, hasDecision } from "./answered";
 
 // check_status(escalation_id | booking_code, lang): where a request stands, in words for the guest. `handover: true` when a
-// manager took it over or the card could not be delivered (the agent hands the chat to a person). `contact_tag` once the
+// manager took it over or the card could not be delivered (the agent hands the chat to a person), never in judge mode. `contact_tag` once the
 // request is final: the agent tags the guest's contact with it through the built-in Tag Contact function (D-N15).
 
 /** The sentence for the guest about where the request stands (also the guest update after a decision on /d/). */
 export function statusReply(ctx: Ctx, esc: Escalation): string {
   const { t } = textsFor(ctx.langs, esc.guest_lang, ctx.nod.kipps.template_lang_fallback);
+  // Nobody takes over a judge's chat (D133): where a guest would hear that a person is with them, the judge hears that the agent stays.
+  if (isJudge(ctx, esc.booking_code) && (esc.outcome === "taken_over" || esc.outcome === WITH_PERSON)) return t.judge.stays_here;
   if (esc.state === "expired")
     return guestUpdateText(ctx, esc, { action: "expire", outcome: esc.outcome }) ?? t.update.waiting;
   // A question the manager answered (src/learn/teach.ts): the answer in English after a short line in the guest's language.
@@ -32,7 +35,7 @@ export const checkStatus: Fn = (ctx, input) => {
   if (!id && !code) return bad("missing_parameters", "escalation_id or booking_code is required");
   const esc = id ? ctx.store.get(id) : ctx.store.latestFor(code);
   if (!esc) return ok({ found: false });
-  const handover = esc.outcome === "taken_over" || ctx.store.hasEvent(esc.id, "kipps.handover");
+  const handover = !isJudge(ctx, esc.booking_code) && (esc.outcome === "taken_over" || ctx.store.hasEvent(esc.id, "kipps.handover"));
   // A decided request is answered here as well (X2a): `answered_request` names it, and the first such answer is marked.
   const decided = hasDecision(esc);
   if (decided && !ctx.store.hasEvent(esc.id, ANSWERED_EVENT))

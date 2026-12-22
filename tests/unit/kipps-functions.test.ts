@@ -149,7 +149,8 @@ describe("judge_mode and check_status", () => {
     // D78: the reply the agent sends carries the link, so the judge can decide without a second function call; the link is
     // the only way to decide it names (D114).
     const last = String(r.body.reply).split("\n").at(-1)!;
-    expect(last).toBe(fill(ctx.langs.en.judge.decide_here, { link: String(r.body.decision_link) }));
+    const { decide_within, decide_here } = ctx.langs.en.judge;
+    expect(last).toBe(`${fill(decide_within, { minutes: ctx.nod.judge.expire_real_min })} ${fill(decide_here, { link: String(r.body.decision_link) })}`);
     expect(r.later).toBeUndefined();
     expect(ctx.store.get(String(r.body.escalation_id))?.fast_clock).toBe(ctx.nod.judge.fast_clock);
     expect(calls).toHaveLength(0);
