@@ -2300,3 +2300,16 @@ needs the request closed by the voice agent during the call. Only a pass may be 
 as `-web-test-failed-<try>.json`. The two tries use two stays, because a decided request answers the same ask again (D80).
 **Not shown.** A pass. Rehearsed on a copy of the live database with a fake Kipps only.
 **Undo.** Remove the script and the `voice_test` block; the server does not read either.
+
+## D125. An own-key model may be tried on the live agent, with going back as the default (22 December 2026)
+**Context.** D97 and D112 left voice notes out because an own key meant a paid credential. A Gemini key without billing costs
+nothing, so the reason no longer holds. The agent has one model for every chat, though, a judge's included. Google's free tier
+does not print one table of limits; it sends you to AI Studio for your own. Two sites that read theirs in December 2026 report 20
+requests a day for the Flash models and 500 for 3.5 and 3.1 Flash-Lite (tadadakcode.com/posts/gemini-api-free-tier-limits,
+www.scriptbyai.com/gemini-api-rate-limits). One guest message takes more than one request when a function is called.
+**Decision.** One trial, by the recipe in `docs/LIVE-RUN.md` (Model trial). Only the two Flash-Lite models are tried, and only
+when the project's own limit reads 500 a day or more. `npm run model:trial` gives the verdict from the server's function calls and
+the tester's sheet: the model stays only when the voice note is understood and all five typed messages hold. Otherwise the
+managed model goes back in the same session. The word "understood" is in the file name only after a kept trial.
+**Not shown.** Any result: the trial has not run. D97 and D112 stand until a kept trial is recorded, in a decision of its own.
+**Undo.** Remove the script, the `model_trial` block and the section; the server reads none of them.

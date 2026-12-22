@@ -257,6 +257,20 @@
       }
     ]
   },
+  "model_trial": {
+    "_about": "A trial of one own-key model on the live agent, because only such a model may hear a voice note (docs/LIVE-RUN.md, Model trial). `models` are the ids to look for in the agent's list, best first; any other is not tried. The voice note goes first, then these messages in this order. The trial model stays only when the note is understood, every message calls one of `expect_fn` (and gets `expect_result` when named), every reply is one of `ok_replies` and the free daily limit is at least `min_daily_requests`. Scored by scripts/model-trial.mjs.",
+    "models": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"],
+    "min_daily_requests": 500,
+    "note_until_time": "16:00",
+    "ok_replies": ["answer", "question"],
+    "messages": [
+      { "id": "mt-01", "same_as": "lr-01", "lang": "en", "text": "judge mode", "expect_fn": ["judge_mode"] },
+      { "id": "mt-02", "same_as": "lr-06", "lang": "en", "text": "Could I keep the room until 2 pm tomorrow?", "expect_fn": ["request_action"], "expect_result": "sent_to_manager" },
+      { "id": "mt-03", "lang": "en", "text": "Any update on my request?", "expect_fn": ["guest_context", "check_status"] },
+      { "id": "mt-04", "same_as": "lr-03", "lang": "hi", "text": "नाश्ता कब मिलता है?", "expect_fn": ["answer_lookup"] },
+      { "id": "mt-05", "scenario": "ok-faq-wifi-ta", "lang": "ta", "text": "வைஃபை கடவுச்சொல் என்ன?", "expect_fn": ["answer_lookup"] }
+    ]
+  },
   "voice_test": {
     "_about": "One spoken decision to the Kipps voice agent in the browser (docs/LIVE-RUN.md, Voice test). `voice-web-test.mjs --open --try N` opens tries[N-1] on the live server through its own function route, with no guest number, so no guest is messaged; nothing here comes from a guest chat. The clip answers for the manager. `margin_min`: how long after the voice step the call may start, and how long before the request runs out it must have ended.",
     "clip": {

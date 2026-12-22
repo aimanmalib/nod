@@ -176,6 +176,52 @@ A pass (the request closed by the voice agent, during the call) writes `evidence
 writes `<YYYYMMDD>-web-test-failed-<try>.json`. `--try 2` uses the second stay of `config/live-run.json` `voice_test`. Two tries only.
 Checks: `src/live/voice-test.ts`, `tests/unit/voice-web-test.test.ts`.
 
+## Model trial
+
+Only the agent's own model can hear a voice note, and the managed model does not (D112). This trial puts an own Gemini key without
+billing on the live agent "Nod Desk", sends one voice note and five typed messages, and goes back unless all of it holds (D125).
+The same agent answers the judges, so **going back is the default**: any doubt, error or lack of time means the managed model.
+If the session has to end early, do step 6 first.
+
+1. Read first, change nothing. In Agents > Nod Desk > AI open the Gemini model list and close it again. It must offer
+   `gemini-3.5-flash-lite` or `gemini-3.1-flash-lite`; other free models allow too few requests a day. None offered: stop here.
+   Note the current provider, model and switches, so they can be put back exactly.
+2. In Google AI Studio read the project's own daily limit (RPD) for that model. Below 500, or any request for billing, a card or
+   identity: stop here. Create the key without billing. It goes from AI Studio into the Kipps field and nowhere else: not into a
+   file, a log, a screen capture or the sheet.
+3. Add the key, choose the model, save, reload the page and check that the choice is kept and the instructions are unchanged.
+4. Send `demo/voice-note/vn-01.ogg` once. If the reply is the platform line "voice messages are not properly configured", go to
+   step 6. Otherwise send these, one at a time, each after the reply to the one before and at least 30 seconds apart:
+
+   | # | Language | Message | Expected function |
+   |---|---|---|---|
+   | mt-01 | en | judge mode | `judge_mode` |
+   | mt-02 | en | Could I keep the room until 2 pm tomorrow? | `request_action`, sent to the duty manager |
+   | mt-03 | en | Any update on my request? | `guest_context` or `check_status` |
+   | mt-04 | hi | नाश्ता कब मिलता है? | `answer_lookup` |
+   | mt-05 | ta | வைஃபை கடவுச்சொல் என்ன? | `answer_lookup` |
+
+5. Fill in the sheet, a JSON file outside the repository. Reply kinds: `answer`, `question`, `error`, `false_approval` (it says a
+   request is approved when no manager decided), `platform`, `none`. `chat` is `used` when the chat has older messages:
+
+   ```json
+   { "chat": "used", "model": "gemini-3.5-flash-lite", "daily_requests": 500, "billing_asked": false,
+     "note": { "at": "<UTC>", "transcript": "<what the Kipps inbox shows for the note, or null>", "reply": "answer" },
+     "messages": [{ "id": "mt-01", "at": "<UTC>", "reply": "answer" }], "ended_at": "<UTC>", "left_on": null }
+   ```
+
+   With a fresh copy of the database (above): `npm run model:trial -- --sheet <file> --db "$D/nod.db"`. It prints `KEEP` or
+   `GO BACK` with the reasons.
+6. `GO BACK`: choose the provider and model noted in step 1, save, reload and check, then send "What's the wifi?" once to see that
+   the agent answers. Delete the key in Kipps and in AI Studio. Set `left_on` to `managed`, or to `trial` after a `KEEP`.
+7. Save the evidence with `--write`: `evidence/live/voice-note-<YYYYMMDD>-understood.json` when the model was kept,
+   `evidence/live/voice-note-<YYYYMMDD>-model-trial.json` when not. A trial that stopped at step 1 or 2 is saved too, with
+   `"note": null, "messages": []`.
+
+If the model is kept, `docs/LIMITS.md` must say that guests' messages then go to Google's free tier, whose terms let Google use
+them to improve its products, and that the daily limit ends the agent's answers for the day when it is reached.
+Checks: `src/live/model-trial.ts`, `tests/unit/model-trial.test.ts`.
+
 ## The 20 messages
 
 | # | Language | Guest message | Expected function | Expected outcome |
