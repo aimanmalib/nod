@@ -104,6 +104,10 @@ describe("voice web test (F3b)", () => {
       expect(said, p).toMatch(/no phone rang/);
       expect(said, p).not.toMatch(/No spoken decision/);
     }
+    // The site's own row says how real it is and cites the same file.
+    const row = JSON.stringify(read("data/demo.json")).match(/\{"id":"voice","state":"(\w+)","evidence":(\[[^\]]*\])/);
+    expect(row?.[1]).toBe("live");
+    expect(JSON.parse(row![2])).toContain(`evidence/voice/${pass}`);
   });
 
   test("a transcript with a phone number, a link or an unknown speaker is refused", () => {

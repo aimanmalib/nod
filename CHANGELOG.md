@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.14] - 2026-12-22
+
+### Fixed
+- The home page's voice row says «Live, measured» and cites the web test call, like its text (D126).
+
 ## [1.0.13] - 2026-12-22
 
 ### Added
