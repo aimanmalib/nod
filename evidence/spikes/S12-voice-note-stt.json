@@ -1,0 +1,18 @@
+{
+  "question": "Why does a voice note fail on the model Kipps manages, in the platform's own words?",
+  "model": "openai GPT 4.1, managed by Kipps, no own key",
+  "email_error": "STT provider or API key not configured",
+  "email_provider": "openai",
+  "email_days": [
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21"
+  ],
+  "read_from": "the emails the platform sent to the account's own mailbox; only the error line is kept",
+  "agent_page": "says the agent's AI model transcribes voice notes; no speech-to-text key field (evidence/live/voice-note-20261221.json, kipps_setting)",
+  "voice_notes": [
+    "evidence/live/voice-note-20261219.json",
+    "evidence/live/voice-note-20261220.json",
+    "evidence/live/voice-note-20261221.json"
+  ]
+}

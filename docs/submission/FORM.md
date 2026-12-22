@@ -18,11 +18,11 @@ After each change, `npm run submission:snapshot` records the answers, the files'
 ## Problem
 
 <!-- problem start -->
-Room 12 of a small heritage hotel in Udaipur. It is 11 at night and the AC has stopped. The guest writes on WhatsApp: "AC kharab hai, room badal do." The night staff can't move a guest to a better room or give money back. Only the manager can say yes to that, and the manager is asleep. So the guest waits, and the hotel hears about it the next morning in a review.
+Room 12 of a small heritage hotel in Udaipur. It is 11 at night and the AC has stopped. The guest writes on WhatsApp: "AC kharab hai, room badal do." The night staff can't move a guest to a better room or give money back. Only the manager can say yes to that, and the manager is asleep. So the guest waits, and the hotel hears about it the next morning in a review. In J.D. Power's 2025 North America hotel study, 12% of stays had a problem, and satisfaction fell from 677 to 460 out of 1,000 when one did.
 
 Most guest messages are easy. Checkout time and the Wi-Fi password are already in the house rules, so they can be answered at any hour in the guest's own language. The hard part is the few requests that need the manager's yes, like a room move or a refund. Send all of them up and the manager is woken for nothing. Send none and the guest is stuck until morning.
 
-I built Nod for that night. It settles on WhatsApp what the house rules already allow. For the rest it asks the duty manager one question on one card, with what the guest asked and the rule that stops the front desk. The guest is told that the manager has been asked and roughly how long it will take. The hotel in my demo is fictional. The Kipps agent and the WhatsApp number behind it are real.
+I built Nod for that night. It settles on WhatsApp what the house rules already allow. For the rest it asks the duty manager one question on one card, with what the guest asked and the rule that stops the front desk. The guest is told the manager has been asked and roughly how long it will take. The hotel in my demo is fictional. The Kipps agent and the WhatsApp number behind it are real.
 <!-- problem end -->
 
 ## How you used Kipps
@@ -38,9 +38,9 @@ Escalation. The duty manager gets one card: what the guest asked, the rule that 
 
 Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change, Nod asks if the problem is fixed. A "no" reopens the request.
 
-I use a Knowledge Base with the house rules, Tag Contact, Assign to Human Agent and eight templates Meta approved. The 15 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
+I use a Knowledge Base with the house rules, Tag Contact, Assign to Human Agent and eight templates Meta approved. I sent Kipps a private security report on 22 December; the 16 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
 
-On 22 December I sent 20 scripted guest messages on WhatsApp. The agent made the right function call for 18, and answered the other two wrongly without one. All 5 planned escalations reached the manager, up from 3 on 19 December. On 21 December one late checkout ran end to end. The manager approved it 139 seconds after the ask, the guest's Kipps contact closed with the approval tag, and the guest got the answer in the same WhatsApp chat when they next wrote. Meta still refuses my template messages (error 131042, a billing setting), so the card, the reminders and the rating question don't arrive on their own yet. You can play the guest and the manager at nod.sasateguh.com/try.
+On 22 December I sent 20 scripted guest messages on WhatsApp. The agent made the right function call for 18, and answered the other two wrongly without one. All 5 planned escalations reached the manager. On 21 December one late checkout ran end to end. The manager approved it 139 seconds after the ask, the guest's Kipps contact closed with the approval tag, and the guest got the answer in the same WhatsApp chat when they next wrote. Meta still refuses my template messages (error 131042, a billing setting), so the card, the reminders and the rating question don't arrive on their own yet. You can play both sides at nod.sasateguh.com/try.
 <!-- kipps end -->
 
 When the form is filled, one sentence is added after this answer with the bot number, which stays out of the repo: «Message <Nod Desk number> with the words judge mode: you play the guest and the duty manager in one chat; the decision link arrives in the reply.» It is counted in the word limit (`config/submission.json` `suffix`, D104).
@@ -49,6 +49,7 @@ When the form is filled, one sentence is added after this answer with the bot nu
 
 | Claim | File |
 |---|---|
+| 12% of stays had a problem; satisfaction 677 without one, 460 with one, out of 1,000 (hotels in North America, not India) | J.D. Power 2025 North America hotel study, [press release](https://www.hotel-online.com/news/hotel-guests-want-smart-tvs-and-good-hotel-mobile-app-j-d-power-finds) |
 | Kipps agent on a real WhatsApp number; replies in English, Hindi, Hinglish, Malay and Tamil | `evidence/whatsapp.json`, `evidence/templates.json` (`number_on_agent`), `evidence/live/20261219-languages.json` (Hindi, Hinglish live), `evidence/suite/offline-202612191819.json` (all five offline), `config/lang/` |
 | The rules engine reads the hotel's rules from config; inside them (a 12:00 checkout when tomorrow is under 80% full) Nod acts; outside them the request goes up | `config/property.udaipur.json` (`late_checkout`), `src/policy/` |
 | Ten API functions on the live agent, 5 of them delivered to the server from a chat so far; Assign to Human Agent and Tag Contact | `evidence/templates.json` (`functions_present`, `built_in`), `evidence/live/20261219-function-reach.json`, `kipps/functions.json` |
@@ -63,6 +64,7 @@ When the form is filled, one sentence is added after this answer with the bot nu
 | 21 December: one request ran end to end on WhatsApp: a late checkout was approved from the manager's link 139 s after the ask, and the guest got the answer in the same chat 505 s after the ask, without giving a booking code; that guest's Kipps contact closed with the approval tag (`stage` closed, `nod:late_checkout:approved`) | `evidence/live/20261221-w3e11-attempt.json` (`decision`, `guest_answered`, `guest_answer`), `evidence/live/20261221-escalation-complete.json`, `evidence/live/20261221-contact-after.json` |
 | Meta refuses to deliver the template messages (error 131042: no billing currency set on the WhatsApp Business account), so the card, the reminders and the rating question don't arrive on their own yet | `evidence/live/20261221-w3e11-attempt.json` (`notice_by_template`), `evidence/live/20261220-w3e8-attempt.json` (`guest_notice`), `docs/LIMITS.md` |
 | Signed link that works once; card with the guest's words, the rule and a suggested answer | `src/escalation/card.ts`, `src/escalation/links.ts` |
-| 15 platform issues written down | `docs/KIPPS-FEEDBACK.md` |
+| 16 platform issues written down | `docs/KIPPS-FEEDBACK.md` |
+| A private security report sent to Kipps on 22 December | `evidence/security-report-sent.json` |
 | Voice step at 15 minutes; one web test call on 22 December: a recorded «approve» closed the waiting request; no phone rang | `evidence/voice/20261222-web-test.json`, `config/nod.json` (`sla.ladder`, `kipps.voice`), `docs/LIMITS.md` |
 | Walk-through of one request as guest and manager | `app/(site)/try/page.tsx`, `tests/e2e/judge-path.spec.ts` |

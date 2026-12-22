@@ -46,7 +46,8 @@ The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PART
 
 A guest at a small hotel writes on WhatsApp at 11 at night: the air conditioning is broken, can they change rooms. The person
 holding the phone cannot give a free upgrade; the manager who can is off shift. So the guest waits, writes again, and reviews
-the wait rather than the room. The request needed one yes from one person who was not there.
+the wait rather than the room. In [J.D. Power's 2025 North America hotel study](https://www.hotel-online.com/news/hotel-guests-want-smart-tvs-and-good-hotel-mobile-app-j-d-power-finds), 12% of stays had a problem, and
+satisfaction fell from 677 to 460 out of 1,000 when one did. The request needed one yes from one person who was not there.
 
 A chatbot alone makes this worse: it refuses whatever it is unsure of, or promises what the hotel never agreed to.
 
@@ -75,6 +76,8 @@ decides. Every request goes through three steps:
 | `send-template` | Cards, reminders, guest updates and the rating question. | Kipps accepted the live sends; Meta refused delivery ([Limits](#limits)) |
 | n8n | `n8n/nod-follow-up.json` sends the ladder from n8n instead of the server's timer. | Checked by tests, not run inside n8n |
 | Workflow builder | Flow `nod-manager-no-answer`: webhook trigger, reminder template, voice call ([file](kipps/flows/nod-manager-no-answer.json)). | Saved in Kipps ([check](evidence/flow/nod-manager-no-answer.json)); one trigger refused ([record](evidence/voice/20261218.json)) |
+
+A security report was [sent to Kipps privately](evidence/security-report-sent.json) on 22 December.
 
 <p align="center"><img src="docs/img/n8n-follow-up.png" width="820" alt="n8n flow: read due steps from Nod, send through Kipps, report back"></p>
 
@@ -128,14 +131,13 @@ npm run e2e            # WebKit on iPhone 13 and Chromium at 1440 px (needs a bu
 ```
 
 The offline suite plays 47 guest conversations against a fake Kipps: 47 pass, all 17 that must reach a manager do, and none
-escalates wrongly ([result](evidence/suite/offline-202612191819.json)). They cover English 13, Hindi 11, Malay 10, Hinglish 9 and
-Tamil 4.
+escalates wrongly ([result](evidence/suite/offline-202612191819.json)).
 
 Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [docs/KIPPS-FEEDBACK.md](docs/KIPPS-FEEDBACK.md).
 
 ## Limits
 
-- **Live calls:** on 22 December the agent answered 2 of 20 messages without calling the server, and both answers were wrong: a made-up wifi password and the wrong breakfast place. A guest who asked for a person was not handed over, and nobody approved in time, so no request was decided in that run ([what each guest got back](evidence/live/20261222-rerun20-outcomes.json)). On 19 December it was also 18 of 20, with 3 of 5 escalations ([run](evidence/live/20261219.json)).
+- **Live calls:** on 22 December the agent answered 2 of 20 messages without calling the server, and both answers were wrong: a made-up wifi password and the wrong breakfast place. A guest who asked for a person was not handed over, and nobody approved in time, so no request was decided in that run ([what each guest got back](evidence/live/20261222-rerun20-outcomes.json)).
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
 - **Voice:** one web test call, with a recorded voice as the manager, on the second try. No voice number is bought and no phone rang.
 - **Reading the contact in a chat:** seen once: [`guest_context` answered from the guest's contact](evidence/live/20261221-contact-read.json) on 21 December.

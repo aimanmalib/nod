@@ -115,7 +115,8 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   not add then (D97, D112). The same clip, sent once at 10:05 UTC, got the same platform line in about 10 seconds, no transcript
   in the inbox and no function call (`evidence/live/voice-note-20261221.json`; the reply and inbox are read from the
   tester's captures because the Kipps conversation read keeps only the latest ten lines). So a guest who speaks rather than
-  types is asked to type.
+  types is asked to type. The platform's own emails on 19, 20 and 21 December name the cause: «STT provider or API key not configured»
+  for openai (`evidence/spikes/S12-voice-note-stt.json`).
 - **Voice note: understood once by a trial model, which was not kept.** On 22 December the live agent ran for one session on
   `gemini-3.5-flash-lite` with an own free key (500 requests a day). The same clip then reached Nod as a `request_action` call for
   4 pm, the hour that is only spoken in it, and a request was opened. But none of the five typed messages sent next (judge mode, a

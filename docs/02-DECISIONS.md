@@ -2424,3 +2424,15 @@ fire, smoke or an injury goes to rule 6. It has an effect only when image unders
 **Cost.** Every fact added to config lengthens the instructions. Room prices and policies stay in the knowledge base and the functions.
 **Not shown.** On WhatsApp: the instructions are not pasted yet.
 **Undo.** Remove the block, its markers and the sentences in rules 2, 4 and 6, and paste the earlier text; the server did not change.
+
+## D135. One sourced figure for the problem, and the security report named without details (22 December 2026)
+**Context.** The problem text had no measure of how much a problem during a stay costs a hotel. A security report went to Kipps by email on
+22 December, and no public text said so. The platform also named the reason voice notes fail, which the feedback list did not hold.
+**Decision.** The form and README quote J.D. Power's 2025 North America hotel study: 12% of stays had a problem, and satisfaction fell from 677 to
+460 out of 1,000. The label «North America» stays next to the figure, because Nod's hotel is in India and no Indian figure was found. The source
+is the press release as reprinted by Hotel Online. The form, README and judge guide say a security report was sent privately, with the date; no count, severity or
+detail is written anywhere in the repository. `docs/KIPPS-FEEDBACK.md` gets row 16, so the form says 16 platform issues.
+**Dropped to stay in the limits.** From the form: «up from 3 on 19 December». From the README: the split of the offline suite by language and
+the 19 December score; both stay in `evidence/` and `docs/LIMITS.md`.
+**Held by.** `tests/unit/form-sources.test.ts`.
+**Undo.** Revert the commit; no code changed.

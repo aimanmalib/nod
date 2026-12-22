@@ -44,6 +44,9 @@ The pages above replay the states the server goes through. They are a labelled w
 | Escalation design | Escalate on rules, not on mood: safety words and «I want a person» go to a human at once; everything else only when the rules cannot decide. The card says what was asked, what was tried, the rule and a suggestion. No one waits in silence: a guest who is handed over gets a person, and in judge mode, where no person is on duty, the agent says so and keeps answering. | `src/escalation/brief.ts`, `src/escalation/card.ts`, `config/nod.json` `sla` |
 | Voice (bonus) | On the follow-up ladder an unanswered request moves to a voice step, where the manager's spoken decision to the Kipps Voice Agent is recorded by `voice_decision`. Shown once on Kipps: a web test call on 22 December, where a recorded «approve» closed the waiting request; no phone rang, as no voice number has been bought. | `evidence/voice/20261222-web-test.json`, `src/kipps/voice.ts`, `src/kipps/functions/voice.ts`, `tests/unit/voice.test.ts`, `config/nod.json` `kipps.voice.route` |
 
+A security report was sent to Kipps privately on 22 December (`evidence/security-report-sent.json`). Functional platform problems
+are in [KIPPS-FEEDBACK.md](KIPPS-FEEDBACK.md).
+
 ## Call the agent's functions yourself
 
 Run the server locally with `bash demo/run.sh` (Docker). It prints the path secret for that run and a ready command. Two

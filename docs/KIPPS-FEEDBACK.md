@@ -1,7 +1,7 @@
 # Kipps platform feedback
 
 Functional issues and gaps we met while building Nod on the Kipps API and dashboard, each with the file that records it.
-Nothing here is a security issue. Readings are from our own organisation, 16 December 2026, unless a line says otherwise. Rows 10 to 12 were run again once
+Nothing here is a security issue; those were sent to Kipps privately. Readings are from our own organisation, 16 December 2026, unless a line says otherwise. Rows 10 to 12 were run again once
 on 18 December with `npm run kipps:bugs` (no message sent, no credit spent, each change put back).
 
 | # | Where | What we saw | What would help | Record |
@@ -21,3 +21,4 @@ on 18 December with `npm run kipps:bugs` (no message sent, no credit spent, each
 | 13 | WhatsApp templates | The Create Template form offers two languages, English (US) and Hindi, so Malay and Tamil updates fall back to English templates while the agent itself replies in Malay or Tamil (dashboard form, 17 December). | The other languages WhatsApp templates support. | `kipps/APPLY.md` |
 | 14 | Agent functions | Find Contact by Field, as the dashboard describes it, looks up stored information about the customer from one value they give, with no list of fields it may return. Looked up by a booking code, that would skip any second check such as a last name. We left it off and did not run it. | A field allow-list on Find Contact by Field, like Manage Contact's «Allowed Fields for AI». | `docs/02-DECISIONS.md` (D38) |
 | 15 | Agent functions | On 19 and 20 December, calls to function URLs on a host behind the Cloudflare proxy often failed in the daytime with «Could not reach the external service right now» and never reached our server; on 21 December the same functions on a DNS-only host name got 4 of 4 calls through in the same hours. The inbox's Failed line names no HTTP status or network error, so we could not see what stopped the call. | The HTTP status or network error on a failed function call, so an integration can tell a proxy challenge or timeout from its own error. | `evidence/live/20261221-function-host.json` (D110) |
+| 16 | Voice notes | On 19, 20 and 21 December, on the model Kipps manages (openai GPT 4.1), a guest's voice note was not transcribed and the guest was asked to type. The platform's email to the account said «STT provider or API key not configured» for openai. The agent page says the agent's own model transcribes voice notes, and it has no field for a speech-to-text key. | Transcription on the managed model, or a line on the agent page naming the models that can hear a voice note. | `evidence/spikes/S12-voice-note-stt.json`, `evidence/live/voice-note-20261221.json` |
