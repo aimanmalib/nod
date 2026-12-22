@@ -31,6 +31,7 @@ test-results/
 *.mp4
 *.mov
 *.wav
+!demo/voice-test/vt-01.wav
 
 # generated or host-only (deploy/CURRENT_TAG is tracked: it records the live tag and is committed after each deploy)
 next-env.d.ts
