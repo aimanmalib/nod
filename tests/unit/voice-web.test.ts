@@ -45,6 +45,8 @@ const press = (d: Desk, e: string, m?: string) => {
   return url ? new URL(url).searchParams : null;
 };
 const say = (d: Desk, escalation_id: string | undefined, decision = "approve") => runFunction(d.ctx, "voice_decision", { escalation_id, decision }).then((r) => r.body);
+/** The log rows a press leaves: the only thing that lets a spoken answer decide. */
+const started = (d: Desk) => d.ctx.db.prepare("SELECT ref, data FROM events WHERE kind = 'voice.web_started'").all() as { ref: string; data: string }[];
 const outcome = (d: Desk, id: string) => d.ctx.store.get(id)!.outcome;
 
 describe("the call from the page", () => {
@@ -96,8 +98,19 @@ describe("no decision without the button (KJ91)", () => {
     const id = await open(d);
     d.ctx.store.move(id, "voice");
     for (const ref of [undefined, "call_nope", id]) expect(await say(d, ref), String(ref)).toMatchObject({ ok: true, recorded: false });
-    press(d, id);
+    expect(started(d)).toEqual([]);
+    const code = press(d, id)!.get("nod_request")!;
+    expect(started(d).map((r) => [r.ref, JSON.parse(r.data)])).toEqual([[id, { call: code, by: PRIMARY.id }]]);
     for (const ref of [undefined, id]) expect(await say(d, ref), String(ref)).toMatchObject({ recorded: false });
+    expect(outcome(d, id)).toBeNull();
+  });
+
+  test("a code decides only through its voice.web_started row: the same code under another event is unknown", async () => {
+    const d = deskCtx({ nod: web() });
+    const id = await open(d);
+    const code = press(d, id)!.get("nod_request")!;
+    d.ctx.db.prepare("UPDATE events SET kind = 'voice.other' WHERE kind = 'voice.web_started'").run();
+    expect(await say(d, code)).toMatchObject({ recorded: false });
     expect(outcome(d, id)).toBeNull();
   });
 
@@ -122,11 +135,13 @@ describe("when the button is offered", () => {
     const id = await open(d);
     expect(offered(d, id)).toBe(true);
     expect(startWebCall(d.ctx, `${link(d, id)}x`)).toBeNull();
+    expect(started(d)).toEqual([]);
     const code = press(d, id)!.get("nod_request")!;
     expect(offered(d, id)).toBe(false);
     expect(press(d, id)).toBeNull();
     await say(d, code);
     expect(press(d, id)).toBeNull();
+    expect(started(d)).toHaveLength(1);
   });
 
   test("the daily and the total limit, counted over all requests", async () => {
