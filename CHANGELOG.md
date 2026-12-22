@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 - The limits record the trial of an own-key model on the live agent: the Hindi voice note was understood, none of the five typed
   messages called a function, and the managed model was put back (D128).
+- The judge credit reserve is 300 again, because no voice number is bought; the limits give its price and what would be left (D129).
 
 ## [1.0.14] - 2026-12-22
 

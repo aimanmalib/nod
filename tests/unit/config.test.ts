@@ -47,6 +47,17 @@ describe("config/ as shipped", () => {
     }
   });
 
+  it("with no voice number bought, the judge reserve is the full 300 and no number's price is set aside (D129)", () => {
+    const { outcome, monthly_credits } = JSON.parse(readFileSync("evidence/spikes/S8-price.json", "utf8"));
+    expect(outcome.balance_after_purchase).toBeCloseTo(outcome.balance_credits - monthly_credits, 2);
+    if (outcome.bought) return;
+    expect(settings.budget.judge_reserve).toBeGreaterThanOrEqual(300);
+    expect(settings.budget.voice_number_credits_per_month).toBeUndefined();
+    const limits = readFileSync("docs/LIMITS.md", "utf8").replace(/\s+/g, " ");
+    for (const n of [`${monthly_credits} platform credits a month`, outcome.balance_credits.toFixed(2), outcome.balance_after_purchase.toFixed(2)])
+      expect(limits).toContain(n);
+  });
+
   it("the active property is enabled and every policy type has a clause", () => {
     const { property } = activeProperty(undefined);
     expect(property.enabled).toBe(true);

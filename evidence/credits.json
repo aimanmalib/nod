@@ -96,6 +96,12 @@
       "balance": 792.79,
       "source": "dashboard",
       "note": "Kipps Billing «Available Credits» after the two web test calls of the voice agent (evidence/voice/20261222-web-test.json, evidence/voice/20261222-web-test-failed-1.json)."
+    },
+    {
+      "at": "2026-12-22T03:35Z",
+      "balance": 788.5,
+      "source": "dashboard",
+      "note": "Kipps Billing «Available Credits» after the model trial, when the managed model was put back (evidence/live/voice-note-20261222-model-trial.json, evidence/live/20261222-model-back.json)."
     }
   ],
   "spent": [

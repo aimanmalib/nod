@@ -8,8 +8,7 @@
     "video_recording": 100,
     "slack": 90
   },
-  "judge_reserve": 200,
-  "voice_number_credits_per_month": 540,
+  "judge_reserve": 300,
   "judge_reserve_locked_until": "2027-01-07T23:59:00+05:30",
   "guard": {
     "margin_above_reserve": 50,

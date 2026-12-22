@@ -307,8 +307,10 @@ What Nod does not do yet, why, and what lifts each limit. Measured facts are in 
   "accepted" and the manager became the flow's one contact; the flow did not run, because the campaign stays "Not Started"
   until its call step has a phone number (below). `/speech/phone-call/`, the official n8n node's path, answered HTTP 400
   "Error creating phone call". A phone route would only repeat these two answers, so none is chosen.
-- **Lifting it** needs a Kipps voice number in the call step, which is a purchase (the owner's decision, not made), and
-  `route` set back to a phone route.
+- **No number is bought, and none will be for this entry (D129).** One Kipps voice number costs 540 platform credits a month.
+  On 22 December the wallet held 788.50, so 248.50 would be left, under the 250 our own rule asks for
+  (`evidence/spikes/S8-price.json` `outcome`). The credits stay with the judges' use of the bot: the reserve is 300 again.
+- **Lifting it** needs that number in the call step and `route` set back to a phone route.
 - **The script reaches Kipps only on the workflow route** (as a contact custom field); on the speech routes the body has no
   measured field for call context, so the voice agent's own prompt must ask for the request until one is measured.
 

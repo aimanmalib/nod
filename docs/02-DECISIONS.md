@@ -2343,3 +2343,16 @@ trial, and no claim in the README, the form, the site or the video that Nod unde
 **Not shown.** Whether the model or the chat caused the missing calls: the chat held older answers, and the managed model, put back,
 skipped the call for "What's the wifi?" in it as well (`evidence/live/20261222-model-back.json`; D123).
 **Undo.** Repeat the recipe in `docs/LIVE-RUN.md` (Model trial) in a chat with no history.
+
+## D129. No voice number is bought; the judge reserve goes back to 300 (22 December 2026)
+Menindih: D95.
+
+**Context.** D95 lowered the reserve to 200 so that one voice number (540 credits a month) could be bought. The deadline for buying,
+22 December 12:00 Malaysia time, passed with no number. The wallet has since fallen from 882.70 to 788.50 credits, so buying would now
+leave 248.50, under the 250 that D95 asks for (`evidence/spikes/S8-price.json` `outcome`).
+**Decision.** `config/budget.json judge_reserve` 300 and `voice_number_credits_per_month` removed; the guard floor is 350 again. The
+limits give the price and the balance. A test holds the reserve at 300 while the evidence says no number is bought. The voice bonus
+rests on the web test call (D126), and no phone call to the manager is attempted for this entry.
+**Not deployed yet.** The hosted demo still holds 200 until its next deploy, which waits for the 20-message re-run. The balance is
+far above both floors, so the guard answers the same either way.
+**Undo.** After a purchase: `outcome.bought` true, reserve 200 and the price back in the config, if the balance allows it.

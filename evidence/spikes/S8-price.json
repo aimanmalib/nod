@@ -14,7 +14,15 @@
   "rule": "buy only when balance minus price is at least 250 credits (KJ34); 342.7 >= 250, so one number may be bought",
   "other_add_ons_read": { "additional_concurrency": 540, "whatsapp_number": 999 },
   "full_numbers_recorded": false,
-  "next": "One number bought with credits and attached to the voice agent 'Nod Duty Call'; the subscription is cancelled after the results (Y5c).",
+  "next": "Plan of 20 December, not carried out (see outcome): one number bought with credits and attached to the voice agent 'Nod Duty Call'; the subscription is cancelled after the results (Y5c).",
   "sources": ["https://docs.kipps.ai/phone-number"],
+  "outcome": {
+    "decided_at": "2026-12-22T04:00Z",
+    "bought": false,
+    "balance_credits": 788.5,
+    "balance_read_at": "2026-12-22T03:35Z",
+    "balance_after_purchase": 248.5,
+    "reading": "The deadline for buying passed with no number bought. Buying now would leave 248.5 credits, under the 250 the rule asks for, so the judge reserve is back at 300 and no number is bought (D129)."
+  },
   "supersedes": "evidence/spikes/S8.json (16 Dec 2026: no price published)"
 }
