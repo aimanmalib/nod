@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
 import { Play, RotateCcw, SkipForward } from "lucide-react";
 import { config, demo } from "@/lib/config";
 import { clockAfter } from "@/lib/clock";
@@ -26,6 +27,19 @@ export function Stage() {
   const { state, scenario, dispatch } = useRun(scenarioId);
   const result = outcome(state, scenario);
   const ended = state.phase === "ended";
+  const captionRef = useRef<HTMLParagraphElement>(null);
+  const screensRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+
+  // On a phone the screens sit below the controls: Play brings the caption and the screens it talks about into view. Beside
+  // each other (a wide window) nothing moves.
+  const play = () => {
+    dispatch({ type: "play" });
+    const caption = captionRef.current;
+    const screens = screensRef.current;
+    if (!caption || !screens || screens.getBoundingClientRect().top < caption.getBoundingClientRect().bottom) return;
+    caption.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
 
   // Changing the story mid-run would mix two of them: start clean.
   useEffect(() => {
@@ -58,7 +72,7 @@ export function Stage() {
           ]}
         />
         <div className="flex flex-wrap items-center gap-2">
-          <Button onClick={() => dispatch({ type: "play" })} disabled={state.phase === "running" && state.auto}>
+          <Button onClick={play} disabled={state.phase === "running" && state.auto}>
             <Play aria-hidden="true" />
             {ended ? t("stage.replay") : t("stage.play")}
           </Button>
@@ -75,14 +89,14 @@ export function Stage() {
           <span className="block text-muted-foreground">{t("stage.clock")}</span>
           <CountUp value={simElapsed(state, scenario, demo.steps)} format={clock} seconds={0.8} className="font-mono text-xl font-semibold" />
         </p>
-        <p aria-live="polite" data-testid="caption" className="min-h-24 text-xl font-semibold">
+        <p ref={captionRef} aria-live="polite" data-testid="caption" className="min-h-14 scroll-mt-4 text-xl font-semibold xl:min-h-24">
           {caption}
         </p>
       </div>
 
-      <div className="min-w-0">
+      <div ref={screensRef} className="min-w-0">
         <Stepper steps={steps} active={state.step} failed={result === "open"} runId={state.runId} />
-        <div className="mt-8 grid grid-cols-2 items-start gap-x-4 gap-y-10 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:gap-x-6">
+        <div className="mt-6 grid grid-cols-2 items-start gap-x-4 gap-y-10 lg:grid-cols-[auto_auto_minmax(0,1fr)] lg:gap-x-6">
           <PhoneFrame label={t("stage.guest")} className="lg:w-70">
             <GuestScreen run={state} scenario={scenario} />
           </PhoneFrame>

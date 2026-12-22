@@ -39,7 +39,7 @@
       "slots": ["need", "room", "link"]
     }
   },
-  "board": { "poll_ms": 2000, "scan_max": 200, "lane_max": 12, "events_max": 14, "ask_chars": 120, "archive_before": "2026-12-20T07:00:00Z" },
+  "board": { "poll_ms": 2000, "scan_max": 200, "lane_max": 12, "events_max": 14, "ask_chars": 120, "archive_before": "2026-12-20T07:00:00Z", "judge_unanswered_after_min": 30 },
   "fast_clock": { "real_ms_per_minute": 6000 },
   "rate_limits": { "request_action_per_booking_per_hour": 20, "functions_per_hour": 600 },
   "functions": { "p95_ms": 1500 },

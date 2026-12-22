@@ -18,7 +18,7 @@ for (const path of PAGES) {
     await page.goto(path);
     await expectFloor(page);
 
-    await page.getByRole("button", { name: "BM" }).click();
+    await page.getByRole("button", { name: "BM", exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", "ms");
     await expectFloor(page);
     log.expectClean();
@@ -48,7 +48,7 @@ test("floor: every state of the judge path and the stage at 320 px", async ({ pa
 test("floor: step labels never run into each other, in the longer language at 320 px", async ({ page }) => {
   await page.setViewportSize(NARROW);
   await page.goto("/stage");
-  await page.getByRole("button", { name: "BM" }).click();
+  await page.getByRole("button", { name: "BM", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "ms");
   for (const story of [ms.stage.storyManager, ms.stage.storyAuto, ms.stage.storySilent]) {
     await page.getByText(story).click();
@@ -70,6 +70,6 @@ test("settings: every request type shows its rule, in both languages", async ({ 
   await page.goto("/settings");
   await expect(page.locator('[data-testid^="rule-"]')).toHaveCount(10);
   await expect(page.getByText("config/escalation.json").first()).toBeVisible();
-  await page.getByRole("button", { name: "BM" }).click();
+  await page.getByRole("button", { name: "BM", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.settings.title);
 });

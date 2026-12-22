@@ -1,16 +1,14 @@
 import { ArrowRight } from "lucide-react";
-import { config } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import { whatsappChat } from "@/lib/whatsapp";
 import { ChatQr } from "@/components/product/chat-qr";
 
-/** Where to go next. The chat and the video appear only once each has an address (NOD_WA_NUMBER, kit.config.json video).
+/** Where to go next. The chat appears only once it has an address (NOD_WA_NUMBER); the video plays above this list.
  *  On a wide screen the chat also shows as a QR code: a judge on a laptop opens it with the phone they will chat from. */
 export async function JudgeSteps() {
   const { t } = await getT();
   const steps = [
     { id: "whatsapp", href: whatsappChat(t("judge.whatsappText")) },
-    { id: "video", href: config.video || null },
     { id: "stage", href: "/stage" },
     { id: "try", href: "/try" },
     { id: "board", href: "/board" },

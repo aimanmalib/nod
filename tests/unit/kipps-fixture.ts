@@ -52,7 +52,7 @@ export function deskCtx(
   o: { reply?: Parameters<typeof fakeKipps>[0]; managers?: Manager[]; env?: NodeJS.ProcessEnv; nod?: (n: NodConfig) => NodConfig; path?: string } = {},
 ) {
   // The board archive frozen off, so the owner's archive date in config/nod.json hides no request these tests open.
-  const base: NodConfig = { ...settings.nod, board: { ...settings.nod.board, archive_before: null } };
+  const base: NodConfig = { ...settings.nod, board: { ...settings.nod.board, archive_before: null, judge_unanswered_after_min: null } };
   const nod = o.nod ? o.nod(base) : base;
   const clock = { t: NOW.getTime() };
   const now = () => new Date(clock.t);

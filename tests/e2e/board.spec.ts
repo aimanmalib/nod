@@ -86,7 +86,7 @@ test("leaving /board while a poll is in flight is not reported as a fault", asyn
 test("Malay labels and no overflow at 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("/board");
-  await page.getByRole("button", { name: "BM" }).click();
+  await page.getByRole("button", { name: "BM", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.live.title);
   await expectFloor(page);
   await shot(page, "ms-320");

@@ -70,6 +70,7 @@ const CARD_ROWS: readonly CardRow[] = ["asks", "tried", "policy", "suggested"];
 
 /**
  * The one card a manager gets. `rows` picks which lines show where space is short. With `onDecide` the buttons are real; without it they are drawn, for a screen that only plays.
+ * On a very small frame a decided card gives up the request line, so the stamp always lands inside the frame.
  * The card's own sentences are English on purpose: it is an English WhatsApp template.
  */
 export function DecisionCard({ run, scenario, onDecide, rows = CARD_ROWS }: ScreenProps & { onDecide?: (d: Decision) => void; rows?: readonly CardRow[] }) {
@@ -86,13 +87,13 @@ export function DecisionCard({ run, scenario, onDecide, rows = CARD_ROWS }: Scre
       </p>
       <dl className="mt-2 flex flex-col gap-1.5 text-xs @3xs:text-sm">
         {rows.map((row) => (
-          <div key={row} className={cn((row === "tried" || row === "policy") && "@max-3xs:hidden")}>
+          <div key={row} className={cn((row === "tried" || row === "policy" || (row === "asks" && decided)) && "@max-3xs:hidden")}>
             <dt className="text-xs text-muted-foreground">{t(`manager.${row}`)}</dt>
             <dd lang="en" className={cn(row === "suggested" && "font-semibold")}>{card[row]}</dd>
           </div>
         ))}
       </dl>
-      <div className="mt-3 flex min-h-touch items-center">
+      <div className="mt-1 flex min-h-touch items-center @3xs:mt-3">
         {decided ? (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Stamp tone={result === "approved" ? "accent" : "ink"}>{t(`stamp.${result}`)}</Stamp>

@@ -135,14 +135,14 @@ test("language: the toggle switches every screen and the choice survives a reloa
   const log = watch(page);
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await page.getByRole("button", { name: "BM" }).click();
+  await page.getByRole("button", { name: "BM", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.hero.title);
   await expect(page.locator("html")).toHaveAttribute("lang", "ms");
   const primary = await page.locator("main").getByRole("link", { name: ms.hero.primary, exact: true }).boundingBox();
   expect(primary!.y + primary!.height, "primary action sits on the first screen in Malay too").toBeLessThanOrEqual(page.viewportSize()!.height);
   await page.goto("/try");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.try.title);
-  await page.getByRole("button", { name: "EN" }).click();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(en.try.title);
   log.expectClean();
 });
@@ -186,12 +186,20 @@ test("home: the judge's links, the true state of every part, and questions that 
   const log = watch(page);
   await page.goto("/");
   for (const [lang, words] of [["EN", en], ["BM", ms]] as const) {
-    await page.getByRole("button", { name: lang }).click();
+    await page.getByRole("button", { name: lang, exact: true }).click();
     await expect(page.locator("html")).toHaveAttribute("lang", lang === "EN" ? "en" : "ms");
     await expect(page.getByRole("heading", { name: words.problem.title })).toBeVisible();
-    // no chat link while the server has no number, no video link while the config has none
-    await expect(page.getByTestId("judge-steps").getByRole("link")).toHaveCount(config.video ? 4 : 3);
-    for (const row of demo.build) await expect(page.getByRole("row", { name: words.build[row.id] }).first()).toContainText(words.build[row.state]);
+    // no chat link while the server has no number; the video plays above the list once the config has one
+    await expect(page.getByTestId("judge-steps").getByRole("link")).toHaveCount(3);
+    await expect(page.getByTestId("demo-video")).toHaveCount(config.video ? 1 : 0);
+    // one card per part on a phone, one table row on a laptop
+    const phone = page.viewportSize()!.width < 640;
+    const parts = phone ? page.getByTestId("build-cards").getByRole("listitem") : page.locator("tbody").getByRole("row");
+    await expect(parts).toHaveCount(demo.build.length);
+    for (const [i, row] of demo.build.entries()) {
+      await expect(parts.nth(i)).toContainText(words.build[row.id]);
+      await expect(parts.nth(i)).toContainText(words.build[row.state]);
+    }
     const must = page.getByTestId("must-show").getByRole("listitem");
     await expect(must).toHaveCount(demo.mustShow.length);
     for (const [i, row] of demo.mustShow.entries()) {
@@ -205,7 +213,7 @@ test("home: the judge's links, the true state of every part, and questions that 
     await expect(answer).toBeVisible();
     await page.getByText(words.faq.silent).click();
   }
-  await page.getByRole("button", { name: "EN" }).click();
+  await page.getByRole("button", { name: "EN", exact: true }).click();
   await page.getByTestId("judge-steps").getByRole("link", { name: en.judge.board }).click();
   await expect(page).toHaveURL(/\/board$/);
   log.expectClean();

@@ -64,7 +64,7 @@ test("undo a taught answer: token, list, undo, and the question goes back to a m
 test("a wrong token is refused and shows nothing; BM labels fit at 320 px", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/board/learned");
-  await page.getByRole("button", { name: "BM" }).click();
+  await page.getByRole("button", { name: "BM", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.learned.title);
   await page.getByLabel(ms.learned.tokenLabel).fill("not-the-token");
   await page.getByRole("button", { name: ms.learned.open }).click();

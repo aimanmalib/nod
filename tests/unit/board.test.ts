@@ -121,7 +121,7 @@ describe("earlier test runs (Z9)", () => {
     const b = readBoard(d.ctx);
     expect(b.decided.map((i) => i.id)).not.toContain(old.escalation_id);
     expect(b.waiting.map((i) => i.id)).toEqual([fresh.escalation_id]);
-    expect(b.archive).toMatchObject({ before: cut, n: 1 });
+    expect(b.archive).toMatchObject({ before: cut, n: 1, unanswered: 0 });
     expect(b.archive?.items.map((i) => i.id)).toEqual([old.escalation_id]);
     expect(b.kpis).toEqual(open.kpis);
     expect(d.ctx.store.get(String(old.escalation_id))).toBeDefined();
@@ -139,6 +139,34 @@ describe("earlier test runs (Z9)", () => {
     expect(b.waiting).toEqual([]);
     expect(b.archive?.n).toBe(2);
     expect(b.archive?.items).toHaveLength(1);
+  });
+
+  test("an unanswered judge-mode request joins them after the set minutes, from either lane; a guest's own never does", async () => {
+    const MIN = 30;
+    const d = deskCtx({ nod: (n) => ({ ...n, board: { ...n.board, judge_unanswered_after_min: MIN } }) });
+    const waiting = await ask(d, "14:00");
+    const ended = await ask(d, "14:00", { booking_code: "NOD-0002" });
+    // Nobody answered either: one stays decidable (no fallback given), one took its fallback.
+    const expire = (id: unknown, outcome: string | null) =>
+      d.ctx.db
+        .prepare("UPDATE escalations SET state = 'expired', outcome = ?, next_due_at = NULL, updated_at = ? WHERE id = ?")
+        .run(outcome, new Date(d.clock.t).toISOString(), String(id));
+    expire(waiting.escalation_id, "stay_open");
+    expire(ended.escalation_id, "declined");
+    const lanes = () => {
+      const b = readBoard(d.ctx);
+      return { waiting: b.waiting.length, decided: b.decided.length, archive: b.archive };
+    };
+    d.clock.t += 24 * 60 * 60_000;
+    expect(lanes()).toEqual({ waiting: 1, decided: 1, archive: null });
+
+    d.ctx.db.prepare("UPDATE escalations SET fast_clock = 1, updated_at = ?").run(new Date(d.clock.t).toISOString());
+    d.clock.t += MIN * 60_000 - 1;
+    expect(lanes()).toEqual({ waiting: 1, decided: 1, archive: null });
+    d.clock.t += 1;
+    const kpis = readBoard(d.ctx).kpis;
+    expect(lanes()).toMatchObject({ waiting: 0, decided: 0, archive: { before: null, after_min: MIN, n: 2, unanswered: 2 } });
+    expect(kpis.self.asked).toBe(2);
   });
 });
 

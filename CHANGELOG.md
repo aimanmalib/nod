@@ -14,13 +14,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `kipps/follow-up.md`: the setting and text of Kipps' AI Follow-up, meant to tell a waiting guest the decision. Switched on
   on 22 December; it sent nothing in three silences (D140, D143).
 - `demo/photo/`: a drawn picture of a leaking air conditioner, for one live test of the photo rule.
+- The demo video plays on the home page; nothing is asked from YouTube before the tap (D144).
 
 ### Changed
+- `/board`: judge-mode requests that nobody answered move to «Earlier test runs» after 30 minutes. That group is its own section and
+  shows its total and how many got no answer (D144).
+- On a phone, the Kipps parts are cards, Play on `/stage` scrolls to the screens it changes, and the hero ends on the guest's answer
+  (D144).
 - The agent's rule for a manager's typed decision holds no example code any more (D140).
 - The agent saves a bare number from 1 to 5 as a rating before it thanks the guest, and always names a request type for a photo: on
   22 December a «5» was lost and a photo was refused. Not tried on WhatsApp yet (D143).
 
 ### Fixed
+- The «Yes» stamp is solid red with dark letters: red letters on the page measured 3.6:1. On a 320 px screen it lands inside the drawn
+  phone (D144).
 - The decision page showed an internal id as the decider after a spoken decision; it now says who decided and that it was on the call.
 
 ## [1.0.15] - 2026-12-22

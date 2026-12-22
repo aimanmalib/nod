@@ -55,8 +55,9 @@ export type Kpis = {
   credits: { balance: number; at: string } | null;
 };
 
-/** Earlier test runs kept off the lanes (config/nod.json board.archive_before, Z9): newest first, at most lane_max shown. */
-export type Archive = { before: string; n: number; items: Item[] };
+/** Earlier test runs kept off the lanes (config/nod.json board, Z9 and T12): newest first, at most lane_max shown. `unanswered` counts,
+ *  over all `n`, the ones nobody answered. `before` and `after_min` are the two rules in force, null when a rule is off. */
+export type Archive = { before: string | null; after_min: number | null; n: number; unanswered: number; items: Item[] };
 
 export type Board = {
   now: string;
@@ -107,6 +108,11 @@ export function laneOf(esc: Escalation): Lane | null {
   return "decided";
 }
 
+/** A judge-mode request nobody answered, `min` minutes after it ended. A guest's own request is never one, however old. */
+export function isSpentTest(esc: Escalation, now: number, min: number | null): boolean {
+  return min !== null && esc.fast_clock && esc.state === "expired" && now - Date.parse(esc.updated_at) >= min * 60_000;
+}
+
 type Row = string;
 
 /** The whole board, newest first in every lane. Lane and tail lengths come from config/nod.json board. */
@@ -116,14 +122,17 @@ export function readBoard(ctx: Ctx): Board {
   const decided: Item[] = [];
   // A date still in the future archives nothing: only requests from before both the date and now are «earlier».
   const before = cfg.archive_before ? Math.min(Date.parse(cfg.archive_before), ctx.now().getTime()) : null;
-  const archive: Archive | null = before === null ? null : { before: new Date(before).toISOString(), n: 0, items: [] };
+  const after = cfg.judge_unanswered_after_min;
+  const archive: Archive = { before: before === null ? null : new Date(before).toISOString(), after_min: after, n: 0, unanswered: 0, items: [] };
   const ids = ctx.db.prepare("SELECT id FROM escalations ORDER BY updated_at DESC, rowid DESC LIMIT ?").all(cfg.scan_max) as { id: string }[];
   for (const { id } of ids) {
     const esc = ctx.store.get(id);
     if (!esc) continue;
     const lane = laneOf(esc);
-    if (lane && archive && before !== null && Date.parse(esc.updated_at) < before) {
+    const old = before !== null && Date.parse(esc.updated_at) < before;
+    if (lane && (old || isSpentTest(esc, ctx.now().getTime(), after))) {
       archive.n++;
+      if (esc.state === "expired") archive.unanswered++;
       if (archive.items.length < cfg.lane_max) archive.items.push(item(ctx, esc));
       continue;
     }
@@ -161,7 +170,7 @@ export function readBoard(ctx: Ctx): Board {
     now: ctx.now().toISOString(),
     waiting,
     decided,
-    archive: archive && archive.n ? archive : null,
+    archive: archive.n ? archive : null,
     settled,
     events,
     last_event: events[0]?.id ?? 0,

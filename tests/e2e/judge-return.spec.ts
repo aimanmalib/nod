@@ -39,7 +39,7 @@ test("judge mode: Decline, then one tap back to the guest chat, in English and B
   const shots = process.env.SHOTS_DIR;
   if (shots) await page.screenshot({ path: `${shots}/judge-return-en-${test.info().project.name}.png`, fullPage: true });
   await page.setViewportSize({ width: 320, height: 640 });
-  await page.getByRole("button", { name: "BM" }).click();
+  await page.getByRole("button", { name: "BM", exact: true }).click();
   await expect(back(page).getByRole("link", { name: ms.decide.backToChat })).toBeVisible();
   await expectFloor(page);
   if (shots) await page.screenshot({ path: `${shots}/judge-return-ms320-${test.info().project.name}.png`, fullPage: true });

@@ -130,7 +130,7 @@ test("BM labels, and nothing sticks out at 320 px with a panel open", async ({ p
   const { path } = await roomMove(request);
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto(path);
-  await page.getByRole("button", { name: "BM" }).click();
+  await page.getByRole("button", { name: "BM", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(ms.decide.title);
   await page.evaluate(() => window.scrollBy(0, 400));
   await page.getByText(ms.decide.change, { exact: true }).click();

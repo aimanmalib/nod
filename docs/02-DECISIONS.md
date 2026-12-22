@@ -2535,3 +2535,17 @@ agent cannot read opens nothing: it asks for words. The server keeps refusing an
 quiet too, the public texts keep saying that the guest hears the decision when they next write.
 **Not shown.** Neither rule has run on WhatsApp yet.
 **Undo.** The earlier text is in the git history; paste it again.
+
+## D144. Unanswered judge-mode runs leave the lanes, and the site is read on a phone (23 December 2026)
+**Context.** On 22 December at 23:45 UTC the live desk listed twelve decided requests, six of them test runs nobody answered, and three
+«waiting» ones whose follow-up had already ended. A visitor could not tell the desk's work from its rehearsals. On a phone, Play on
+`/stage` changed screens below the fold, the hero stopped before the guest's answer, and the stamp's red letters measured 3.6:1.
+**Decision.** `config/nod.json board.judge_unanswered_after_min` (30): a judge-mode request that ended with no answer joins «Earlier test
+runs» that many minutes later. The group is now a section of its own under both lanes, and the line under its title keeps the total and
+the number nobody answered in view. A guest's own unanswered request never moves: somebody still owes that guest an answer. Nothing is
+deleted and every figure above still counts them.
+On a phone: the Kipps parts are cards (outlined when they run for real, filled when tested, mock or replay), Play scrolls to the caption
+and both phones, the hero ends on the guest's answer without moving the button, and the accent stamp is solid red with dark letters.
+The demo video plays on the page from the no-cookie player; YouTube is asked for nothing before the tap.
+**Not chosen.** Hiding every unanswered request, or leaving test runs out of the figures: both would flatter the desk.
+**Undo.** `judge_unanswered_after_min: null` puts them back in the lanes.

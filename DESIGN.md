@@ -11,7 +11,7 @@ A stranger decides in the first screen whether to keep looking. It carries five 
 2. **What the product is, for whom**, in one sentence (`hero.lead`).
 3. **The product itself**, built from the same components the app uses, playing one run on load. On a laptop the guest's chat
    sits in a drawn phone and the manager's decision card lands in front of it (`HeroPhone`). On a phone the guest's words and the
-   card stand side by side with no frame (`HeroCard`), ABOVE the button: a first screen that is only text loses the reader.
+   card stand side by side with no frame, and the run ends on the guest's answer (`HeroCard`), ABOVE the button: a first screen that is only text loses the reader.
 4. **One primary action** that starts the real product (`hero.primary` → `/try`). One accent-coloured button per screen.
    No second link that goes to the same place under another name.
 5. **How it works, in one sentence** (`hero.how`): the mechanism, not a slogan. "Who decides?" is the first question
@@ -76,7 +76,7 @@ Flat surfaces: a border OR the one frame shadow, never both, and no card inside 
 | `PhoneFrame`, `BrowserFrame` | The product shown as itself, in CSS-only frames |
 | `Stepper` (rail, list) | Timed stepper: the bar fills for as long as the step takes |
 | `CountUp` | A number that climbs to its new value (board total, clock) |
-| `Stamp` | The outcome landing, in one word |
+| `Stamp` | The outcome landing, in one word; accent = solid red, dark letters |
 | `Segmented` | Two to four exclusive choices, as native radios |
 | `NoticeBar`, `BuildStatus` | The honest strip on top, the honest table at the bottom |
 | `LangToggle`, `Providers`, `useT()` | Language switch and text lookup |

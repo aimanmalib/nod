@@ -4,13 +4,15 @@ import { defineConfig, devices } from "@playwright/test";
 // Tests run against the production build: `npm run build && npm run e2e`.
 const PORT = Number(process.env.E2E_PORT ?? 4317);
 const BASE = `http://127.0.0.1:${PORT}`;
+/** Everything one run writes. Named by port, so runs on different ports (E2E_PORT) can go side by side. */
+const OUT = `test-results/${PORT}`;
 
 /** Test values for the server the e2e suite starts: a throwaway data folder, no managers, no Kipps key (nothing is sent). */
 export const E2E_ENV = {
   NOD_FN_SECRET: "fn-secret-for-e2e-only-abcdefghijklmnopq",
   NOD_LINK_SECRET: "link-secret-for-e2e-only-abcdefghijklmnop",
   NOD_ADMIN_TOKEN: "admin-token-for-e2e-only-abcdefghijklmn",
-  NOD_DATA_DIR: "test-results/e2e-data",
+  NOD_DATA_DIR: `${OUT}/data`,
   NOD_PUBLIC_URL: BASE,
   NOD_MANAGERS: "[]",
 };
@@ -20,10 +22,11 @@ export const E2E_ENV = {
 export const CHAT_PORT = PORT + 1;
 export const CHAT_BASE = `http://127.0.0.1:${CHAT_PORT}`;
 export const CHAT_NUMBER = ["1", "555", "0100", "000"].join("");
-const CHAT_ENV = { ...E2E_ENV, NOD_DATA_DIR: "test-results/e2e-data-chat", NOD_PUBLIC_URL: CHAT_BASE, NOD_WA_NUMBER: CHAT_NUMBER };
+const CHAT_ENV = { ...E2E_ENV, NOD_DATA_DIR: `${OUT}/data-chat`, NOD_PUBLIC_URL: CHAT_BASE, NOD_WA_NUMBER: CHAT_NUMBER };
 
 export default defineConfig({
   testDir: "tests/e2e",
+  outputDir: `${OUT}/traces`,
   timeout: 90_000,
   expect: { timeout: 20_000 },
   workers: 1,

@@ -10,7 +10,7 @@ import { useT } from "@/components/kit/providers";
 import { PhoneFrame } from "@/components/kit/device";
 import { Stepper } from "@/components/kit/stepper";
 import { Button } from "@/components/ui/button";
-import { DecisionCard, GuestScreen } from "@/components/product/screens";
+import { DecisionCard, GuestScreen, replyText } from "@/components/product/screens";
 
 // `skipped`: the run did not play because the visitor asked for less motion (set after hydration, so the attribute is real).
 type Run = ReturnType<typeof useRun> & { skipped: boolean };
@@ -87,20 +87,44 @@ export function HeroPhone() {
 }
 
 /**
- * The same run on a phone, without a drawn phone around it: the guest's words on one side, the manager's card on the other,
- * both in the FIRST screen above the primary action. Hidden from lg up, where HeroPhone shows.
+ * The same run on a phone, without a drawn phone around it: the guest's chat, to the answer they get, on one side
+ * and the manager's card on the other, both in the FIRST screen above the primary action. Hidden from lg up, where HeroPhone shows.
  */
 export function HeroCard() {
   const { state, scenario, skipped } = useHero();
   const { t } = useT();
+  const result = outcome(state, scenario);
+  const reply = replyText(result, scenario);
+  const answers = [
+    { id: "ack", text: scenario.ack, shown: !reply && reached(state, scenario, "checked") },
+    { id: "reply", text: reply ?? replyText(state.decision, scenario), shown: Boolean(reply) },
+  ];
   return (
     <div role="img" aria-label={t("hero.frameLabel")} className="lg:hidden" data-autoplay={skipped ? "off" : "on"}>
-      <div aria-hidden="true" className="grid grid-cols-2 items-start gap-x-3 gap-y-1" data-outcome={outcome(state, scenario)}>
+      <div aria-hidden="true" className="grid grid-cols-2 items-start gap-x-3 gap-y-1" data-outcome={result}>
         <p className="text-xs font-semibold">{t("hero.cardGuest")}</p>
         <p className="text-xs font-semibold">{t("hero.cardManager")}</p>
-        <p lang={scenario.lang} className="rounded-xl rounded-bl-sm bg-accent px-3 py-2.5 font-medium">
-          {scenario.ask}
-        </p>
+        <div className="flex flex-col gap-2">
+          <p lang={scenario.lang} className="ml-3 rounded-xl rounded-br-sm bg-accent px-3 py-2 text-sm font-medium">
+            {scenario.ask}
+          </p>
+          {/* one cell for Nod's two answers, so the card keeps its height when the second replaces the first */}
+          <div className="grid items-start text-xs">
+            {answers.map(({ id, text, shown }) => (
+              <motion.p
+                key={id}
+                lang={scenario.lang}
+                data-answer={id}
+                initial={false}
+                animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : 8 }}
+                transition={{ duration: shown ? 0.25 : 0 }}
+                className="col-start-1 row-start-1 mr-3 rounded-xl rounded-bl-sm bg-secondary px-3 py-2"
+              >
+                {text}
+              </motion.p>
+            ))}
+          </div>
+        </div>
         <div className="@container">
           <DecisionCard run={state} scenario={scenario} rows={["suggested"]} />
         </div>

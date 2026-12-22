@@ -24,7 +24,7 @@
     "proofTry": "Demo: no sign-in, no phone number, nothing is sent.",
     "replay": "Play again",
     "frameLabel": "A guest asks for a late checkout on WhatsApp. The manager gets one decision card, taps Approve, and the guest is told.",
-    "cardGuest": "What the guest wrote",
+    "cardGuest": "The guest's chat",
     "cardManager": "What the manager gets"
   },
   "steps": {
@@ -454,7 +454,11 @@
     },
     "archive": {
       "title": "Earlier test runs",
-      "lead": "Requests from the live tests before {date}. They are off the lanes, still counted in the figures above, and their events stay in the log."
+      "count": "{n} in all, {unanswered} with no answer",
+      "before": "Requests from the live tests before {date}.",
+      "judge": "Judge-mode requests that nobody answered move here {n} minutes after they end.",
+      "kept": "They are off the lanes, still counted in the figures above, and their events stay in the log.",
+      "newest": "The newest {n} are listed."
     },
     "settled": {
       "title": "Settled by the desk",
@@ -617,7 +621,7 @@
     "whatsapp": "Chat with the agent on WhatsApp",
     "whatsappBody": "Send “judge mode”. You get a fictional booking and a fast clock, and you play both guest and manager.",
     "whatsappText": "judge mode",
-    "video": "Watch the demo video",
+    "video": "Play the demo video",
     "videoBody": "Under five minutes, from the guest's first message to the rating.",
     "qrLabel": "QR code: opens the WhatsApp chat with the agent, with “judge mode” typed in",
     "boardChat": "Put a request on this desk yourself",

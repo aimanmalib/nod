@@ -24,7 +24,7 @@
     "proofTry": "Demo: tanpa log masuk, tanpa nombor telefon, tiada apa dihantar.",
     "replay": "Main semula",
     "frameLabel": "Tetamu meminta daftar keluar lewat di WhatsApp. Pengurus menerima satu kad keputusan, mengetik Luluskan, dan tetamu dimaklumkan.",
-    "cardGuest": "Apa yang tetamu tulis",
+    "cardGuest": "Sembang tetamu",
     "cardManager": "Apa yang pengurus terima"
   },
   "steps": {
@@ -454,7 +454,11 @@
     },
     "archive": {
       "title": "Larian ujian terdahulu",
-      "lead": "Permintaan dari ujian hidup sebelum {date}. Ia tiada dalam lajur, masih dikira dalam angka di atas, dan peristiwanya kekal dalam log."
+      "count": "{n} semuanya, {unanswered} tanpa jawapan",
+      "before": "Permintaan dari ujian hidup sebelum {date}.",
+      "judge": "Permintaan mod juri yang tidak dijawab berpindah ke sini {n} minit selepas ia tamat.",
+      "kept": "Semuanya tiada dalam lajur, masih dikira dalam angka di atas, dan peristiwanya kekal dalam log.",
+      "newest": "{n} yang terbaru disenaraikan."
     },
     "settled": {
       "title": "Diselesaikan meja",
@@ -617,7 +621,7 @@
     "whatsapp": "Sembang dengan ejen di WhatsApp",
     "whatsappBody": "Hantar “judge mode”. Anda mendapat tempahan rekaan dan jam pantas, dan menjadi tetamu serta pengurus.",
     "whatsappText": "judge mode",
-    "video": "Tonton video demo",
+    "video": "Mainkan video demo",
     "videoBody": "Bawah lima minit, dari mesej pertama tetamu hingga penilaian.",
     "qrLabel": "Kod QR: membuka sembang WhatsApp dengan ejen, dengan “judge mode” sudah ditaip",
     "boardChat": "Letakkan permintaan di meja ini sendiri",

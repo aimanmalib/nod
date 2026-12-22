@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 import { motion } from "motion/react";
 import { cn } from "cn";
 
-/** The rubber stamp that lands when a run ends. Transform and opacity only (animated blur crashes WebKit). */
+/** The rubber stamp that lands when a run ends. The accent stamp is inked solid: red letters on the page measure only 3.6:1.
+ * Transform and opacity only (animated blur crashes WebKit). */
 export function Stamp({ children, tone = "accent", className }: { children: ReactNode; tone?: "accent" | "ink"; className?: string }) {
   return (
     <motion.span
@@ -14,7 +15,7 @@ export function Stamp({ children, tone = "accent", className }: { children: Reac
       data-stamp={tone}
       className={cn(
         "inline-block rounded-md border-4 border-double px-3 py-0.5 text-xl font-extrabold tracking-stamp uppercase",
-        tone === "accent" ? "border-primary text-primary" : "border-foreground text-foreground",
+        tone === "accent" ? "border-primary-foreground bg-primary text-primary-foreground" : "border-foreground text-foreground",
         className,
       )}
     >

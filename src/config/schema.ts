@@ -86,6 +86,11 @@ export const nodSchema = z.object({
      * group lists them (Z9, D93). Nothing is deleted and the KPIs still count them. null = no archive.
      */
     archive_before: z.string().datetime({ offset: true }).nullable().default(null),
+    /**
+     * A judge-mode request that ended with no answer joins the same group this many minutes later (T12, D144). A guest's own
+     * unanswered request never does: it stays on the desk. null = judge-mode requests stay in the lanes too.
+     */
+    judge_unanswered_after_min: z.number().int().positive().nullable().default(null),
   }),
   fast_clock: z.object({ real_ms_per_minute: z.number().int().positive() }),
   rate_limits: z.object({

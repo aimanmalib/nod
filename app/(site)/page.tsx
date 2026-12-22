@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { config } from "@/lib/config";
 import { getT } from "@/lib/i18n-server";
 import { BuildStatus } from "@/components/kit/build-status";
 import { Evidence } from "@/components/home/evidence";
 import { Faq } from "@/components/home/faq";
+import { DemoVideo } from "@/components/home/demo-video";
 import { Flow } from "@/components/home/flow";
 import { JudgeSteps } from "@/components/home/judge-steps";
 import { MustShow } from "@/components/home/must-show";
@@ -67,6 +69,7 @@ export default async function Home() {
 
       <section className={block}>
         <h2 className="text-3xl font-bold tracking-display">{t("judge.title")}</h2>
+        <DemoVideo url={config.video} />
         <div className="mt-8">
           <JudgeSteps />
         </div>

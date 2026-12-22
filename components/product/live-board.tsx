@@ -106,7 +106,6 @@ export function LiveBoard({ initial, pollMs, serverNow, timeZone }: { initial: B
             ) : (
               <p className="text-muted-foreground">{t("live.decided.empty")}</p>
             )}
-            {board.archive ? <BoardArchive archive={board.archive} fmt={fmt} day={day} /> : null}
           </section>
           <section aria-labelledby="lane-settled" data-lane="settled">
             <LaneHead id="lane-settled" title={t("live.settled.title")} count={board.settled.length} lead={t("live.settled.lead")} />
@@ -122,6 +121,8 @@ export function LiveBoard({ initial, pollMs, serverNow, timeZone }: { initial: B
           </section>
         </div>
       </div>
+
+      {board.archive ? <BoardArchive archive={board.archive} fmt={fmt} day={day} /> : null}
 
       <Tail events={board.events} fmt={fmt} />
     </div>
