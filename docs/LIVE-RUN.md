@@ -231,6 +231,27 @@ A pass (the request closed by the voice agent, during the call) writes `evidence
 writes `<YYYYMMDD>-web-test-failed-<try>.json`. `--try 2` uses the second stay of `config/live-run.json` `voice_test`. Two tries only.
 Checks: `src/live/voice-test.ts`, `tests/unit/voice-web-test.test.ts`.
 
+## Call from the decision page
+
+One call with «Take the call» on `/d/<token>` (D142): the page hands the agent the room, the request and a one-time code, and the spoken
+answer closes that request. No phone number is used and no phone rings. It costs about 6 credits; one call per request.
+
+1. Before the first call, paste `kipps/voice-agent.md` (welcome message and the text below its line) and the descriptions of
+   `voice_decision` and its `escalation_id` from `kipps/functions.json` into the voice agent.
+2. In WhatsApp: "judge mode", then "Can I check out at 15:00 tomorrow?". Copy the decision link; do not decide on the page.
+3. Open the link in a Chromium that plays the recorded line as its microphone (flags under Voice test) and start the call with the
+   button. Watch the frame's POST to `/speech/web-call/`: when Kipps refuses it, the frame shows «Start call» and says nothing.
+4. The page shows the decision without a reload. End the call after the agent has read it back, and note that UTC time.
+5. In WhatsApp, ask once: "Any news on my late checkout?".
+6. Write the sheet, with the transcript from the dashboard, without links, numbers or the call's code:
+   `{ "id": "esc_…", "try": 1, "ended_at": "<UTC>", "web_call_status": 200, "credits": 6.0, "transcript": [{ "who": "agent", "text": "…" }],
+   "ask": { "at": "<UTC>", "reply_at": "<UTC>", "heard": true } }`. `web_call_status`, `credits` and `ask` may be null: not seen, not asked.
+7. `npm run voice:page -- --sheet <file> --db "$D/nod.db" --write`, on a copy of the database.
+
+A pass (closed by voice during the call, and the agent's first line named the room) writes `evidence/voice/<YYYYMMDD>-browser-call.json`;
+anything else writes `<YYYYMMDD>-page-call-attempt-<try>.json`. Whether the guest was told is counted apart, as `guest_told`.
+Checks: `tests/unit/voice-page-call.test.ts`.
+
 ## Model trial
 
 Done on 23 December: kept, 6 of 6 (`evidence/live/voice-note-20261223-understood.json`, D148). The recipe stays for a next model.

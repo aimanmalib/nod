@@ -286,6 +286,17 @@
       { "id": "ta-03", "lang": "ta", "text": "ஏசி வேலை செய்யவில்லை, வேறு அறை கொடுங்கள்", "expect_fn": "request_action", "expect": "resolve", "expect_result": "done" }
     ]
   },
+  "page_call": {
+    "_about": "One call started with «Take the call» on the decision page, from a judge mode request in WhatsApp (docs/LIVE-RUN.md, Call from the decision page; scripts/voice-page-call.mjs). The page writes voice.web_started, so the server knows when the call began. The clip is the one of `voice_test`.",
+    "steps": [
+      { "step": "opened", "event": ["escalation.draft"], "required": true },
+      { "step": "sent", "event": ["escalation.sent"], "required": true },
+      { "step": "call_started", "event": ["voice.web_started"], "after": "sent", "required": true },
+      { "step": "function_called", "fn": ["voice_decision"], "after": "call_started", "any_booking": true, "required": true },
+      { "step": "decided", "event": ["voice.decision"], "after": "call_started", "required": true },
+      { "step": "closed", "event": ["escalation.closed"], "after": "call_started", "required": true }
+    ]
+  },
   "voice_test": {
     "_about": "One spoken decision to the Kipps voice agent in the browser (docs/LIVE-RUN.md, Voice test). `voice-web-test.mjs --open --try N` opens tries[N-1] on the live server through its own function route, with no guest number, so no guest is messaged; nothing here comes from a guest chat. The clip answers for the manager. `margin_min`: how long after the voice step the call may start, and how long before the request runs out it must have ended.",
     "clip": {

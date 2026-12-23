@@ -16,7 +16,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `demo/photo/`: a drawn picture of a leaking air conditioner, for one live test of the photo rule.
 - The demo video plays on the home page; nothing is asked from YouTube before the tap (D144).
 
+- `npm run voice:page`: reads a call from the decision page back from the server's rows; only a call that passed gets the name the public
+  texts may cite (D150).
+
 ### Changed
+- The voice agent's text names its escalation id once; it used to say that a browser call has none and, further down, that it does (D150).
 - The demo video has a sixth cut, 3:08.8, not uploaded yet: the stale scenes are out and the numbers are those of 22 December (D149).
 - The live agent runs on Gemini 3.7 Flash, run by Kipps with no own key. It understood a Hindi voice note and called the server for
   five of five typed messages; GPT 4.1 had missed the same clip three times (D148).

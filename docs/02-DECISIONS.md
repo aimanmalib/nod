@@ -2620,3 +2620,16 @@ question for a rating is shown on a real chat; its answer was not saved in that 
 line then goes out with its card.
 **Not uploaded.** One upload, after the sessions. A scene changes only with its evidence file; without any, this cut goes up as it is.
 **Undo.** Restore `video/` from the commit before this one; the fourth version is still the one linked.
+
+## D150. A call from the decision page is read back from the server's rows, and the voice agent has one place for its id (23 December 2026)
+**Context.** «Take the call» (D142) goes live with the next release and gets a few calls. The reader of D117 needs the voice step of the
+ladder, which a judge's request never reaches. The voice agent's text also said two things: early on, that a browser call has no escalation
+id; at its end, that `nod_request` is that id. An agent that followed the first line would record nothing.
+**Decision.** The id is named once, at the top, and the page's value comes first. `npm run voice:page` reads a call back: its start, the
+function call, the decision and the server's answer to the guest are rows; the tester adds the transcript, the end, the HTTP status the
+frame got, and whether the chat gave the decision. A pass needs the decision during the call and the guest's room in the agent's first
+line. Only a pass is called `browser-call`; a failed call is `page-call-attempt`, so no public text can cite it as proof.
+**Measured without a call.** Kipps' frame page sends no header against embedding, and its code posts every value of the address to
+`/speech/web-call/`. It does not itself check `phone_number`; whether Kipps' server does is seen on the first call.
+**Not shown.** Any call from the page, and this text on Kipps.
+**Undo.** Revert the commit and paste the earlier text; the server reads none of this.
