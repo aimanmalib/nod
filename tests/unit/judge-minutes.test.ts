@@ -39,3 +39,38 @@ describe("the first session on v1.0.15", () => {
     expect(bullet("**A guest who stays quiet is not told.**")).toContain(`${min.slice(0, -1).join(", ")} and ${min.at(-1)} minutes`);
   });
 });
+
+// 23 December, after D143: the rating is saved and the photo opened a request; the alert and the follow-up did not arrive (D153).
+describe("the first minutes repeated on 23 December", () => {
+  const FILE = "evidence/live/20261223-judge-first-minutes.json";
+  const again = JSON.parse(read(FILE)) as typeof d & { first_minutes: { guest_told_it_was_approved: boolean; rating: { score: number; kipps_contact_csat: number } } };
+
+  test("its seconds follow its times, the saved rating is the one on the contact, and LIMITS tells the wrong room move too", () => {
+    const f = again.first_minutes;
+    expect(Math.round(seconds(f.asked_at, f.approved_at))).toBe(f.seconds_ask_to_approval);
+    expect(f.messages.some((m) => m.called.includes("record_csat"))).toBe(f.rating_saved);
+    expect(f.rating.kipps_contact_csat).toBe(f.rating.score);
+    const b = bullet("**The same minutes again, 23 December");
+    expect(b).toContain(FILE);
+    expect(b).toContain(`${f.seconds_ask_to_approval} seconds after the ask`);
+    expect(b).toContain("The room move went wrong");
+  });
+
+  test("its silence is as long as its times say, brought nothing, and is in LIMITS", () => {
+    const [s] = again.quiet.silences;
+    expect(Math.floor(seconds(s.from, s.to) / 60)).toBe(s.minutes);
+    expect(s.followup_arrived).toBe(false);
+    expect(bullet("**A guest who stays quiet is not told.**")).toContain(`${s.minutes} minutes after an approval`);
+  });
+
+  test("LIMITS says the alert did not arrive for as long as no reading shows one arriving", () => {
+    const file = "evidence/live/20261223-alert-no-arrival.json";
+    const a = JSON.parse(read(file)) as { alerts: { accepted_at: string; arrived: boolean }[]; campaign: { read_at: string; leads: { workflow_status: string }[] } };
+    expect(a.alerts.some((x) => x.arrived)).toBe(false);
+    expect(new Set(a.campaign.leads.map((l) => l.workflow_status))).toEqual(new Set(["not_started"]));
+    const b = bullet("**Alert to the manager's own WhatsApp: built, did not arrive.**");
+    expect(b).toContain(file);
+    const waited = Math.floor(seconds(a.alerts.at(-1)!.accepted_at, a.campaign.read_at) / 60);
+    expect(Number(b.match(/(\d+) minutes after the second/)![1])).toBeLessThanOrEqual(waited);
+  });
+});

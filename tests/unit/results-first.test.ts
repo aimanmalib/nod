@@ -19,7 +19,7 @@ describe("results first", () => {
     expect(rows.length).toBeGreaterThan(10);
     for (const r of rows) expect(r).not.toMatch(/false approval|refused|not saved|\bwrong\b/i);
     const told = readme.slice(at);
-    for (const f of [/false approval/i, /131042/, /not saved/, /both wrong/, /`decide_request`[^.]*not yet called/]) expect(told).toMatch(f);
+    for (const f of [/false approval/i, /131042/, /alert did not arrive/, /both wrong/, /`decide_request`[^.]*not yet called/]) expect(told).toMatch(f);
   });
 
   test("what every submission must show is within the README's first 80 lines", () => {
@@ -37,12 +37,12 @@ describe("results first", () => {
   });
 
   test("the guide's WhatsApp steps are the measured session's, with its seconds", () => {
-    const file = "evidence/live/20261222-judge-minutes-attempt.json";
+    const file = "evidence/live/20261223-judge-first-minutes.json";
     const d = JSON.parse(read(file)).first_minutes as { messages: { text: string }[]; seconds_ask_to_approval: number };
     const part = guide.slice(guide.indexOf("## On WhatsApp"), guide.indexOf("## The live desk"));
     expect(part).toContain(file);
     expect(part).toContain(`${d.seconds_ask_to_approval} seconds after the ask`);
-    for (const m of d.messages.slice(0, 4)) expect(part).toContain(`«${m.text}»`);
+    for (const m of d.messages) expect(part).toContain(`«${m.text}»`);
   });
 
   test("every link inside the LIMITS overview reaches a heading", () => {

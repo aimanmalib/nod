@@ -35,9 +35,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   (D144).
 - The agent's rule for a manager's typed decision holds no example code any more (D140).
 - The agent saves a bare number from 1 to 5 as a rating before it thanks the guest, and always names a request type for a photo: on
-  22 December a «5» was lost and a photo was refused. Not tried on WhatsApp yet (D143).
+  22 December a «5» was lost and a photo was refused. Both worked on WhatsApp on 23 December (D143, D153).
 
 ### Fixed
+- A guest who names no room type is moved by the rules even when the agent passes «any» as the type; on 23 December that went to the
+  manager. Not on the live server yet (D153).
+- «cards» lists requests still on the clock before those that ran out, and drops a judge's unanswered request when the board does: old
+  test requests hid a waiting guest on 23 December. Not on the live server yet (D153).
 - `request_action` without a request type it knows asks the guest one question, in their language, instead of answering Kipps with
   HTTP 400. A photo arrived that way on 22 December. Not on the live server yet (D152).
 - The «Yes» stamp is solid red with dark letters: red letters on the page measured 3.6:1. On a 320 px screen it lands inside the drawn

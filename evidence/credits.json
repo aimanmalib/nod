@@ -132,6 +132,12 @@
       "balance": 680.92,
       "source": "dashboard",
       "note": "Kipps Billing «Available Credits» after the second model trial (evidence/live/voice-note-20261223-understood.json)."
+    },
+    {
+      "at": "2026-12-23T04:05Z",
+      "balance": 663.42,
+      "source": "dashboard",
+      "note": "Kipps Billing «Available Credits» after the repeated first minutes (evidence/live/20261223-judge-first-minutes.json); 678.42 before that session, 2.50 of the fall since the last reading was not in it."
     }
   ],
   "spent": [
@@ -212,6 +218,12 @@
       "use": "development",
       "credits": 9.0,
       "what": "Second model trial, one voice note and five typed messages: 689.92 before, 680.92 after"
+    },
+    {
+      "at": "2026-12-23T04:05Z",
+      "use": "live run",
+      "credits": 15.0,
+      "what": "One guest request with the manager's alert, «cards», the judge's first minutes again and one photo, 8 messages: 678.42 before, 663.42 after"
     }
   ]
 }

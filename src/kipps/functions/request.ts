@@ -39,11 +39,15 @@ export function fillFromText(ctx: Ctx, type: EscalationType, f: Fields, input: I
 }
 
 /** Fields the type takes from the guest's own stay when nobody named them (config `fill_from_stay`): a guest whose AC died and who
- * names no room type is asking for a room like the one they have, not for a question back. */
+ * names no room type is asking for a room like the one they have, not for a question back. «any» and the like (config `unnamed`)
+ * name nothing: on 23 December the agent passed «any» and the move went to the manager as another room type (D153). */
 export function fillFromStay(ctx: Ctx, type: EscalationType, f: Fields, code: string | undefined): void {
+  const { fill_from_stay = {}, unnamed = [] } = ctx.policy.escalation.types[type];
   const booking = code ? (ctx.pms.facts(code, []).booking as Record<string, unknown> | undefined) : undefined;
-  for (const [name, from] of Object.entries(ctx.policy.escalation.types[type].fill_from_stay ?? {}))
-    if (f[name] === undefined || f[name] === null || String(f[name]).trim() === "") f[name] = text(booking?.[from]) || null;
+  for (const [name, from] of Object.entries(fill_from_stay)) {
+    const said = String(f[name] ?? "").toLowerCase().replace(/[_-]+/g, " ").trim();
+    if (!said || unnamed.includes(said)) f[name] = text(booking?.[from]) || null;
+  }
 }
 
 /** The guest's language: what the agent passed, else the booking's, else the fallback file. */

@@ -2659,3 +2659,19 @@ before. An accepted call proves nothing: the decision is still told when the gue
 that a guest was told. It goes on only with a WhatsApp template step whose message was seen delivered.
 **Not shown.** Either part on WhatsApp. The agent's text and function list are unchanged.
 **Undo.** Revert the commit; for the notice alone, `kipps.guest_notice.enabled` false.
+
+## D153. «any» is no room type, and the manager's list starts with who is waiting now (23 December 2026)
+**Context.** The first minutes of a judge were repeated on WhatsApp after D143, on the agent's new model. The approval was told, the «5»
+was saved on the Kipps contact and the photo became a request. Two things went wrong on the server. The first example message, a room
+move with no type named, came with `desired_room_type` «any»: the rule compared it with the guest's own type and sent it to the manager,
+with a room of that type free. And «cards» listed the five oldest requests, all run out, four of them from judge mode; the guest who was
+waiting was not among them.
+**Decision, room type.** `config/escalation.json` `room_move.unnamed` lists the words that name nothing. They are read as an empty field,
+so `fill_from_stay` fills in the guest's own type. A type the guest did name still goes to the manager, and so does a word not on the list.
+**Decision, list.** Requests still on the clock come first, then those that ran out and stay open, oldest first in both. A judge's
+unanswered request leaves the list after `board.judge_unanswered_after_min`, the minutes after which the board moves it; its signed
+link keeps its own time. A guest's own request never leaves the list by age.
+**Measured, not solved.** The alert workflow (D138) was called twice, accepted twice and started by Kipps for neither. The AI Follow-up
+(D140) stayed silent a fourth time. Both stay on: they cost nothing while nothing is sent, and no text says they work.
+**Not shown.** Either fix on WhatsApp.
+**Undo.** Revert the commit.

@@ -1,0 +1,72 @@
+{
+  "question": "Does the alert of the Kipps workflow nod-manager-alert reach the duty manager's own WhatsApp when a guest's request goes up?",
+  "window": {
+    "from": "2026-12-23T03:44:34Z",
+    "to": "2026-12-23T04:24:38Z"
+  },
+  "server_version": "1.0.15",
+  "model": "Gemini 3.7 Flash (managed by Kipps), temperature 0.7",
+  "chat": "the old chat, one phone as guest and manager; the number is not new to Nod",
+  "read_from": "calls and alerts from a read-only query of a copy of the server database; the campaign and its leads from the Kipps API (GET); arrival by the tester in WhatsApp",
+  "request": {
+    "booking_code": "NOD-1002",
+    "type": "late_checkout",
+    "until_time": "15:00",
+    "judge_mode": false,
+    "sent_to_manager_at": "2026-12-23T03:44:41.613Z",
+    "decided": false,
+    "ended": "ran out at minute 30"
+  },
+  "alerts": [
+    {
+      "at_min": 0,
+      "accepted_at": "2026-12-23T03:44:44.211Z",
+      "http_status": 200,
+      "arrived": false
+    },
+    {
+      "at_min": 5,
+      "accepted_at": "2026-12-23T03:49:44.417Z",
+      "http_status": 200,
+      "arrived": false
+    }
+  ],
+  "campaign": {
+    "status": "active",
+    "timezone": "Asia/Kolkata",
+    "inside_sending_hours": true,
+    "read_at": "2026-12-23T04:24:38Z",
+    "leads": [
+      {
+        "created_at": "2026-12-22T21:03:24Z",
+        "from": "test call",
+        "workflow_status": "not_started",
+        "whatsapp_message_status": null,
+        "last_executed_node": null
+      },
+      {
+        "created_at": "2026-12-23T03:44:44Z",
+        "from": "minute 0",
+        "workflow_status": "not_started",
+        "whatsapp_message_status": null,
+        "last_executed_node": null
+      },
+      {
+        "created_at": "2026-12-23T03:49:44Z",
+        "from": "minute 5",
+        "workflow_status": "not_started",
+        "whatsapp_message_status": null,
+        "last_executed_node": null
+      }
+    ]
+  },
+  "cards": {
+    "asked_at": "2026-12-23T03:50:48Z",
+    "listed": 5,
+    "waiting": 7,
+    "this_request_listed": false,
+    "note": "The five oldest filled the list: four judge-mode requests and one earlier request that had all run out. Fixed in the code after this session (D153)."
+  },
+  "reading": "Nod's calls were accepted and Kipps made a lead for each, but the workflow did not start for any of them, 34 minutes and more later and inside the sending hours. No alert arrived. The cause is not known.",
+  "note": "Fictional hotel data. No phone number, link or guest text beyond the scripted test messages is kept."
+}

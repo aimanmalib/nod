@@ -31,7 +31,7 @@ The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PART
 |---|---|---|---|
 | A contact created or updated in Kipps, with tags or custom fields | Saves the guest with seven custom fields and a tag, updates it on every status change | Live, from a guest chat | [contact read back](evidence/live/20261221-contact-after.json) |
 | At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Late checkout and room move live; the rest offline, 47 of 47 | [late checkout](evidence/live/20261221-w3e11-attempt.json), [room move](evidence/live/20261222-judge-minutes-attempt.json), [suite](evidence/suite/offline-202612222051.json) |
-| At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline; rating question also asked live | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts), [live question](evidence/live/20261222-judge-minutes-attempt.json) |
+| At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline; rating also asked and saved live | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts), [live rating](evidence/live/20261223-judge-first-minutes.json) |
 | A stage change on the contact | Single-select `stage` follows the request (new, waiting_manager, decided, closed) | Live | [to waiting](evidence/live/20261220-contact.json), [to closed](evidence/live/20261221-contact-after.json) |
 | Bonus: voice fallback when there's no WhatsApp reply | A spoken «approve» to the Kipps voice agent closed a waiting request | Live as a web test call, 22 December; no phone rang | [web test call](evidence/voice/20261222-web-test.json), [`voice.test.ts`](tests/unit/voice.test.ts) |
 
@@ -139,7 +139,7 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 
 - **Live calls:** on 22 December the agent, then on another model, answered 2 of 20 messages without calling the server, both wrong: a made-up wifi password and the wrong breakfast place. A guest who asked for a person was not handed over, and no request was decided in time ([what each guest got back](evidence/live/20261222-rerun20-outcomes.json)).
 - **False approvals:** on 21 December the agent wrote a false approval five times live, in one old chat; the server had recorded none.
-- **Rating:** asked live on 22 December; the guest's «5» was not saved ([reading](evidence/live/20261222-judge-minutes-attempt.json)).
+- **Unprompted messages:** on 23 December the manager's alert did not arrive ([reading](evidence/live/20261223-alert-no-arrival.json)).
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
 - **Voice:** one web test call, a recorded voice as the manager, on the second try; no voice number is bought.
 - **Deciding by a WhatsApp reply:** `decide_request` added 21 December, not yet called from a chat ([tries](evidence/live/20261221-decide-try.json)).

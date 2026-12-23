@@ -24,6 +24,22 @@ describe("a room move that names no room type", () => {
   });
 });
 
+describe("«any» names no room type (live, 23 December, D153)", () => {
+  const move = async (desired_room_type: string) => {
+    const d = deskCtx();
+    return run(d, "request_action", { ...MOVE, booking_code: "NOD-0001", details: { reason: "AC kharab hai", desired_room_type } });
+  };
+  test("any, Any_Room and same are settled like a move with no type named", async () => {
+    const d = deskCtx();
+    const plain = await run(d, "request_action", { ...MOVE, booking_code: "NOD-0001" });
+    expect(plain.result).toBe("done");
+    for (const w of ["any", "Any_Room", " same "]) expect((await move(w)).result, w).toBe("done");
+  });
+  test("a type the guest did name still goes to the manager", async () => {
+    expect((await move("deluxe")).result).toBe("sent_to_manager");
+  });
+});
+
 describe("guest_context carries a decision the guest has not heard", () => {
   test("once, after the manager approved", async () => {
     const d = deskCtx();

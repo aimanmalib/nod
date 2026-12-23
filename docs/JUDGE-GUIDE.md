@@ -16,15 +16,17 @@ account, a key or a phone number. The hotel, its guests and their bookings are f
 ## On WhatsApp, as guest and manager
 
 The bot number is in the entry form, not in this repository. Send these in one chat. The last column is what happened in our own
-session on 22 December (UTC; [reading](../evidence/live/20261222-judge-minutes-attempt.json)).
+session on 23 December (UTC; [reading](../evidence/live/20261223-judge-first-minutes.json)).
 
-| Send or do | What happened on 22 December |
+| Send or do | What happened on 23 December |
 |---|---|
 | «judge mode» | A fictional stay and the messages to try |
-| «AC kharab hai, room badal do» | Moved to a free room at once; no manager asked |
+| «AC kharab hai, room badal do» | Sent to the manager by mistake: the agent passed «any» as the room type. Fixed since (D153); on 22 December the guest was moved to a free room at once |
 | «Can I check out at 15:00 tomorrow?» | Sent to the manager; the decision link came in the reply |
-| Open the link, press Approve | Approved 39 seconds after the ask |
+| Open the link, press Approve | Approved 55 seconds after the ask |
 | «Any news on my late checkout?» | «The manager approved it», with a question: rate us 1 to 5 |
+| «5» | Saved as the rating, on the Kipps contact too |
+| A photo of a leaking air conditioner, no words | Sent to the manager as a repair request ([reading](../evidence/live/20261223-photo.json)) |
 
 Press Approve within ten minutes: after that the request closes by its rule. The guest hears the decision when they write
 again. In a chat that already holds old answers the agent sometimes replies from them without calling the server; what went wrong

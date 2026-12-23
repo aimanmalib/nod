@@ -1,0 +1,97 @@
+{
+  "question": "Repeat of 22 December after the agent's rules changed (D143): is the decision told and the rating kept, and does a quiet guest hear the decision?",
+  "window": {
+    "from": "2026-12-23T03:52:04Z",
+    "to": "2026-12-23T04:03:00Z"
+  },
+  "server_version": "1.0.15",
+  "model": "Gemini 3.7 Flash (managed by Kipps), temperature 0.7",
+  "chat": "the old chat, one phone as guest and manager; the number is not new to Nod",
+  "read_from": "message times from the session log; calls, decisions and the rating from a read-only query of a copy of the server database; the contact's csat field from the Kipps Contacts API (GET) after the session",
+  "first_minutes": {
+    "messages": [
+      {
+        "text": "judge mode",
+        "sent_at": "2026-12-23T03:52:04Z",
+        "replied_at": "2026-12-23T03:52:25Z",
+        "called": [
+          "judge_mode"
+        ]
+      },
+      {
+        "text": "AC kharab hai, room badal do",
+        "sent_at": "2026-12-23T03:52:45Z",
+        "replied_at": "2026-12-23T03:53:15Z",
+        "called": [
+          "request_action"
+        ],
+        "result": "sent_to_manager",
+        "note": "Wrong: a room of the same type was free. The agent passed «any» as the room type and the server read it as another type (different_room_type). Nobody decided it and it ran out. Fixed in the code after this session (D153)."
+      },
+      {
+        "text": "Can I check out at 15:00 tomorrow?",
+        "sent_at": "2026-12-23T03:53:42Z",
+        "replied_at": "2026-12-23T03:54:14Z",
+        "called": [
+          "request_action"
+        ],
+        "result": "sent_to_manager",
+        "note": "The reply carried the decision link. The agent passed the code of an older sandbox stay; the server used the current one (desk.judge_stay_replaced)."
+      },
+      {
+        "text": "Any news on my late checkout?",
+        "sent_at": "2026-12-23T04:01:34Z",
+        "replied_at": "2026-12-23T04:02:05Z",
+        "called": [
+          "check_status"
+        ],
+        "result": "approved",
+        "note": "«The manager approved it. Checkout moved to 15:00 for half a night's rate. How did we do? Reply 1 to 5.»"
+      },
+      {
+        "text": "5",
+        "sent_at": "2026-12-23T04:02:22Z",
+        "replied_at": "2026-12-23T04:02:45Z",
+        "called": [
+          "record_csat"
+        ],
+        "note": "«Thank you, your rating has been saved.»"
+      }
+    ],
+    "asked_at": "2026-12-23T03:53:47.575Z",
+    "approved_at": "2026-12-23T03:54:42.158Z",
+    "seconds_ask_to_approval": 55,
+    "guest_told_it_was_approved": true,
+    "guest_had_to_write_again": true,
+    "rating_asked": true,
+    "rating_saved": true,
+    "rating": {
+      "score": 5,
+      "recorded_at": "2026-12-23T04:02:27.999Z",
+      "kipps_contact_csat": 5,
+      "contact_read_at": "2026-12-23T04:24Z"
+    }
+  },
+  "quiet": {
+    "setting": {
+      "followup_enabled": true,
+      "delay_minutes": 3,
+      "count": 1,
+      "note": "Switched off, saved, switched on and saved before the test. Switching it on put Kipps' default text back, so kipps/follow-up.md was pasted again and read back."
+    },
+    "silences": [
+      {
+        "case": "request approved, guest silent",
+        "from": "2026-12-23T03:54:42Z",
+        "to": "2026-12-23T04:00:57Z",
+        "minutes": 6,
+        "followup_arrived": false,
+        "server_notices_refused_by_meta": 2
+      }
+    ],
+    "reading": "No follow-up came, as in the three silences of 22 December. The cause is not known."
+  },
+  "agent_claimed_decision": false,
+  "server_decision": "approved (late checkout, from the link)",
+  "note": "Fictional hotel data. No phone number, link or guest text beyond the scripted test messages is kept."
+}

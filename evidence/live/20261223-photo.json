@@ -1,0 +1,29 @@
+{
+  "question": "Does a photo with no words become a request?",
+  "window": {
+    "from": "2026-12-23T04:03:36Z",
+    "to": "2026-12-23T04:14:00Z"
+  },
+  "server_version": "1.0.15",
+  "model": "Gemini 3.7 Flash (managed by Kipps), temperature 0.7",
+  "chat": "the old chat, one phone as guest and manager; the number is not new to Nod",
+  "read_from": "message times from the session log; the call and the request from a read-only query of a copy of the server database",
+  "photo": {
+    "file": "demo/photo/ac-leak.jpg",
+    "sent_at": "2026-12-23T04:03:36Z",
+    "replied_at": "2026-12-23T04:04:05Z",
+    "called": [
+      "request_action"
+    ],
+    "http_status": 200,
+    "result": "sent_to_manager",
+    "type": "complaint_compensation",
+    "ask_en": "Repair severe water leakage from air conditioner unit",
+    "request_opened": true,
+    "reply": "I see severe water leakage coming from the air conditioning unit onto the wall and floor. I have asked the duty manager.",
+    "decided": false,
+    "note": "The words name what the drawing shows. Nobody was asked to decide it in this session, so it ran out after ten minutes."
+  },
+  "messages_sent": 1,
+  "note": "Fictional hotel data. No phone number, link or guest text beyond the scripted test messages is kept."
+}

@@ -59,6 +59,43 @@ describe("manager_inbox", () => {
   });
 });
 
+describe("old judge-mode requests do not hide a waiting guest (live, 23 December, D153)", () => {
+  const AFTER = 30;
+  const desk = () => deskCtx({ nod: (n) => ({ ...n, manager_inbox: { ...n.manager_inbox, max_cards: 1 }, board: { ...n.board, judge_unanswered_after_min: AFTER } }) });
+  type D = ReturnType<typeof desk>;
+  const list = async (d: D) => (await runFunction(d.ctx, "manager_inbox", { phone: PRIMARY.phone })).body;
+  const runOut = async (d: D, id: string) => {
+    for (let i = 0; i < 60 && d.ctx.store.get(id)!.state !== "expired"; i++) {
+      d.clock.t += 60_000;
+      await d.ctx.sla.tick();
+    }
+    expect(d.ctx.store.get(id)!.state).toBe("expired");
+  };
+  const refund = (extra: Record<string, unknown>) => ({ type: "refund", amount: 2500, currency: "INR", reason: "tour cancelled", ask_en: "refund", tried: "none", guest_lang: "en", ...extra });
+  const judged = async (d: D) => {
+    await runFunction(d.ctx, "judge_mode", { lang: "en", phone: GUEST });
+    const id = String((await runFunction(d.ctx, "request_action", refund({ phone: GUEST }))).body.escalation_id);
+    await runOut(d, id);
+    return id;
+  };
+
+  test("a judge-mode request that ran out leaves the list after the board's minutes, not before", async () => {
+    const d = desk();
+    const id = await judged(d);
+    expect(await list(d)).toMatchObject({ result: "listed", escalation_ids: [id] });
+    d.clock.t += AFTER * 60_000;
+    expect(await list(d)).toMatchObject({ result: "none", total: 0 });
+  });
+
+  test("a guest still on the clock comes before an older one that ran out, and the older one stays", async () => {
+    const d = desk();
+    const old = String((await runFunction(d.ctx, "request_action", refund({ booking_code: "NOD-0001", phone: GUEST }))).body.escalation_id);
+    await runOut(d, old);
+    const now = String((await escalate(d.ctx, "move")).body.escalation_id);
+    expect(await list(d)).toMatchObject({ count: 1, total: 2, escalation_ids: [now] });
+  });
+});
+
 describe("manager_inbox.links (T18, D139)", () => {
   const list = async (links: boolean) => {
     const { ctx } = deskCtx({ nod: (n) => ({ ...n, manager_inbox: { ...n.manager_inbox, links } }) });

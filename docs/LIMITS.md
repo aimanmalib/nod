@@ -8,7 +8,9 @@ Shown on the real Kipps account, with us as guest and manager:
 
 | What | Proof |
 |---|---|
-| A late checkout asked, approved by one tap and told to the guest in the same chat | [21 December](../evidence/live/20261221-w3e11-attempt.json), [22 December](../evidence/live/20261222-judge-minutes-attempt.json) |
+| A late checkout asked, approved by one tap and told to the guest in the same chat | [21 December](../evidence/live/20261221-w3e11-attempt.json), [22 December](../evidence/live/20261222-judge-minutes-attempt.json), [23 December](../evidence/live/20261223-judge-first-minutes.json) |
+| The guest's «5» saved as a rating, in Nod and on the Kipps contact | [23 December](../evidence/live/20261223-judge-first-minutes.json) |
+| A photo with no words sent to the manager as a repair request | [23 December](../evidence/live/20261223-photo.json) |
 | A room move settled by the rules, with no question back and no manager | [22 December](../evidence/live/20261222-judge-minutes-attempt.json) |
 | The guest's Kipps contact at stage `closed` with the outcome tag | [21 December](../evidence/live/20261221-contact-after.json) |
 | A Hindi voice note opening the 4 pm checkout request it asked for | [23 December](../evidence/live/voice-note-20261223-understood.json) |
@@ -20,7 +22,7 @@ What still limits it. Each row is measured in the section it links to:
 |---|---|---|
 | The agent does not call the server on every message | Two wrong facts on 22 December and five false approvals on 21 December, written in the chat with no call or decision behind them ([runs](#live-run-three-trouble-replies-in-run-1-are-not-explained-yet), [approvals](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | Hotel facts and stricter first-action rules are in the instructions since; they have not had a 20-message run, and the agent changed model on 23 December ([why](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) |
 | Meta refuses every template message (error 131042) | Cards, reminders and notices do not arrive by themselves; the guest hears a decision when they next write ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | A payment method on the WhatsApp Business account |
-| The rating's answer is not saved yet | Asked in the chat, thanked, and lost ([rating](#satisfaction-question-built-and-tested-not-yet-sent-to-a-real-guest)) | A rule for a bare number, written and not yet tried |
+| The manager's alert did not arrive | Kipps accepted both calls of 23 December and did not start the workflow ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)); the manager writes «cards» or opens the board | The workflow starting, seen once on the manager's phone |
 | One voice note shown, not more | One Hindi clip with a synthetic voice, in one chat; the model before it missed the same clip three times ([voice notes](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) | Notes from real voices, in more languages |
 | No phone rings | No voice number is bought ([voice](#voice-call-to-the-manager-one-web-test-call-rings-no-phone)) | A Kipps voice number |
 | The workflow builder flow has not run | It needs that number to start ([flow](#kipps-workflow-builder-flow-saved-not-started)) | The same number |
@@ -183,11 +185,16 @@ What still limits it. Each row is measured in the section it links to:
   talked into passing a listed manager's number would show that manager's waiting cards, links included. What bounds it: the sender
   must know a listed number, each link works once and for two hours (`links.ttl_min`), and it decides one request. With
   `manager_inbox.links` false the list carries no link and no code (D139); it is true now, because the list is how the manager gets a link.
-- **Alert to the manager's own WhatsApp: built, arrival not measured.** When a card is sent, and again at minute 5, the server calls
+- **Alert to the manager's own WhatsApp: built, did not arrive.** When a card is sent, and again at minute 5, the server calls
   the Kipps workflow `nod-manager-alert`, whose WhatsApp Notification step writes to the manager from Kipps' own number (D138).
   Tested against a fake Kipps (`tests/unit/manager-alert.test.ts`). Kipps delivers these notices from 09:00 to 20:00 India time only, so
-  outside those hours none is sent. `alert.sent` in the log means Kipps accepted the call. The alert has no link; it asks the
+  outside those hours none is sent. On 23 December, inside those hours, a guest's late checkout sent both alerts: Kipps answered
+  HTTP 200 and made a lead for each, and no workflow had started 34 minutes after the second
+  ([reading](../evidence/live/20261223-alert-no-arrival.json)). The cause is not known. `alert.sent` in the log means Kipps accepted the call. The alert has no link; it asks the
   manager to write «cards». Judge-mode requests send none.
+- **«cards» hid the waiting guest once.** In that session the list held its five oldest requests, all of which had run out, and not the
+  guest who was waiting. Requests still on the clock now come first, and a judge's unanswered request leaves the list when it leaves the
+  board (D153); not yet repeated on WhatsApp.
 - **Deciding by a reply in the chat: built and tested, not shown live.** Nothing the bot sends asks for it: the
   signed decision link is the way to decide (D114, since v1.0.10; v1.0.9 still printed the invitation). Each
   request listed for a manager carries a four-digit code, and a manager on the list, or the judge-mode chat that opened the
@@ -228,13 +235,21 @@ What still limits it. Each row is measured in the section it links to:
   the guest was moved to a free room at once. The late checkout went to the manager, who approved it 39 seconds after the ask, and
   «Any news on my late checkout?» was answered «The manager approved it», with the rating question under it. The guest still had
   to write again to hear it, and their «5» was thanked but not saved: the agent did not call `record_csat`
-  ([reading](../evidence/live/20261222-judge-minutes-attempt.json)). Rule 14 now covers that (D143), not yet tried on WhatsApp.
+  ([reading](../evidence/live/20261222-judge-minutes-attempt.json)). Rule 14 covers that since (D143).
+- **The same minutes again, 23 December (03:52 UTC, the same old chat, now on Gemini 3.7 Flash).** The late checkout was approved
+  55 seconds after the ask, «Any news on my late checkout?» got «The manager approved it» with the rating question, and the «5» was
+  saved: Nod recorded it and the guest's Kipps contact reads `csat` 5 ([reading](../evidence/live/20261223-judge-first-minutes.json)). The guest
+  still had to write again to hear the decision. The room move went wrong: the agent passed «any» as the room type, and the server sent
+  it to the manager although a room of the same type was free. «any» now counts as no type named (D153); not yet repeated on WhatsApp.
 - **A guest who stays quiet is not told.** Kipps' AI Follow-up was on (3 minutes, once; D140) and sent nothing in three silences of
   9, 10 and 19 minutes in that session. Kipps returns the setting as saved, and the longest silence had no other message in it, so the
-  cause is not known. Until one arrives, a guest hears the decision when they next write.
-- **A photo did not become a request.** The one test photo reached `request_action` without a request type the server knows and was
-  refused; the agent asked the guest what they wanted. The photo rule now names the type (D143), and without one the
-  server asks the guest what they need (D152); neither has been tried on WhatsApp.
+  cause is not known. On 23 December the switch was set again and a fourth silence, 6 minutes after an approval, brought nothing
+  either ([reading](../evidence/live/20261223-judge-first-minutes.json)). Until one arrives, a guest hears the decision when they next write.
+- **A photo became a request on the second try.** On 22 December the test photo reached `request_action` without a request type the server knows and was
+  refused; the agent asked the guest what they wanted. The photo rule has named the type since (D143), and on 23 December the same
+  photo, with no words, went to the manager as «Repair severe water leakage from air conditioner unit»
+  ([reading](../evidence/live/20261223-photo.json)). It is one drawing, sent twice. Without a type the server now asks the guest what
+  they need (D152); that has not been tried on WhatsApp.
 - **What the live runs show.** It works only if the sender's number reaches the function (spike S1). In the first live run
   (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager
@@ -302,7 +317,8 @@ What still limits it. Each row is measured in the section it links to:
   ([try](../evidence/live/20261221-w3e11-attempt.json), [steps](../evidence/live/20261221-escalation-complete.json)). One phone
   played both guest and duty manager. The next message, two extra towels, came with the code of the tester's sandbox stay from
   19 December, and the server answered that stay's unheard decision of 20 December first; an old sandbox code from the same
-  sender is now replaced by the sender's current stay (D101), not yet tried live.
+  sender is now replaced by the sender's current stay (D101); it happened again on 23 December and the current stay was used
+  ([reading](../evidence/live/20261223-judge-first-minutes.json)).
   Thirteen windows are in the server's call rows: four runs got every call through and the nine tries from 19 December
   11:52 UTC on, all between 07:54 and 17:11 UTC, got at most two. Three of the good runs started between 02:00 and 04:30 UTC
   (19, 20 and 21 December, the last one chosen for that window); the fourth, on 18 December, started at 09:11 UTC, inside the
@@ -338,7 +354,7 @@ What still limits it. Each row is measured in the section it links to:
   One `nod_csat_en` was sent to the duty manager's test number with the server's body and Kipps answered HTTP 200
   ([send](../evidence/templates/send-20261218.json), D57); no real guest has been asked yet. The guest's number is kept
   across restarts (D92), so a restart no longer skips the question. Malay guests get the English template.
-- **Also in the chat: asked on WhatsApp, the answer not yet saved there** ([reading](../evidence/live/20261222-judge-minutes-attempt.json)). The first answer that carries a manager's decision asks «How did we do? Reply 1 to 5.» in
+- **Also in the chat: asked and saved on WhatsApp, once** ([23 December](../evidence/live/20261223-judge-first-minutes.json); on 22 December the answer was lost). The first answer that carries a manager's decision asks «How did we do? Reply 1 to 5.» in
   the guest's language (D136). While `csat.in_chat.after_template` is on, a guest whose template did arrive is asked a second time.
 
 ## n8n follow-up flow: offline, checked by tests, not run in n8n

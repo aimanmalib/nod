@@ -3,6 +3,8 @@ import { digits } from "../managers";
 import type { Ctx } from "../desk";
 import { cardFor, cardInput } from "../cards";
 import { codeFor } from "@/src/escalation/reply-code";
+import { isWaiting } from "@/src/escalation/machine";
+import { isSpentTest } from "@/src/escalation/spent";
 import { fill } from "../texts";
 import { ok, text, type Fn, type Input } from "./shape";
 
@@ -23,7 +25,10 @@ export const managerInbox: Fn = (ctx, input) => {
   const m = ctx.managers.list.find((x) => digits(x.phone) === digits(phone));
   if (!m) return ok({ result: "not_manager" });
   const cfg = ctx.nod.manager_inbox;
-  const waiting = ctx.store.decidable();
+  // On 23 December five old judge-mode requests filled the list and hid the guest who was waiting (D153): those that ended
+  // unanswered leave it as they leave the board, and requests still on the clock come before those that ran out.
+  const open = ctx.store.decidable().filter((e) => !isSpentTest(e, ctx.now().getTime(), ctx.nod.board.judge_unanswered_after_min));
+  const waiting = [...open.filter((e) => isWaiting(e.state)), ...open.filter((e) => !isWaiting(e.state))];
   if (!waiting.length) return ok({ result: "none", count: 0, total: 0, reply: cfg.none });
   const shown = waiting.slice(0, cfg.max_cards);
   // Kipps passes the sender's number through the agent, so an agent talked into another number lists that manager's requests.

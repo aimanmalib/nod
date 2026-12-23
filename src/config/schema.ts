@@ -266,6 +266,8 @@ export const escalationSchema = z.object({
       // Fields taken from the guest's own words when the agent leaves them empty, so the desk never asks for them (X3a).
       fill_from_text: z.array(id).optional(),
       fill_from_stay: z.record(id, id).optional(),
+      // Words an agent puts in such a field when the guest named nothing («any», D153): read as empty.
+      unnamed: z.array(z.string().regex(/^[^A-Z_-]+$/)).optional(),
       priority,
       raise: z.object({ to: priority, field: id, in: z.array(id).min(1) }).optional(),
       auto: z.string().min(1).nullable(),
