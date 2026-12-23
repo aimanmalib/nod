@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- The README screenshots and the video thumbnail are taken again from the hosted v1.0.17; what they show is the same.
+
 ## [1.0.17] - 2026-12-23
 
 ### Added
