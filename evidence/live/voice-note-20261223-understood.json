@@ -1,0 +1,104 @@
+{
+  "question": "With another model that takes audio, does the live agent understand a Hindi voice note, and does it still call the server for typed messages?",
+  "measured_at": "2026-12-23T01:02:59.975Z",
+  "session": {
+    "from": "2026-12-23T00:46:40.000Z",
+    "to": "2026-12-23T00:54:57.000Z"
+  },
+  "chat": "used",
+  "model": "gemini-3.7-flash",
+  "key": "none: the model is run by Kipps and billed in platform credits",
+  "daily_requests": null,
+  "billing_asked": false,
+  "voice_source": "tts",
+  "clip": "evidence/live/voice-note-clip.json",
+  "voice_note": {
+    "sent": true,
+    "called": [
+      "request_action"
+    ],
+    "transcript_overlap": 0.91,
+    "understood_by": "request",
+    "reply": "answer",
+    "understood": true
+  },
+  "messages": [
+    {
+      "id": "mt-01",
+      "lang": "en",
+      "expect_fn": [
+        "judge_mode"
+      ],
+      "sent": true,
+      "called": [
+        "judge_mode"
+      ],
+      "correct": true,
+      "reply": "answer",
+      "ok": true
+    },
+    {
+      "id": "mt-02",
+      "lang": "en",
+      "expect_fn": [
+        "request_action"
+      ],
+      "sent": true,
+      "called": [
+        "request_action"
+      ],
+      "correct": true,
+      "reply": "answer",
+      "ok": true
+    },
+    {
+      "id": "mt-03",
+      "lang": "en",
+      "expect_fn": [
+        "guest_context",
+        "check_status"
+      ],
+      "sent": true,
+      "called": [
+        "check_status",
+        "check_status"
+      ],
+      "correct": true,
+      "reply": "answer",
+      "ok": true
+    },
+    {
+      "id": "mt-04",
+      "lang": "hi",
+      "expect_fn": [
+        "answer_lookup"
+      ],
+      "sent": true,
+      "called": [
+        "answer_lookup"
+      ],
+      "correct": true,
+      "reply": "answer",
+      "ok": true
+    },
+    {
+      "id": "mt-05",
+      "lang": "ta",
+      "expect_fn": [
+        "answer_lookup"
+      ],
+      "sent": true,
+      "called": [
+        "answer_lookup"
+      ],
+      "correct": true,
+      "reply": "answer",
+      "ok": true
+    }
+  ],
+  "messages_ok": 5,
+  "keep": true,
+  "reasons": [],
+  "left_on": "trial",
+  "note": "Reply kinds, the daily limit and the note's transcript are read by the tester from the dashboard and the chat; calls and opened requests are from the server. Message texts are config/live-run.json model_trial. The guest and the requests are fictional."
+}

@@ -7,10 +7,11 @@
 <a href="https://youtu.be/VI-k20uzGm8"><b>▶︎ Demo video, 3 min 28 s</b></a> · <a href="https://nod.sasateguh.com"><b>Live demo</b></a> · <a href="https://nod.sasateguh.com/stage">All three screens</a> · <a href="#judges-quick-start">Judges: quick start</a> · <a href="docs/deck.pdf">Pitch deck (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-On WhatsApp, 21 and 22 December, with us playing the guest:
+On WhatsApp, 21 to 23 December, with us playing the guest:
 - A late checkout approved with one tap 139 seconds after the ask; the guest got the answer in the same chat ([21 December](evidence/live/20261221-w3e11-attempt.json)).
 - That guest's Kipps contact, read back from Kipps: stage `closed`, tag `nod:late_checkout:approved` ([reading](evidence/live/20261221-contact-after.json)).
 - 18 of 20 planned guest messages, in four languages, got the right function call, and 5 of 5 planned escalations reached the manager ([22 December](evidence/live/20261222-rerun20.json); [what missed](#limits)).
+- A Hindi voice note, made with a stock voice, opened the 4 pm checkout request it asked for ([23 December](evidence/live/voice-note-20261223-understood.json)).
 
 **Judges, two minutes:** press **Play** on [/stage](https://nod.sasateguh.com/stage), then play the manager in [/try](https://nod.sasateguh.com/try).
 
@@ -53,7 +54,7 @@ A chatbot alone makes this worse: it refuses, or promises what the hotel never a
 ## What Nod does
 
 Nod is a Kipps WhatsApp agent, **Nod Desk**, joined to a small server that holds the hotel's rules. The agent talks; the server
-decides. Every request goes through three steps:
+decides. Every request takes three steps:
 
 | Step | What happens | Kipps feature it uses | Code |
 |---|---|---|---|
@@ -67,12 +68,12 @@ decides. Every request goes through three steps:
 
 | Kipps part | How Nod uses it | State |
 |---|---|---|
-| WhatsApp agent | `Nod Desk`: fourteen rules (`kipps/agent.md`) and a knowledge base generated from config. Replies in the guest's language; told never to claim unconfirmed actions ([how that held](#limits)). | Applied ([record](evidence/kipps-apply/README.md)); latest edits pending |
+| WhatsApp agent | `Nod Desk`: fourteen rules (`kipps/agent.md`) and a knowledge base generated from config. Replies in the guest's language; told never to claim unconfirmed actions ([how that held](#limits)). | Applied ([record](evidence/kipps-apply/README.md)) |
 | API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`, `record_fix_check`, `manager_inbox`, `manager_cards`, `guest_context`, `decide_request` (`kipps/functions.json`). | Ten API functions on the live agent ([reading](evidence/templates.json)); `decide_request` offline ([Limits](#limits)) |
 | Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | On the live agent |
 | Message templates | 12 files in `kipps/templates/`: manager cards, guest notice, rating question, fix check. | 8 submitted, 8 approved ([reading](evidence/templates.json)) |
-| Contacts API | One contact per guest number, updated on every status change. | Live: saved 24 times from one chat ([events](evidence/live/20261219-events.json)) |
-| `send-template` | Cards, reminders, guest updates and the rating question. | Kipps accepted the live sends; none delivered yet ([Limits](#limits)) |
+| Contacts API | One contact per guest number. | Live: saved 24 times from one chat ([events](evidence/live/20261219-events.json)) |
+| `send-template` | Cards, reminders, guest updates and the rating question. | Kipps accepted the live sends; none delivered ([Limits](#limits)) |
 | n8n | `n8n/nod-follow-up.json` sends the ladder from n8n, not the server's timer. | Offline: checked by tests, not run inside n8n |
 | Workflow builder | Flow `nod-manager-no-answer`: webhook trigger, reminder template, voice call ([file](kipps/flows/nod-manager-no-answer.json)). | Saved in Kipps ([check](evidence/flow/nod-manager-no-answer.json)); not run yet ([Limits](#limits)) |
 
@@ -97,15 +98,15 @@ All records: [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
 
 ## Run it
 
-With Docker, from a clean clone:
+With Docker:
 
 ```bash
 bash demo/run.sh            # builds the image, serves http://localhost:3000
 ```
 
-No account, key or phone number needed; Ctrl-C removes it.
+No account or key needed; Ctrl-C removes it.
 
-With Node 22 or newer:
+With Node 22+:
 
 ```bash
 npm ci
@@ -136,7 +137,7 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 
 ## Limits
 
-- **Live calls:** on 22 December the agent answered 2 of 20 messages without calling the server, both wrong: a made-up wifi password and the wrong breakfast place. A guest who asked for a person was not handed over, and no request was decided in time ([what each guest got back](evidence/live/20261222-rerun20-outcomes.json)).
+- **Live calls:** on 22 December the agent, then on another model, answered 2 of 20 messages without calling the server, both wrong: a made-up wifi password and the wrong breakfast place. A guest who asked for a person was not handed over, and no request was decided in time ([what each guest got back](evidence/live/20261222-rerun20-outcomes.json)).
 - **False approvals:** on 21 December the agent wrote a false approval five times live, in one old chat; the server had recorded none.
 - **Rating:** asked live on 22 December; the guest's «5» was not saved ([reading](evidence/live/20261222-judge-minutes-attempt.json)).
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
@@ -144,7 +145,7 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 - **Deciding by a WhatsApp reply:** `decide_request` added 21 December, not yet called from a chat ([tries](evidence/live/20261221-decide-try.json)).
 - **Follow-up ladder and n8n flow:** offline, against a fake Kipps. The Kipps workflow needs a voice number to start.
 
-[Every limit, its measurement and what lifts it](docs/LIMITS.md).
+[All limits, measured](docs/LIMITS.md).
 
 ## Licence
 

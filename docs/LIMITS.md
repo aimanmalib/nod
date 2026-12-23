@@ -11,16 +11,17 @@ Shown on the real Kipps account, with us as guest and manager:
 | A late checkout asked, approved by one tap and told to the guest in the same chat | [21 December](../evidence/live/20261221-w3e11-attempt.json), [22 December](../evidence/live/20261222-judge-minutes-attempt.json) |
 | A room move settled by the rules, with no question back and no manager | [22 December](../evidence/live/20261222-judge-minutes-attempt.json) |
 | The guest's Kipps contact at stage `closed` with the outcome tag | [21 December](../evidence/live/20261221-contact-after.json) |
+| A Hindi voice note opening the 4 pm checkout request it asked for | [23 December](../evidence/live/voice-note-20261223-understood.json) |
 | A spoken «approve» to the voice agent closing a request | [web test call](../evidence/voice/20261222-web-test.json); no phone rang |
 
 What still limits it. Each row is measured in the section it links to:
 
 | Limit | What it means | What lifts it |
 |---|---|---|
-| The agent does not call the server on every message | Two wrong facts on 22 December and five false approvals on 21 December, written in the chat with no call or decision behind them ([runs](#live-run-three-trouble-replies-in-run-1-are-not-explained-yet), [approvals](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | Hotel facts and stricter first-action rules are in the instructions since; they have not had a 20-message run |
+| The agent does not call the server on every message | Two wrong facts on 22 December and five false approvals on 21 December, written in the chat with no call or decision behind them ([runs](#live-run-three-trouble-replies-in-run-1-are-not-explained-yet), [approvals](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | Hotel facts and stricter first-action rules are in the instructions since; they have not had a 20-message run, and the agent changed model on 23 December ([why](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) |
 | Meta refuses every template message (error 131042) | Cards, reminders and notices do not arrive by themselves; the guest hears a decision when they next write ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | A payment method on the WhatsApp Business account |
 | The rating's answer is not saved yet | Asked in the chat, thanked, and lost ([rating](#satisfaction-question-built-and-tested-not-yet-sent-to-a-real-guest)) | A rule for a bare number, written and not yet tried |
-| Voice notes are not understood | A Hindi clip was sent three times to the model in use and never acted on ([voice notes](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-the-live-agent-does-not-understand-a-voice-note)) | A model that hears audio and passes the 20 messages |
+| One voice note shown, not more | One Hindi clip with a synthetic voice, in one chat; the model before it missed the same clip three times ([voice notes](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) | Notes from real voices, in more languages |
 | No phone rings | No voice number is bought ([voice](#voice-call-to-the-manager-one-web-test-call-rings-no-phone)) | A Kipps voice number |
 | The workflow builder flow has not run | It needs that number to start ([flow](#kipps-workflow-builder-flow-saved-not-started)) | The same number |
 | The n8n flow has not run inside n8n | The server's own timer runs the ladder ([n8n](#n8n-follow-up-flow-offline-checked-by-tests-not-run-in-n8n)) | An n8n instance and one recorded run |
@@ -113,7 +114,7 @@ What still limits it. Each row is measured in the section it links to:
   (`evidence/spikes/S1.json` counts the sender as `manager`). «Reached the manager» means the request was sent to that list,
   so it was tested with the same phone that asked; a separate manager phone has not been tried.
 
-## Hindi and Hinglish on the live chat: answered in Hindi; the live agent does not understand a voice note
+## Hindi and Hinglish on the live chat: answered in Hindi; one voice note understood
 
 - **What was measured.** In the second run, all 10 Hindi and Hinglish messages were answered in Hindi
   (`evidence/live/20261219-languages.json`, labels read from the run's screen captures; no reply text kept). The 5 Hindi
@@ -148,8 +149,16 @@ What still limits it. Each row is measured in the section it links to:
   late checkout, a status question, one in Hindi, one in Tamil) called a function: 0 of 5
   (`evidence/live/voice-note-20261222-model-trial.json`). They were sent in a chat with older answers in its history. The managed
   model was put back in the same session (D128), and in that chat it then answered "What's the wifi?" without a function call too
-  (`evidence/live/20261222-model-back.json`). So the trial does not show whether the model or the chat was the cause. On the live
-  number a voice note is still not understood.
+  (`evidence/live/20261222-model-back.json`). So the trial does not show whether the model or the chat was the cause.
+- **Voice note: understood, on the model the agent now runs on.** On 23 December the agent was moved to Gemini 3.7 Flash, run by
+  Kipps with no own key (D146, D148), and the same clip was sent once. It opened a late-checkout request for 16:00, the hour that is
+  only spoken in it. The five typed messages after it (judge mode, a late checkout, a status question, one in Hindi, one in Tamil)
+  all called the expected function and none claimed an approval: 5 of 5 (`evidence/live/voice-note-20261223-understood.json`). The calls and
+  requests are counted from the server's database; the reply kinds, the transcript and the model left on the agent are the
+  tester's readings, because the Kipps key cannot read the agent's model.
+- **What that does not show.** One voice note, a synthetic voice, one chat; no Tamil, Malay or English note, no noise, no real
+  guest. Six messages say little about the calls the agent skips: the 20-message figures are from 22 December, on GPT 4.1, and
+  the new model has not had that run. The two requests of the session were left to run out, so no decision was told on this model.
 - **Tamil notices: drafted, not submitted.** The Kipps template form offers English and Hindi only, so the Tamil notices
   stay drafts in `config/lang/ta.json` (`config/nod.json` `draft_langs`); a Tamil guest's notice goes out on the English
   template, and inside the chat the agent answers in Tamil (`kipps/agent.md` rule 1).

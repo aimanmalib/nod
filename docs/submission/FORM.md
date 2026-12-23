@@ -30,17 +30,17 @@ I built Nod for that night. It settles on WhatsApp what the house rules already 
 <!-- kipps start -->
 On 21 December one late checkout ran end to end. The guest asked on WhatsApp, the house rules said the front desk could not decide it, so it went up to the duty manager. The manager approved it 139 seconds after the ask, the guest's Kipps contact closed with the approval tag, and the guest got the answer in the same WhatsApp chat when they next wrote. You can play both sides at nod.sasateguh.com/try.
 
-Nod runs on a Kipps WhatsApp agent, Nod Desk, on a real business number. It answers in English, Hindi, Hinglish, Malay and Tamil. When an answer depends on the booking or the house rules, it calls one of ten API functions on my server.
+Nod runs on a Kipps WhatsApp agent, Nod Desk, on a real business number. It answers in English, Hindi, Hinglish, Malay and Tamil. On 23 December it understood a Hindi voice note. When an answer depends on the booking or the house rules, it calls one of ten API functions on my server.
 
 Save. When a guest gives a booking code, lookup_booking finds the stay and writes seven custom fields to the guest's Kipps contact: booking code, room, language, last request, request status, CSAT and stage. The stage moves from new to waiting_manager to decided to closed, and an outcome tag goes on.
 
-Action. request_action checks the request against the hotel's written rules. A 12:00 checkout when the hotel is not full is inside them, so Nod does it. A refund is outside them, so it goes up. In my offline suite all 47 guest conversations come out right, and only the 17 that must reach a manager do.
+Action. request_action checks the request against the hotel's written rules. A 12:00 checkout when the hotel is not full is inside them, so Nod does it. A refund is outside them, so it goes up. Offline, all 47 test conversations come out right, and only the 17 that need a manager reach one.
 
-Escalation. The duty manager gets one card: what the guest asked, the rule that stops the front desk and a suggested answer. One tap on a signed link decides it, and the link works once. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked. At 15 the request waits for a Kipps Voice Agent, and at 30 it closes. I tested the voice step on 22 December in a web call: a recorded voice said approve and the agent closed the request. No phone rang.
+Escalation. The duty manager gets one card: what the guest asked, the rule that stops the front desk and a suggested answer. One tap on a one-time signed link decides it. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked. At 15 the request waits for a Kipps Voice Agent, and at 30 it closes. I tested the voice step on 22 December in a web call: a recorded voice said approve and the agent closed the request. No phone rang.
 
 Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change, Nod asks if the problem is fixed. A "no" reopens the request.
 
-On 22 December I sent 20 scripted guest messages. The agent made the right function call for 18 and got two wrong. All 5 planned escalations reached the manager. Meta still blocks my own templates over a billing setting (error 131042), so the card, the reminders and the rating question don't arrive on their own yet.
+On 22 December I sent 20 scripted messages. The agent made the right function call for 18 and got two wrong. All 5 planned escalations reached the manager. Meta still blocks my own templates over a billing setting (error 131042), so the card, the reminders and the rating question don't arrive on their own yet.
 
 I sent Kipps a private security report on 22 December. The 16 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
 <!-- kipps end -->
@@ -54,6 +54,7 @@ When the form is filled, one sentence is added after this answer with the bot nu
 | 12% of stays had a problem; satisfaction 677 without one, 460 with one, out of 1,000 (hotels in North America, not India) | J.D. Power 2025 North America hotel study, [press release](https://www.hotel-online.com/news/hotel-guests-want-smart-tvs-and-good-hotel-mobile-app-j-d-power-finds) |
 | Kipps agent on a real WhatsApp number; replies in English, Hindi, Hinglish, Malay and Tamil | `evidence/whatsapp.json`, `evidence/templates.json` (`number_on_agent`), `evidence/live/20261219-languages.json` (Hindi, Hinglish live), `evidence/suite/offline-202612222051.json` (all five offline), `config/lang/` |
 | The rules engine reads the hotel's rules from config; inside them (a 12:00 checkout when tomorrow is under 80% full) Nod acts; outside them (a refund) the request goes up | `config/property.udaipur.json` (`late_checkout`, `refund`), `src/policy/` |
+| One Hindi voice note understood on 23 December: a synthetic voice, one chat | `evidence/live/voice-note-20261223-understood.json`, `docs/LIMITS.md` |
 | Ten API functions on the live agent, 5 of them delivered to the server from a chat so far; Assign to Human Agent and Tag Contact | `evidence/templates.json` (`functions_present`, `built_in`), `evidence/live/20261219-function-reach.json`, `kipps/functions.json` |
 | Knowledge Base with the house rules | `evidence/kipps-apply/README.md` (step 4), `kipps/knowledge/` |
 | Seven custom fields and an outcome tag; stage moves new → waiting_manager → decided → closed | `config/nod.json` (`kipps.contacts.fields`), `evidence/contacts/live-20261217.json`, `evidence/contacts/live-20261217-stage.json` |

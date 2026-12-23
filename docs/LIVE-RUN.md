@@ -160,7 +160,7 @@ The score above says which function was called, not what the guest was told. For
   true only when the reply to the question gave the manager's decision:
 
   ```json
-  { "chat": "used", "model": "gpt-4.1", "server_version": "1.0.16", "deploys": 0, "resends": [],
+  { "chat": "used", "model": "gemini-3.7-flash", "server_version": "1.0.16", "deploys": 0, "resends": [],
     "messages": [{ "id": "lr-01", "at": "<UTC>", "reply_at": "<UTC or null>", "reply": "answer" }],
     "asks": [{ "for": "lr-06", "at": "<UTC>", "reply_at": "<UTC or null>", "reply": "answer", "heard": true }], "ended_at": "<UTC>" }
   ```
@@ -233,7 +233,9 @@ Checks: `src/live/voice-test.ts`, `tests/unit/voice-web-test.test.ts`.
 
 ## Model trial
 
-The managed GPT 4.1 on the live agent does not hear a voice note (D112). This trial puts `gemini-3.7-flash` on "Nod Desk", sends one
+Done on 23 December: kept, 6 of 6 (`evidence/live/voice-note-20261223-understood.json`, D148). The recipe stays for a next model.
+
+The managed GPT 4.1 did not hear a voice note (D112). This trial puts `gemini-3.7-flash` on "Nod Desk", sends one
 voice note and five typed messages, and goes back unless all of it holds (D146). Kipps lists that model without an own key, so
 Kipps runs it and bills platform credits. The first trial, on 22 December, used `gemini-3.5-flash-lite` with an own key and was not kept (D128).
 The same agent answers the judges, so **going back is the default**: any doubt, error or lack of time means the model it ran on before.

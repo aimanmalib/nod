@@ -2588,3 +2588,19 @@ Tamil, follow the 20 messages on a new sandbox stay; they have their own file an
 still say something wrong. Such a reply must still be said in public.
 **Not shown.** Any result: the run has not been made. The public texts keep the figures of 22 December.
 **Undo.** Revert the commit; the server does not read this code.
+
+## D148. The live agent stays on Gemini 3.7 Flash (23 December 2026)
+Menindih: D97 (voice notes stay out), D112, D128 (the agent stays on GPT 4.1).
+
+**Context.** The trial of D146 ran on 23 December, 00:46-00:55 UTC. The Hindi clip opened a late-checkout request for 16:00, and all
+five typed messages called the expected function, in a chat with older answers in its history. `npm run model:trial`, run again on a
+separate copy of the server's database, gives the same verdict: keep (`evidence/live/voice-note-20261223-understood.json`). GPT 4.1 missed the same clip
+three times, and on 22 December it answered 2 of 20 messages without calling the server.
+**Decision.** Keep it. README, form and limits say that one Hindi voice note was understood, with its date, and no more than that:
+nothing says Nod handles voice notes in general. No own key is added, so that part of D97 stands.
+**Read by whom.** The model left on the agent is the tester's reading of the dashboard after a reload; the Kipps key lists the agent
+by name only. The change itself shows in the result: the clip that failed three times was understood.
+**Risk.** The model's limits under Kipps' own key are not published to us. If the agent starts to answer with errors, choose openai
+GPT 4.1 on the agent page; voice notes stop, everything else goes on.
+**Not shown.** The 20 messages, and a decision told to the guest, on this model. The next live run measures both.
+**Undo.** Choose openai GPT 4.1 on the agent page and revert this commit; the server does not know which model runs.
