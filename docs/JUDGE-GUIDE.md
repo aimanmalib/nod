@@ -21,9 +21,10 @@ session on 23 December (UTC; [reading](../evidence/live/20261223-judge-first-min
 | Send or do | What happened on 23 December |
 |---|---|
 | «judge mode» | A fictional stay and the messages to try |
-| «AC kharab hai, room badal do» | Sent to the manager by mistake: the agent passed «any» as the room type. Fixed since (D153); on 22 December the guest was moved to a free room at once |
+| «AC kharab hai, room badal do» | Sent to the manager by mistake: the agent passed «any» as the room type. Fixed since (D153): an hour later the guest was moved to a free room at once ([reading](../evidence/live/20261223-room-move-cards.json)) |
 | «Can I check out at 15:00 tomorrow?» | Sent to the manager; the decision link came in the reply |
 | Open the link, press Approve | Approved 55 seconds after the ask |
+| Or, on that page, press «Take the call», allow the microphone and say approve | In a later session: the voice agent read out the room and the request, and a recorded «approve» closed it 25 seconds into the call ([reading](../evidence/voice/20261223-browser-call.json)) |
 | «Any news on my late checkout?» | «The manager approved it», with a question: rate us 1 to 5 |
 | «5» | Saved as the rating, on the Kipps contact too |
 | A photo of a leaking air conditioner, no words | Sent to the manager as a repair request ([reading](../evidence/live/20261223-photo.json)) |
@@ -63,7 +64,7 @@ The other pages replay the states the server goes through. They are a labelled w
 | WhatsApp-native experience | The guest never opens anything but the chat, and is answered in their language (English, Hindi, Hinglish, Malay, Tamil). The manager is asked by a WhatsApp card and decides with one tap on the signed web page it links to; Meta does not deliver the pushed card yet ([LIMITS.md](LIMITS.md)), so in judge mode the link comes in the chat. | `kipps/agent.md`, `kipps/templates/`, `config/lang/` |
 | Technical feasibility | One container, SQLite, no language model on the server; the Kipps agent applied; Contacts written live; 47 offline scenarios pass. | `evidence/kipps-apply/README.md`, `evidence/contacts/`, `evidence/suite/` |
 | Escalation design | Escalate on rules, not on mood: safety words and «I want a person» go to a human at once; everything else only when the rules cannot decide. The card says what was asked, what was tried, the rule and a suggestion. No one waits in silence: a guest who is handed over gets a person, and in judge mode, where no person is on duty, the agent says so and keeps answering. | `src/escalation/brief.ts`, `src/escalation/card.ts`, `config/nod.json` `sla` |
-| Voice (bonus) | On the follow-up ladder an unanswered request moves to a voice step, where the manager's spoken decision to the Kipps Voice Agent is recorded by `voice_decision`. Shown once on Kipps: a web test call on 22 December, where a recorded «approve» closed the waiting request; no phone rang, as no voice number has been bought. | `evidence/voice/20261222-web-test.json`, `src/kipps/voice.ts`, `src/kipps/functions/voice.ts`, `tests/unit/voice.test.ts`, `config/nod.json` `kipps.voice.route` |
+| Voice (bonus) | On the follow-up ladder an unanswered request moves to a voice step, where the manager's spoken decision to the Kipps Voice Agent is recorded by `voice_decision`. Shown on 23 December from a WhatsApp request: «Take the call» on the decision page opened the agent in the browser, it read the request out, a recorded «approve» closed it, and the guest was told in the chat; no phone rang, as no voice number has been bought. | `evidence/voice/20261223-browser-call.json`, `src/kipps/voice.ts`, `src/kipps/functions/voice.ts`, `tests/unit/voice.test.ts`, `config/nod.json` `kipps.voice.route` |
 
 A security report was sent to Kipps privately on 22 December (`evidence/security-report-sent.json`). Functional platform problems
 are in [KIPPS-FEEDBACK.md](KIPPS-FEEDBACK.md).

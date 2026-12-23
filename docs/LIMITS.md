@@ -11,10 +11,10 @@ Shown on the real Kipps account, with us as guest and manager:
 | A late checkout asked, approved by one tap and told to the guest in the same chat | [21 December](../evidence/live/20261221-w3e11-attempt.json), [22 December](../evidence/live/20261222-judge-minutes-attempt.json), [23 December](../evidence/live/20261223-judge-first-minutes.json) |
 | The guest's «5» saved as a rating, in Nod and on the Kipps contact | [23 December](../evidence/live/20261223-judge-first-minutes.json) |
 | A photo with no words sent to the manager as a repair request | [23 December](../evidence/live/20261223-photo.json) |
-| A room move settled by the rules, with no question back and no manager | [22 December](../evidence/live/20261222-judge-minutes-attempt.json) |
+| A room move settled by the rules, with no question back and no manager | [22 December](../evidence/live/20261222-judge-minutes-attempt.json), [23 December](../evidence/live/20261223-room-move-cards.json) |
 | The guest's Kipps contact at stage `closed` with the outcome tag | [21 December](../evidence/live/20261221-contact-after.json) |
 | A Hindi voice note opening the 4 pm checkout request it asked for | [23 December](../evidence/live/voice-note-20261223-understood.json) |
-| A spoken «approve» to the voice agent closing a request | [web test call](../evidence/voice/20261222-web-test.json); no phone rang |
+| The voice agent reading a WhatsApp request to the manager, a spoken «approve» closing it, and the guest told in the chat | [23 December](../evidence/voice/20261223-browser-call.json), in the browser; no phone rang |
 
 What still limits it. Each row is measured in the section it links to:
 
@@ -24,7 +24,7 @@ What still limits it. Each row is measured in the section it links to:
 | Meta refuses every template message (error 131042) | Cards, reminders and notices do not arrive by themselves; the guest hears a decision when they next write ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | A payment method on the WhatsApp Business account |
 | The manager's alert did not arrive | Kipps accepted both calls of 23 December and did not start the workflow ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)); the manager writes «cards» or opens the board | The workflow starting, seen once on the manager's phone |
 | One voice note shown, not more | One Hindi clip with a synthetic voice, in one chat; the model before it missed the same clip three times ([voice notes](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) | Notes from real voices, in more languages |
-| No phone rings | No voice number is bought ([voice](#voice-call-to-the-manager-one-web-test-call-rings-no-phone)) | A Kipps voice number |
+| No phone rings | No voice number is bought ([voice](#voice-call-to-the-manager-answered-in-the-browser-rings-no-phone)) | A Kipps voice number |
 | The workflow builder flow has not run | It needs that number to start ([flow](#kipps-workflow-builder-flow-saved-not-started)) | The same number |
 | The n8n flow has not run inside n8n | The server's own timer runs the ladder ([n8n](#n8n-follow-up-flow-offline-checked-by-tests-not-run-in-n8n)) | An n8n instance and one recorded run |
 
@@ -190,11 +190,13 @@ What still limits it. Each row is measured in the section it links to:
   Tested against a fake Kipps (`tests/unit/manager-alert.test.ts`). Kipps delivers these notices from 09:00 to 20:00 India time only, so
   outside those hours none is sent. On 23 December, inside those hours, a guest's late checkout sent both alerts: Kipps answered
   HTTP 200 and made a lead for each, and no workflow had started 34 minutes after the second
-  ([reading](../evidence/live/20261223-alert-no-arrival.json)). The cause is not known. `alert.sent` in the log means Kipps accepted the call. The alert has no link; it asks the
+  ([reading](../evidence/live/20261223-alert-no-arrival.json)). The workflow was then paused and
+  resumed; 57 minutes later none of the three waiting leads had started. No new alert was sent in that time. The cause is not known. `alert.sent` in the log means Kipps accepted the call. The alert has no link; it asks the
   manager to write «cards». Judge-mode requests send none.
 - **«cards» hid the waiting guest once.** In that session the list held its five oldest requests, all of which had run out, and not the
   guest who was waiting. Requests still on the clock now come first, and a judge's unanswered request leaves the list when it leaves the
-  board (D153); not yet repeated on WhatsApp.
+  board (D153). Asked again an hour later on v1.0.16, the list started with the guest who was waiting
+  ([reading](../evidence/live/20261223-room-move-cards.json)).
 - **Deciding by a reply in the chat: built and tested, not shown live.** Nothing the bot sends asks for it: the
   signed decision link is the way to decide (D114, since v1.0.10; v1.0.9 still printed the invitation). Each
   request listed for a manager carries a four-digit code, and a manager on the list, or the judge-mode chat that opened the
@@ -240,7 +242,9 @@ What still limits it. Each row is measured in the section it links to:
   55 seconds after the ask, «Any news on my late checkout?» got «The manager approved it» with the rating question, and the «5» was
   saved: Nod recorded it and the guest's Kipps contact reads `csat` 5 ([reading](../evidence/live/20261223-judge-first-minutes.json)). The guest
   still had to write again to hear the decision. The room move went wrong: the agent passed «any» as the room type, and the server sent
-  it to the manager although a room of the same type was free. «any» now counts as no type named (D153); not yet repeated on WhatsApp.
+  it to the manager although a room of the same type was free. «any» now counts as no type named (D153). On v1.0.16, an hour
+  later, the same message moved the guest to a free room at once ([reading](../evidence/live/20261223-room-move-cards.json)). The log does
+  not keep which room type the agent passed that time.
 - **A guest who stays quiet is not told.** Kipps' AI Follow-up was on (3 minutes, once; D140) and sent nothing in three silences of
   9, 10 and 19 minutes in that session. Kipps returns the setting as saved, and the longest silence had no other message in it, so the
   cause is not known. On 23 December the switch was set again and a fourth silence, 6 minutes after an approval, brought nothing
@@ -368,7 +372,7 @@ What still limits it. Each row is measured in the section it links to:
   node and the Kipps credential (`evidence/n8n/node-types.json`).
 - **Lifting it.** Import the flow into an n8n instance, set `sla.runner` to `"n8n"`, and record one ladder run.
 
-## Voice call to the manager: one web test call, rings no phone
+## Voice call to the manager: answered in the browser, rings no phone
 
 - **What works.** On a phone route (below) the server calls the duty manager through the Kipps Voice Agent on the ladder's
   `voice_call` step, and the function `voice_decision` records the manager's
@@ -376,21 +380,26 @@ What still limits it. Each row is measured in the section it links to:
   one call, none when switched off, a failed call leaves the ladder running, no call below the credit reserve.
 - **No phone rings now.** `kipps.voice.route` is `web_call` (D117): when the voice step comes due the request moves to it and
   the server calls nobody. The manager talks to the voice agent "Nod Duty Call" (Free plan, `kipps/voice-agent.md`) in the
-  browser, from the Kipps dashboard. No voice number has been bought (`evidence/spikes/S8-price.json`).
-- **Shown once, 22 December: a web test call, and no phone rang** (`evidence/voice/20261222-web-test.json`). A request had waited
+  browser, from the decision page. No voice number has been bought (`evidence/spikes/S8-price.json`).
+- **From a WhatsApp request, 23 December: the whole path, in the browser** (`evidence/voice/20261223-browser-call.json`). A guest in judge
+  mode asked for a 15:00 checkout. On the decision page «Take the call» opened the agent, which began: "Hello, this is Nod from the front
+  desk. The guest in room 101 asks: Late checkout at 15:00 tomorrow." The recorded «approve» closed the request 25 seconds into the call,
+  and the page showed it without a reload. When the guest next wrote, 2 minutes 47 seconds after the ask, the chat said «The manager approved it». The call used 4.05 credits.
+- **What that call does not show.** One call, on its first try. The manager's voice was a recording, not a person; one tester was guest
+  and manager; and judge mode runs the ladder on a fast clock, so the voice step came after 91 seconds, not 15 minutes. No phone rang.
+- **Before that, 22 December: a web test call, and no phone rang** (`evidence/voice/20261222-web-test.json`). A request had waited
   15 minutes and reached the voice step. The recorded line «Yes. Approve it, please.» was played to the agent in the browser; it
   called `voice_decision` once and the server closed the request as approved, 18 s after the call began. The agent then read the
   saved decision back. This was the second try.
 - **The first try saved nothing** (`evidence/voice/20261222-web-test-failed-1.json`). The function's address on the voice agent still
   held a placeholder instead of the secret, so the server refused both calls. The agent said it could not save the decision, and the
   request ran out on its rule's fallback.
-- **What that call does not show.** The request was opened by a script, not by a guest in WhatsApp, and had no guest number, so
+- **What the web test call does not show.** The request was opened by a script, not by a guest in WhatsApp, and had no guest number, so
   no guest was told. The manager's voice was a recording. The agent did not read the request out, because that call was given
   no details, and it opened with the platform's default line "You are a helpful assistant." The welcome message now reads out the
   room and the request (`kipps/voice-agent.md`).
-- **«Take the call» on the decision page is built, and no decision has been taken with it on Kipps yet (D142).** The button opens the
-  Kipps voice agent in the browser with the room and the request; a spoken approve, decline or take over then closes it. Tested with a
-  stand-in for the Kipps frame. While it is switched on, only a call started from a signed link can decide, for 5 minutes, judge mode
+- **What bounds «Take the call» (D142).** Decline and take over by voice are tested with a stand-in for the Kipps frame, not on Kipps.
+  While the button is switched on, only a call started from a signed link can decide, for 5 minutes, judge mode
   included; a call without that call's code records nothing. One call per request, 12 a day and 30 in all, because Kipps has no wallet
   API to count credits with; past a limit the button is gone and the page's other buttons stay. It is not shown on a request with no
   suggestion to approve. A browser that blocks the microphone uses up the one call.

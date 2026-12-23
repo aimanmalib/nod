@@ -63,14 +63,25 @@ describe("the first minutes repeated on 23 December", () => {
     expect(bullet("**A guest who stays quiet is not told.**")).toContain(`${s.minutes} minutes after an approval`);
   });
 
+  test("the two fixes seen on WhatsApp an hour later are cited where LIMITS tells the faults", () => {
+    const file = "evidence/live/20261223-room-move-cards.json";
+    const { messages } = JSON.parse(read(file)) as { messages: { called: string[]; result?: string; waiting_guest_listed_first?: boolean }[] };
+    expect(messages.find((m) => m.called.includes("request_action"))?.result).toBe("done");
+    expect(messages.find((m) => m.called.includes("manager_cards"))?.waiting_guest_listed_first).toBe(true);
+    for (const b of ["**«cards» hid the waiting guest once.**", "**The same minutes again, 23 December"]) expect(bullet(b)).toContain(file);
+    expect(read("docs/LIMITS.md")).not.toContain("not yet repeated on WhatsApp");
+  });
+
   test("LIMITS says the alert did not arrive for as long as no reading shows one arriving", () => {
     const file = "evidence/live/20261223-alert-no-arrival.json";
-    const a = JSON.parse(read(file)) as { alerts: { accepted_at: string; arrived: boolean }[]; campaign: { read_at: string; leads: { workflow_status: string }[] } };
+    const a = JSON.parse(read(file)) as { alerts: { accepted_at: string; arrived: boolean }[]; campaign: { read_at: string; leads: { workflow_status: string }[] }; after_restart: { campaign_paused_and_resumed_at: string; read_at: string; leads_started: number } };
     expect(a.alerts.some((x) => x.arrived)).toBe(false);
     expect(new Set(a.campaign.leads.map((l) => l.workflow_status))).toEqual(new Set(["not_started"]));
+    expect(a.after_restart.leads_started).toBe(0);
     const b = bullet("**Alert to the manager's own WhatsApp: built, did not arrive.**");
     expect(b).toContain(file);
     const waited = Math.floor(seconds(a.alerts.at(-1)!.accepted_at, a.campaign.read_at) / 60);
     expect(Number(b.match(/(\d+) minutes after the second/)![1])).toBeLessThanOrEqual(waited);
+    expect(b).toContain(`${Math.floor(seconds(a.after_restart.campaign_paused_and_resumed_at, a.after_restart.read_at) / 60)} minutes later`);
   });
 });

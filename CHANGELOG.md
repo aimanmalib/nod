@@ -7,7 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- The call from the decision page worked on Kipps on 23 December, on its first try: the voice agent read out the room and the request, a
+  recorded «approve» closed it, and the guest was told in WhatsApp. No phone rang (D155).
+- WhatsApp readings of v1.0.16: a guest who names no room type is moved at once, and «cards» starts with who is waiting (D155).
+
 ### Changed
+- README, limits, judge guide, site and slides cite the call of 23 December instead of the web test call of 22 December (D155).
 - The demo video has a seventh cut, 3:04.1, not uploaded yet: it opens on the WhatsApp session of 23 December, with the approval told and the
   rating saved (D154).
 - The README screenshots and the video thumbnail are taken from v1.0.16.

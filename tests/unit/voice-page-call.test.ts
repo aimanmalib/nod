@@ -117,6 +117,45 @@ test("a file named browser-call holds a pass, a file named page-call-attempt doe
   for (const f of readdirSync(dir).filter((n) => /browser-call|page-call/.test(n))) expect(JSON.parse(readFileSync(new URL(f, dir), "utf8")).passed, f).toBe(/^\d{8}-browser-call\.json$/.test(f));
 });
 
+// The public texts follow the newest call that passed (D155). The form may still cite the older web test call of 22 December.
+describe("the call on file", () => {
+  type Call = { call: { from: string; to: string }; steps: { step: string; at: string }[]; ask: { reply_at: string }; guest_told: boolean; credits: number; first_line: string };
+  const name = readdirSync(new URL("evidence/voice/", root)).filter((n) => /^\d{8}-browser-call\.json$/.test(n)).sort().at(-1)!;
+  const said = (p: string) => readFileSync(new URL(p, root), "utf8").replace(/\s+/g, " ");
+  const c = JSON.parse(said(`evidence/voice/${name}`)) as Call;
+  const at = (step: string) => Date.parse(c.steps.find((s) => s.step === step)!.at);
+  const into = Math.round((at("decided") - Date.parse(c.call.from)) / 1000);
+
+  test("README, limits, guide, slides and talk say it ran in the browser and that no phone rang", () => {
+    for (const p of ["README.md", "docs/LIMITS.md", "docs/JUDGE-GUIDE.md", "deck/kandungan.json"]) expect(said(p), p).toContain(`evidence/voice/${name}`);
+    for (const p of ["README.md", "docs/LIMITS.md", "docs/JUDGE-GUIDE.md", "deck/kandungan.json", "docs/PRESENTATION.md"]) {
+      expect(said(p), p).toMatch(/in the browser/);
+      expect(said(p), p).toMatch(/no phone rang/i);
+      expect(said(p), p).not.toMatch(/No spoken decision|no decision has been taken with it/);
+      if (/^deck|PRESENTATION/.test(p)) expect(said(p), p).not.toMatch(/switched off/);
+    }
+    expect(said("docs/submission/FORM.md")).toMatch(/evidence\/voice\/\d{8}-(browser-call|web-test)\.json/);
+  });
+
+  test("the site's voice row is live and cites it", () => {
+    const row = JSON.stringify(JSON.parse(said("data/demo.json"))).match(/\{"id":"voice","state":"(\w+)","evidence":(\[[^\]]*\])/);
+    expect(row?.[1]).toBe("live");
+    expect(JSON.parse(row![2])).toContain(`evidence/voice/${name}`);
+  });
+
+  test("the seconds, the credits and the guest's answer in the texts are the file's", () => {
+    const limits = said("docs/LIMITS.md");
+    const told = Math.round((Date.parse(c.ask.reply_at) - at("opened")) / 1000);
+    expect(c.guest_told).toBe(true);
+    expect(limits).toContain(`${into} seconds into the call`);
+    expect(limits).toContain(`${Math.floor(told / 60)} minutes ${told % 60} seconds after the ask`);
+    expect(limits).toContain(`${c.credits} credits`);
+    expect(limits).toContain("a recording, not a person");
+    expect(said("docs/JUDGE-GUIDE.md")).toContain(`${into} seconds into the call`);
+    expect(said("deck/kandungan.json")).toContain(`"nilai": "${into} s", "label": "into a call in the browser`);
+  });
+});
+
 test("the voice agent's text uses only values the page sends, and never says that a browser call has no id", () => {
   const text = readFileSync(new URL("kipps/voice-agent.md", root), "utf8");
   const pasted = text.slice(text.indexOf("\n---\n"));

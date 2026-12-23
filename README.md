@@ -33,7 +33,7 @@ The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PART
 | At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Late checkout and room move live; the rest offline, 47 of 47 | [late checkout](evidence/live/20261221-w3e11-attempt.json), [room move](evidence/live/20261222-judge-minutes-attempt.json), [suite](evidence/suite/offline-202612222051.json) |
 | At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline; rating also asked and saved live | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts), [live rating](evidence/live/20261223-judge-first-minutes.json) |
 | A stage change on the contact | Single-select `stage` follows the request (new, waiting_manager, decided, closed) | Live | [to waiting](evidence/live/20261220-contact.json), [to closed](evidence/live/20261221-contact-after.json) |
-| Bonus: voice fallback when there's no WhatsApp reply | A spoken «approve» to the Kipps voice agent closed a waiting request | Live as a web test call, 22 December; no phone rang | [web test call](evidence/voice/20261222-web-test.json), [`voice.test.ts`](tests/unit/voice.test.ts) |
+| Bonus: voice fallback when there's no WhatsApp reply | From the decision page the Kipps voice agent reads the request out; a spoken «approve» closed it | Live in the browser, 23 December; no phone rang | [call](evidence/voice/20261223-browser-call.json), [`voice.test.ts`](tests/unit/voice.test.ts) |
 
 ## Judges: quick start
 
@@ -141,7 +141,7 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 - **False approvals:** on 21 December the agent wrote a false approval five times live, in one old chat; the server had recorded none.
 - **Unprompted messages:** on 23 December the manager's alert did not arrive ([reading](evidence/live/20261223-alert-no-arrival.json)).
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
-- **Voice:** one web test call, a recorded voice as the manager, on the second try; no voice number is bought.
+- **Voice:** in the browser, with a recorded voice as the manager; no voice number is bought.
 - **Deciding by a WhatsApp reply:** `decide_request` added 21 December, not yet called from a chat ([tries](evidence/live/20261221-decide-try.json)).
 - **Follow-up ladder and n8n flow:** offline, against a fake Kipps. The Kipps workflow needs a voice number to start.
 

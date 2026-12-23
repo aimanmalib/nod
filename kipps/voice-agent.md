@@ -3,8 +3,8 @@
 Agent type: **Voice Agent**, language English. Name: **Nod Duty Call**. API function: `voice_decision` from
 `kipps/functions.json` (same URL pattern and header as the WhatsApp agent's functions). No phone number is bought for it:
 `config/nod.json` `kipps.voice.route` says how a call starts (`docs/decisions/D-N19-voice-call.md`). It is `web_call` now (D117):
-the server calls nobody, the request waits at the voice step, and the manager talks to this agent in the browser from the Kipps
-dashboard. The agent's id is in `kipps.voice.voicebot_id`; `voice_decision` answers `gate_closed` while `sla.voice_enabled` is
+the server calls nobody, the request waits at the voice step, and the manager talks to this agent in the browser from the decision
+page. The agent's id is in `kipps.voice.voicebot_id`; `voice_decision` answers `gate_closed` while `sla.voice_enabled` is
 `false`. In Kipps, `escalation_id` of `voice_decision` must be optional, as in `kipps/functions.json`.
 
 Check two fields by hand. The function's URL must hold the real secret where `kipps/functions.json` shows `{NOD_FN_SECRET}`: the
@@ -15,8 +15,8 @@ Nod from the front desk. The guest in room {{room}} asks: {{last_request}}. Do y
 A call from the decision page carries three values in the address of Kipps' web frame (`config/nod.json` `kipps.voice.embed`): `room`,
 `last_request` (the desk's English line, not the guest's words) and `nod_request` (a one-time code for this call). Kipps puts them in
 place of the `{{name}}` words. «Start call automatically» is on in Embed > Web Integration. The welcome message was saved in the
-dashboard on 22 December and heard once, in a dashboard test call with made-up values. The text below changed after that (D150) and is
-pasted again before the first call from the page.
+dashboard on 22 December and heard once, in a dashboard test call with made-up values. The text below changed after that (D150),
+was pasted on 23 December, and is the one the call from the page ran on (`evidence/voice/20261223-browser-call.json`).
 
 Everything below the line is pasted as the agent's instructions, word for word.
 

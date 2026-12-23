@@ -2693,3 +2693,18 @@ file and `docs/LIMITS.md` say it.
 **Tests.** The card is tied to the evidence file, and the date on each chat to the date of its crops.
 **Not uploaded.** One upload, after the sessions still to come today.
 **Undo.** Restore `video/`, `docs/images/` and the two tests from the commit before this one.
+
+## D155. The public texts cite the call from the decision page, and the alert workflow stays a limit (23 December 2026)
+Menindih: D117 (which voice evidence the texts cite only).
+
+**Context.** On 23 December a judge-mode guest asked for a 15:00 checkout on WhatsApp, and «Take the call» on the decision page opened the
+Kipps voice agent. It named the room and the request, a recorded «approve» closed it 25 seconds into the call, and the guest was told in
+the chat (`evidence/voice/20261223-browser-call.json`). The same session repeated the two fixes of D153.
+**Decision, voice.** The call shows what the web test call of 22 December could not: a request from WhatsApp, read out, and a guest who was
+told. The README, limits, judge guide, site and slides now cite it. The older call stays in the limits with its failed first try. The
+button stays on, within its limits of one call per request, 12 a day and 30 in all. No text says that a phone rang or that a person spoke.
+**Decision, alert.** The alert workflow (D138) was paused and resumed; its three waiting leads did not start. No new alert was sent after
+that. It stays on, because it costs nothing while nothing is sent, and the README and limits keep saying that it did not arrive.
+**Tests.** Once a call from the decision page is on file, the public texts must cite the newest one, say it ran in the browser and that no
+phone rang; the numbers in the limits and on the slide come from the file.
+**Undo.** Revert the commit; `kipps.voice.embed.enabled` false takes the button away.

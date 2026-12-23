@@ -138,6 +138,12 @@
       "balance": 663.42,
       "source": "dashboard",
       "note": "Kipps Billing «Available Credits» after the repeated first minutes (evidence/live/20261223-judge-first-minutes.json); 678.42 before that session, 2.50 of the fall since the last reading was not in it."
+    },
+    {
+      "at": "2026-12-23T05:00Z",
+      "balance": 651.38,
+      "source": "dashboard",
+      "note": "Kipps Billing «Available Credits» after the call from the decision page (evidence/voice/20261223-browser-call.json); 661.92 before that session, 1.50 of the fall since the last reading was not in it."
     }
   ],
   "spent": [
@@ -224,6 +230,12 @@
       "use": "live run",
       "credits": 15.0,
       "what": "One guest request with the manager's alert, «cards», the judge's first minutes again and one photo, 8 messages: 678.42 before, 663.42 after"
+    },
+    {
+      "at": "2026-12-23T05:00Z",
+      "use": "live run",
+      "credits": 10.54,
+      "what": "Five WhatsApp messages and one call from the decision page (4.05 in the Kipps call log): 661.92 before, 651.38 after"
     }
   ]
 }

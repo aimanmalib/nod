@@ -68,5 +68,15 @@
     "note": "The five oldest filled the list: four judge-mode requests and one earlier request that had all run out. Fixed in the code after this session (D153)."
   },
   "reading": "Nod's calls were accepted and Kipps made a lead for each, but the workflow did not start for any of them, 34 minutes and more later and inside the sending hours. No alert arrived. The cause is not known.",
+  "after_restart": {
+    "campaign_paused_and_resumed_at": "2026-12-23T04:53:20Z",
+    "campaign_status": "active",
+    "read_at": "2026-12-23T05:51:09Z",
+    "leads_not_started": 3,
+    "leads_started": 0,
+    "new_alert_sent": false,
+    "arrived": false,
+    "note": "The three waiting leads did not start. No new alert was sent after the restart, so whether a new one would arrive is not measured here."
+  },
   "note": "Fictional hotel data. No phone number, link or guest text beyond the scripted test messages is kept."
 }

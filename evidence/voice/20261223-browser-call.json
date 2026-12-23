@@ -1,0 +1,85 @@
+{
+  "question": "Does «Take the call» on the decision page read the request out, and does the spoken answer close it?",
+  "kind": "a call in the browser, started from the decision page; no phone number was used and no phone rang",
+  "measured_at": "2026-12-23T05:50:13.176Z",
+  "voice_agent": "Nod Duty Call",
+  "manager_voice": "a recorded text-to-speech line (demo/voice-test/vt-01.ogg), not a person",
+  "call": {
+    "from": "2026-12-23T04:57:00.271Z",
+    "to": "2026-12-23T04:57:34.595Z",
+    "seconds": 34
+  },
+  "try": 1,
+  "web_call_status": 201,
+  "request": {
+    "id": "esc_aejpnleifpjkefak",
+    "type": "late_checkout",
+    "priority": "P2",
+    "state": "closed",
+    "outcome": "approved"
+  },
+  "steps": [
+    {
+      "step": "opened",
+      "at": "2026-12-23T04:55:26.109Z",
+      "after_ask_s": 0
+    },
+    {
+      "step": "sent",
+      "at": "2026-12-23T04:55:26.116Z",
+      "after_ask_s": 0
+    },
+    {
+      "step": "call_started",
+      "at": "2026-12-23T04:57:00.271Z",
+      "after_ask_s": 94.2
+    },
+    {
+      "step": "function_called",
+      "at": "2026-12-23T04:57:25.229Z",
+      "after_ask_s": 119.1
+    },
+    {
+      "step": "decided",
+      "at": "2026-12-23T04:57:25.227Z",
+      "after_ask_s": 119.1
+    },
+    {
+      "step": "closed",
+      "at": "2026-12-23T04:57:25.223Z",
+      "after_ask_s": 119.1
+    }
+  ],
+  "complete": true,
+  "missing": [],
+  "decided_by_voice": true,
+  "decided_during_call": true,
+  "function_calls": 1,
+  "passed": true,
+  "first_line": "Hello, this is Nod from the front desk. The guest in room 101 asks: Late checkout at 15:00 tomorrow. Do you approve it, decline it, or take it over?",
+  "named_room": true,
+  "answer_sent": true,
+  "guest_told": true,
+  "ask": {
+    "at": "2026-12-23T04:58:05.600Z",
+    "reply_at": "2026-12-23T04:58:13.116Z",
+    "heard": true
+  },
+  "credits": 4.05,
+  "transcript": [
+    {
+      "who": "agent",
+      "text": "Hello, this is Nod from the front desk. The guest in room 101 asks: Late checkout at 15:00 tomorrow. Do you approve it, decline it, or take it over?"
+    },
+    {
+      "who": "manager",
+      "text": "yes approve it please"
+    },
+    {
+      "who": "agent",
+      "text": "Thank you. Recorded: approve. Nod tells the guest now."
+    }
+  ],
+  "source": "Start of the call, function calls and decision: the server's event log, function_calls and escalations. End of the call, transcript, credits and what the guest read in the chat: the tester. guest_told needs both: the server's answer carried the decision, and the tester read it in the chat.",
+  "note": "The same person played guest and duty manager; the hotel, the guest and the stay are fictional."
+}

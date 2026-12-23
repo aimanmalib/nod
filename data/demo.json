@@ -132,7 +132,7 @@
     { "id": "functions", "state": "live" },
     { "id": "contacts", "state": "live" },
     { "id": "templates", "state": "live" },
-    { "id": "voice", "state": "tested" },
+    { "id": "voice", "state": "live" },
     { "id": "n8n", "state": "tested" },
     { "id": "bookings", "state": "mock" },
     { "id": "walkthrough", "state": "scripted" }
@@ -142,6 +142,6 @@
     { "id": "action", "state": "tested", "evidence": ["evidence/suite/offline-202612222051.json"] },
     { "id": "followups", "state": "tested", "evidence": ["tests/unit/sla.test.ts", "tests/unit/csat.test.ts", "tests/unit/fixcheck.test.ts"] },
     { "id": "stage", "state": "live", "evidence": ["evidence/contacts/live-20261217-stage.json"] },
-    { "id": "voice", "state": "live", "evidence": ["evidence/voice/20261222-web-test.json", "tests/unit/voice.test.ts"] }
+    { "id": "voice", "state": "live", "evidence": ["evidence/voice/20261223-browser-call.json", "tests/unit/voice.test.ts"] }
   ]
 }

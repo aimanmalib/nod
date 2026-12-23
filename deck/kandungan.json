@@ -100,12 +100,12 @@
           "label": "the guest's Kipps contact afterwards, tagged with the approval"
         },
         {
-          "nilai": "18 s",
-          "label": "into a web test call on 22 December, a recorded «approve» closed a waiting request; no phone rang"
+          "nilai": "25 s",
+          "label": "into a call in the browser on 23 December, a recorded «approve» closed the request; no phone rang"
         }
       ],
       "kaki": [
-        "The voice test ran in a browser, not on WhatsApp; a script opened its request. Offline, against a fake Kipps: 47 of 47 guest scenarios pass, 17 of 17 that need a manager reach one, 0 wrong escalations. Fictional hotel and guests; judge mode. Sources: evidence/live/20261221-escalation-complete.json, evidence/live/20261221-contact-after.json, evidence/voice/20261222-web-test.json, evidence/suite/offline-202612222051.json"
+        "The voice agent read the request out, and the guest was told in WhatsApp. Offline, against a fake Kipps: 47 of 47 guest scenarios pass, 17 of 17 that need a manager reach one, 0 wrong escalations. Fictional hotel and guests; judge mode. Sources: evidence/live/20261221-escalation-complete.json, evidence/live/20261221-contact-after.json, evidence/voice/20261223-browser-call.json, evidence/suite/offline-202612222051.json"
       ]
     },
     {
