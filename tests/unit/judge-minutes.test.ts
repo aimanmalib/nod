@@ -74,7 +74,7 @@ describe("the first minutes repeated on 23 December", () => {
 
   test("LIMITS says the alert did not arrive for as long as no reading shows one arriving", () => {
     const file = "evidence/live/20261223-alert-no-arrival.json";
-    const a = JSON.parse(read(file)) as { alerts: { accepted_at: string; arrived: boolean }[]; campaign: { read_at: string; leads: { workflow_status: string }[] }; after_restart: { campaign_paused_and_resumed_at: string; read_at: string; leads_started: number } };
+    const a = JSON.parse(read(file)) as { alerts: { accepted_at: string; arrived: boolean }[]; campaign: { read_at: string; leads: { workflow_status: string }[] }; after_restart: { campaign_paused_and_resumed_at: string; read_at: string; leads_started: number }; late_run: { read_at: string; leads: { workflow_status: string; last_executed_at: string }[] } };
     expect(a.alerts.some((x) => x.arrived)).toBe(false);
     expect(new Set(a.campaign.leads.map((l) => l.workflow_status))).toEqual(new Set(["not_started"]));
     expect(a.after_restart.leads_started).toBe(0);
@@ -83,5 +83,11 @@ describe("the first minutes repeated on 23 December", () => {
     const waited = Math.floor(seconds(a.alerts.at(-1)!.accepted_at, a.campaign.read_at) / 60);
     expect(Number(b.match(/(\d+) minutes after the second/)![1])).toBeLessThanOrEqual(waited);
     expect(b).toContain(`${Math.floor(seconds(a.after_restart.campaign_paused_and_resumed_at, a.after_restart.read_at) / 60)} minutes later`);
+    // The last reading: the workflow ran late and failed, so «did not start» alone would be out of date.
+    expect(new Set(a.late_run.leads.map((l) => l.workflow_status))).toEqual(new Set(["failed"]));
+    const ran = a.late_run.leads.map((l) => l.last_executed_at.slice(11, 16)).sort();
+    const words = b.replace(/\s+/g, " ");
+    expect(words).toContain(`Read again at ${a.late_run.read_at.slice(11, 16)} UTC, all three had run, between ${ran[0]} and ${ran.at(-1)} UTC, and failed`);
+    expect(read("docs/LIMITS.md")).not.toContain("did not start the workflow");
   });
 });

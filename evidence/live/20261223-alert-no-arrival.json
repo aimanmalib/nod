@@ -78,5 +78,42 @@
     "arrived": false,
     "note": "The three waiting leads did not start. No new alert was sent after the restart, so whether a new one would arrive is not measured here."
   },
+  "late_run": {
+    "read_at": "2026-12-23T10:53:31Z",
+    "read_from": "the campaign's leads and workflow/check from the Kipps API; nothing sent, changed or saved",
+    "campaign_status": "active",
+    "setup_done": false,
+    "check": {
+      "can_start": true,
+      "issues": 0
+    },
+    "leads": [
+      {
+        "created_at": "2026-12-22T21:03:24Z",
+        "from": "test call",
+        "workflow_status": "failed",
+        "last_executed_node": "Alert the duty manager",
+        "last_executed_at": "2026-12-23T06:43:24Z",
+        "whatsapp_message_status": null
+      },
+      {
+        "created_at": "2026-12-23T03:44:44Z",
+        "from": "minute 0",
+        "workflow_status": "failed",
+        "last_executed_node": "Alert the duty manager",
+        "last_executed_at": "2026-12-23T08:53:42Z",
+        "whatsapp_message_status": null
+      },
+      {
+        "created_at": "2026-12-23T03:49:44Z",
+        "from": "minute 5",
+        "workflow_status": "failed",
+        "last_executed_node": "Alert the duty manager",
+        "last_executed_at": "2026-12-23T06:45:23Z",
+        "whatsapp_message_status": null
+      }
+    ],
+    "reading": "Kipps did run the workflow, hours after each call, and it failed at the WhatsApp Notification step. The lead has no error text and Kipps' own check finds no issue in the graph, so the cause is still not known."
+  },
   "note": "Fictional hotel data. No phone number, link or guest text beyond the scripted test messages is kept."
 }

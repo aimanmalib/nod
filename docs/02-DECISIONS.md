@@ -2773,3 +2773,15 @@ so the answer stays at 425 words, 450 with the sentence that carries the bot num
 **Kept as they were.** The guest still had to write again to hear the decision, and the alert to the manager did not arrive, so those two
 sentences do not change. The follow-up row in the README stays «Offline».
 **Undo.** Revert the commit and run `npm run submission:snapshot`.
+
+## D161. The manager's alert ran hours late and failed; 1.0.17 is the last release before the deadline (23 December 2026)
+
+**Context.** LIMITS said that Kipps had not started the alert workflow. A last read of its three leads at 10:53 UTC shows that it did: at 06:43,
+06:45 and 08:53 UTC, between three and ten hours after its call, and each failed at the WhatsApp Notification step. Kipps gives no error text.
+Its own check of the graph, read back from the campaign, says it can start and lists no issue.
+**Decision.** The reading is added to `evidence/live/20261223-alert-no-arrival.json` and LIMITS says what happened. No new alert is sent and the
+graph is not changed: no arrival has been seen, so the README line stays as it is and the feature stays a limit.
+**Release.** 1.0.17 carries D155 to D160 to the hosted demo: the eighth video, the numbers of 23 December, and decision choices that can be
+carried out (D157). v1.0.16 is held for rollback.
+**Wording.** D-N08 describes the later multi-property database in plain words, because no code for it exists here.
+**Undo.** `bash deploy/deploy.sh --rollback` for the site; revert the commit for the texts.

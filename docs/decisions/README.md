@@ -9,7 +9,7 @@ One file per decision. Smaller choices are in [`../02-DECISIONS.md`](../02-DECIS
 - [D-N05](./D-N05-credit-budget.md): Credit budget in config, with a fixed judge reserve
 - [D-N06](./D-N06-udaipur-default.md): The default demo property is in Udaipur
 - [D-N07](./D-N07-polling-not-streaming.md): The board polls every 2 seconds instead of streaming
-- [D-N08](./D-N08-sqlite-single-property.md): SQLite for one property; Postgres with row-level security for many
+- [D-N08](./D-N08-sqlite-single-property.md): SQLite for one property; Postgres with per-property access rules for many
 - [D-N09](./D-N09-in-process-timers.md): SLA timers run in the process, with deadlines stored in the database
 - [D-N10](./D-N10-guest-language.md): Guest language: detected by the agent; server texts are fixed per language
 - [D-N11](./D-N11-no-phone-numbers.md): No phone numbers in git

@@ -7,15 +7,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.17] - 2026-12-23
+
 ### Added
 - The call from the decision page worked on Kipps on 23 December, on its first try: the voice agent read out the room and the request, a
   recorded «approve» closed it, and the guest was told in WhatsApp. No phone rang (D155).
 - WhatsApp readings of v1.0.16: a guest who names no room type is moved at once, and «cards» starts with who is waiting (D155).
-
 - The 20 WhatsApp messages again on 23 December, on the model the agent now runs on: 19 of 20 right function calls, and all five planned
   escalations decided within 5 minutes. Three Tamil messages: 3 of 3 (D156).
 
 ### Changed
+- Limits: Kipps did run the manager's alert workflow, hours late, and it failed at the notification step. Read again at 10:53 UTC on
+  23 December; no error text is given (D161).
 - The form's Kipps answer says what a judge can try now: the call from the decision page and the rating question that comes with the
   decision. Both cite their reading of 23 December (D160).
 - README, form, limits, site and slides quote the run of 23 December instead of the one of 22 December (D156).

@@ -1,4 +1,4 @@
-# D-N08. SQLite for one property; Postgres with row-level security for many
+# D-N08. SQLite for one property; Postgres with per-property access rules for many
 
 Status: accepted, 16 December 2026.
 
@@ -8,7 +8,7 @@ The demo runs one fictional property in one container.
 
 ## Decision
 
-The mock property system uses SQLite on the named volume `nod-data`, behind a `PmsPort` interface. Several properties would move to Postgres with row-level security behind the same port.
+The mock property system uses SQLite on the named volume `nod-data`, behind a `PmsPort` interface. Several properties would move to Postgres, with access rules per property in the database, behind the same port.
 
 ## Consequences
 

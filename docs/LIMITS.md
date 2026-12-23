@@ -24,7 +24,7 @@ What still limits it. Each row is measured in the section it links to:
 |---|---|---|
 | The agent does not call the server on every message | Two wrong facts on 22 December and five false approvals on 21 December, written in the chat with no call or decision behind them ([runs](#live-run-three-trouble-replies-in-run-1-are-not-explained-yet), [approvals](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | Hotel facts and stricter first-action rules are in the instructions since, and the agent changed model on 23 December; the 20-message run of that day had no wrong fact and no false approval, which is one run in one chat ([why](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) |
 | Meta refuses every template message (error 131042) | Cards, reminders and notices do not arrive by themselves; the guest hears a decision when they next write ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | A payment method on the WhatsApp Business account |
-| The manager's alert did not arrive | Kipps accepted both calls of 23 December and did not start the workflow ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)); the manager writes «cards» or opens the board | The workflow starting, seen once on the manager's phone |
+| The manager's alert did not arrive | Kipps accepted both calls of 23 December, ran the workflow hours later, and it failed at the notification step ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)); the manager writes «cards» or opens the board | The notification step passing, seen once on the manager's phone |
 | One voice note shown, not more | One Hindi clip with a synthetic voice, in one chat; the model before it missed the same clip three times ([voice notes](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) | Notes from real voices, in more languages |
 | No phone rings | No voice number is bought ([voice](#voice-call-to-the-manager-answered-in-the-browser-rings-no-phone)) | A Kipps voice number |
 | The workflow builder flow has not run | It needs that number to start ([flow](#kipps-workflow-builder-flow-saved-not-started)) | The same number |
@@ -211,7 +211,9 @@ What still limits it. Each row is measured in the section it links to:
   outside those hours none is sent. On 23 December, inside those hours, a guest's late checkout sent both alerts: Kipps answered
   HTTP 200 and made a lead for each, and no workflow had started 34 minutes after the second
   ([reading](../evidence/live/20261223-alert-no-arrival.json)). The workflow was then paused and
-  resumed; 57 minutes later none of the three waiting leads had started. No new alert was sent in that time. The cause is not known. `alert.sent` in the log means Kipps accepted the call. The alert has no link; it asks the
+  resumed; 57 minutes later none of the three waiting leads had started. Read again at 10:53 UTC, all three had run, between 06:43 and
+  08:53 UTC, and failed at the WhatsApp Notification step. Kipps gives no error text, and its own check of the workflow finds no issue, so
+  the cause is not known. `alert.sent` in the log means Kipps accepted the call. The alert has no link; it asks the
   manager to write «cards». Judge-mode requests send none.
 - **«cards» hid the waiting guest once.** In that session the list held its five oldest requests, all of which had run out, and not the
   guest who was waiting. Requests still on the clock now come first, and a judge's unanswered request leaves the list when it leaves the
