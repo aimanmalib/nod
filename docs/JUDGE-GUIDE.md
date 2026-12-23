@@ -15,7 +15,7 @@ account, a key or a phone number. The hotel, its guests and their bookings are f
 
 ## On WhatsApp, as guest and manager
 
-The bot number is in the entry form, not in this repository. Send these in one chat. The last column is what happened in my own
+The bot number is in the [README](../README.md#judges-quick-start), step 3. Send these in one chat. The last column is what happened in my own
 session on 23 December (UTC; [reading](../evidence/live/20261223-judge-first-minutes.json)).
 
 | Send or do | What happened on 23 December |

@@ -21,7 +21,7 @@ On WhatsApp, 21 to 23 December, with me playing the guest:
 
 Entry for the **Kipps.AI Developer Hackathon Season 2 (WhatsApp + Kipps)**, Track 02 · Support: WhatsApp Resolution + Escalation.
 Built 13–23 December 2026. The hotel, its guests and their bookings are fictional.
-The page scaffold is my own pre-event starter code ([THIRD_PARTY.md](THIRD_PARTY.md)).
+The page scaffold is my pre-event starter code ([THIRD_PARTY.md](THIRD_PARTY.md)).
 
 ## Every submission must show
 
@@ -38,10 +38,11 @@ The page scaffold is my own pre-event starter code ([THIRD_PARTY.md](THIRD_PARTY
 ## Judges: quick start
 
 1. **[/stage](https://nod.sasateguh.com/stage)**, press **Play**: one request moves across the guest's WhatsApp, the manager's
-   decision card and the front desk board. A labelled replay, not a live chat.
+   decision card and the front desk board. A labelled replay.
 2. **[/try](https://nod.sasateguh.com/try)**: pick a guest message, send it, then approve or decline as the manager and see what
-   the guest is told. Pick "AC kharab hai, room badal do": the rules settle it, no one is asked.
-3. **[docs/JUDGE-GUIDE.md](docs/JUDGE-GUIDE.md)**: each judging criterion, and how to call the agent's functions yourself.
+   the guest is told. Pick "AC kharab hai, room badal do": the rules settle it.
+3. **On WhatsApp:** send «judge mode» to [+447351995581](https://wa.me/447351995581?text=judge%20mode); you play guest and manager.
+4. **[docs/JUDGE-GUIDE.md](docs/JUDGE-GUIDE.md)**: each judging criterion, and how to call the agent's functions.
 
 ## The problem
 
@@ -90,7 +91,7 @@ A security report was [sent to Kipps privately](evidence/security-report-sent.js
 - **One tap decides.** The signed link works once and expires ([D-N02](docs/decisions/D-N02-signed-decision-page.md)).
 - **Deadlines live in the database.** A restart neither loses nor repeats a reminder
   ([D-N09](docs/decisions/D-N09-in-process-timers.md)).
-- **No phone numbers in git or logs.** Events carry a masked one ([D-N11](docs/decisions/D-N11-no-phone-numbers.md)).
+- **No guest or manager numbers in git or logs.** Events carry a masked one ([D-N11](docs/decisions/D-N11-no-phone-numbers.md)).
 - **Judge mode.** One person plays guest and manager in one chat
   ([D-N13](docs/decisions/D-N13-judge-mode.md)).
 
@@ -104,7 +105,7 @@ With Docker:
 bash demo/run.sh            # builds the image, serves http://localhost:3000
 ```
 
-No account or key needed; Ctrl-C removes it.
+No account or key needed.
 
 With Node 22+:
 
@@ -133,7 +134,7 @@ npm run e2e            # WebKit on iPhone 13 and Chromium at 1440 px (needs a bu
 The offline suite plays 47 guest conversations against a fake Kipps: 47 pass, all 17 that must reach a manager do, and none
 escalates wrongly ([result](evidence/suite/offline-202612222051.json)).
 
-Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems I met: [docs/KIPPS-FEEDBACK.md](docs/KIPPS-FEEDBACK.md).
+Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems: [docs/KIPPS-FEEDBACK.md](docs/KIPPS-FEEDBACK.md).
 
 ## Limits
 

@@ -2785,3 +2785,14 @@ graph is not changed: no arrival has been seen, so the README line stays as it i
 carried out (D157). v1.0.16 is held for rollback.
 **Wording.** D-N08 describes the later multi-property database in plain words, because no code for it exists here.
 **Undo.** `bash deploy/deploy.sh --rollback` for the site; revert the commit for the texts.
+
+## D162. The README gives the bot's WhatsApp number (23 December 2026)
+
+**Context.** The repository became public on 23 December at 15:38 UTC. A judge who starts from the README could reach the replay and
+`/try`, but not the live agent: the number was only in the entry form.
+**Decision.** Step 3 of the README's quick start links the number of Nod Desk, with «judge mode» typed in. The README is the only
+tracked file that carries it. The number was read back from the Kipps agent first. Guest and manager numbers stay out of git (D-N11).
+**Cost.** Anyone can now write to the agent and use Kipps credits.
+**Repository link.** `kit.config.json` `repo` and the form draft now name the public address, so the submission snapshot has no gap. The
+hosted demo still runs 1.0.17 without that footer link: no release is made for it in the last hours before the deadline.
+**Undo.** Revert the commit. The number stays in the public history, so hiding it again would need a new number.

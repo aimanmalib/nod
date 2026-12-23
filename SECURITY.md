@@ -45,7 +45,8 @@ Do not test against accounts, numbers or data that are not yours.
   input (`src/kipps/auth.ts`).
 - Decision links are HMAC-SHA256 signed, expire, and carry a one-time nonce that is consumed when the manager acts
   (`src/escalation/links.ts`, [D-N02](docs/decisions/D-N02-signed-decision-page.md)). The token itself is never logged.
-- Phone numbers are not stored in git, logs or the event export; numbers shown are masked
+- Guest and manager phone numbers are not stored in git, logs or the event export; numbers shown are masked. The bot's own
+  business number is in the README, for judges
   ([D-N11](docs/decisions/D-N11-no-phone-numbers.md)).
 - No language model runs on the server: every decision comes from the deterministic policy engine in `src/policy`
   ([D-N03](docs/decisions/D-N03-deterministic-server.md)).

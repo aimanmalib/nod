@@ -13,7 +13,7 @@ After each change, `npm run submission:snapshot` records the answers, the files'
 | Problem | [Problem](#problem) below |
 | How you used Kipps to solve the problem | [How you used Kipps](#how-you-used-kipps) below |
 | Youtube Video link (max 5 minutes) | https://youtu.be/k-1_duaHwZA (3:19, unlisted) |
-| Public Github Repo link | This repository's GitHub address, once it is public |
+| Public Github Repo link | https://github.com/aimanmalib/nod |
 
 ## Problem
 
@@ -45,7 +45,7 @@ On 23 December I sent the 20 scripted messages: 19 right function calls, 1 wrong
 I sent Kipps a private security report on 22 December. The 16 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
 <!-- kipps end -->
 
-When the form is filled, one sentence is added after this answer with the bot number, which stays out of the repo: «Message <Nod Desk number> with the words judge mode: you play the guest and the duty manager in one chat; the decision link arrives in the reply.» It is counted in the word limit (`config/submission.json` `suffix`, D104).
+When the form is filled, one sentence is added after this answer with the bot number, which this file leaves out (the README has it): «Message <Nod Desk number> with the words judge mode: you play the guest and the duty manager in one chat; the decision link arrives in the reply.» It is counted in the word limit (`config/submission.json` `suffix`, D104).
 
 ## Where each claim is backed
 

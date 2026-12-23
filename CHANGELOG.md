@@ -7,6 +7,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- The README gives the WhatsApp number of Nod Desk, with a link that opens the chat with «judge mode» typed in (D162).
+
 ### Changed
 - The README screenshots and the video thumbnail are taken again from the hosted v1.0.17; what they show is the same.
 

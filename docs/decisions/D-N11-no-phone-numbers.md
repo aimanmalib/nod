@@ -17,3 +17,8 @@ Nothing personal is published by accident.
 ## Undo
 
 Not applicable.
+
+## Amended
+
+23 December 2026 (D162): the repository is public, and the bot's own business number is in the README so that a judge can write to
+it. Guest and manager numbers stay out of git.
