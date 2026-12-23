@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "15e597a0ee08",
- "masa": "2026-12-23T05:32:50Z",
+ "masa": "2026-12-23T08:34:42Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "7a02fe13ed50c2292b064a0baa7a17b30d977bdbe89355f987160bfad1a22157",
- "bait_mp4": 103220623,
+ "sha256_mp4": "87909a4b3f95850a202d570b7484bff3e1143e034ecf958d89cc0f3b9a999748",
+ "bait_mp4": 104510287,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 184.1,
-  "tempoh_audio": 184.085,
+  "tempoh_video": 198.567,
+  "tempoh_audio": 198.549,
   "lufs": -16.5,
-  "puncak_dbtp": -2.9,
+  "puncak_dbtp": -3.3,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -14.2,
-  "puncak_dbtp": -1.3
+  "lufs": -14.3,
+  "puncak_dbtp": -1.1
  },
  "suara": {
   "penjana": "vp",
@@ -87,16 +87,16 @@
     "sha256": "6d84f963c7afbf15d26e0d1e90a8a92f954acaa3646fbbd8494386ff89fef4e0"
    },
    {
-    "id": "buka",
-    "sha256": "182526d13bb800c8a2d870793ebe949957b628726381509c387201ef294a515b"
+    "id": "bahasa2",
+    "sha256": "3036900432d9276401a9f06ca54c86f39e51a1372e544ddb1cbdbe0c48dd3397"
    },
    {
     "id": "suite",
     "sha256": "badc592cf00b1255e81a0f2eb91cb24cd80830d93aa79c4e2561dd8ebd058d92"
    },
    {
-    "id": "larian3",
-    "sha256": "569b6f7dacb3d926caf4c84c1dcce52d0666bb7e8b8bbee61c3694cdc5e66cca"
+    "id": "larian4",
+    "sha256": "d911245021b3311ff20b9032a65e20c1d7666ccc22c63804c9de7b92512e9587"
    },
    {
     "id": "jujur3",
@@ -119,7 +119,7 @@
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "287908bf9e0e9da56282479740fd3222419c3c7acd9273d5aa294f2ca1d78bbb"
+  "sha256": "e94c5f3ad7c364f2a08b11a03a06ae7c767cfe8242b22aaf696bf826b09756e8"
  },
  "tema": {
   "fail": [
