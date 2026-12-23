@@ -2752,3 +2752,12 @@ with its one miss; a test ties it to the newest run. The limits card adds that t
 **Not told in the film.** In one of the five planned requests the guest asked before the decision and did not hear it afterwards
 (`evidence/live/20261223-rerun20-outcomes.json`, lr-07).
 **Undo.** Restore `video/`, `scripts/video-test-line.py` and the two tests from the commit before this one.
+
+## D159. The README, form and site link the eighth cut (23 December 2026)
+Menindih: D122.
+
+**Context.** The eighth cut (3:18.6, D158) is uploaded unlisted at https://youtu.be/k-1_duaHwZA (oEmbed 200). The README header, its
+thumbnail link, the form table and `kit.config.json` still pointed at the fourth cut, which quotes older runs.
+**Decision.** All four link the eighth cut and the README label says 3 min 19 s. The fourth cut stays unlisted and is linked from
+nowhere. The site reads the link from `kit.config.json`, so the live page changes with the next deploy, not with this commit.
+**Undo.** Put https://youtu.be/VI-k20uzGm8 and «3 min 28 s» back in those four places.

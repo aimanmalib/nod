@@ -6,13 +6,14 @@ product (v1.0.16), the Kipps dashboard (URLs masked), a diagram in `docs/img`, a
 from the sessions of 23 December (chat pane only: no number, no name, no link; crops in `video/chat.json`). The label on each
 chat gives the date of its run, and says that the hotel, guests and bookings are fictional.
 
-This cut is the eighth version ([D158](../02-DECISIONS.md)), the one to upload. The dashboard part is labelled «UI», the server part
+This cut is the eighth version ([D158](../02-DECISIONS.md)). The dashboard part is labelled «UI», the server part
 «Backend». The narration is the same recording as before; seven lines are cut out of longer ones (`scripts/video-trim-line.py`), and no
 pause reaches 3 seconds. From 1:57.5 to 2:19.1 two other voices are heard: the Kipps voice agent, recorded during the browser call of 23
 December, and the recorded test voice that was the manager's microphone (`video/panggilan.json`, `scripts/video-call-audio.py`). They
 are sounds of that scene, not narration. The card says the manager is a recorded voice and that pauses are shortened.
 
-The version on YouTube, linked from the README, the form and the site, is still the fourth: https://youtu.be/VI-k20uzGm8 (3:28).
+This is the version on YouTube, linked from the README, the form and the site: https://youtu.be/k-1_duaHwZA (unlisted,
+[D159](../02-DECISIONS.md)).
 
 | Starts | Screen | Narration | Proof |
 |---|---|---|---|
