@@ -18,8 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 - README, form, limits, site and slides quote the run of 23 December instead of the one of 22 December (D156).
 - README, limits, judge guide, site and slides cite the call of 23 December instead of the web test call of 22 December (D155).
-- The demo video has a seventh cut, 3:04.1, not uploaded yet: it opens on the WhatsApp session of 23 December, with the approval told and the
-  rating saved (D154).
+- The demo video has an eighth cut, 3:18.6, not uploaded yet. It opens on the WhatsApp session of 23 December (D154), plays the call from
+  the decision page with the Kipps voice agent's own voice, shows Hindi, Hinglish, Malay and Tamil chats of that day, and quotes 19 of 20 (D158).
 - The README screenshots and the video thumbnail are taken from v1.0.16.
 
 ### Fixed

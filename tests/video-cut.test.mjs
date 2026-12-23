@@ -72,38 +72,43 @@ test("the not-live card keeps the limits the evidence still records", () => {
   const ev = JSON.parse(readFileSync("evidence/live/20261221-w3e11-attempt.json", "utf8"));
   assert.match(ev.notice_by_template, /131042/);
   assert.match(film.teks.had_a, /131042/);
+  // An arrival is recorded under another name (20261223-alert-no-arrival.json is the try): then this line has to go.
+  const arrived = readdirSync("evidence/live").some((f) => /manager-alert/.test(f));
+  assert.equal(/alert to the manager did not arrive/.test(film.teks.had_b), !arrived);
   assert.doesNotMatch(tmpl, /purchase/);
   assert.ok(!script.baris.some((b) => /purchase/.test(b.sari)), "narration no longer claims what was not seen live");
 });
 
-test("the live-run card shows the run it names, with what went wrong", () => {
-  // The figure is spoken, so a newer run needs a new cut; until then the card keeps the date and the file of its own run (D156).
-  const name = film.teks.larian_e.match(/evidence\/live\/(\d{8}-rerun20\.json)/)[1];
-  assert.ok(film.teks.larian_e.startsWith(`${Number(name.slice(6, 8))} December`));
-  const run = JSON.parse(readFileSync(`evidence/live/${name}`, "utf8"));
-  const out = JSON.parse(readFileSync(`evidence/live/${name.replace(".json", "-outcomes.json")}`, "utf8")).totals;
+test("the live-run card shows the newest run of the 20 messages, with what went wrong", () => {
+  const read = (f) => JSON.parse(readFileSync(`evidence/live/${f}`, "utf8"));
+  const name = readdirSync("evidence/live").filter((f) => /^\d{8}-rerun20\.json$/.test(f)).sort().at(-1);
   const t = film.teks;
-  const first = (s) => Number(s.match(/\d+/)[0]);
+  assert.ok(t.larian_e.startsWith(`${Number(name.slice(6, 8))} December: evidence/live/${name}`));
+  const run = read(name);
+  const out = read(name.replace(".json", "-outcomes.json")).totals.planned_escalations;
+  const tamil = read(name.replace("rerun20", "tamil")).totals;
+  const nums = (s) => s.match(/\d+/g).map(Number);
   assert.equal(cardNumber("larian-n"), run.functions_correct);
   assert.equal(tweenTo("larian-n"), run.functions_correct);
   assert.match(tmpl, new RegExp(`id="larian-n">\\d+</span><span class="per">/ ${run.sent}</span>`));
   assert.equal(run.escalations.reached_manager, run.escalations.planned);
-  assert.equal(first(t.larian_a), run.escalations.reached_manager);
-  assert.equal(out.decided, 0);
-  assert.match(t.larian_a, /none was decided/);
-  assert.deepEqual(t.larian_b.match(/\d+/g).map(Number), [out.wrong_facts.length, out.asked_instead_of_acting.length]);
-  assert.equal(first(t.larian_c), out.not_handed_over.length);
-  assert.ok(t.larian_e.includes(`evidence/live/${name}`));
-  // The spoken figure is a recording: another score needs another line, not another card over the same voice.
-  assert.equal(run.functions_correct, 18);
-  assert.match(script.baris.find((b) => b.id === "larian3").sari, /^Eighteen of twenty/);
+  assert.equal(out.decided_in_time, out.planned);
+  assert.deepEqual(nums(t.larian_a), [out.planned, 5]);
+  assert.match(t.larian_a, /we played the manager/);
+  assert.deepEqual(nums(t.larian_b), [tamil.answered_in_tamil, tamil.planned]);
+  assert.equal(tamil.right_function_and_result, tamil.planned);
+  const missed = run.messages.filter((m) => !m.correct);
+  assert.equal(nums(t.larian_c)[0], missed.length);
+  assert.deepEqual(missed.map((m) => [m.lang, m.expect_fn, ...m.called]), [["ms", "request_action", "answer_lookup"]]);
+  assert.match(t.larian_c, /Malay checkout question.*lookup, not the request/);
+  // The figure is on the card only: the recorded line says no number.
+  assert.doesNotMatch(script.baris.find((b) => b.id === "larian4").sari, /\d|teen|twenty/);
 });
 
 test("the three stale frames of the fifth cut are gone", () => {
   assert.doesNotMatch(tmpl, /kipps-flow\.png/, "its picture says the flow cannot start");
   assert.ok(!script.baris.some((b) => /three of the five/.test(b.sari)));
-  const log = JSON.parse(readFileSync("video/chat.json", "utf8")).crops.find((c) => c.name === "k-call-log");
-  assert.ok(log.box[1] >= 373, "the crop starts below the platform's default first line");
+  assert.doesNotMatch(tmpl, /k-call-log/, "the older call log is no longer shown");
 });
 
 test("the rules file on screen is the file, line for line", () => {
@@ -131,23 +136,38 @@ test("every framed image carries its size", () => {
   for (const img of frames) assert.match(img, /width="\d+" height="\d+"/);
 });
 
-// The voice scenes: a real web test call, its recorded line, and what the server measured.
-test("the voice scenes show the web test call as recorded, and say that no phone rang", () => {
-  const ev = JSON.parse(readFileSync("evidence/voice/20261222-web-test.json", "utf8"));
+// The voice scenes: the browser call of 23 December, its recorded sound, and what the server measured.
+test("the voice scenes play the call that passed, and say who spoke and what was shortened", () => {
+  const file = "evidence/voice/20261223-browser-call.json";
+  const ev = JSON.parse(readFileSync(file, "utf8"));
   const clip = JSON.parse(readFileSync("evidence/voice/web-test-clip.json", "utf8"));
+  const list = JSON.parse(readFileSync("video/panggilan.json", "utf8"));
   const t = film.teks;
-  assert.equal(ev.passed, true);
-  assert.equal(t.panggil_e, "evidence/voice/20261222-web-test.json");
+  assert.ok(ev.passed && ev.decided_during_call && ev.ask.heard);
+  assert.equal(t.panggil_e, file);
   const called = ev.steps.find((s) => s.step === "function_called");
   const seconds = Math.round((Date.parse(called.at) - Date.parse(ev.call.from)) / 1000);
-  assert.match(t.panggil_l, new RegExp(`^${seconds} s into the call`));
-  assert.match(t.panggil_l, /script/, "the request was opened by a script, not by a guest");
-  assert.match(t.panggil_a, /Web test call/);
+  assert.match(t.panggil_l, new RegExp(`^${seconds} s into the call .* asked in the chat and was told`));
+  assert.match(t.panggil_a, /^Browser call from the decision page/);
   assert.match(t.panggil_b, /recorded test voice/);
-  assert.equal(t.panggil_s, clip.text);
+  assert.match(t.panggil_c, /Pauses .* shortened/);
+  // Each caption is a line of the transcript, by the one who said it.
+  const plain = (x) => x.toLowerCase().replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
+  const said = (rows, who) => plain(rows.filter((r) => r.who === who).map((r) => r.text).join(" "));
+  const lines = list.parts.flatMap((p) => p.lines.map((l) => ({ who: p.who, text: l.text })));
+  for (const who of ["agent", "manager"]) assert.equal(said(lines, who), said(ev.transcript, who), who);
+  assert.equal(lines.find((l) => l.who === "manager").text, clip.text);
+  const shown = [...tmpl.matchAll(/<div id="cap-panggil-\d+"[^>]*data-start="([\d.]+)" data-duration="([\d.]+)"[^>]*><span>([^<]*)<\/span>/g)];
+  const label = { agent: "Kipps voice agent", manager: "Manager (test voice)" };
+  assert.deepEqual(shown.map((m) => m[3]), lines.map((l) => `${label[l.who]}: ${l.text}`));
+  const sound = tmpl.match(/<audio id="bunyi-panggil"[^>]*src="work\/suara\/([\w-]+)\.mp3" data-start="([\d.]+)" data-duration="([\d.]+)"/);
+  assert.equal(sound[1], list.out);
+  const from = Number(sound[2]);
+  for (const m of shown) assert.ok(Number(m[1]) >= from && Number(m[1]) + Number(m[2]) <= from + Number(sound[3]) + 0.01, m[3]);
+  // «APPROVED» appears after the manager's line, not before it.
+  const yes = Number(tmpl.match(/tl\.set\("#satuya-2",\{opacity:1\},([\d.]+)\)/)[1]);
+  const manager = shown.find((m) => m[3].startsWith(label.manager));
+  assert.ok(yes >= Number(manager[1]) + Number(manager[2]));
   assert.ok(!script.baris.some((b) => b.sari.includes(clip.text)), "the manager's line is not the narrator's");
-  assert.match(tmpl, /<audio id="bunyi-panggil"[^>]*src="work\/suara\/panggil\.mp3"/);
-  const log = tmpl.match(/<div id="s-suara3"[\s\S]*?<img src="work\/ui\/([\w-]+)\.png"/)[1];
-  assert.equal(log, "k-call-log");
   assert.match(script.baris.find((b) => b.id === "suara3").sari, /No phone has rung/);
 });

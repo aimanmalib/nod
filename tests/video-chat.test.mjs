@@ -35,18 +35,16 @@ test("each crop is a box below the chat header row", () => {
   for (const c of chat.crops) {
     const [l, t, r, b] = c.box;
     assert.ok(Number.isInteger(l) && l >= 0 && r > l && b > t, c.name);
-    // Second-run frames are full WhatsApp Web captures: the crop starts below the header that holds the bot number.
     // On the 23 December frames the blurred header ends at 64 px. Eleventh-try frames were captured as the chat pane or one dialog only, with numbers and links masked.
-    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+|d2-[a-z]+|f3b-[a-z0-9-]+)\.png$/);
-    if (c.frame.startsWith("lr-")) assert.ok(t >= 192, `${c.name} starts inside the header, which holds the bot number`);
-    if (/^d2-(minta|berita)/.test(c.frame)) assert.ok(t >= 64 && l >= 526, `${c.name} shows the header or the tester's chat list`);
+    assert.match(c.frame, /^(w3e11-[a-z]+|d2-[a-z]+|e-[a-z0-9-]+|f-[a-z0-9-]+)\.png$/);
+    const k = /^(d2-(minta|berita)|e-chat-)/.test(c.frame) ? 1 : c.frame.startsWith("f-") ? 2 : 0; // the f- frames are 2x captures
+    if (k) assert.ok(t >= 64 * k && l >= 526 * k, `${c.name} shows the header or the tester's chat list`);
   }
 });
 
 // Seconds in which a real chat crop is the frame on top: from its scene start (or fade-in) to the next frame's fade-in.
 const FADE = /tl\.fromTo\("#([\w-]+)",\{opacity:0\},\{opacity:1[^}]*\},([\d.]+)\)/g;
 const fadeAt = Object.fromEntries([...tmpl.matchAll(FADE)].map((m) => [m[1], Number(m[2])]));
-const runOf = (frame) => (frame.startsWith("lr-") ? "ulang" : "langsung");
 const chatWindows = () => {
   const out = [];
   for (const m of tmpl.matchAll(/<div id="s-[\w-]+" class="clip scene[^"]*" data-start="([\d.]+)" data-duration="([\d.]+)"[^>]*>([\s\S]*?)(?=<div id="s-|<div id="tanda-)/g)) {
@@ -58,7 +56,7 @@ const chatWindows = () => {
       if (!/work\/ui\/wa-/.test(f.src)) return;
       const from = fadeAt[f.id] ?? start;
       const to = i + 1 < frames.length ? fadeAt[frames[i + 1].id] ?? end : end;
-      out.push({ from, to, run: runOf(chat.crops.find((c) => f.src.endsWith(`/${c.name}.png`)).frame) });
+      out.push({ from, to });
     });
   }
   return out;
@@ -67,35 +65,21 @@ const badges = (key) =>
   [...tmpl.matchAll(/<div id="([\w-]+)" class="clip tanda[^"]*" data-start="([\d.]+)" data-duration="([\d.]+)"[^>]*>\{\{(\w+)\}\}<\/div>/g)]
     .filter((m) => m[4] === key)
     .map((m) => [Number(m[2]), Number(m[2]) + Number(m[3])]);
-const near = (a, b) => Math.abs(a - b) < 0.011;
 
-test("each run's badge is up exactly while that run's chat is on screen", () => {
+test("the live badge is up whenever a real chat is on screen, with the date of its crops", () => {
   const windows = chatWindows();
   assert.ok(windows.length >= 3);
-  // Back-to-back crops of the same run count as one stretch of real chat.
-  const stretches = (of) => windows.filter((w) => w.run === of).sort((x, y) => x.from - y.from).reduce((acc, w) => {
-    const last = acc.at(-1);
-    if (last && near(last[1], w.from)) last[1] = w.to;
-    else acc.push([w.from, w.to]);
-    return acc;
-  }, []);
-  const real = stretches("ulang");
-  const shown = badges("ulang");
-  assert.equal(shown.length, real.length);
-  for (const [a, b] of real) assert.ok(shown.some(([s, e]) => near(s, a) && near(e, b)), `chat ${a}-${b} has no real-chat badge of its own`);
-  // The live badge also covers that session's decision page, so it only has to cover its chat. Its date is the crops' date.
   const texts = JSON.parse(readFileSync("video/filem.json", "utf8")).teks;
-  const live = chat.crops.filter((c) => c.name.startsWith("wa-") && runOf(c.frame) === "langsung");
+  const live = chat.crops.filter((c) => c.name.startsWith("wa-"));
   const dates = new Set(live.map((c) => c.shows.match(/\((\d+) Dec\)/)[1]));
   assert.deepEqual([...dates], [texts.langsung.match(/(\d+) December/)[1]]);
   const run = badges("langsung");
-  for (const [a, b] of stretches("langsung")) assert.ok(run.some(([s, e]) => s <= a + 0.011 && e >= b - 0.011), `chat ${a}-${b} has no live badge`);
+  for (const w of windows) assert.ok(run.some(([s, e]) => s <= w.from + 0.011 && e >= w.to - 0.011), `chat ${w.from}-${w.to} has no live badge`);
 });
 
-test("no demo-site replay shot shares a scene with a real chat, and the name card does not say 'real chat'", () => {
+test("no demo-site replay shot shares a scene with a real chat", () => {
   for (const m of tmpl.matchAll(/<div id="s-[\w-]+" class="clip scene[^"]*"[^>]*>([\s\S]*?)(?=<div id="s-|<div id="tanda-)/g))
     if (/work\/ui\/wa-/.test(m[1])) assert.doesNotMatch(m[1], /work\/ui\/try-/);
-  assert.doesNotMatch(tmpl, /class="halus">\{\{ulang\}\}/);
 });
 
 // The 21 Dec captures masked the decision link as a Malay placeholder, which a crop had to redraw; the 23 Dec ones blur it.

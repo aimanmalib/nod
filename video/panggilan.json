@@ -1,0 +1,14 @@
+{
+ "_nota": "The call heard in the voice scene: the browser call of 23 December (evidence/voice/20261223-browser-call.json). agent = seconds cut from the tester's recording of the Kipps voice agent (kept outside git with the frames); manager = the recorded test line that was played into the browser as the microphone (evidence/voice/web-test-clip.json, a stock voice), put back where the recording is silent. Only silences between the lines are shortened (gap = seconds left before a part). lines = captions, at seconds of the source. Run: python3 scripts/video-call-audio.py <frames dir> <video dir>.",
+ "source": "e-suara-1.ogg",
+ "sha256": "447efaeac468b9f380542818d2f321feda48f271320ff279906cad9dcbe9ade7",
+ "out": "panggilan",
+ "lufs": -14,
+ "parts": [
+  {"who": "agent", "from": 1.15, "to": 4.65, "gap": 0, "lines": [{"at": 1.15, "text": "Hello, this is Nod from the front desk."}]},
+  {"who": "agent", "from": 6.1, "to": 9.15, "gap": 0.3, "lines": [{"at": 6.1, "text": "The guest in room 101 asks:"}]},
+  {"who": "agent", "from": 9.5, "to": 15.65, "gap": 0.2, "lines": [{"at": 9.5, "text": "Late checkout at 15:00 tomorrow."}, {"at": 11.8, "text": "Do you approve it, decline it, or take it over?"}]},
+  {"who": "manager", "gap": 0.5, "lines": [{"at": 0, "text": "Yes. Approve it, please."}]},
+  {"who": "agent", "from": 19.9, "to": 25.47, "gap": 0.6, "lines": [{"at": 19.9, "text": "Thank you. Recorded: approve."}, {"at": 23.15, "text": "Nod tells the guest now."}]}
+ ]
+}

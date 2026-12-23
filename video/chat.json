@@ -1,244 +1,243 @@
 {
-  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a, wa-b, wa-f) and the eleventh try at one full escalation (21 Dec 2026, k-contact-after and k-131042); k-call-* = the voice test of 22 Dec in the Kipps dashboard; wa-g, wa-m, wa-n, wa-r, k-ask and k-yes = the session of 23 Dec. Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 and 23 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; size + sha256 = the frame the box was measured on: later runs reuse frame names, and the crop script stops when the file is another one or a box leaves it; scale enlarges 1x captures. relabel = a masked span redrawn in English (none at present); blurred = what the capture blurred. Run: python3 scripts/video-chat-crop.py <frames dir> [font.ttf].",
-  "out": "video/work/ui",
-  "crops": [
-    {
-      "name": "wa-a",
-      "frame": "lr-05.png",
-      "box": [
-        514,
-        935,
-        1480,
-        1320
-      ],
-      "shows": "lr-03 Hindi breakfast question and answer",
-      "size": [
-        1500,
-        2490
-      ],
-      "sha256": "7fa36c435e5877b7fb530b987923c62ca795da646ebfdd706ac91e6915cc0380"
-    },
-    {
-      "name": "wa-b",
-      "frame": "lr-05.png",
-      "box": [
-        514,
-        1830,
-        1480,
-        2202
-      ],
-      "shows": "lr-05 Malay late checkout settled",
-      "size": [
-        1500,
-        2490
-      ],
-      "sha256": "7fa36c435e5877b7fb530b987923c62ca795da646ebfdd706ac91e6915cc0380"
-    },
-    {
-      "name": "wa-f",
-      "frame": "lr-12.png",
-      "box": [
-        514,
-        235,
-        1480,
-        800
-      ],
-      "shows": "lr-09 Hinglish compensation request: the duty manager has been asked",
-      "size": [
-        1500,
-        2490
-      ],
-      "sha256": "49e0316d86469620f449eb54657cd45dce91225dd48e977e79a58ce2daf2610c"
-    },
-    {
-      "name": "k-contact-after",
-      "frame": "w3e11-contacts.png",
-      "box": [
-        512,
-        390,
-        1092,
-        780
-      ],
-      "scale": 2,
-      "shows": "the tester's Kipps contact after the try: tags and custom fields, stage closed (21 Dec)",
-      "size": [
-        1600,
-        1000
-      ],
-      "sha256": "f5a77c004c5dc1bf8a1c1a66df67c786da94c0aeea8860dc29055294f19dcac4"
-    },
-    {
-      "name": "k-131042",
-      "frame": "w3e11-diberitahu.png",
-      "box": [
-        412,
-        500,
-        808,
-        645
-      ],
-      "scale": 2.5,
-      "shows": "Kipps inbox message details: template delivery failed, Meta error 131042 (21 Dec)",
-      "autocontrast": true,
-      "size": [
-        1024,
-        678
-      ],
-      "sha256": "60b7bbd1e16c7b56cec468bf0b029d880848052b4ebc39b9add8dd1bc05e167a"
-    },
-    {
-      "name": "k-call-wait",
-      "frame": "f3b-call-11s.png",
-      "box": [
-        10,
-        730,
-        246,
-        886
-      ],
-      "scale": 4,
-      "shows": "Kipps web test call, 11 s in: timer running, nobody speaking (22 Dec)",
-      "size": [
-        1440,
-        900
-      ],
-      "sha256": "363c613a792e724c5cdf8776ad8ce9fcc4e27d91553db224b8a07175ad091d8a"
-    },
-    {
-      "name": "k-call-speak",
-      "frame": "f3b-call-15s.png",
-      "box": [
-        10,
-        730,
-        246,
-        886
-      ],
-      "scale": 4,
-      "shows": "the same call at 15 s, while the manager's recorded line plays (22 Dec)",
-      "size": [
-        1440,
-        900
-      ],
-      "sha256": "c4ebb138cd20c078b59a6353e5474017b434d70825adca2c65c3a9c3157be2bd"
-    },
-    {
-      "name": "k-call-log",
-      "frame": "f3b-log.png",
-      "box": [
-        140,
-        373,
-        900,
-        650
-      ],
-      "scale": 2.25,
-      "shows": "Kipps call log of that call: the spoken approval, voice_decision with outcome approved, the reply (22 Dec)",
-      "size": [
-        1600,
-        1000
-      ],
-      "sha256": "157c63c00c1d550e4fe94efd26fe82beec210156b8a6bc0e1706f93843f1e8f1"
-    },
-    {
-      "name": "wa-g",
-      "frame": "d2-minta.png",
-      "box": [
-        1150,
-        318,
-        1476,
-        356
-      ],
-      "scale": 3,
-      "shows": "the guest asks to check out at 15:00 tomorrow (23 Dec)",
-      "size": [
-        1536,
-        599
-      ],
-      "sha256": "61616956991b8d9e9d4920de1a798bd00e4d9568a5bd50847936a2b70e705c47"
-    },
-    {
-      "name": "wa-m",
-      "frame": "d2-minta.png",
-      "box": [
-        580,
-        318,
-        1476,
-        514
-      ],
-      "scale": 2,
-      "shows": "the same question, the duty manager has been asked, the decision link blurred (23 Dec)",
-      "blurred": "link",
-      "size": [
-        1536,
-        599
-      ],
-      "sha256": "61616956991b8d9e9d4920de1a798bd00e4d9568a5bd50847936a2b70e705c47"
-    },
-    {
-      "name": "k-ask",
-      "frame": "d2-kad.png",
-      "box": [
-        640,
-        95,
-        1262,
-        745
-      ],
-      "scale": 2,
-      "shows": "decision page from that link: what the guest wrote, what was tried, the rule (23 Dec)",
-      "size": [
-        1920,
-        749
-      ],
-      "sha256": "4ec0cf140a7f30a984abc7be86271ed73dca20d0be4e775ad5a7461a43c62b5e"
-    },
-    {
-      "name": "k-yes",
-      "frame": "d2-lulus.png",
-      "box": [
-        640,
-        120,
-        1262,
-        620
-      ],
-      "scale": 2,
-      "shows": "the same page after Approve: suggestion, APPROVED, what the guest is told (23 Dec)",
-      "size": [
-        1920,
-        749
-      ],
-      "sha256": "93a0ac41b96aad0e0307372df78446e1cc1d784481335aa1e950cb0beb80e804"
-    },
-    {
-      "name": "wa-n",
-      "frame": "d2-berita.png",
-      "box": [
-        580,
-        185,
-        1476,
-        514
-      ],
-      "scale": 2,
-      "shows": "the same chat: the guest asks for news, hears the approval, is asked for a rating; decision link blurred (23 Dec)",
-      "blurred": "link",
-      "size": [
-        1536,
-        599
-      ],
-      "sha256": "917334769a2c56680922c2deced016756c810b78296c3fa32d21c8691cbcf3af"
-    },
-    {
-      "name": "wa-r",
-      "frame": "d2-berita.png",
-      "box": [
-        580,
-        438,
-        1080,
-        518
-      ],
-      "scale": 2.6,
-      "shows": "the agent tells the guest the approval and asks for a rating (23 Dec)",
-      "size": [
-        1536,
-        599
-      ],
-      "sha256": "917334769a2c56680922c2deced016756c810b78296c3fa32d21c8691cbcf3af"
-    }
-  ]
+ "_nota": "Crops of real WhatsApp, Kipps and Nod captures from the live runs, for the video: the eleventh try at one full escalation (21 Dec 2026, k-contact-after and k-131042); everything else = the sessions of 23 Dec: wa-g, wa-m, wa-n, wa-r, k-ask and k-yes = the first minutes, k-page-* and wa-u = the call from the decision page, wa-h and wa-t = the run of the 20 messages and its Tamil ones. Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 and 23 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; size + sha256 = the frame the box was measured on: later runs reuse frame names, and the crop script stops when the file is another one or a box leaves it; scale enlarges 1x captures. relabel = a masked span redrawn in English (none at present); blurred = what the capture blurred. Run: python3 scripts/video-chat-crop.py <frames dir> [font.ttf].",
+ "out": "video/work/ui",
+ "crops": [
+  {
+   "name": "k-contact-after",
+   "frame": "w3e11-contacts.png",
+   "box": [
+    512,
+    390,
+    1092,
+    780
+   ],
+   "scale": 2,
+   "shows": "the tester's Kipps contact after the try: tags and custom fields, stage closed (21 Dec)",
+   "size": [
+    1600,
+    1000
+   ],
+   "sha256": "f5a77c004c5dc1bf8a1c1a66df67c786da94c0aeea8860dc29055294f19dcac4"
+  },
+  {
+   "name": "k-131042",
+   "frame": "w3e11-diberitahu.png",
+   "box": [
+    412,
+    500,
+    808,
+    645
+   ],
+   "scale": 2.5,
+   "shows": "Kipps inbox message details: template delivery failed, Meta error 131042 (21 Dec)",
+   "autocontrast": true,
+   "size": [
+    1024,
+    678
+   ],
+   "sha256": "60b7bbd1e16c7b56cec468bf0b029d880848052b4ebc39b9add8dd1bc05e167a"
+  },
+  {
+   "name": "wa-g",
+   "frame": "d2-minta.png",
+   "box": [
+    1150,
+    318,
+    1476,
+    356
+   ],
+   "scale": 3,
+   "shows": "the guest asks to check out at 15:00 tomorrow (23 Dec)",
+   "size": [
+    1536,
+    599
+   ],
+   "sha256": "61616956991b8d9e9d4920de1a798bd00e4d9568a5bd50847936a2b70e705c47"
+  },
+  {
+   "name": "wa-m",
+   "frame": "d2-minta.png",
+   "box": [
+    580,
+    318,
+    1476,
+    514
+   ],
+   "scale": 2,
+   "shows": "the same question, the duty manager has been asked, the decision link blurred (23 Dec)",
+   "blurred": "link",
+   "size": [
+    1536,
+    599
+   ],
+   "sha256": "61616956991b8d9e9d4920de1a798bd00e4d9568a5bd50847936a2b70e705c47"
+  },
+  {
+   "name": "k-ask",
+   "frame": "d2-kad.png",
+   "box": [
+    640,
+    95,
+    1262,
+    745
+   ],
+   "scale": 2,
+   "shows": "decision page from that link: what the guest wrote, what was tried, the rule (23 Dec)",
+   "size": [
+    1920,
+    749
+   ],
+   "sha256": "4ec0cf140a7f30a984abc7be86271ed73dca20d0be4e775ad5a7461a43c62b5e"
+  },
+  {
+   "name": "k-yes",
+   "frame": "d2-lulus.png",
+   "box": [
+    640,
+    120,
+    1262,
+    620
+   ],
+   "scale": 2,
+   "shows": "the same page after Approve: suggestion, APPROVED, what the guest is told (23 Dec)",
+   "size": [
+    1920,
+    749
+   ],
+   "sha256": "93a0ac41b96aad0e0307372df78446e1cc1d784481335aa1e950cb0beb80e804"
+  },
+  {
+   "name": "wa-n",
+   "frame": "d2-berita.png",
+   "box": [
+    580,
+    185,
+    1476,
+    514
+   ],
+   "scale": 2,
+   "shows": "the same chat: the guest asks for news, hears the approval, is asked for a rating; decision link blurred (23 Dec)",
+   "blurred": "link",
+   "size": [
+    1536,
+    599
+   ],
+   "sha256": "917334769a2c56680922c2deced016756c810b78296c3fa32d21c8691cbcf3af"
+  },
+  {
+   "name": "wa-r",
+   "frame": "d2-berita.png",
+   "box": [
+    580,
+    438,
+    1080,
+    518
+   ],
+   "scale": 2.6,
+   "shows": "the agent tells the guest the approval and asks for a rating (23 Dec)",
+   "size": [
+    1536,
+    599
+   ],
+   "sha256": "917334769a2c56680922c2deced016756c810b78296c3fa32d21c8691cbcf3af"
+  },
+  {
+   "name": "wa-h",
+   "frame": "f-lr-05.png",
+   "box": [
+    1160,
+    414,
+    2952,
+    1028
+   ],
+   "shows": "one chat: a Hindi breakfast question, a Hinglish room move settled by the rules, a Malay checkout question, each answered in its own language (23 Dec)",
+   "size": [
+    3072,
+    1198
+   ],
+   "sha256": "46b31a0b29fe99b3367456579830c16f0fa8073ebb4515cbfc82b27248ffb384"
+  },
+  {
+   "name": "wa-t",
+   "frame": "f-ta-02.png",
+   "box": [
+    1163,
+    248,
+    2952,
+    738
+   ],
+   "shows": "a Tamil late checkout, answered in Tamil: the duty manager has been asked, the decision link blurred (23 Dec)",
+   "blurred": "link",
+   "size": [
+    3072,
+    1198
+   ],
+   "sha256": "168e04e1df50dc6eda00222c6d3ac30fa8dbb068d52dca66bdc4619db8d17440"
+  },
+  {
+   "name": "k-page-ask",
+   "frame": "e-01-kad.png",
+   "box": [
+    0,
+    190,
+    1082,
+    800
+   ],
+   "shows": "decision page of the browser call: room 101, what the guest wrote (23 Dec)",
+   "size": [
+    1082,
+    2202
+   ],
+   "sha256": "fd10366608bd8c419300b8ddaa029156bedce58e9eb877e99ef2624dcede9220"
+  },
+  {
+   "name": "k-page-call",
+   "frame": "e-02-panggilan.png",
+   "box": [
+    0,
+    1450,
+    1082,
+    2202
+   ],
+   "shows": "the same page during the call: «Answer by voice» and the Kipps call widget (23 Dec)",
+   "size": [
+    1082,
+    2202
+   ],
+   "sha256": "dd8e7d3ad3db30a0fe7b40306ab9055d39a2cd30a0b4a4ef5490588ca1b02870"
+  },
+  {
+   "name": "k-page-yes",
+   "frame": "e-03-keputusan.png",
+   "box": [
+    0,
+    680,
+    1082,
+    1570
+   ],
+   "shows": "the same page after the spoken answer: APPROVED, «Decided by you on the call», what the guest is told (23 Dec)",
+   "size": [
+    1082,
+    2202
+   ],
+   "sha256": "5a7dd4de36c5d95cfa54af1a55f5e1d00aab7c8f0ab7c0ff3a237fa3ef204c33"
+  },
+  {
+   "name": "wa-u",
+   "frame": "e-chat-berita.png",
+   "box": [
+    580,
+    396,
+    1476,
+    514
+   ],
+   "scale": 2,
+   "shows": "the guest asks for news after the call and hears the approval (23 Dec)",
+   "size": [
+    1536,
+    599
+   ],
+   "sha256": "afb27429d3c630364ecb34bdd53fc4bffb92c12bf8a034f5c078d725688a051b"
+  }
+ ]
 }

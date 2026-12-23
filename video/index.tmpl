@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- SOURCE (index.tmpl, method v2, video v7). index.html is generated: the video engine (pakej video bina). Look tokens = the deck's tokens. -->
+<!-- SOURCE (index.tmpl, method v2, video v8). index.html is generated: the video engine (pakej video bina). Look tokens = the deck's tokens. -->
 <!-- Every frame is a real screen: the hosted product (scripts/video-shots.mjs), the Kipps dashboard (evidence/kipps-apply, URLs masked) and docs/img diagrams. -->
 <html lang="en">
   <head>
@@ -24,9 +24,7 @@
       .chat { top: 50%; }
       .chat img { height: 800px; } /* real WhatsApp chat crops (video/chat.json), no browser bar; clears the label above */
       .diagram img { height: 900px; }
-      .diagram .bar, .wide .bar { display: none; }
-      .wide img { width: 1780px; }
-      .wide { padding: 24px; }
+      .diagram .bar { display: none; }
       .logo { width: 120px; height: 120px; margin-bottom: 36px; }
       .tajuk { font: 900 168px/1 var(--fon-paparan); letter-spacing: -0.03em; color: var(--malam); }
       .slogan { font: 600 54px/1.18 var(--fon-paparan); color: var(--malam); margin-top: 28px; max-width: 1400px; }
@@ -126,56 +124,62 @@
         <div id="s-semak" class="clip scene dark" data-start="100.06" data-duration="11.88" data-track-index="1" data-track-kind="graphics">
         <img id="semak-0" class="shot" src="work/ui/home-must-followups.png" alt="" style="opacity:1;transform-origin:60% 25%" />
         </div>
-        <div id="s-satuya" class="clip scene card panggil" data-start="111.94" data-duration="8.13" data-track-index="1" data-track-kind="graphics">
+        <div id="s-satuya" class="clip scene card panggil" data-start="111.94" data-duration="27.6" data-track-index="1" data-track-kind="graphics">
           <div class="slogan">{{panggil_t}}</div>
-          <ul id="satuya-f" class="fakta"><li>{{panggil_a}}</li><li>{{panggil_b}}</li></ul><div class="url kecil">{{panggil_e}}</div>
-          <img class="tepi lebar" src="work/ui/k-call-wait.png" alt="" />
-          <img id="satuya-1" class="tepi lebar" src="work/ui/k-call-speak.png" alt="" style="opacity:0" />
+          <ul id="satuya-f" class="fakta"><li>{{panggil_a}}</li><li>{{panggil_b}}</li><li>{{panggil_c}}</li></ul><div class="url kecil">{{panggil_e}}</div>
+          <img class="tepi lebar" src="work/ui/k-page-ask.png" alt="" />
+          <img id="satuya-1" class="tepi lebar" src="work/ui/k-page-call.png" alt="" style="opacity:0" />
+          <img id="satuya-2" class="tepi lebar" src="work/ui/k-page-yes.png" alt="" style="opacity:0" />
         </div>
-        <div id="s-suara3" class="clip scene dark" data-start="120.07" data-duration="5.33" data-track-index="1" data-track-kind="graphics">
-        <div id="suara3-0" class="frame wide" style="opacity:1;transform-origin:50% 50%"><div class="bar"><i></i><i></i><i></i></div><img src="work/ui/k-call-log.png" width="1710" height="623" alt="" /></div>
+        <div id="s-suara3" class="clip scene dark" data-start="139.54" data-duration="5.6" data-track-index="1" data-track-kind="graphics">
+        <div id="suara3-0" class="frame chat luas" style="opacity:1;transform-origin:50% 50%"><img src="work/ui/wa-u.png" width="1640" height="216" alt="" /></div>
         </div>
-        <div id="s-buka" class="clip scene dark" data-start="125.4" data-duration="13.57" data-track-index="1" data-track-kind="graphics">
-        <div id="buka-0" class="frame chat pendek" style="opacity:1;transform-origin:50% 50%"><img src="work/ui/wa-a.png" width="966" height="385" alt="" /></div>
-        <div id="buka-1" class="frame chat pendek" style="opacity:0;transform-origin:50% 50%"><img src="work/ui/wa-f.png" width="966" height="565" alt="" /></div>
-        <div id="buka-2" class="frame chat pendek" style="opacity:0;transform-origin:50% 50%"><img src="work/ui/wa-b.png" width="966" height="372" alt="" /></div>
+        <div id="s-bahasa2" class="clip scene dark" data-start="145.14" data-duration="8.5" data-track-index="1" data-track-kind="graphics">
+        <div id="bahasa2-0" class="frame chat luas" style="opacity:1;transform-origin:50% 50%"><img src="work/ui/wa-h.png" width="1640" height="562" alt="" /></div>
+        <div id="bahasa2-1" class="frame chat luas" style="opacity:0;transform-origin:50% 50%"><img src="work/ui/wa-t.png" width="1640" height="449" alt="" /></div>
         </div>
-        <div id="s-suite" class="clip scene card" data-start="138.97" data-duration="10.13" data-track-index="1" data-track-kind="graphics">
+        <div id="s-suite" class="clip scene card" data-start="153.64" data-duration="10.13" data-track-index="1" data-track-kind="graphics">
           <div class="besar"><span id="suite-n">47</span><span class="per">/ 47</span></div><div id="suite-l" class="slogan">offline guest scenarios pass</div><div id="suite-lang" class="langs"><span>English</span><span>हिन्दी</span><span>Hinglish</span><span>Melayu</span><span>தமிழ்</span></div><div id="suite-e" class="url">17 of 17 that must reach a manager do</div>
         </div>
-        <div id="s-larian3" class="clip scene card" data-start="149.1" data-duration="5.7" data-track-index="1" data-track-kind="graphics">
-          <div class="besar"><span id="larian-n">18</span><span class="per">/ 20</span></div><div id="larian-l" class="slogan">{{larian_l}}</div>
+        <div id="s-larian4" class="clip scene card" data-start="163.77" data-duration="5.5" data-track-index="1" data-track-kind="graphics">
+          <div class="besar"><span id="larian-n">19</span><span class="per">/ 20</span></div><div id="larian-l" class="slogan">{{larian_l}}</div>
           <ul id="larian-f" class="fakta"><li>{{larian_a}}</li><li>{{larian_b}}</li><li>{{larian_c}}</li></ul><div id="larian-e" class="url kecil">{{larian_e}}</div>
         </div>
-        <div id="s-jujur3" class="clip scene card had" data-start="154.8" data-duration="5.2" data-track-index="1" data-track-kind="graphics">
+        <div id="s-jujur3" class="clip scene card had" data-start="169.27" data-duration="5.2" data-track-index="1" data-track-kind="graphics">
           <div id="had-t" class="slogan">{{had_tajuk}}</div>
           <ul id="had-f" class="fakta"><li>{{had_a}}</li><li>{{had_b}}</li><li>{{had_c}}</li></ul><div id="had-e" class="url kecil">{{had_e}}</div>
           <img id="had-k" class="tepi lebar" src="work/ui/k-131042.png" alt="" />
         </div>
-        <div id="s-wajib" class="clip scene dark" data-start="160.0" data-duration="8.69" data-track-index="1" data-track-kind="graphics">
+        <div id="s-wajib" class="clip scene dark" data-start="174.47" data-duration="8.69" data-track-index="1" data-track-kind="graphics">
         <img id="wajib-0" class="shot" src="work/ui/home-must.png" alt="" style="opacity:1;transform-origin:40% 20%" />
         </div>
-        <div id="s-juri" class="clip scene dark" data-start="168.69" data-duration="9.1" data-track-index="1" data-track-kind="graphics">
+        <div id="s-juri" class="clip scene dark" data-start="183.16" data-duration="9.1" data-track-index="1" data-track-kind="graphics">
         <img id="juri-0" class="shot" src="work/ui/try-0.png" alt="" style="opacity:1;transform-origin:35% 45%" />
         <img id="juri-1" class="shot" src="work/ui/try-a-card.png" alt="" style="opacity:0;transform-origin:25% 35%" />
         </div>
-        <div id="s-tutup" class="clip scene card" data-start="177.79" data-duration="6.29" data-track-index="1" data-track-kind="graphics">
+        <div id="s-tutup" class="clip scene card" data-start="192.26" data-duration="6.29" data-track-index="1" data-track-kind="graphics">
           <img class="logo" id="tutup-logo" src="work/ui/logo.svg" alt="" /><div id="tutup-tajuk" class="tajuk">{{tajuk}}</div><div id="tutup-url" class="url">{{url}}</div><div class="halus">{{acara}}</div>
         </div>
       <div id="tanda-hook" class="clip tanda" data-start="0" data-duration="6.6" data-track-index="5">{{langsung}}</div>
       <div id="tanda-langsung" class="clip tanda atas" data-start="11.88" data-duration="16.6" data-track-index="5">{{langsung}}</div>
       <div id="tanda-nilai" class="clip tanda tengah atas" data-start="97.45" data-duration="2.61" data-track-index="5">{{langsung}}</div>
-      <div id="tanda-panggil" class="clip tanda tengah atas" data-start="120.07" data-duration="5.33" data-track-index="5">{{panggil_l}}</div>
-      <div id="tanda-ulang" class="clip tanda atas" data-start="125.4" data-duration="13.57" data-track-index="5">{{ulang}}</div>
+      <div id="tanda-telefon" class="clip tanda atas" data-start="139.54" data-duration="14.1" data-track-index="5">{{langsung}}</div>
+      <div id="tanda-panggil" class="clip tanda tengah" data-start="139.54" data-duration="5.6" data-track-index="7">{{panggil_l}}</div>
       <div id="bab-ui" class="clip bab" data-start="40.93" data-duration="25.57" data-track-index="6">{{bab_ui}}</div>
       <div id="bab-backend" class="clip bab" data-start="66.5" data-duration="30.95" data-track-index="6">{{bab_backend}}</div>
       <div id="bab-backend-2" class="clip bab" data-start="100.06" data-duration="11.88" data-track-index="6">{{bab_backend}}</div>
       <div id="captions" data-track-kind="captions">
-        <div id="cap-panggil" class="clip cap" data-start="117.93" data-duration="1.9" data-track-index="30"><span>{{panggil_s}}</span></div>
+        <div id="cap-panggil-1" class="clip cap" data-start="117.54" data-duration="3.48" data-track-index="30"><span>Kipps voice agent: Hello, this is Nod from the front desk.</span></div>
+        <div id="cap-panggil-2" class="clip cap" data-start="121.34" data-duration="3.03" data-track-index="30"><span>Kipps voice agent: The guest in room 101 asks:</span></div>
+        <div id="cap-panggil-3" class="clip cap" data-start="124.59" data-duration="2.28" data-track-index="30"><span>Kipps voice agent: Late checkout at 15:00 tomorrow.</span></div>
+        <div id="cap-panggil-4" class="clip cap" data-start="126.89" data-duration="3.83" data-track-index="30"><span>Kipps voice agent: Do you approve it, decline it, or take it over?</span></div>
+        <div id="cap-panggil-5" class="clip cap" data-start="131.24" data-duration="1.7" data-track-index="30"><span>Manager (test voice): Yes. Approve it, please.</span></div>
+        <div id="cap-panggil-6" class="clip cap" data-start="133.56" data-duration="3.23" data-track-index="30"><span>Kipps voice agent: Thank you. Recorded: approve.</span></div>
+        <div id="cap-panggil-7" class="clip cap" data-start="136.81" data-duration="2.3" data-track-index="30"><span>Kipps voice agent: Nod tells the guest now.</span></div>
         <!--SARI-->
       </div>
-      <!-- Not narration: the manager's recorded line from the voice test (scripts/video-test-line.py) -->
-      <audio id="bunyi-panggil" class="clip" src="work/suara/panggil.mp3" data-start="117.92" data-duration="1.72" data-volume="1" data-track-index="21"></audio>
+      <!-- Not narration: the recorded browser call, video/panggilan.json (scripts/video-call-audio.py) -->
+      <audio id="bunyi-panggil" class="clip" src="work/suara/panggilan.mp3" data-start="117.54" data-duration="21.59" data-volume="1" data-track-index="21"></audio>
       <!--SUARA-->
     </div>
     <script>
@@ -218,25 +222,25 @@
       tl.to("#susul-0",{opacity:0,duration:0.3,ease:"power2.in"},97.6);
       tl.fromTo("#susul-1",{scale:1},{scale:1.03,duration:2.61,ease:"none"},97.45);
       tl.fromTo("#semak-0",{scale:1},{scale:1.1,duration:11.88,ease:"none"},100.06);
-      tl.fromTo("#buka-0",{scale:1},{scale:1.05,duration:6.6,ease:"none"},125.4);
-      tl.fromTo("#buka-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},131.5);
-      tl.to("#buka-0",{opacity:0,duration:0.3,ease:"power2.in"},131.65);
-      tl.fromTo("#buka-1",{scale:1},{scale:1.05,duration:4.2,ease:"none"},131.5);
-      tl.fromTo("#buka-2",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},135.2);
-      tl.to("#buka-1",{opacity:0,duration:0.3,ease:"power2.in"},135.35);
-      tl.fromTo("#buka-2",{scale:1},{scale:1.05,duration:3.77,ease:"none"},135.2);
-      tl.fromTo("#suite-n",{innerText:0},{innerText:47,duration:1.2,snap:{innerText:1},ease:"power2.out"},138.97);tl.fromTo("#suite-l",{opacity:0,y:20},{opacity:1,y:0,duration:0.5},138.97+0.6);tl.fromTo("#suite-lang span",{opacity:0,y:16},{opacity:1,y:0,duration:0.4,stagger:0.35},138.97+2.4);tl.fromTo("#suite-e",{opacity:0},{opacity:1,duration:0.4},138.97+6.2);
-      tl.fromTo("#larian-n",{innerText:0},{innerText:18,duration:0.8,snap:{innerText:1},ease:"power2.out"},149.1);tl.fromTo("#larian-l",{opacity:0,y:20},{opacity:1,y:0,duration:0.5},149.1+0.3);tl.fromTo("#larian-f li",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4,stagger:0.5},149.1+0.8);tl.fromTo("#larian-e",{opacity:0},{opacity:1,duration:0.4},149.1+2.2);
+      tl.fromTo("#suite-n",{innerText:0},{innerText:47,duration:1.2,snap:{innerText:1},ease:"power2.out"},153.64);tl.fromTo("#suite-l",{opacity:0,y:20},{opacity:1,y:0,duration:0.5},153.64+0.6);tl.fromTo("#suite-lang span",{opacity:0,y:16},{opacity:1,y:0,duration:0.4,stagger:0.35},153.64+2.4);tl.fromTo("#suite-e",{opacity:0},{opacity:1,duration:0.4},153.64+6.2);
+      tl.fromTo("#larian-n",{innerText:0},{innerText:19,duration:0.8,snap:{innerText:1},ease:"power2.out"},163.77);tl.fromTo("#larian-l",{opacity:0,y:20},{opacity:1,y:0,duration:0.5},163.77+0.3);tl.fromTo("#larian-f li",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4,stagger:0.5},163.77+0.8);tl.fromTo("#larian-e",{opacity:0},{opacity:1,duration:0.4},163.77+2.2);
       tl.fromTo("#satuya-f li",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4,stagger:0.7},111.94+0.5);
-      tl.set("#satuya-1",{opacity:1},117.92);
-      tl.fromTo("#suara3-0",{scale:1},{scale:1.03,duration:5.33,ease:"none"},120.07);
-      tl.fromTo("#had-t",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.5,ease:"power3.out"},154.8+0.1);tl.fromTo("#had-f li",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4,stagger:0.6},154.8+0.7);tl.fromTo("#had-k",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"expo.out"},154.8+1.2);tl.fromTo("#had-e",{opacity:0},{opacity:1,duration:0.4},154.8+2.6);
-      tl.fromTo("#wajib-0",{scale:1},{scale:1.08,duration:8.69,ease:"none"},160.0);
-      tl.fromTo("#juri-0",{scale:1},{scale:1.05,duration:3.8,ease:"none"},168.69);
-      tl.fromTo("#juri-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},171.99);
-      tl.to("#juri-0",{opacity:0,duration:0.3,ease:"power2.in"},172.14);
-      tl.fromTo("#juri-1",{scale:1},{scale:1.08,duration:5.8,ease:"none"},171.99);
-      tl.fromTo("#tutup-tajuk",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.5,ease:"power3.out"},177.79+0.1);tl.fromTo("#tutup-url",{opacity:0},{opacity:1,duration:0.3},177.79+0.7);
+      tl.set("#satuya-1",{opacity:1},117.54);
+      tl.fromTo("#satuya-1",{scale:1},{scale:1.03,duration:18,ease:"none"},117.54);
+      tl.set("#satuya-1",{opacity:0},135.54);
+      tl.set("#satuya-2",{opacity:1},135.54);
+      tl.fromTo("#suara3-0",{scale:1},{scale:1.03,duration:5.6,ease:"none"},139.54);
+      tl.fromTo("#bahasa2-0",{scale:1},{scale:1.03,duration:5.6,ease:"none"},145.14);
+      tl.fromTo("#bahasa2-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},150.34);
+      tl.to("#bahasa2-0",{opacity:0,duration:0.3,ease:"power2.in"},150.49);
+      tl.fromTo("#bahasa2-1",{scale:1},{scale:1.03,duration:3.3,ease:"none"},150.34);
+      tl.fromTo("#had-t",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.5,ease:"power3.out"},169.27+0.1);tl.fromTo("#had-f li",{opacity:0,x:-16},{opacity:1,x:0,duration:0.4,stagger:0.6},169.27+0.7);tl.fromTo("#had-k",{opacity:0,y:30},{opacity:1,y:0,duration:0.6,ease:"expo.out"},169.27+1.2);tl.fromTo("#had-e",{opacity:0},{opacity:1,duration:0.4},169.27+2.6);
+      tl.fromTo("#wajib-0",{scale:1},{scale:1.08,duration:8.69,ease:"none"},174.47);
+      tl.fromTo("#juri-0",{scale:1},{scale:1.05,duration:3.8,ease:"none"},183.16);
+      tl.fromTo("#juri-1",{opacity:0},{opacity:1,duration:0.45,ease:"power2.out"},186.46);
+      tl.to("#juri-0",{opacity:0,duration:0.3,ease:"power2.in"},186.61);
+      tl.fromTo("#juri-1",{scale:1},{scale:1.08,duration:5.8,ease:"none"},186.46);
+      tl.fromTo("#tutup-tajuk",{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0 0% 0 0)",duration:0.5,ease:"power3.out"},192.26+0.1);tl.fromTo("#tutup-url",{opacity:0},{opacity:1,duration:0.3},192.26+0.7);
       document.querySelectorAll(".cap span").forEach((s) => {
         const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
         tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);

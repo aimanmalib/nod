@@ -1,6 +1,6 @@
 {
- "_nota": "Film values (method v2, video v7): total length, start and end second of each voice line, caption limits, template text. Every scene has a voice line; the gap between two lines stays under 3 s. Rebuild with the video engine (pakej video bina).",
- "tempoh": 184.08,
+ "_nota": "Film values (method v2, video v8): total length, start and end second of each voice line, caption limits, template text. Every scene has a voice line; the gap between two lines stays under 3 s. Rebuild with the video engine (pakej video bina).",
+ "tempoh": 198.55,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -75,52 +75,50 @@
   },
   {
    "id": "suara3",
-   "mula": 120.67,
-   "tamat": 124.2
+   "mula": 140.44,
+   "tamat": 143.97
   },
   {
-   "id": "buka",
-   "mula": 125.7,
-   "tamat": 138.37
+   "id": "bahasa2",
+   "mula": 145.84,
+   "tamat": 151.53
   },
   {
    "id": "suite",
-   "mula": 139.27,
-   "tamat": 148.1
+   "mula": 153.94,
+   "tamat": 162.77
   },
   {
-   "id": "larian3",
-   "mula": 149.65,
-   "tamat": 152.97
+   "id": "larian4",
+   "mula": 165.17,
+   "tamat": 167.42
   },
   {
    "id": "jujur3",
-   "mula": 155.5,
-   "tamat": 157.88
+   "mula": 169.97,
+   "tamat": 172.35
   },
   {
    "id": "wajib",
-   "mula": 160.3,
-   "tamat": 168.19
+   "mula": 174.77,
+   "tamat": 182.66
   },
   {
    "id": "juri",
-   "mula": 168.99,
-   "tamat": 177.19
+   "mula": 183.46,
+   "tamat": 191.66
   },
   {
    "id": "tutup",
-   "mula": 178.09,
-   "tamat": 181.88
+   "mula": 192.56,
+   "tamat": 196.35
   }
  ],
  "teks": {
-  "panggil_s": "Yes. Approve it, please.",
   "tajuk": "Nod",
   "slogan": "A WhatsApp front desk for small hotels that asks the manager only for the one yes.",
   "url": "nod.sasateguh.com",
   "acara": "Kipps.AI Developer Hackathon Season 2 · Track 02 Support",
-  "ulang": "Real WhatsApp chat from the 19 December test run. The hotel, guests and bookings are fictional.",
   "fiksyen": "The hotel, guests and bookings in this video are fictional.",
   "label_ai": "",
   "langsung": "Live on WhatsApp, 23 December 2026. Fictional hotel, guest and booking.",
@@ -135,22 +133,23 @@
   "bukti_e": "Measured 23 December: evidence/live/20261223-judge-first-minutes.json",
   "had_tajuk": "Not live yet",
   "had_a": "Template messages are approved by Meta but refused on delivery (error 131042, a billing setting on the account)",
-  "had_b": "So the guest got the decision by writing again",
+  "had_b": "So the guest hears the decision by writing again; the WhatsApp alert to the manager did not arrive",
   "had_c": "No phone has rung for the manager's voice call",
   "had_e": "docs/LIMITS.md",
   "hook_a": "Who is allowed to say yes?",
   "hook_b": "A guest asks for something the hotel's rules leave to a person.",
   "panggil_t": "The manager's yes, by voice",
-  "panggil_a": "Web test call to the Kipps voice agent, 22 December 2026",
-  "panggil_b": "The manager's line is a recorded test voice, played into the browser",
-  "panggil_e": "evidence/voice/20261222-web-test.json",
-  "panggil_l": "18 s into the call the waiting request closed. A script had opened it; the booking is fictional.",
+  "panggil_a": "Browser call from the decision page to the Kipps voice agent, 23 December 2026",
+  "panggil_b": "The manager's line is a recorded test voice, played in as the microphone",
+  "panggil_e": "evidence/voice/20261223-browser-call.json",
+  "panggil_l": "25 s into the call the request closed. The guest asked in the chat and was told.",
   "larian_l": "live test messages on WhatsApp called the right function",
-  "larian_a": "All 5 planned escalations reached the manager step; none was decided in that run",
-  "larian_b": "2 answers carried a wrong fact, 2 asked back instead of acting",
-  "larian_c": "1 guest who asked for a person was not handed over",
-  "larian_e": "22 December: evidence/live/20261222-rerun20.json, 20261222-rerun20-outcomes.json",
-  "bukti_k": "The contact on 21 December, before any rating"
+  "larian_a": "All 5 planned escalations reached the manager step and were decided within 5 minutes; we played the manager",
+  "larian_b": "3 of 3 Tamil messages: the right call, answered in Tamil",
+  "larian_c": "1 miss: a Malay checkout question was answered, but the agent called the lookup, not the request",
+  "larian_e": "23 December: evidence/live/20261223-rerun20.json, 20261223-tamil.json",
+  "bukti_k": "The contact on 21 December, before any rating",
+  "panggil_c": "Pauses between the lines are shortened"
  },
  "senyap": []
 }

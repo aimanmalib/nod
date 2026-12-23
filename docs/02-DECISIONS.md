@@ -2737,3 +2737,18 @@ whose hour is part of the offer. A fixed hour is left out when the guest already
 **Not chosen.** Asking the guest for the sum: most do not know it, and the manager can decide without it. Filling the amount in silently:
 the manager would approve a «full refund» of a sum nobody named.
 **Undo.** Revert the commit; an empty `offer_needs` lists every offer of the type again.
+
+## D158. The eighth video cut plays the call from the decision page, and is the one to upload (23 December 2026)
+Menindih: D130 and D149 (the voice scenes, the language scene and the numbers card only).
+
+**Context.** The seventh cut still showed the web test call of 22 December, opened by a script, the language chats of 19 December and the 18 of
+20 of 22 December. The sessions of 23 December gave better proof of all three.
+**Decision, voice.** The scene plays the browser call itself: the Kipps voice agent's own words from the tester's recording, on the page it was
+started from, then the guest being told in the chat. The recording holds the agent only, so the manager's line is put back from the clip
+that was that call's microphone. Silences between lines are cut short. The card says both, and the narrator still says no phone has rung.
+**Decision, numbers.** The recorded narration has no «nineteen». The words «eighteen of twenty» are cut off the line and the card alone gives 19 / 20,
+with its one miss; a test ties it to the newest run. The limits card adds that the alert to the manager did not arrive.
+**Narration.** The same recording, no new line. The pictures of the site stay v1.0.16.
+**Not told in the film.** In one of the five planned requests the guest asked before the decision and did not hear it afterwards
+(`evidence/live/20261223-rerun20-outcomes.json`, lr-07).
+**Undo.** Restore `video/`, `scripts/video-test-line.py` and the two tests from the commit before this one.
