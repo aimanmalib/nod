@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.16] - 2026-12-23
+
 ### Added
 - «Take the call» on the decision page: the Kipps voice agent opens in the browser, is given the room and the request, and the spoken
   answer shows on the page without a reload. A one-time code ties the call to its request; no call without it decides anything. Not tried
@@ -39,11 +41,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 - A guest who names no room type is moved by the rules even when the agent passes «any» as the type; on 23 December that went to the
-  manager. Not on the live server yet (D153).
+  manager (D153).
 - «cards» lists requests still on the clock before those that ran out, and drops a judge's unanswered request when the board does: old
-  test requests hid a waiting guest on 23 December. Not on the live server yet (D153).
+  test requests hid a waiting guest on 23 December (D153).
 - `request_action` without a request type it knows asks the guest one question, in their language, instead of answering Kipps with
-  HTTP 400. A photo arrived that way on 22 December. Not on the live server yet (D152).
+  HTTP 400. A photo arrived that way on 22 December (D152).
 - The «Yes» stamp is solid red with dark letters: red letters on the page measured 3.6:1. On a 320 px screen it lands inside the drawn
   phone (D144).
 - The decision page showed an internal id as the decider after a spoken decision; it now says who decided and that it was on the call.
