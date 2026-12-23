@@ -37,7 +37,7 @@ test("each crop is a box below the chat header row", () => {
     assert.ok(Number.isInteger(l) && l >= 0 && r > l && b > t, c.name);
     // Second-run frames are full WhatsApp Web captures: the crop starts below the header that holds the bot number.
     // Eleventh-try frames were captured as the chat pane or one dialog only, with numbers and links masked.
-    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+|fs-inbox|f3b-[a-z0-9-]+)\.png$/);
+    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+|d-t3-minit-pertama|f3b-[a-z0-9-]+)\.png$/);
     if (c.frame.startsWith("lr-")) assert.ok(t >= 192, `${c.name} starts inside the header, which holds the bot number`);
   }
 });
@@ -45,6 +45,7 @@ test("each crop is a box below the chat header row", () => {
 // Seconds in which a real chat crop is the frame on top: from its scene start (or fade-in) to the next frame's fade-in.
 const FADE = /tl\.fromTo\("#([\w-]+)",\{opacity:0\},\{opacity:1[^}]*\},([\d.]+)\)/g;
 const fadeAt = Object.fromEntries([...tmpl.matchAll(FADE)].map((m) => [m[1], Number(m[2])]));
+const runOf = (frame) => (frame.startsWith("lr-") ? "ulang" : frame.startsWith("d-") ? "langsung3" : "langsung");
 const chatWindows = () => {
   const out = [];
   for (const m of tmpl.matchAll(/<div id="s-[\w-]+" class="clip scene[^"]*" data-start="([\d.]+)" data-duration="([\d.]+)"[^>]*>([\s\S]*?)(?=<div id="s-|<div id="tanda-)/g)) {
@@ -56,7 +57,7 @@ const chatWindows = () => {
       if (!/work\/ui\/wa-/.test(f.src)) return;
       const from = fadeAt[f.id] ?? start;
       const to = i + 1 < frames.length ? fadeAt[frames[i + 1].id] ?? end : end;
-      out.push({ from, to, run: chat.crops.find((c) => f.src.endsWith(`/${c.name}.png`)).frame.startsWith("lr-") ? "ulang" : "langsung" });
+      out.push({ from, to, run: runOf(chat.crops.find((c) => f.src.endsWith(`/${c.name}.png`)).frame) });
     });
   }
   return out;
@@ -82,9 +83,12 @@ test("each run's badge is up exactly while that run's chat is on screen", () => 
   assert.equal(shown.length, real.length);
   for (const [a, b] of real) assert.ok(shown.some(([s, e]) => near(s, a) && near(e, b)), `chat ${a}-${b} has no real-chat badge of its own`);
   // The 21 December badge also covers that run's decision page, so it only has to cover its chat.
-  const run = badges("langsung");
-  for (const [a, b] of stretches("langsung")) assert.ok(run.some(([s, e]) => s <= a + 0.011 && e >= b - 0.011), `chat ${a}-${b} has no live badge`);
-  assert.match(JSON.parse(readFileSync("video/filem.json", "utf8")).teks.langsung, /21 December/);
+  const texts = JSON.parse(readFileSync("video/filem.json", "utf8")).teks;
+  for (const [key, date] of [["langsung", /21 December/], ["langsung3", /22 December/]]) {
+    const run = badges(key);
+    for (const [a, b] of stretches(key)) assert.ok(run.some(([s, e]) => s <= a + 0.011 && e >= b - 0.011), `chat ${a}-${b} has no live badge`);
+    assert.match(texts[key], date);
+  }
 });
 
 test("no demo-site replay shot shares a scene with a real chat, and the name card does not say 'real chat'", () => {

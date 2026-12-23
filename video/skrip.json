@@ -31,17 +31,8 @@
    "sari": "Manage Contact lets the agent keep the guest's Kipps contact up to date: room, language and the stage of the request."
   },
   {
-   "id": "kenal",
-   "sari": "When a guest writes again, the agent reads back only the room, the language and the stage from the contact. The booking code stays behind the booking lookup."
-  },
-  {
    "id": "manusia",
    "sari": "Safety words, or a guest who asks for a person, go to a human at once through the Kipps Assign to Human Agent function."
-  },
-  {
-   "id": "templat2",
-   "sari": "Eight WhatsApp templates are approved by Meta: the rating, the fix check and the request notice in English and Hindi, and two for the manager card.",
-   "dari": "templat"
   },
   {
    "id": "seni",
@@ -60,9 +51,15 @@
    "sari": "Thirty minutes after an approved room move or repair, Nod asks the guest whether it works now. A no, or a rating of two or less, reopens the request, and the new card shows the first attempt."
   },
   {
-   "id": "aliran",
-   "sari": "The same ladder is saved as a flow in the Kipps flow builder, and exported as an n8n workflow that uses the Kipps node.",
-   "baca": "The same ladder is saved as a flow in the Kipps flow builder, and exported as an n-eight-n workflow that uses the Kipps node."
+   "id": "satuya",
+   "sari": "Nod acts inside the rules and asks a person only for the one yes.",
+   "dari": "masalah"
+  },
+  {
+   "id": "suara3",
+   "sari": "No phone has rung for the voice call: that needs a voice number.",
+   "baca": "No phone has rung for the voice call: that needs a voice number,",
+   "dari": "jujur"
   },
   {
    "id": "buka",
@@ -74,19 +71,9 @@
    "baca": "All forty-seven offline guest scenarios pass, in English, Hindi, Hinglish, Malay and Tamil. All seventeen that must reach a manager do."
   },
   {
-   "id": "larian2",
-   "sari": "In the second WhatsApp run, eighteen of twenty test messages called the right function, and three of the five planned escalations reached the manager.",
-   "dari": "jujur"
-  },
-  {
-   "id": "satuya",
-   "sari": "Nod acts inside the rules and asks a person only for the one yes.",
-   "dari": "masalah"
-  },
-  {
-   "id": "suara3",
-   "sari": "No phone has rung for the voice call: that needs a voice number.",
-   "baca": "No phone has rung for the voice call: that needs a voice number,",
+   "id": "larian3",
+   "sari": "Eighteen of twenty test messages called the right function.",
+   "baca": "eighteen of twenty test messages called the right function,",
    "dari": "jujur"
   },
   {

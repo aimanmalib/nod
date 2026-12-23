@@ -68,24 +68,37 @@ test("the not-live card keeps the limits the evidence still records", () => {
   const ev = JSON.parse(readFileSync("evidence/live/20261221-w3e11-attempt.json", "utf8"));
   assert.match(ev.notice_by_template, /131042/);
   assert.match(film.teks.had_a, /131042/);
-  // The eleventh try did not read the contact back; a later message did, so the card no longer lists it as missing.
-  const read = JSON.parse(readFileSync("evidence/live/20261221-contact-read.json", "utf8"));
-  assert.ok(read.server.calls.some((c) => c.fn === "guest_context" && c.result === "returning"));
-  assert.ok(!Object.values(film.teks).some((v) => /contact was not read back/.test(v)));
-  const line = script.baris.find((b) => b.id === "kenal").sari;
-  for (const [word, field] of [["room", "room"], ["language", "guest_lang"], ["stage", "stage"]])
-    if (line.includes(word)) assert.ok(read.server.event.fields.includes(field), field);
   assert.doesNotMatch(tmpl, /purchase/);
   assert.ok(!script.baris.some((b) => /purchase/.test(b.sari)), "narration no longer claims what was not seen live");
 });
 
-test("the templates card lists the approved templates of the last reading, and says delivery is refused", () => {
-  const ev = JSON.parse(readFileSync("evidence/templates.json", "utf8"));
-  const approved = ev.templates.filter((t) => t.status === "APPROVED").map((t) => t.name);
-  const shown = [...tmpl.matchAll(/<li><span>([a-z_]+)<\/span><b>APPROVED<\/b><\/li>/g)].map((m) => m[1]);
-  assert.deepEqual(shown.sort(), approved.sort());
-  assert.equal(Number(film.teks.templat_t.match(/^\d+/)[0]), approved.length);
-  assert.match(film.teks.templat_e, /refused/);
+test("the live-run card shows the newest re-run of the 20 messages, with what went wrong", () => {
+  const files = readdirSync("evidence/live").filter((f) => /^\d{8}-rerun20\.json$/.test(f)).sort();
+  const name = files.at(-1);
+  const run = JSON.parse(readFileSync(`evidence/live/${name}`, "utf8"));
+  const out = JSON.parse(readFileSync(`evidence/live/${name.replace(".json", "-outcomes.json")}`, "utf8")).totals;
+  const t = film.teks;
+  const first = (s) => Number(s.match(/\d+/)[0]);
+  assert.equal(cardNumber("larian-n"), run.functions_correct);
+  assert.equal(tweenTo("larian-n"), run.functions_correct);
+  assert.match(tmpl, new RegExp(`id="larian-n">\\d+</span><span class="per">/ ${run.sent}</span>`));
+  assert.equal(run.escalations.reached_manager, run.escalations.planned);
+  assert.equal(first(t.larian_a), run.escalations.reached_manager);
+  assert.equal(out.decided, 0);
+  assert.match(t.larian_a, /none was decided/);
+  assert.deepEqual(t.larian_b.match(/\d+/g).map(Number), [out.wrong_facts.length, out.asked_instead_of_acting.length]);
+  assert.equal(first(t.larian_c), out.not_handed_over.length);
+  assert.ok(t.larian_e.includes(`evidence/live/${name}`));
+  // The spoken figure is a recording: another score needs another line, not another card over the same voice.
+  assert.equal(run.functions_correct, 18);
+  assert.match(script.baris.find((b) => b.id === "larian3").sari, /^Eighteen of twenty/);
+});
+
+test("the three stale frames of the fifth cut are gone", () => {
+  assert.doesNotMatch(tmpl, /kipps-flow\.png/, "its picture says the flow cannot start");
+  assert.ok(!script.baris.some((b) => /three of the five/.test(b.sari)));
+  const log = JSON.parse(readFileSync("video/chat.json", "utf8")).crops.find((c) => c.name === "k-call-log");
+  assert.ok(log.box[1] >= 373, "the crop starts below the platform's default first line");
 });
 
 test("the rules file on screen is the file, line for line", () => {

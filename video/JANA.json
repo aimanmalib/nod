@@ -1,16 +1,16 @@
 {
  "enjin": "pakej-juri",
  "versi": "15e597a0ee08",
- "masa": "2026-12-22T06:28:48Z",
+ "masa": "2026-12-23T01:28:44Z",
  "mp4": "video/demo.mp4",
- "sha256_mp4": "2f97364ba4e64f512faca5b2130188903b97ff6b0431bb8402ec96e630f6097e",
- "bait_mp4": 124275149,
+ "sha256_mp4": "0b983414ff2f9d0904bae731fd12a84ad8ca2d7c61185f917478121850d022f5",
+ "bait_mp4": 107173544,
  "ukur": {
   "fail": "video/demo.mp4",
-  "tempoh_video": 218.167,
-  "tempoh_audio": 218.154,
+  "tempoh_video": 188.833,
+  "tempoh_audio": 188.821,
   "lufs": -16.5,
-  "puncak_dbtp": -3.3,
+  "puncak_dbtp": -3.1,
   "lebar": 1920,
   "tinggi": 1080,
   "semak": {
@@ -21,8 +21,8 @@
   "lulus": true
  },
  "sebelum": {
-  "lufs": -14.1,
-  "puncak_dbtp": -1.1
+  "lufs": -14.2,
+  "puncak_dbtp": -1.2
  },
  "suara": {
   "penjana": "vp",
@@ -59,16 +59,8 @@
     "sha256": "f4f6f917d577d75088f7ab4c8168a783e4209cf867179142b52b6d505b631b52"
    },
    {
-    "id": "kenal",
-    "sha256": "d6b6e235efe85939ad760b91f0a22fe8233065add2d9cc889028e6de94b1b189"
-   },
-   {
     "id": "manusia",
     "sha256": "f9fde0bb9317c6a25087b26cd6d7d70098eeb77e05e75b1a4d432590c67cfbec"
-   },
-   {
-    "id": "templat2",
-    "sha256": "4ffeda0f609c21617ece0d3e536db6ce5bc22d1cf367a973f4f10a6bfc5204c1"
    },
    {
     "id": "seni",
@@ -87,8 +79,12 @@
     "sha256": "0dd42650942ec7130d2201821b8e8b925fcf03495a72e58027cc94ff967023b5"
    },
    {
-    "id": "aliran",
-    "sha256": "437dc9cd52c1b4088cc47ef9037b1845742dd27fae28ba3af4b91f68a5a7770c"
+    "id": "satuya",
+    "sha256": "98d4e7f85e1c56d18abbf6bf86ceb23b72b4de7b2e1a8612bfd3b3970a21996d"
+   },
+   {
+    "id": "suara3",
+    "sha256": "6d84f963c7afbf15d26e0d1e90a8a92f954acaa3646fbbd8494386ff89fef4e0"
    },
    {
     "id": "buka",
@@ -99,16 +95,8 @@
     "sha256": "badc592cf00b1255e81a0f2eb91cb24cd80830d93aa79c4e2561dd8ebd058d92"
    },
    {
-    "id": "larian2",
-    "sha256": "e4cb4b675c73349c32e4cb3805836c13d17be7d576511acc791b9c02ed838343"
-   },
-   {
-    "id": "satuya",
-    "sha256": "98d4e7f85e1c56d18abbf6bf86ceb23b72b4de7b2e1a8612bfd3b3970a21996d"
-   },
-   {
-    "id": "suara3",
-    "sha256": "6d84f963c7afbf15d26e0d1e90a8a92f954acaa3646fbbd8494386ff89fef4e0"
+    "id": "larian3",
+    "sha256": "569b6f7dacb3d926caf4c84c1dcce52d0666bb7e8b8bbee61c3694cdc5e66cca"
    },
    {
     "id": "jujur3",
@@ -131,7 +119,7 @@
  "hyperframes": "0.9.52",
  "filem": {
   "fail": "video/filem.json",
-  "sha256": "167504f9e6db438daa2ccafbc3a96d48346663d8180a4cd76813b782c7ee90b4"
+  "sha256": "daba0df7ba2fa4d9fc74b14617597433aaea506edb583e9c84b9ac25c4915f8b"
  },
  "tema": {
   "fail": [

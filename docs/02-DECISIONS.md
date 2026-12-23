@@ -2604,3 +2604,19 @@ by name only. The change itself shows in the result: the clip that failed three 
 GPT 4.1 on the agent page; voice notes stop, everything else goes on.
 **Not shown.** The 20 messages, and a decision told to the guest, on this model. The next live run measures both.
 **Undo.** Choose openai GPT 4.1 on the agent page and revert this commit; the server does not know which model runs.
+
+## D149. The sixth video cut drops what is stale, and waits for today's evidence before its one upload (23 December 2026)
+Menindih: D130 (order of the scenes, and the wait for the re-run only).
+
+**Context.** The fifth cut opened on a request the agent had answered with a question back, quoted «three of the five planned escalations» from
+19 December, showed a Kipps flow picture that says it cannot start, and showed the platform's default first line in the call log.
+Live sessions later today may show the manager's alert, a call from the decision page and a new run of the 20 messages.
+**Decision.** A complete cut now, 3:08.8, so that a video is ready whatever those sessions give. It opens on the late checkout, the request it then
+follows. The numbers card quotes the re-run of 22 December with its misses: none of its escalations was decided, two answers held a wrong
+fact, two asked back, one guest was not handed over. The flow, the templates list and the contact read-back («has been closed») are left
+out. The call log starts at the manager's line; that first line is still told in `kipps/voice-agent.md` and in `docs/LIMITS.md`. The
+question for a rating is shown on a real chat; its answer was not saved in that session, so the chat stops before it.
+**Narration.** The same recording, no new line. «eighteen of twenty» is spoken: a test fails when a newer run scores differently, and the
+line then goes out with its card.
+**Not uploaded.** One upload, after the sessions. A scene changes only with its evidence file; without any, this cut goes up as it is.
+**Undo.** Restore `video/` from the commit before this one; the fourth version is still the one linked.

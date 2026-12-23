@@ -1,138 +1,228 @@
 {
-  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a, wa-b, wa-c, wa-d, wa-f, wa-g) and the eleventh try at one full escalation (21 Dec 2026, wa-e and k-*); k-call-* = the voice test of 22 Dec in the Kipps dashboard; k-contact-read = the Kipps inbox of the contact reading later that day. Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; size + sha256 = the frame the box was measured on: later runs reuse frame names, and the crop script stops when the file is another one or a box leaves it; scale enlarges 1x captures. relabel = a masked span redrawn in English (text after it on the line slides left to close the gap). Run: python3 scripts/video-chat-crop.py <frames dir> [font.ttf].",
+  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a, wa-b, wa-f) and the eleventh try at one full escalation (21 Dec 2026, wa-e, wa-g and k-*); k-call-* = the voice test of 22 Dec in the Kipps dashboard; wa-r = the first live session on v1.0.15 (22 Dec UTC). Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; size + sha256 = the frame the box was measured on: later runs reuse frame names, and the crop script stops when the file is another one or a box leaves it; scale enlarges 1x captures. relabel = a masked span redrawn in English (text after it on the line slides left to close the gap). Run: python3 scripts/video-chat-crop.py <frames dir> [font.ttf].",
   "out": "video/work/ui",
   "crops": [
     {
       "name": "wa-g",
-      "frame": "lr-05.png",
-      "box": [514, 1330, 1480, 1822],
-      "shows": "lr-04 Hinglish: the AC is broken, change my room; the agent asks which room type",
-      "size": [1500, 2490],
-      "sha256": "7fa36c435e5877b7fb530b987923c62ca795da646ebfdd706ac91e6915cc0380"
+      "frame": "w3e11-susulan.png",
+      "box": [
+        122,
+        236,
+        498,
+        300
+      ],
+      "scale": 2.5,
+      "shows": "lr-06: the guest asks to keep the room until 2 pm (21 Dec)",
+      "size": [
+        550,
+        550
+      ],
+      "sha256": "48b937ea18995ea2b4c2a3e88ce5d7e129f466dab49701c4379acf2c8ab881d9"
     },
     {
       "name": "wa-a",
       "frame": "lr-05.png",
-      "box": [514, 935, 1480, 1822],
-      "shows": "lr-03 Hindi breakfast answer, lr-04 Hinglish AC room move",
-      "size": [1500, 2490],
+      "box": [
+        514,
+        935,
+        1480,
+        1320
+      ],
+      "shows": "lr-03 Hindi breakfast question and answer",
+      "size": [
+        1500,
+        2490
+      ],
       "sha256": "7fa36c435e5877b7fb530b987923c62ca795da646ebfdd706ac91e6915cc0380"
     },
     {
       "name": "wa-b",
       "frame": "lr-05.png",
-      "box": [514, 1330, 1480, 2202],
-      "shows": "lr-04 Hinglish AC room move, lr-05 Malay late checkout settled",
-      "size": [1500, 2490],
+      "box": [
+        514,
+        1830,
+        1480,
+        2202
+      ],
+      "shows": "lr-05 Malay late checkout settled",
+      "size": [
+        1500,
+        2490
+      ],
       "sha256": "7fa36c435e5877b7fb530b987923c62ca795da646ebfdd706ac91e6915cc0380"
-    },
-    {
-      "name": "wa-c",
-      "frame": "lr-11.png",
-      "box": [514, 1325, 1480, 2202],
-      "shows": "lr-10 English pickup booked, lr-11 Hindi pickup booked",
-      "size": [1500, 2490],
-      "sha256": "8b2a8e108c9c5e42f4bd0f3a1a79ef2fdad2fd0779a215035a0e28d257bc8fa2"
     },
     {
       "name": "wa-f",
       "frame": "lr-12.png",
-      "box": [514, 235, 1480, 800],
+      "box": [
+        514,
+        235,
+        1480,
+        800
+      ],
       "shows": "lr-09 Hinglish compensation request: the duty manager has been asked",
-      "size": [1500, 2490],
+      "size": [
+        1500,
+        2490
+      ],
       "sha256": "49e0316d86469620f449eb54657cd45dce91225dd48e977e79a58ce2daf2610c"
-    },
-    {
-      "name": "wa-d",
-      "frame": "lr-18.png",
-      "box": [1494, 1524, 4250, 2446],
-      "shows": "lr-16 to lr-18: Malay night pickup and laundry charge sent to the duty manager, Hinglish breakfast answered",
-      "size": [4320, 2700],
-      "sha256": "503c458c913de4c3c76934ade81eaa845313308825e36be822a6295a97186f69"
     },
     {
       "name": "wa-e",
       "frame": "w3e11-susulan.png",
-      "box": [0, 0, 550, 550],
+      "box": [
+        0,
+        0,
+        550,
+        550
+      ],
       "scale": 2,
       "shows": "judge mode, lr-06 late checkout to 14:00 asked, decision link, guest asks again and gets the approval (21 Dec)",
       "relabel": [
         {
-          "box": [99, 370, 184, 390],
+          "box": [
+            99,
+            370,
+            184,
+            390
+          ],
           "line_end": 412,
           "text": "<link /d/>",
-          "color": [27, 135, 85],
+          "color": [
+            27,
+            135,
+            85
+          ],
           "size": 14,
           "underline": 387,
           "why": "the capture masked the decision link with a Malay placeholder; the video is English"
         }
       ],
-      "size": [550, 550],
+      "size": [
+        550,
+        550
+      ],
       "sha256": "48b937ea18995ea2b4c2a3e88ce5d7e129f466dab49701c4379acf2c8ab881d9"
     },
     {
       "name": "k-decided",
       "frame": "w3e11-approve.png",
-      "box": [0, 0, 1024, 678],
+      "box": [
+        0,
+        0,
+        1024,
+        678
+      ],
       "scale": 2,
       "shows": "decision page after Approve: rule, suggestion, APPROVED, what the guest is told (21 Dec)",
-      "size": [1024, 678],
+      "size": [
+        1024,
+        678
+      ],
       "sha256": "d84b3653e6bb03b63f174fee9e1fef590f53b6c5f35083ad594320064b4d23cd"
-    },
-    {
-      "name": "k-contact-read",
-      "frame": "fs-inbox.png",
-      "box": [452, 664, 1588, 916],
-      "scale": 2,
-      "shows": "Kipps inbox, 21 Dec 21:58 UTC: the guest asks about the request without a code, guest_context Success, the answer",
-      "size": [1600, 1000],
-      "sha256": "596628264cdf1c0144c235cd02ec5ddffa4230a52126d425036211608faf0d19"
     },
     {
       "name": "k-contact-after",
       "frame": "w3e11-contacts.png",
-      "box": [512, 390, 1092, 780],
+      "box": [
+        512,
+        390,
+        1092,
+        780
+      ],
       "scale": 2,
       "shows": "the tester's Kipps contact after the try: tags and custom fields, stage closed (21 Dec)",
-      "size": [1600, 1000],
+      "size": [
+        1600,
+        1000
+      ],
       "sha256": "f5a77c004c5dc1bf8a1c1a66df67c786da94c0aeea8860dc29055294f19dcac4"
     },
     {
       "name": "k-131042",
       "frame": "w3e11-diberitahu.png",
-      "box": [412, 500, 808, 645],
+      "box": [
+        412,
+        500,
+        808,
+        645
+      ],
       "scale": 2.5,
       "shows": "Kipps inbox message details: template delivery failed, Meta error 131042 (21 Dec)",
       "autocontrast": true,
-      "size": [1024, 678],
+      "size": [
+        1024,
+        678
+      ],
       "sha256": "60b7bbd1e16c7b56cec468bf0b029d880848052b4ebc39b9add8dd1bc05e167a"
     },
     {
       "name": "k-call-wait",
       "frame": "f3b-call-11s.png",
-      "box": [10, 730, 246, 886],
+      "box": [
+        10,
+        730,
+        246,
+        886
+      ],
       "scale": 4,
       "shows": "Kipps web test call, 11 s in: timer running, nobody speaking (22 Dec)",
-      "size": [1440, 900],
+      "size": [
+        1440,
+        900
+      ],
       "sha256": "363c613a792e724c5cdf8776ad8ce9fcc4e27d91553db224b8a07175ad091d8a"
     },
     {
       "name": "k-call-speak",
       "frame": "f3b-call-15s.png",
-      "box": [10, 730, 246, 886],
+      "box": [
+        10,
+        730,
+        246,
+        886
+      ],
       "scale": 4,
       "shows": "the same call at 15 s, while the manager's recorded line plays (22 Dec)",
-      "size": [1440, 900],
+      "size": [
+        1440,
+        900
+      ],
       "sha256": "c4ebb138cd20c078b59a6353e5474017b434d70825adca2c65c3a9c3157be2bd"
     },
     {
       "name": "k-call-log",
       "frame": "f3b-log.png",
-      "box": [140, 345, 900, 650],
+      "box": [
+        140,
+        373,
+        900,
+        650
+      ],
       "scale": 2.25,
       "shows": "Kipps call log of that call: the spoken approval, voice_decision with outcome approved, the reply (22 Dec)",
-      "size": [1600, 1000],
+      "size": [
+        1600,
+        1000
+      ],
       "sha256": "157c63c00c1d550e4fe94efd26fe82beec210156b8a6bc0e1706f93843f1e8f1"
+    },
+    {
+      "name": "wa-r",
+      "frame": "d-t3-minit-pertama.png",
+      "box": [
+        580,
+        345,
+        1092,
+        428
+      ],
+      "scale": 2.6,
+      "shows": "the agent tells the guest the approval and asks for a rating (22 Dec UTC)",
+      "size": [
+        1536,
+        599
+      ],
+      "sha256": "118dd04f503ee55d9753381c2909d753d96190d1a2f633de024e4a82e091f1dc"
     }
   ]
 }
