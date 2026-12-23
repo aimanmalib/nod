@@ -259,6 +259,8 @@ export const propertySchema = z.object({
 
 export const escalationSchema = z.object({
   priorities: z.array(priority).min(1),
+  // The request field an offer reads: listed only when the field is usable (`with`) or only when it is not (`without`), D157.
+  offer_needs: z.record(id, z.strictObject({ with: id.optional(), without: id.optional() })),
   types: z.record(
     escalationType,
     z.object({

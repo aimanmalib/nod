@@ -7,6 +7,7 @@ import { tellDecision } from "@/src/kipps/guest-notice";
 import { answerQuestion } from "@/src/learn/teach";
 import { isPmsError } from "@/src/pms/port";
 import { isPaymentError } from "@/src/payment/port";
+import { possibleOffers } from "@/src/policy/offers";
 import { applyOffer } from "./execute";
 import { consumeLink, verifyLink, type Claims } from "./links";
 import { isDecidable } from "./machine";
@@ -53,7 +54,8 @@ export type Options = {
 
 export function optionsFor(ctx: Ctx, esc: Escalation): Options {
   const type = ctx.policy.escalation.types[esc.type as keyof typeof ctx.policy.escalation.types];
-  const offers = type?.offers ?? [];
+  const booking = esc.booking_code ? ctx.pms.booking(esc.booking_code) : undefined;
+  const offers = possibleOffers(type?.offers ?? [], esc.fields, ctx.policy, booking);
   const memo = esc.decision as { suggest?: string };
   const suggest = memo.suggest && offers.includes(memo.suggest) ? memo.suggest : null;
   return { suggest, offers: offers.filter((o) => o !== suggest), reasons: type?.decline_reasons ?? [], answer: esc.type === "unknown_question" };

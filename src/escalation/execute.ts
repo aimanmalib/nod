@@ -1,6 +1,7 @@
 import type { Ctx } from "@/src/kipps/desk";
 import { MockPayments } from "@/src/payment/mock";
 import { isPmsError, PmsError } from "@/src/pms/port";
+import { fixedCheckout } from "@/src/policy/offers";
 import { amount } from "@/src/policy/rules";
 import type { Escalation } from "./store";
 
@@ -37,6 +38,14 @@ function upgrade(ctx: Ctx, esc: Escalation, why: string) {
   throw new PmsError("no_room", "no upgrade room is free for the rest of the stay");
 }
 
+/** What one night in the guest's own room type costs. */
+function nightRate(ctx: Ctx, code: string): number {
+  const b = ctx.pms.booking(code);
+  const type = b && ctx.policy.property.room_types.find((t) => t.id === b.room_type);
+  if (!type) throw new PmsError("no_booking", `no booking ${code}`);
+  return type.night_rate;
+}
+
 export function applyOffer(ctx: Ctx, esc: Escalation, offer: string): Executed {
   const code = str(esc.booking_code);
   const f = esc.fields;
@@ -48,7 +57,7 @@ export function applyOffer(ctx: Ctx, esc: Escalation, offer: string): Executed {
       return { checkout_time: str(f.until_time) };
     case "late_checkout_1300": {
       // The time is part of the offer id (late_checkout_1300 → 13:00), so the guest text and the system cannot disagree.
-      const time = `${offer.slice(-4, -2)}:${offer.slice(-2)}`;
+      const time = fixedCheckout(offer)!;
       ctx.pms.setCheckoutTime(code, time);
       return { checkout_time: time };
     }
@@ -64,9 +73,10 @@ export function applyOffer(ctx: Ctx, esc: Escalation, offer: string): Executed {
       return { waived };
     }
     case "refund_full":
-    case "refund_half": {
+    case "refund_half":
+    case "refund_one_night": {
       const pay = new MockPayments({ db: ctx.db, log: ctx.log, currency: ctx.policy.property.currency, now: ctx.now });
-      const refunded = half ? amount(f.amount) / 2 : amount(f.amount);
+      const refunded = offer === "refund_one_night" ? nightRate(ctx, code) : half ? amount(f.amount) / 2 : amount(f.amount);
       const p = pay.refund(code, refunded, str(f.reason) || offer);
       return { refunded, payment: p.id };
     }

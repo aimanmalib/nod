@@ -72,6 +72,7 @@ export function crossCheck(c: ConfigSet): string[] {
   if (!c.nod.fix_check.template_langs.includes(k.template_lang_fallback)) say("config/nod.json", `fix_check.template_langs has no template for the fallback "${k.template_lang_fallback}"`);
   const offers = new Set(Object.values(c.escalation.types).flatMap((t) => t.offers));
   for (const o of c.nod.fix_check.on_offers) if (!offers.has(o)) say("config/nod.json", `fix_check.on_offers "${o}" is no request type's offer`);
+  for (const o of Object.keys(c.escalation.offer_needs)) if (!offers.has(o)) say("config/escalation.json", `offer_needs "${o}" is no request type's offer`);
   for (const l of k.draft_langs) if (k.template_langs.includes(l)) say("config/nod.json", `kipps.draft_langs "${l}" is also in template_langs`);
   // The guest notice carries the request id only; the update itself is read through check_status (D44).
   for (const [lang, l] of Object.entries(c.lang))

@@ -1,4 +1,5 @@
 import { activeProperty, settings } from "@/src/config/load";
+import { possibleOffers } from "./offers";
 import { parsers, rules } from "./rules";
 import type { Decision, Facts, Fields, Hint, Load, PolicyConfig, Priority, Request } from "./types";
 
@@ -78,5 +79,5 @@ export function decide(req: Request, facts: Facts, load: Load, cfg: PolicyConfig
   const human = t.assign_human_now === true;
   const hint: Hint = req.type === "safety" ? "safety" : human ? "handover" : "sent_to_manager";
   const suggest = v.suggest && t.offers.includes(v.suggest) ? v.suggest : undefined;
-  return { ...ruled, kind: "manager", hint, offers: t.offers, assign_human_now: human, ...(suggest ? { suggest } : {}) };
+  return { ...ruled, kind: "manager", hint, offers: possibleOffers(t.offers, req.fields, cfg), assign_human_now: human, ...(suggest ? { suggest } : {}) };
 }

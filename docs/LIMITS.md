@@ -123,7 +123,9 @@ What still limits it. Each row is measured in the section it links to:
   - lr-07 (refund, Hindi): the tester asked for news before deciding, so the guest heard «still waiting»; the decision came with the next
     reply. That is why 4 of the 5 planned guests, and 8 of all 9, count as told when they asked.
   - lr-07 and lr-09: on the decision page «a full refund» was refused, because the agent had passed the amount 0, and one choice for lr-09 had
-    no hour in it. The manager chose another answer both times. Neither is fixed yet.
+    no hour in it. The manager chose another answer both times.
+    Fixed in the code since (D157, with tests): a refund with no amount offers one night's rate, and an answer that cannot be carried out
+    is not listed. Not repeated on WhatsApp.
   - lr-13, lr-14 and lr-18 (charges) went up although the plan did not expect it. For lr-13 the agent passed an amount the guest had not
     given in that message; lr-14 and lr-18 came after the one waiver per stay that needs no manager.
   - In lr-04, lr-06 and the Tamil room move the agent passed the code of an older judge stay. The server used the current stay each time (D101).

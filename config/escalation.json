@@ -1,5 +1,13 @@
 {
   "priorities": ["P0", "P1", "P2", "P3"],
+  "offer_needs": {
+    "late_checkout_free": { "with": "until_time" },
+    "late_checkout_half": { "with": "until_time" },
+    "refund_full": { "with": "amount" },
+    "refund_half": { "with": "amount" },
+    "refund_one_night": { "without": "amount" },
+    "credit_next_stay": { "with": "amount" }
+  },
   "types": {
     "late_checkout": {
       "required": ["booking_code", "until_time"],
@@ -33,7 +41,7 @@
       "required": ["booking_code", "amount", "currency", "reason"],
       "priority": "P2",
       "auto": null,
-      "offers": ["refund_full", "refund_half", "credit_next_stay"],
+      "offers": ["refund_full", "refund_half", "refund_one_night", "credit_next_stay"],
       "decline_reasons": ["non_refundable", "policy"],
       "on_expire": "stay_open_until_office_hours"
     },
@@ -42,7 +50,7 @@
       "priority": "P2",
       "raise": { "to": "P1", "field": "severity", "in": ["high"] },
       "auto": null,
-      "offers": ["free_dinner", "night_discount_20", "late_checkout_free"],
+      "offers": ["free_dinner", "night_discount_20", "late_checkout_1300"],
       "decline_reasons": ["already_resolved", "policy"],
       "on_expire": "stay_open_until_office_hours"
     },

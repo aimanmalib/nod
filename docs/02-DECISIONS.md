@@ -2723,3 +2723,17 @@ names in the same window. A request of any other booking is still somebody else'
 spoken figure is a recording; the next cut carries the new run.
 **Found, not fixed here.** Two choices on the decision page: a full refund when the agent passed the amount 0, and a late checkout with no hour.
 **Undo.** Revert the commit.
+
+## D157. The decision page lists only the answers it can carry out (23 December 2026)
+
+**Context.** In the WhatsApp run of 23 December the manager met two choices that could not work
+(`evidence/live/20261223-rerun20-outcomes.json`, lr-07 and lr-09). The guest of lr-07 asked for the last night's money without naming a sum,
+the agent passed the amount 0, and «a full refund» was refused by the payment port. The complaint of lr-09 listed «checkout moved to , free
+of charge»: a complaint carries no hour.
+**Decision.** `offer_needs` in `config/escalation.json` names the request field an offer reads. An offer whose field is empty, 0 or not a
+time is not listed on the page, not accepted by a link, a reply or a call, and not named to the agent. A refund with no usable amount gets
+one offer instead, `refund_one_night`: the night rate of the guest's room, and the label says so. A complaint offers the 13:00 checkout,
+whose hour is part of the offer. A fixed hour is left out when the guest already leaves at that time or later.
+**Not chosen.** Asking the guest for the sum: most do not know it, and the manager can decide without it. Filling the amount in silently:
+the manager would approve a «full refund» of a sum nobody named.
+**Undo.** Revert the commit; an empty `offer_needs` lists every offer of the type again.

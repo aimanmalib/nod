@@ -95,8 +95,8 @@ describe("priority and hint", () => {
   });
 
   it("a manager decision carries the offers for its type from config", () => {
-    const d = decide(ask("refund"), facts(), quiet, cfg);
-    expect(d.kind === "manager" && d.offers).toEqual(cfg.escalation.types.refund.offers);
+    const d = decide(ask("complaint_compensation"), facts(), quiet, cfg);
+    expect(d.kind === "manager" && d.offers).toEqual(cfg.escalation.types.complaint_compensation.offers);
   });
 
   it("every hint the engine can give has a guest text in every language", () => {

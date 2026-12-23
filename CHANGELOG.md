@@ -22,6 +22,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   rating saved (D154).
 - The README screenshots and the video thumbnail are taken from v1.0.16.
 
+### Fixed
+- The decision page lists only answers that can be carried out. A refund whose amount was 0 offered «a full refund» that was then refused; it
+  now offers one night's rate. A complaint offered a late checkout with no hour; it now offers 13:00, and not to a guest who already
+  leaves later (D157).
+
 ## [1.0.16] - 2026-12-23
 
 ### Added

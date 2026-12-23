@@ -39,6 +39,7 @@
     "waive_full": "the whole charge is waived",
     "refund_full": "a full refund to your original payment",
     "refund_half": "a refund of half the amount to your original payment",
+    "refund_one_night": "a refund of one night's rate to your original payment",
     "credit_next_stay": "the amount as credit for your next stay",
     "free_dinner": "dinner for your room tonight, on the house",
     "night_discount_20": "20% off tonight's room rate",
