@@ -149,6 +149,10 @@ Done on 22 December, 04:21-06:09 UTC, on v1.0.14, in the old chat: 18 of 20 righ
 during the run, is in `evidence/live/20261222-rerun20-outcomes.json` (D131). Step 4 was not completed: the link was opened, but
 the request expired before Approve. Next time, open the link as soon as it arrives.
 
+Done on 23 December, 06:03-06:34 UTC, on v1.0.16 and Gemini 3.7 Flash, in the old chat: 19 of 20 right calls, 5 of 5 planned escalations
+plus 3 unplanned, all decided within 5 minutes (`evidence/live/20261223-rerun20.json`, `evidence/live/20261223-rerun20-outcomes.json`); the three
+Tamil messages after it, 3 of 3 (`evidence/live/20261223-tamil.json`). 43.50 credits for both.
+
 ### What the guest got back
 
 The score above says which function was called, not what the guest was told. For the last run, on the final configuration (D147):

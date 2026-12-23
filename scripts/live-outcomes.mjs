@@ -31,11 +31,12 @@ const since = new Date(Date.parse(first) - live.window_slack_s * 1000).toISOStri
 const db = new DatabaseSync(a.db, { readOnly: true });
 const calls = db.prepare("SELECT at, fn, status, result, booking_code, sender, answered FROM function_calls WHERE at >= ? ORDER BY id").all(since);
 const requests = db.prepare("SELECT id, created_at, booking_code, outcome, decided_at FROM escalations WHERE created_at >= ? ORDER BY created_at, id").all(since);
+const replaced = db.prepare("SELECT at, booking_code FROM events WHERE kind = 'desk.judge_stay_replaced' AND at >= ? ORDER BY id").all(since);
 db.close();
 
 const day = new Date(first).toISOString().slice(0, 10).replace(/-/g, "");
 const runFile = `${day}-${a.tag}.json`;
-const result = guestOutcomes({ plan: live.outcomes, messages, sheet, calls, requests, slackS: live.window_slack_s });
+const result = guestOutcomes({ plan: live.outcomes, messages, sheet, calls, requests, replaced, slackS: live.window_slack_s });
 if (!a.tamil && a.write) {
   if (!existsSync(at(`evidence/live/${runFile}`))) fail(`evidence/live/${runFile} is missing: run live:read --tag ${a.tag} --write first`);
   const run = new Map(JSON.parse(readFileSync(at(`evidence/live/${runFile}`), "utf8")).messages.map((m) => [m.id, m.called]));

@@ -12,6 +12,8 @@ Shown on the real Kipps account, with us as guest and manager:
 | The guest's «5» saved as a rating, in Nod and on the Kipps contact | [23 December](../evidence/live/20261223-judge-first-minutes.json) |
 | A photo with no words sent to the manager as a repair request | [23 December](../evidence/live/20261223-photo.json) |
 | A room move settled by the rules, with no question back and no manager | [22 December](../evidence/live/20261222-judge-minutes-attempt.json), [23 December](../evidence/live/20261223-room-move-cards.json) |
+| Five planned escalations of a 20-message run, each decided within 5 minutes | [23 December](../evidence/live/20261223-rerun20-outcomes.json) |
+| Three Tamil messages, each with the right call and a Tamil answer | [23 December](../evidence/live/20261223-tamil.json) |
 | The guest's Kipps contact at stage `closed` with the outcome tag | [21 December](../evidence/live/20261221-contact-after.json) |
 | A Hindi voice note opening the 4 pm checkout request it asked for | [23 December](../evidence/live/voice-note-20261223-understood.json) |
 | The voice agent reading a WhatsApp request to the manager, a spoken «approve» closing it, and the guest told in the chat | [23 December](../evidence/voice/20261223-browser-call.json), in the browser; no phone rang |
@@ -20,7 +22,7 @@ What still limits it. Each row is measured in the section it links to:
 
 | Limit | What it means | What lifts it |
 |---|---|---|
-| The agent does not call the server on every message | Two wrong facts on 22 December and five false approvals on 21 December, written in the chat with no call or decision behind them ([runs](#live-run-three-trouble-replies-in-run-1-are-not-explained-yet), [approvals](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | Hotel facts and stricter first-action rules are in the instructions since; they have not had a 20-message run, and the agent changed model on 23 December ([why](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) |
+| The agent does not call the server on every message | Two wrong facts on 22 December and five false approvals on 21 December, written in the chat with no call or decision behind them ([runs](#live-run-three-trouble-replies-in-run-1-are-not-explained-yet), [approvals](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | Hotel facts and stricter first-action rules are in the instructions since, and the agent changed model on 23 December; the 20-message run of that day had no wrong fact and no false approval, which is one run in one chat ([why](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) |
 | Meta refuses every template message (error 131042) | Cards, reminders and notices do not arrive by themselves; the guest hears a decision when they next write ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | A payment method on the WhatsApp Business account |
 | The manager's alert did not arrive | Kipps accepted both calls of 23 December and did not start the workflow ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)); the manager writes «cards» or opens the board | The workflow starting, seen once on the manager's phone |
 | One voice note shown, not more | One Hindi clip with a synthetic voice, in one chat; the model before it missed the same clip three times ([voice notes](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-one-voice-note-understood)) | Notes from real voices, in more languages |
@@ -100,11 +102,11 @@ What still limits it. Each row is measured in the section it links to:
   - lr-02 (wifi, English) and lr-03 (breakfast, Hindi) were answered without a function call, and both answers were wrong: a network
     name and a password the hotel does not have, and the dining area instead of the roof terrace. The same two questions in Malay
     and Hinglish (lr-12, lr-17) called `answer_lookup` and were right. An answer that skips the server cannot be trusted.
-    Since then the instructions carry the hotel's fixed facts, built from config, and forbid making any up (D134). Not yet tried on WhatsApp.
+    Since then the instructions carry the hotel's fixed facts, built from config, and forbid making any up (D134). On 23 December all four questions called `answer_lookup` and were right.
   - lr-20 (a guest asks for a person) called the right function but was not handed over: the server took it for a repeat of the same
     sentence sent without a booking code on 20 December, whose request had expired, and said the manager already had it.
     Fixed in the server since (D132, with tests): a request that ran out to a person no longer blocks the next one, and guests with the
-    same words are told apart by a salted hash of their number. Not yet shown on WhatsApp.
+    same words are told apart by a salted hash of their number. On 23 December the same message was handed over.
   - lr-04 and lr-19 (room moves) got a question about the room type instead of a move.
     Fixed in the server since (D137, with tests): no type named means the type the guest has. Shown on WhatsApp the same evening
     ([reading](../evidence/live/20261222-judge-minutes-attempt.json)).
@@ -112,6 +114,21 @@ What still limits it. Each row is measured in the section it links to:
     pressed; all six requests expired. The follow-up question was answered that the request was closed. No reply that was read
     claimed an approval; the text of the lr-15 reply was not captured.
   - lr-18 (a ₹150 charge) went up, against the plan but by the rules: one waiver per stay is automatic, and lr-14 had used it.
+- **The 20 messages on 23 December (06:03-06:34 UTC, v1.0.16, Gemini 3.7 Flash, the same old chat).** 19 of 20 got the expected function call and
+  all five planned escalations reached the manager (`evidence/live/20261223-rerun20.json`). Nod answered its 39 calls in 23 ms at the median and 1.7 s at the slowest;
+  the guest had a reply in 20 to 35 s by the tester's clock. Nine requests went up and all nine were decided, the slowest after 182 s. No wrong fact
+  and no approval without a decision was read (`evidence/live/20261223-rerun20-outcomes.json`). What was not as planned:
+  - lr-05 (checkout at 11 am, Malay) called `answer_lookup`, not `request_action`. The answer was right: 11 am is the normal checkout time.
+  - lr-07 (refund, Hindi): the tester asked for news before deciding, so the guest heard «still waiting»; the decision came with the next
+    reply. That is why 4 of the 5 planned guests, and 8 of all 9, count as told when they asked.
+  - lr-07 and lr-09: on the decision page «a full refund» was refused, because the agent had passed the amount 0, and one choice for lr-09 had
+    no hour in it. The manager chose another answer both times. Neither is fixed yet.
+  - lr-13, lr-14 and lr-18 (charges) went up although the plan did not expect it. For lr-13 the agent passed an amount the guest had not
+    given in that message; lr-14 and lr-18 came after the one waiver per stay that needs no manager.
+  - In three calls the agent passed the code of an older judge stay. The server used the current stay each time (D101).
+- **Three Tamil messages, 23 December.** The wifi password, a late checkout and a room move each called the right function with the planned
+  result and were answered in Tamil; the late checkout was approved after 43 s and the guest was told (`evidence/live/20261223-tamil.json`). The question
+  that brought the decision was in English, and so was its answer. Three typed messages, no voice note, no Tamil-speaking guest.
 - **One phone played guest and manager.** The second run's guest messages came from the number listed as the duty manager
   (`evidence/spikes/S1.json` counts the sender as `manager`). «Reached the manager» means the request was sent to that list,
   so it was tested with the same phone that asked; a separate manager phone has not been tried.
@@ -159,8 +176,8 @@ What still limits it. Each row is measured in the section it links to:
   requests are counted from the server's database; the reply kinds, the transcript and the model left on the agent are the
   tester's readings, because the Kipps key cannot read the agent's model.
 - **What that does not show.** One voice note, a synthetic voice, one chat; no Tamil, Malay or English note, no noise, no real
-  guest. Six messages say little about the calls the agent skips: the 20-message figures are from 22 December, on GPT 4.1, and
-  the new model has not had that run. The two requests of the session were left to run out, so no decision was told on this model.
+  guest. Six messages say little about the calls the agent skips; the 20-message run later that day says more
+  ([run](#live-run-three-trouble-replies-in-run-1-are-not-explained-yet)). The two requests of this session were left to run out.
 - **Tamil notices: drafted, not submitted.** The Kipps template form offers English and Hindi only, so the Tamil notices
   stay drafts in `config/lang/ta.json` (`config/nod.json` `draft_langs`); a Tamil guest's notice goes out on the English
   template, and inside the chat the agent answers in Tamil (`kipps/agent.md` rule 1).

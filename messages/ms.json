@@ -562,7 +562,7 @@
     "mock": "Olok",
     "scripted": "Ulang tayang",
     "agent": "Ejen WhatsApp",
-    "agentNote": "Nod Desk sudah ada arahan, pengetahuan hotel dan nombor WhatsApp yang disambung. Dalam larian hidup terbaru 20 mesej tetamu, pada 22 Disember, 18 mendapat panggilan fungsi yang betul dan kelima-lima eskalasi yang dirancang dihantar kepada pengurus. Dua lagi dijawab tanpa panggilan, dan jawapannya salah. Larian 19 Disember juga mendapat 18, dengan 3 daripada 5 eskalasi; larian pertama, pada 18 Disember, mendapat 12.",
+    "agentNote": "Nod Desk sudah ada arahan, pengetahuan hotel dan nombor WhatsApp yang disambung. Dalam larian hidup terbaru 20 mesej tetamu, pada 23 Disember, 19 mendapat panggilan fungsi yang betul, dan kelima-lima eskalasi yang dirancang sampai kepada pengurus dan diputuskan dalam 5 minit. Satu lagi dijawab dengan betul daripada fakta hotel. Larian 19 dan 22 Disember mendapat 18; dua jawapan pada 22 Disember, dengan model lain, salah. Larian pertama, pada 18 Disember, mendapat 12.",
     "functions": "API Functions",
     "functionsNote": "Sepuluh fungsi dipasang pada ejen dan dijawab oleh pelayan ini. Setiap jawapan menyatakan apa yang benar-benar dibuat, jadi ejen tidak boleh berjanji lebih.",
     "contacts": "Contacts",
@@ -631,7 +631,7 @@
   "faq": {
     "title": "Soalan",
     "live": "Boleh saya bersembang dengannya di WhatsApp sekarang?",
-    "liveA": "Ejen sudah dipasang dan nombor WhatsApp sudah disambung, dan tiga larian hidup 20 mesej tetamu berskrip sudah diukur. Dalam larian terbaru, pada 22 Disember, 18 mendapat panggilan fungsi yang betul dan kelima-lima eskalasi yang dirancang dihantar kepada pengurus; dua dijawab tanpa panggilan, dan jawapannya salah. Pada 21 Disember satu permintaan berjalan dari awal hingga akhir: pengurus meluluskannya dari pautan, dan tetamu mendapat jawapan dalam sembang WhatsApp yang sama. Bila sembang dibuka kepada pelawat, pautannya muncul dalam senarai di atas. Halaman mesej tetamu ialah ulang tayang dan menyatakannya.",
+    "liveA": "Ejen sudah dipasang dan nombor WhatsApp sudah disambung, dan empat larian hidup 20 mesej tetamu berskrip sudah diukur. Dalam larian terbaru, pada 23 Disember, 19 mendapat panggilan fungsi yang betul, dan kelima-lima eskalasi yang dirancang sampai kepada pengurus dan diputuskan dalam 5 minit. Pada 21 Disember satu permintaan berjalan dari awal hingga akhir: pengurus meluluskannya dari pautan, dan tetamu mendapat jawapan dalam sembang WhatsApp yang sama. Bila sembang dibuka kepada pelawat, pautannya muncul dalam senarai di atas. Halaman mesej tetamu ialah ulang tayang dan menyatakannya.",
     "model": "Adakah AI memutuskan siapa mendapat bayaran balik?",
     "modelA": "Tidak. Ejen Kipps memahami tetamu dan mengisi permintaan. Pelayan kemudian menggunakan peraturan bertulis hotel, jadi permintaan yang sama sentiasa mendapat jawapan yang sama, dan bayaran balik sentiasa diputuskan oleh manusia.",
     "silent": "Apa berlaku jika tiada pengurus menjawab?",

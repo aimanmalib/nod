@@ -12,7 +12,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   recorded «approve» closed it, and the guest was told in WhatsApp. No phone rang (D155).
 - WhatsApp readings of v1.0.16: a guest who names no room type is moved at once, and «cards» starts with who is waiting (D155).
 
+- The 20 WhatsApp messages again on 23 December, on the model the agent now runs on: 19 of 20 right function calls, and all five planned
+  escalations decided within 5 minutes. Three Tamil messages: 3 of 3 (D156).
+
 ### Changed
+- README, form, limits, site and slides quote the run of 23 December instead of the one of 22 December (D156).
 - README, limits, judge guide, site and slides cite the call of 23 December instead of the web test call of 22 December (D155).
 - The demo video has a seventh cut, 3:04.1, not uploaded yet: it opens on the WhatsApp session of 23 December, with the approval told and the
   rating saved (D154).

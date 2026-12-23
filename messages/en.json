@@ -562,7 +562,7 @@
     "mock": "Mock",
     "scripted": "Replay",
     "agent": "WhatsApp agent",
-    "agentNote": "Nod Desk has its instructions, hotel knowledge and a connected WhatsApp number. In the latest live run of 20 guest messages, on 22 December, 18 got the right function call and all 5 planned escalations were sent to the manager. The other two were answered without a call, and wrongly. The run of 19 December also got 18, with 3 of 5 escalations; the first, on 18 December, got 12.",
+    "agentNote": "Nod Desk has its instructions, hotel knowledge and a connected WhatsApp number. In the latest live run of 20 guest messages, on 23 December, 19 got the right function call, and all 5 planned escalations reached the manager and were decided within 5 minutes. The other was answered correctly from the hotel's facts. The runs of 19 and 22 December got 18; two answers on 22 December, on another model, were wrong. The first run, on 18 December, got 12.",
     "functions": "API Functions",
     "functionsNote": "Ten functions are set on the agent and answered by this server. Each reply says what was really done, so the agent cannot promise more.",
     "contacts": "Contacts",
@@ -631,7 +631,7 @@
   "faq": {
     "title": "Questions",
     "live": "Can I talk to it on WhatsApp now?",
-    "liveA": "The agent is set up and its WhatsApp number is connected, and three live runs of 20 scripted guest messages are measured. In the latest, on 22 December, 18 got the right function call and all 5 planned escalations were sent to the manager; two were answered without a call, and wrongly. On 21 December one request ran end to end: the manager approved it from the link, and the guest got the answer in the same WhatsApp chat. When the chat is open to visitors, its link appears in the list above. The guest message page is a replay and says so.",
+    "liveA": "The agent is set up and its WhatsApp number is connected, and four live runs of 20 scripted guest messages are measured. In the latest, on 23 December, 19 got the right function call, and all 5 planned escalations reached the manager and were decided within 5 minutes. On 21 December one request ran end to end: the manager approved it from the link, and the guest got the answer in the same WhatsApp chat. When the chat is open to visitors, its link appears in the list above. The guest message page is a replay and says so.",
     "model": "Does an AI decide who gets a refund?",
     "modelA": "No. The Kipps agent understands the guest and fills in the request. The server then applies the hotel's written rules, so the same request always gets the same answer, and a refund always goes to a person.",
     "silent": "What happens if no manager ever answers?",

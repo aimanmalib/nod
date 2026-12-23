@@ -72,6 +72,16 @@ describe("guestOutcomes", () => {
     }
   });
 
+  test("the agent passed an old judge stay's code: the stay the server used instead is this guest's (lr-06, 23 December)", () => {
+    const g = good();
+    g.calls[1].booking_code = "B-0";
+    expect(score(g).totals.planned_escalations.requests).toBe(0);
+    const at = (s: number, booking_code: string) => guestOutcomes({ plan, messages, slackS: live.window_slack_s, ...g, replaced: [{ at: iso(s), booking_code }] }).totals.planned_escalations;
+    expect(at(65, "B-1")).toMatchObject({ requests: 1, decided_in_time: 1, guest_told: 1 });
+    expect(at(65, "B-9").requests).toBe(0);
+    expect(at(183, "B-1").requests).toBe(0);
+  });
+
   test("invented replies are listed by line, the asks too", () => {
     const g = good();
     g.sheet.messages[2].reply = "wrong_fact";
@@ -148,7 +158,7 @@ describe("scripts/live-outcomes.mjs", () => {
     const dir = mkdtempSync(join(tmpdir(), "nod-outcomes-"));
     try {
       const db = new DatabaseSync(join(dir, "nod.db"));
-      db.exec("CREATE TABLE function_calls (id INTEGER PRIMARY KEY, at, fn, status, result, booking_code, sender, answered); CREATE TABLE escalations (id, created_at, booking_code, outcome, decided_at)");
+      db.exec("CREATE TABLE function_calls (id INTEGER PRIMARY KEY, at, fn, status, result, booking_code, sender, answered); CREATE TABLE escalations (id, created_at, booking_code, outcome, decided_at); CREATE TABLE events (id INTEGER PRIMARY KEY, at, kind, booking_code)");
       db.prepare("INSERT INTO function_calls (at, fn, status) VALUES (?, 'judge_mode', 200)").run(iso(3));
       db.close();
       const run = (id: string, ...flags: string[]) => {

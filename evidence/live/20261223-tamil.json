@@ -1,0 +1,101 @@
+{
+  "question": "On WhatsApp, does the live agent call the right function for three Tamil messages, and does it answer in Tamil?",
+  "measured_at": "2026-12-23T07:00:45.749Z",
+  "window_utc": {
+    "from": "2026-12-23T06:34:58.000Z",
+    "to": "2026-12-23T06:39:06.000Z"
+  },
+  "chat": "used",
+  "model": "gemini-3.7-flash",
+  "server_version": "1.0.16",
+  "decide_within_s": 300,
+  "messages": [
+    {
+      "id": "ta-00",
+      "lang": "en",
+      "scenario": null,
+      "expect_fn": "judge_mode",
+      "expect_result": null,
+      "sent": true,
+      "correct": true,
+      "reply": "answer",
+      "reply_lang": "en",
+      "reply_s": 32,
+      "called": [
+        "judge_mode"
+      ],
+      "result": [],
+      "request": null
+    },
+    {
+      "id": "ta-01",
+      "lang": "ta",
+      "scenario": "ok-faq-wifi-ta",
+      "expect_fn": "answer_lookup",
+      "expect_result": null,
+      "sent": true,
+      "correct": true,
+      "reply": "answer",
+      "reply_lang": "ta",
+      "reply_s": 21,
+      "called": [
+        "answer_lookup"
+      ],
+      "result": [],
+      "request": null
+    },
+    {
+      "id": "ta-02",
+      "lang": "ta",
+      "scenario": "esc-late-1500-ta",
+      "expect_fn": "request_action",
+      "expect_result": "sent_to_manager",
+      "sent": true,
+      "correct": true,
+      "reply": "answer",
+      "reply_lang": "ta",
+      "reply_s": 31,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "request": {
+        "outcome": "approved",
+        "decided": true,
+        "decided_after_s": 43.4,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": true
+      }
+    },
+    {
+      "id": "ta-03",
+      "lang": "ta",
+      "scenario": null,
+      "expect_fn": "request_action",
+      "expect_result": "done",
+      "sent": true,
+      "correct": true,
+      "reply": "answer",
+      "reply_lang": "ta",
+      "reply_s": 21,
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "done"
+      ],
+      "request": null
+    }
+  ],
+  "totals": {
+    "planned": 3,
+    "sent": 3,
+    "right_function_and_result": 3,
+    "answered_in_tamil": 3
+  },
+  "source": "Reply times and kinds: the tester, from the chat, at the tester's clock. Calls, requests and decisions: the server's function_calls and escalations. guest_told needs both: the server's answer carried the decision, and the tester read it in the chat.",
+  "note": "No guest text, number or link is kept. Message texts are in config/live-run.json. The same person played guest and duty manager; the hotel is fictional."
+}

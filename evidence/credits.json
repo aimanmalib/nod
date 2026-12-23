@@ -144,6 +144,12 @@
       "balance": 651.38,
       "source": "dashboard",
       "note": "Kipps Billing «Available Credits» after the call from the decision page (evidence/voice/20261223-browser-call.json); 661.92 before that session, 1.50 of the fall since the last reading was not in it."
+    },
+    {
+      "at": "2026-12-23T06:40Z",
+      "balance": 607.88,
+      "source": "dashboard",
+      "note": "Kipps Wallet, read by the guest side after the 20 messages and the Tamil ones; 651.38 before (43.50 for 34 messages)."
     }
   ],
   "spent": [

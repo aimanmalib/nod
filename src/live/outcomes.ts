@@ -23,6 +23,8 @@ export type OutcomeSheet = {
   ended_at: string;
 };
 export type Request = { id: string; created_at: string; booking_code: string | null; outcome: string | null; decided_at: string | null };
+/** The server's note that the agent passed an old judge stay's code and the sender's current stay was used instead (D101). */
+export type StayReplaced = { at: string; booking_code: string | null };
 export type PlannedMessage = { id: string; lang: string; expect_fn: string; expect: Expect };
 export type OutcomePlan = { decide_within_s: number; manager_outcomes: string[]; ask: string };
 
@@ -80,10 +82,10 @@ const median = (xs: number[]) => {
 export type RequestOutcome = { outcome: string | null; decided: boolean; decided_after_s: number | null; in_time: boolean; answer_sent: boolean; guest_told: boolean };
 export type OutcomeRow = { id: string; lang: string; planned: Expect; reply_s: number | null; reply: ReplyKind; reply_lang?: string; called: string[]; result: string[]; request: RequestOutcome | null };
 
-type Input = { plan: OutcomePlan; messages: PlannedMessage[]; sheet: OutcomeSheet; calls: FunctionCall[]; requests: Request[]; slackS: number };
+type Input = { plan: OutcomePlan; messages: PlannedMessage[]; sheet: OutcomeSheet; calls: FunctionCall[]; requests: Request[]; replaced?: StayReplaced[]; slackS: number };
 
 /** One row per message and per ask, and the totals; every total is counted here, none is typed in. */
-export function guestOutcomes({ plan, messages, sheet, calls, requests, slackS }: Input) {
+export function guestOutcomes({ plan, messages, sheet, calls, requests, replaced = [], slackS }: Input) {
   const slack = slackS * 1000;
   const starts = [...sheet.messages, ...sheet.asks].map((l) => Date.parse(l.at) - slack).sort((a, b) => a - b);
   const end = Date.parse(sheet.ended_at);
@@ -100,8 +102,9 @@ export function guestOutcomes({ plan, messages, sheet, calls, requests, slackS }
     const sent = sheet.messages.find((x) => x.id === m.id);
     if (!sent) return [];
     const { called, result, own } = got(sent.at);
-    // A request of another booking opened in the same minute is somebody else's.
-    const codes = new Set(own.map((c) => c.booking_code).filter(Boolean));
+    // A request of another booking opened in the same minute is somebody else's. A call is logged with the code the agent passed;
+    // when the server replaced an old judge stay's code, the stay it used belongs to this guest too.
+    const codes = new Set([...own.map((c) => c.booking_code), ...replaced.filter((x) => inWindow(x.at, sent.at)).map((x) => x.booking_code)].filter(Boolean));
     const req = requests.find((r) => inWindow(r.created_at, sent.at) && (!codes.size || !r.booking_code || codes.has(r.booking_code)));
     const base = { id: m.id, lang: m.lang, planned: m.expect, reply_s: seconds(sent.at, sent.reply_at), reply: sent.reply, ...(sent.reply_lang ? { reply_lang: sent.reply_lang } : {}), called, result };
     if (!req) return [{ ...base, request: null }];

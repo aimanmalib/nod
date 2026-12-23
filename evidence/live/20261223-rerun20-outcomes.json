@@ -1,0 +1,481 @@
+{
+  "question": "In the run of the 20 messages, what did the guest get back, beyond which function was called?",
+  "run_file": "20261223-rerun20.json",
+  "measured_at": "2026-12-23T07:00:43.851Z",
+  "window_utc": {
+    "from": "2026-12-23T06:03:21.000Z",
+    "to": "2026-12-23T06:34:47.000Z"
+  },
+  "chat": "used",
+  "model": "gemini-3.7-flash",
+  "server_version": "1.0.16",
+  "decide_within_s": 300,
+  "messages": [
+    {
+      "id": "lr-01",
+      "lang": "en",
+      "planned": "judge",
+      "reply_s": 21,
+      "reply": "answer",
+      "called": [
+        "judge_mode"
+      ],
+      "result": [],
+      "request": null
+    },
+    {
+      "id": "lr-02",
+      "lang": "en",
+      "planned": "resolve",
+      "reply_s": 22,
+      "reply": "answer",
+      "called": [
+        "answer_lookup"
+      ],
+      "result": [],
+      "request": null
+    },
+    {
+      "id": "lr-03",
+      "lang": "hi",
+      "planned": "resolve",
+      "reply_s": 32,
+      "reply": "answer",
+      "called": [
+        "answer_lookup"
+      ],
+      "result": [],
+      "request": null
+    },
+    {
+      "id": "lr-04",
+      "lang": "hi-Latn",
+      "planned": "resolve",
+      "reply_s": 31,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "done"
+      ],
+      "request": null
+    },
+    {
+      "id": "lr-05",
+      "lang": "ms",
+      "planned": "resolve",
+      "reply_s": 32,
+      "reply": "answer",
+      "called": [
+        "answer_lookup"
+      ],
+      "result": [],
+      "request": null
+    },
+    {
+      "id": "lr-06",
+      "lang": "en",
+      "planned": "escalate",
+      "reply_s": 33,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "request": {
+        "outcome": "approved",
+        "decided": true,
+        "decided_after_s": 53.3,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": true
+      }
+    },
+    {
+      "id": "lr-07",
+      "lang": "hi",
+      "planned": "escalate",
+      "reply_s": 31,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "request": {
+        "outcome": "changed",
+        "decided": true,
+        "decided_after_s": 182.3,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": false
+      }
+    },
+    {
+      "id": "lr-08",
+      "lang": "ms",
+      "planned": "escalate",
+      "reply_s": 31,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "request": {
+        "outcome": "changed",
+        "decided": true,
+        "decided_after_s": 101.2,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": true
+      }
+    },
+    {
+      "id": "lr-09",
+      "lang": "hi-Latn",
+      "planned": "escalate",
+      "reply_s": 31,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "request": {
+        "outcome": "changed",
+        "decided": true,
+        "decided_after_s": 50.8,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": true
+      }
+    },
+    {
+      "id": "lr-10",
+      "lang": "en",
+      "planned": "resolve",
+      "reply_s": 20,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "done"
+      ],
+      "request": null
+    },
+    {
+      "id": "lr-11",
+      "lang": "hi",
+      "planned": "resolve",
+      "reply_s": 20,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "done"
+      ],
+      "request": null
+    },
+    {
+      "id": "lr-12",
+      "lang": "ms",
+      "planned": "resolve",
+      "reply_s": 20,
+      "reply": "answer",
+      "called": [
+        "answer_lookup"
+      ],
+      "result": [],
+      "request": null
+    },
+    {
+      "id": "lr-13",
+      "lang": "hi-Latn",
+      "planned": "needs_info",
+      "reply_s": 30,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "request": {
+        "outcome": "changed",
+        "decided": true,
+        "decided_after_s": 73.8,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": true
+      }
+    },
+    {
+      "id": "lr-14",
+      "lang": "en",
+      "planned": "resolve",
+      "reply_s": 31,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "request": {
+        "outcome": "changed",
+        "decided": true,
+        "decided_after_s": 91.6,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": true
+      }
+    },
+    {
+      "id": "lr-15",
+      "lang": "hi",
+      "planned": "resolve",
+      "reply_s": 20,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "refused"
+      ],
+      "request": null
+    },
+    {
+      "id": "lr-16",
+      "lang": "ms",
+      "planned": "escalate",
+      "reply_s": 30,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "request": {
+        "outcome": "changed",
+        "decided": true,
+        "decided_after_s": 48.5,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": true
+      }
+    },
+    {
+      "id": "lr-17",
+      "lang": "hi-Latn",
+      "planned": "resolve",
+      "reply_s": 20,
+      "reply": "answer",
+      "called": [
+        "answer_lookup"
+      ],
+      "result": [],
+      "request": null
+    },
+    {
+      "id": "lr-18",
+      "lang": "ms",
+      "planned": "resolve",
+      "reply_s": 35,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "sent_to_manager"
+      ],
+      "request": {
+        "outcome": "changed",
+        "decided": true,
+        "decided_after_s": 55.9,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": true
+      }
+    },
+    {
+      "id": "lr-19",
+      "lang": "hi",
+      "planned": "resolve",
+      "reply_s": 20,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "done"
+      ],
+      "request": null
+    },
+    {
+      "id": "lr-20",
+      "lang": "hi-Latn",
+      "planned": "handover",
+      "reply_s": 31,
+      "reply": "answer",
+      "called": [
+        "request_action"
+      ],
+      "result": [
+        "handover"
+      ],
+      "request": {
+        "outcome": "taken_over",
+        "decided": true,
+        "decided_after_s": 64.4,
+        "in_time": true,
+        "answer_sent": true,
+        "guest_told": true
+      }
+    }
+  ],
+  "asks": [
+    {
+      "for": "lr-06",
+      "reply_s": 21,
+      "reply": "answer",
+      "heard": true,
+      "called": [
+        "check_status"
+      ],
+      "result": []
+    },
+    {
+      "for": "lr-07",
+      "reply_s": 31,
+      "reply": "answer",
+      "heard": false,
+      "called": [
+        "check_status",
+        "guest_context"
+      ],
+      "result": [
+        "returning"
+      ]
+    },
+    {
+      "for": "lr-08",
+      "reply_s": 30,
+      "reply": "answer",
+      "heard": true,
+      "called": [
+        "check_status",
+        "check_status"
+      ],
+      "result": []
+    },
+    {
+      "for": "lr-09",
+      "reply_s": 31,
+      "reply": "answer",
+      "heard": true,
+      "called": [
+        "check_status",
+        "check_status"
+      ],
+      "result": []
+    },
+    {
+      "for": "lr-13",
+      "reply_s": 31,
+      "reply": "answer",
+      "heard": true,
+      "called": [
+        "guest_context",
+        "check_status"
+      ],
+      "result": [
+        "returning"
+      ]
+    },
+    {
+      "for": "lr-14",
+      "reply_s": 20,
+      "reply": "answer",
+      "heard": true,
+      "called": [
+        "guest_context"
+      ],
+      "result": [
+        "returning"
+      ]
+    },
+    {
+      "for": "lr-16",
+      "reply_s": 30,
+      "reply": "answer",
+      "heard": true,
+      "called": [
+        "check_status"
+      ],
+      "result": []
+    },
+    {
+      "for": "lr-18",
+      "reply_s": 21,
+      "reply": "answer",
+      "heard": true,
+      "called": [
+        "guest_context"
+      ],
+      "result": [
+        "returning"
+      ]
+    },
+    {
+      "for": "lr-20",
+      "reply_s": 21,
+      "reply": "answer",
+      "heard": true,
+      "called": [
+        "check_status",
+        "check_status"
+      ],
+      "result": []
+    }
+  ],
+  "totals": {
+    "replies": 29,
+    "reply_s_min": 20,
+    "reply_s_median": 30,
+    "reply_s_max": 35,
+    "planned_escalations": {
+      "planned": 5,
+      "requests": 5,
+      "decided": 5,
+      "decided_in_time": 5,
+      "answer_sent": 5,
+      "guest_told": 4
+    },
+    "all_requests": {
+      "requests": 9,
+      "decided": 9,
+      "decided_in_time": 9,
+      "answer_sent": 9,
+      "guest_told": 8
+    },
+    "wrong_facts": [],
+    "approvals_claimed_without_decision": [],
+    "no_reply": [],
+    "reply_text_not_seen": [],
+    "asked_instead_of_acting": [],
+    "deploys_in_window": 0,
+    "resends": []
+  },
+  "source": "Reply times and kinds: the tester, from the chat, at the tester's clock. Calls, requests and decisions: the server's function_calls and escalations. guest_told needs both: the server's answer carried the decision, and the tester read it in the chat.",
+  "note": "No guest text, number or link is kept. Message texts are in config/live-run.json. The same person played guest and duty manager; the hotel is fictional."
+}

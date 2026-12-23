@@ -9,9 +9,9 @@ Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
 On WhatsApp, 21 to 23 December, with us playing the guest:
 - A late checkout approved with one tap 139 seconds after the ask; the guest got the answer in the same chat ([21 December](evidence/live/20261221-w3e11-attempt.json)).
-- That guest's Kipps contact, read back from Kipps: stage `closed`, tag `nod:late_checkout:approved` ([reading](evidence/live/20261221-contact-after.json)).
-- 18 of 20 planned guest messages, in four languages, got the right function call, and 5 of 5 planned escalations reached the manager ([22 December](evidence/live/20261222-rerun20.json); [what missed](#limits)).
-- A Hindi voice note, made with a stock voice, opened the 4 pm checkout request it asked for ([23 December](evidence/live/voice-note-20261223-understood.json)).
+- That guest's Kipps contact afterwards: stage `closed`, tag `nod:late_checkout:approved` ([reading](evidence/live/20261221-contact-after.json)).
+- 19 of 20 planned guest messages, in four languages, got the right function call, and 5 of 5 planned escalations reached the manager, decided within 5 minutes ([23 December](evidence/live/20261223-rerun20.json); [what missed](#limits)); 3 of 3 Tamil messages got the right call and a Tamil answer ([reading](evidence/live/20261223-tamil.json)).
+- A Hindi voice note (stock voice) opened the 4 pm checkout request it asked for ([23 December](evidence/live/voice-note-20261223-understood.json)).
 
 **Judges, two minutes:** press **Play** on [/stage](https://nod.sasateguh.com/stage), then play the manager in [/try](https://nod.sasateguh.com/try).
 
@@ -137,11 +137,11 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 
 ## Limits
 
-- **Live calls:** on 22 December the agent, then on another model, answered 2 of 20 messages without calling the server, both wrong: a made-up wifi password and the wrong breakfast place. A guest who asked for a person was not handed over, and no request was decided in time ([what each guest got back](evidence/live/20261222-rerun20-outcomes.json)).
+- **Live calls:** on 23 December one checkout question was looked up, not requested; the answer was right. One guest asked before the decision, so 4 of 5 heard it on asking ([each reply](evidence/live/20261223-rerun20-outcomes.json)). On 22 December another model gave two answers without a call, both wrong ([run](evidence/live/20261222-rerun20-outcomes.json)).
 - **False approvals:** on 21 December the agent wrote a false approval five times live, in one old chat; the server had recorded none.
 - **Unprompted messages:** on 23 December the manager's alert did not arrive ([reading](evidence/live/20261223-alert-no-arrival.json)).
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
-- **Voice:** in the browser, with a recorded voice as the manager; no voice number is bought.
+- **Voice:** in the browser, with a recorded voice as the manager; no voice number bought.
 - **Deciding by a WhatsApp reply:** `decide_request` added 21 December, not yet called from a chat ([tries](evidence/live/20261221-decide-try.json)).
 - **Follow-up ladder and n8n flow:** offline, against a fake Kipps. The Kipps workflow needs a voice number to start.
 

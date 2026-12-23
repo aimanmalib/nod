@@ -2708,3 +2708,18 @@ that. It stays on, because it costs nothing while nothing is sent, and the READM
 **Tests.** Once a call from the decision page is on file, the public texts must cite the newest one, say it ran in the browser and that no
 phone rang; the numbers in the limits and on the slide come from the file.
 **Undo.** Revert the commit; `kipps.voice.embed.enabled` false takes the button away.
+
+## D156. The public texts quote the 20 messages of 23 December, and a replaced stay code still finds its request (23 December 2026)
+Menindih: D131 (which run the texts quote only).
+
+**Context.** The 20 messages and three Tamil ones were sent on v1.0.16 and Gemini 3.7 Flash: 19 of 20 right calls, five of five planned
+escalations decided within 5 minutes, three of three in Tamil (`evidence/live/20261223-rerun20.json`, `evidence/live/20261223-rerun20-outcomes.json`, `evidence/live/20261223-tamil.json`).
+**Decision, texts.** README, form, limits, site, slides and talk quote this run, with its one miss, and keep the two wrong answers of
+22 December, named as another model's. «Decided within 5 minutes» means us as the manager, opening each link as it came.
+**Decision, reader.** The outcome reader first lost lr-06: the agent had passed the code of an older judge stay, the call is logged with that
+code, and the request belongs to the current stay. The reader now also takes the stay the server's own `desk.judge_stay_replaced` event
+names in the same window. A request of any other booking is still somebody else's.
+**Video.** The seventh cut still shows the run of 22 December, with its date. Its test now follows the run the card names, because the
+spoken figure is a recording; the next cut carries the new run.
+**Found, not fixed here.** Two choices on the decision page: a full refund when the agent passed the amount 0, and a late checkout with no hour.
+**Undo.** Revert the commit.

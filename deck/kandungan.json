@@ -15,7 +15,9 @@
     "evidence/live/20261221-contact-after.json",
     "evidence/live/20261221-function-host.json",
     "evidence/voice/20261222-web-test.json",
-    "evidence/live/20261222-rerun20.json"
+    "evidence/live/20261222-rerun20-outcomes.json",
+    "evidence/live/20261223-rerun20.json",
+    "evidence/live/20261223-rerun20-outcomes.json"
   ],
   "tema": [
     "app/tokens.css",
@@ -114,12 +116,12 @@
       "jalan": [
         "On a DNS-only host 4 of 4 function calls reached the server; behind the Cloudflare proxy calls failed",
         "All eight templates approved by Meta; one card and one rating message accepted by Kipps",
-        "20 messages sent again on 22 December: 18 of 20 right calls, 5 of 5 planned escalations"
+        "20 messages sent again on 23 December: 19 of 20 right calls, 5 of 5 planned escalations decided"
       ],
       "had": [
         "Meta refuses every template (error 131042); the guest hears a decision by writing again",
         "In one old chat the agent wrote a false approval five times; the server changed nothing",
-        "On 22 December two answers given without a function call were wrong"
+        "On 22 December, on another model, two answers given without a function call were wrong"
       ],
       "langkah": [
         {

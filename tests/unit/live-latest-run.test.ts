@@ -42,4 +42,25 @@ describe("the latest full live run", () => {
     if (!out.totals.wrong_facts.length) return;
     for (const p of ["README.md", "docs/submission/FORM.md", "messages/en.json", "deck/kandungan.json", "docs/PRESENTATION.md"]) expect(read(p), p).toMatch(/wrong/);
   });
+
+  test("«decided within 5 minutes» and «heard it on asking» are the outcomes file's own counts (D156)", () => {
+    const path = `evidence/live/${file.replace(".json", "-outcomes.json")}`;
+    const out = JSON.parse(read(path)) as { decide_within_s: number; totals: { planned_escalations: Record<string, number> } };
+    const e = out.totals.planned_escalations;
+    const within = `decided within ${out.decide_within_s / 60} minutes`;
+    expect(e.decided_in_time).toBe(e.planned);
+    for (const p of ["README.md", "messages/en.json"]) expect(read(p), p).toContain(within);
+    const form = read("docs/submission/FORM.md");
+    expect(form).toContain(`${run.functions_correct} right function calls, ${run.sent - run.functions_correct} wrong, and ${e.decided_in_time} of the ${e.planned} planned escalations ${within}`);
+    expect(form).toContain(path);
+    expect(read("README.md")).toContain(`${e.guest_told} of ${e.planned} heard it on asking`);
+  });
+
+  test("the Tamil messages are quoted with the newest reading's counts", () => {
+    const name = readdirSync(new URL("evidence/live/", root)).filter((n) => /^\d{8}-tamil\.json$/.test(n)).sort().at(-1)!;
+    const t = (JSON.parse(read(`evidence/live/${name}`)) as { totals: Record<string, number> }).totals;
+    expect(t.answered_in_tamil).toBe(t.right_function_and_result);
+    expect(read("README.md")).toContain(`${t.right_function_and_result} of ${t.sent} Tamil messages`);
+    for (const p of ["README.md", "docs/LIMITS.md", "docs/submission/FORM.md"]) expect(read(p), p).toContain(`evidence/live/${name}`);
+  });
 });

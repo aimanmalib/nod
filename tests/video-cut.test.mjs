@@ -76,9 +76,10 @@ test("the not-live card keeps the limits the evidence still records", () => {
   assert.ok(!script.baris.some((b) => /purchase/.test(b.sari)), "narration no longer claims what was not seen live");
 });
 
-test("the live-run card shows the newest re-run of the 20 messages, with what went wrong", () => {
-  const files = readdirSync("evidence/live").filter((f) => /^\d{8}-rerun20\.json$/.test(f)).sort();
-  const name = files.at(-1);
+test("the live-run card shows the run it names, with what went wrong", () => {
+  // The figure is spoken, so a newer run needs a new cut; until then the card keeps the date and the file of its own run (D156).
+  const name = film.teks.larian_e.match(/evidence\/live\/(\d{8}-rerun20\.json)/)[1];
+  assert.ok(film.teks.larian_e.startsWith(`${Number(name.slice(6, 8))} December`));
   const run = JSON.parse(readFileSync(`evidence/live/${name}`, "utf8"));
   const out = JSON.parse(readFileSync(`evidence/live/${name.replace(".json", "-outcomes.json")}`, "utf8")).totals;
   const t = film.teks;
