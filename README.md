@@ -19,7 +19,7 @@ On WhatsApp, 21 and 22 December, with us playing the guest:
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-desktop-dark.png"><img src="docs/images/screenshot-desktop.png" width="640" alt="Nod stage: the guest's WhatsApp, the manager's decision card with a YES stamp, and the front desk board"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-mobile-dark.png"><img src="docs/images/screenshot-mobile.png" width="180" alt="Nod on iPhone: the manager's decision card with Approve and Decline"></picture></p>
 
 Entry for the **Kipps.AI Developer Hackathon Season 2 (WhatsApp + Kipps)**, Track 02 · Support: WhatsApp Resolution + Escalation.
-Built 13–22 December 2026. The hotel, its guests and their bookings are fictional.
+Built 13–23 December 2026. The hotel, its guests and their bookings are fictional.
 The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PARTY.md)).
 
 ## Every submission must show
@@ -29,8 +29,8 @@ The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PART
 | The Kipps idea sheet asks for | What Nod does | State | Proof |
 |---|---|---|---|
 | A contact created or updated in Kipps, with tags or custom fields | Saves the guest with seven custom fields and a tag, updates it on every status change | Live, from a guest chat | [contact read back](evidence/live/20261221-contact-after.json) |
-| At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Late checkout live; the rest offline, 47 of 47 | [live try](evidence/live/20261221-w3e11-attempt.json), [suite](evidence/suite/offline-202612222051.json) |
-| At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts) |
+| At least one action: qualify, book, quote or collect | **Book** a room move or checkout time in the (fictional) booking system; **quote** a pickup price from the rules | Late checkout and room move live; the rest offline, 47 of 47 | [late checkout](evidence/live/20261221-w3e11-attempt.json), [room move](evidence/live/20261222-judge-minutes-attempt.json), [suite](evidence/suite/offline-202612222051.json) |
+| At least 2 automated follow-ups, time- or event-based | **Time:** reminder, backup, fallback for a silent manager. **Event:** rating, «is it fixed?»; No reopens | Offline; rating question also asked live | [`sla.test.ts`](tests/unit/sla.test.ts), [`csat.test.ts`](tests/unit/csat.test.ts), [`fixcheck.test.ts`](tests/unit/fixcheck.test.ts), [live question](evidence/live/20261222-judge-minutes-attempt.json) |
 | A stage change on the contact | Single-select `stage` follows the request (new, waiting_manager, decided, closed) | Live | [to waiting](evidence/live/20261220-contact.json), [to closed](evidence/live/20261221-contact-after.json) |
 | Bonus: voice fallback when there's no WhatsApp reply | A spoken «approve» to the Kipps voice agent closed a waiting request | Live as a web test call, 22 December; no phone rang | [web test call](evidence/voice/20261222-web-test.json), [`voice.test.ts`](tests/unit/voice.test.ts) |
 
@@ -45,11 +45,10 @@ The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PART
 ## The problem
 
 A guest at a small hotel writes on WhatsApp at 11 at night: the air conditioning is broken, can they change rooms. The person
-holding the phone cannot give a free upgrade; the manager who can is off shift. So the guest waits, writes again, and reviews
-the wait rather than the room. In [J.D. Power's 2025 North America hotel study](https://www.hotel-online.com/news/hotel-guests-want-smart-tvs-and-good-hotel-mobile-app-j-d-power-finds), 12% of stays had a problem, and
-satisfaction fell from 677 to 460 out of 1,000 when one did. The request needed one yes from one person who was not there.
+holding the phone cannot give a free upgrade; the manager who can is off shift. So the guest waits, and reviews the wait. In [J.D. Power's 2025 North America hotel study](https://www.hotel-online.com/news/hotel-guests-want-smart-tvs-and-good-hotel-mobile-app-j-d-power-finds), 12% of stays had a problem, and
+satisfaction fell from 677 to 460 out of 1,000 when one did. The request needed one yes from someone who was not there.
 
-A chatbot alone makes this worse: it refuses whatever it is unsure of, or promises what the hotel never agreed to.
+A chatbot alone makes this worse: it refuses, or promises what the hotel never agreed to.
 
 ## What Nod does
 
@@ -68,14 +67,14 @@ decides. Every request goes through three steps:
 
 | Kipps part | How Nod uses it | State |
 |---|---|---|
-| WhatsApp agent | `Nod Desk`: fourteen rules (`kipps/agent.md`) and a knowledge base generated from config. Replies in the guest's language; told never to claim unconfirmed actions, yet wrote a false approval five times live ([limits](docs/LIMITS.md)). | Applied ([record](evidence/kipps-apply/README.md)); later edits pending |
-| API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`, `record_fix_check`, `manager_inbox`, `manager_cards`, `guest_context`, `decide_request` (`kipps/functions.json`). | Ten API functions on the live agent ([reading](evidence/templates.json)); `decide_request` added 21 December, not yet called from a chat ([tries](evidence/live/20261221-decide-try.json)) |
+| WhatsApp agent | `Nod Desk`: fourteen rules (`kipps/agent.md`) and a knowledge base generated from config. Replies in the guest's language; told never to claim unconfirmed actions ([how that held](#limits)). | Applied ([record](evidence/kipps-apply/README.md)); latest edits pending |
+| API Functions | `lookup_booking`, `answer_lookup`, `request_action`, `check_status`, `judge_mode`, `record_csat`, `record_fix_check`, `manager_inbox`, `manager_cards`, `guest_context`, `decide_request` (`kipps/functions.json`). | Ten API functions on the live agent ([reading](evidence/templates.json)); `decide_request` offline ([Limits](#limits)) |
 | Built-in functions | Assign to Human Agent for safety words and "I want a person"; Tag Contact with the tag `check_status` returns. | On the live agent |
 | Message templates | 12 files in `kipps/templates/`: manager cards, guest notice, rating question, fix check. | 8 submitted, 8 approved ([reading](evidence/templates.json)) |
 | Contacts API | One contact per guest number, updated on every status change. | Live: saved 24 times from one chat ([events](evidence/live/20261219-events.json)) |
-| `send-template` | Cards, reminders, guest updates and the rating question. | Kipps accepted the live sends; Meta refused delivery ([Limits](#limits)) |
+| `send-template` | Cards, reminders, guest updates and the rating question. | Kipps accepted the live sends; none delivered yet ([Limits](#limits)) |
 | n8n | `n8n/nod-follow-up.json` sends the ladder from n8n, not the server's timer. | Offline: checked by tests, not run inside n8n |
-| Workflow builder | Flow `nod-manager-no-answer`: webhook trigger, reminder template, voice call ([file](kipps/flows/nod-manager-no-answer.json)). | Saved in Kipps ([check](evidence/flow/nod-manager-no-answer.json)); one trigger refused ([record](evidence/voice/20261218.json)) |
+| Workflow builder | Flow `nod-manager-no-answer`: webhook trigger, reminder template, voice call ([file](kipps/flows/nod-manager-no-answer.json)). | Saved in Kipps ([check](evidence/flow/nod-manager-no-answer.json)); not run yet ([Limits](#limits)) |
 
 A security report was [sent to Kipps privately](evidence/security-report-sent.json) on 22 December.
 
@@ -91,7 +90,7 @@ A security report was [sent to Kipps privately](evidence/security-report-sent.js
 - **Deadlines live in the database.** A restart neither loses nor repeats a reminder
   ([D-N09](docs/decisions/D-N09-in-process-timers.md)).
 - **No phone numbers in git or logs.** Events carry a masked one ([D-N11](docs/decisions/D-N11-no-phone-numbers.md)).
-- **Judge mode.** A sandbox booking, a fast clock and the decision link in one chat: one person plays guest and manager
+- **Judge mode.** One person plays guest and manager in one chat
   ([D-N13](docs/decisions/D-N13-judge-mode.md)).
 
 All records: [docs/02-DECISIONS.md](docs/02-DECISIONS.md).
@@ -104,7 +103,7 @@ With Docker, from a clean clone:
 bash demo/run.sh            # builds the image, serves http://localhost:3000
 ```
 
-No account, key or phone number is needed; Ctrl-C removes the container.
+No account, key or phone number needed; Ctrl-C removes it.
 
 With Node 22 or newer:
 
@@ -114,7 +113,7 @@ npm run build
 npm run start        # http://localhost:3000
 ```
 
-Pages and endpoints: [judge guide](docs/JUDGE-GUIDE.md#pages-and-endpoints). Environment variables, without values:
+Pages and endpoints: [judge guide](docs/JUDGE-GUIDE.md#pages-and-endpoints). Environment variables:
 [.env.example](.env.example).
 
 ## Change it without touching code
@@ -137,11 +136,13 @@ Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [doc
 
 ## Limits
 
-- **Live calls:** on 22 December the agent answered 2 of 20 messages without calling the server, and both answers were wrong: a made-up wifi password and the wrong breakfast place. A guest who asked for a person was not handed over, and nobody approved in time, so no request was decided in that run ([what each guest got back](evidence/live/20261222-rerun20-outcomes.json)).
+- **Live calls:** on 22 December the agent answered 2 of 20 messages without calling the server, both wrong: a made-up wifi password and the wrong breakfast place. A guest who asked for a person was not handed over, and no request was decided in time ([what each guest got back](evidence/live/20261222-rerun20-outcomes.json)).
+- **False approvals:** on 21 December the agent wrote a false approval five times live, in one old chat; the server had recorded none.
+- **Rating:** asked live on 22 December; the guest's «5» was not saved ([reading](evidence/live/20261222-judge-minutes-attempt.json)).
 - **Messages by template:** approved, but Meta refuses delivery with error 131042, a billing setting. The guest hears a decision only by writing again.
-- **Voice:** one web test call, with a recorded voice as the manager, on the second try. No voice number is bought and no phone rang.
-- **Reading the contact in a chat:** seen once: [`guest_context` answered from the guest's contact](evidence/live/20261221-contact-read.json) on 21 December.
-- **Follow-up ladder, rating and n8n flow:** offline: tested against a fake Kipps, not run inside n8n.
+- **Voice:** one web test call, a recorded voice as the manager, on the second try; no voice number is bought.
+- **Deciding by a WhatsApp reply:** `decide_request` added 21 December, not yet called from a chat ([tries](evidence/live/20261221-decide-try.json)).
+- **Follow-up ladder and n8n flow:** offline, against a fake Kipps. The Kipps workflow needs a voice number to start.
 
 [Every limit, its measurement and what lifts it](docs/LIMITS.md).
 

@@ -76,14 +76,16 @@ describe("live reply-to-decide tries", () => {
     expect(readme).toMatch(/`decide_request` added (on )?\d+ December,? (and )?not yet called from a chat/);
   });
 
-  test("README's agent row matches what the tries measured", () => {
+  test("README's agent row and its Limits section match what the tries measured", () => {
     const tries = files.flatMap(triesOf);
     const row = readme.split("\n").find((l) => l.startsWith("| WhatsApp agent |"));
     expect(row, "README has the WhatsApp agent row").toBeDefined();
     // An agent that wrote a decision the server never recorded broke the rule: README may not state it as unqualified fact.
     if (falseDecisions) {
       expect(row).not.toMatch(/(?<!told )never claims an action/i);
-      expect(row).toContain(`wrote a false approval ${TIMES[falseDecisions]} live`);
+      // The row links to the section that says how often it broke (D145).
+      expect(row).toContain("](#limits)");
+      expect(readme.slice(readme.indexOf("## Limits"))).toContain(`wrote a false approval ${TIMES[falseDecisions]} live`);
     }
     // Once a try records rule 13 as pasted, README may not still say it is not.
     if (tries.some((t) => /rule 13[^.]*saved Active/i.test(t.agent_setup?.agent_instructions ?? ""))) {

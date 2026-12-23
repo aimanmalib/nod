@@ -13,10 +13,29 @@ account, a key or a phone number. The hotel, its guests and their bookings are f
 | 4 | Open [/try](https://nod.sasateguh.com/try) and play the manager | You approve or decline; the reply the guest gets changes with your decision |
 | 5 | Open [/settings](https://nod.sasateguh.com/settings) | The rules, ladder minutes and texts that drive all of the above, read from `config/` |
 
+## On WhatsApp, as guest and manager
+
+The bot number is in the entry form, not in this repository. Send these in one chat. The last column is what happened in our own
+session on 22 December (UTC; [reading](../evidence/live/20261222-judge-minutes-attempt.json)).
+
+| Send or do | What happened on 22 December |
+|---|---|
+| «judge mode» | A fictional stay and the messages to try |
+| «AC kharab hai, room badal do» | Moved to a free room at once; no manager asked |
+| «Can I check out at 15:00 tomorrow?» | Sent to the manager; the decision link came in the reply |
+| Open the link, press Approve | Approved 39 seconds after the ask |
+| «Any news on my late checkout?» | «The manager approved it», with a question: rate us 1 to 5 |
+
+Press Approve within ten minutes: after that the request closes by its rule. The guest hears the decision when they write
+again. In a chat that already holds old answers the agent sometimes replies from them without calling the server; what went wrong
+in our sessions is in [LIMITS.md](LIMITS.md).
+
+## The live desk
+
 [/board](https://nod.sasateguh.com/board) is the live desk itself: anything sent to the server's functions (judge mode on
 WhatsApp, the e2e tests) appears there within 3 s (`evidence/board.json`).
 
-The pages above replay the states the server goes through. They are a labelled walkthrough, not a live chat; see
+The other pages replay the states the server goes through. They are a labelled walkthrough, not a live chat; see
 [LIMITS.md](LIMITS.md) for what is live.
 
 ## Pages and endpoints
@@ -39,7 +58,7 @@ The pages above replay the states the server goes through. They are a labelled w
 |---|---|---|
 | Problem clarity | One problem: a guest request that needs one yes from a person who is not there. README «The problem». | `README.md` |
 | Workflow depth and logic | Ten request types, each with required fields, an automatic rule, offers and a fallback; a state machine with deadlines in SQLite; a follow-up ladder; a satisfaction question after close and a «working now?» check after a fix; a No or a low rating reopens the request. | `config/escalation.json`, `src/policy/`, `src/escalation/`, `src/csat/` |
-| WhatsApp-native experience | Guests and managers never leave WhatsApp. The guest is answered in their language (English, Hindi, Hinglish, Malay, Tamil); the manager gets one card and decides with one tap. | `kipps/agent.md`, `kipps/templates/`, `config/lang/` |
+| WhatsApp-native experience | The guest never opens anything but the chat, and is answered in their language (English, Hindi, Hinglish, Malay, Tamil). The manager is asked by a WhatsApp card and decides with one tap on the signed web page it links to; Meta does not deliver the pushed card yet ([LIMITS.md](LIMITS.md)), so in judge mode the link comes in the chat. | `kipps/agent.md`, `kipps/templates/`, `config/lang/` |
 | Technical feasibility | One container, SQLite, no language model on the server; the Kipps agent applied; Contacts written live; 47 offline scenarios pass. | `evidence/kipps-apply/README.md`, `evidence/contacts/`, `evidence/suite/` |
 | Escalation design | Escalate on rules, not on mood: safety words and «I want a person» go to a human at once; everything else only when the rules cannot decide. The card says what was asked, what was tried, the rule and a suggestion. No one waits in silence: a guest who is handed over gets a person, and in judge mode, where no person is on duty, the agent says so and keeps answering. | `src/escalation/brief.ts`, `src/escalation/card.ts`, `config/nod.json` `sla` |
 | Voice (bonus) | On the follow-up ladder an unanswered request moves to a voice step, where the manager's spoken decision to the Kipps Voice Agent is recorded by `voice_decision`. Shown once on Kipps: a web test call on 22 December, where a recorded «approve» closed the waiting request; no phone rang, as no voice number has been bought. | `evidence/voice/20261222-web-test.json`, `src/kipps/voice.ts`, `src/kipps/functions/voice.ts`, `tests/unit/voice.test.ts`, `config/nod.json` `kipps.voice.route` |
@@ -68,6 +87,6 @@ The parameters of every function are in `kipps/functions.json`, which is also wh
 | Claim | Source | Re-run |
 |---|---|---|
 | 47 of 47 offline scenarios, 17 of 17 escalations, 0 wrong escalations | `evidence/suite/offline-202612222051.json` | `npm run suite:evidence` |
-| Contacts written live: six custom fields, one fictional contact created then updated | `evidence/contacts/live-20261217.json` | needs a Kipps key (`npm run kipps:contacts-live`) |
+| Contacts written live: seven custom fields, read back from Kipps after an approved request | `evidence/live/20261221-contact-after.json`, `evidence/contacts/live-20261217.json` | needs a Kipps key (`npm run kipps:contacts-live`) |
 | Kipps host and auth style | `evidence/spikes/S0.json`, `docs/P0.md` | needs a Kipps key |
 | n8n node types exist in the published packages | `evidence/n8n/node-types.json` | `npm test` |

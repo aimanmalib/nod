@@ -2,6 +2,29 @@
 
 What Nod does not do yet, why, and what lifts each limit. Measured facts are in `evidence/`; decisions in `docs/02-DECISIONS.md`.
 
+## At a glance
+
+Shown on the real Kipps account, with us as guest and manager:
+
+| What | Proof |
+|---|---|
+| A late checkout asked, approved by one tap and told to the guest in the same chat | [21 December](../evidence/live/20261221-w3e11-attempt.json), [22 December](../evidence/live/20261222-judge-minutes-attempt.json) |
+| A room move settled by the rules, with no question back and no manager | [22 December](../evidence/live/20261222-judge-minutes-attempt.json) |
+| The guest's Kipps contact at stage `closed` with the outcome tag | [21 December](../evidence/live/20261221-contact-after.json) |
+| A spoken «approve» to the voice agent closing a request | [web test call](../evidence/voice/20261222-web-test.json); no phone rang |
+
+What still limits it. Each row is measured in the section it links to:
+
+| Limit | What it means | What lifts it |
+|---|---|---|
+| The agent does not call the server on every message | Two wrong facts on 22 December and five false approvals on 21 December, written in the chat with no call or decision behind them ([runs](#live-run-three-trouble-replies-in-run-1-are-not-explained-yet), [approvals](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | Hotel facts and stricter first-action rules are in the instructions since; they have not had a 20-message run |
+| Meta refuses every template message (error 131042) | Cards, reminders and notices do not arrive by themselves; the guest hears a decision when they next write ([cards](#manager-cards-approved-one-sent-by-hand-pushed-by-a-live-request-arrival-not-recorded)) | A payment method on the WhatsApp Business account |
+| The rating's answer is not saved yet | Asked in the chat, thanked, and lost ([rating](#satisfaction-question-built-and-tested-not-yet-sent-to-a-real-guest)) | A rule for a bare number, written and not yet tried |
+| Voice notes are not understood | A Hindi clip was sent three times to the model in use and never acted on ([voice notes](#hindi-and-hinglish-on-the-live-chat-answered-in-hindi-the-live-agent-does-not-understand-a-voice-note)) | A model that hears audio and passes the 20 messages |
+| No phone rings | No voice number is bought ([voice](#voice-call-to-the-manager-one-web-test-call-rings-no-phone)) | A Kipps voice number |
+| The workflow builder flow has not run | It needs that number to start ([flow](#kipps-workflow-builder-flow-saved-not-started)) | The same number |
+| The n8n flow has not run inside n8n | The server's own timer runs the ladder ([n8n](#n8n-follow-up-flow-offline-checked-by-tests-not-run-in-n8n)) | An n8n instance and one recorded run |
+
 ## Kipps Contacts: switched on, the agent must pass the number
 
 - **What works.** The server creates seven custom fields and saves one contact per guest number (lookup, every request status,

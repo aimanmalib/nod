@@ -2549,3 +2549,15 @@ and both phones, the hero ends on the guest's answer without moving the button, 
 The demo video plays on the page from the no-cookie player; YouTube is asked for nothing before the tap.
 **Not chosen.** Hiding every unanswered request, or leaving test runs out of the figures: both would flatter the desk.
 **Undo.** `judge_unanswered_after_min: null` puts them back in the lanes.
+
+## D145. Results first, limits in one place (23 December 2026)
+**Context.** The README's two main tables mixed what works with what failed, so a judge with two minutes met «false approval» and
+«refused» before the result. The judge guide said managers never leave WhatsApp, but they decide on a web page, and it counted six
+custom fields where config has seven.
+**Decision.** A table row gives the state and links to the README's Limits section, which now holds every failure that left a row:
+the false approvals, the refused deliveries, the rating that was not saved, the untried reply decision, the flow that has not run.
+`docs/LIMITS.md` opens with an overview: what was shown on the real account, then each limit with its meaning and what lifts it.
+The judge guide gets the WhatsApp steps, each with what it gave in our own session.
+**Held by a test.** `tests/unit/results-first.test.ts` keeps failures out of the tables and in the section, and ties the field count to
+config. The README's note on `guest_context` reading the contact left for length; `docs/LIMITS.md` has it.
+**Undo.** Revert the commit; no server code changed.

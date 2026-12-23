@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - The demo video plays on the home page; nothing is asked from YouTube before the tap (D144).
 
 ### Changed
+- README, limits and judge guide put results first (D145): the README's tables link to its Limits section for what failed, LIMITS opens
+  with an overview, and the judge guide lists the WhatsApp steps with what each gave on 22 December.
 - `/board`: judge-mode requests that nobody answered move to «Earlier test runs» after 30 minutes. That group is its own section and
   shows its total and how many got no answer (D144).
 - On a phone, the Kipps parts are cards, Play on `/stage` scrolls to the screens it changes, and the hero ends on the guest's answer
