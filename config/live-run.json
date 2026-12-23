@@ -258,8 +258,8 @@
     ]
   },
   "model_trial": {
-    "_about": "A trial of one own-key model on the live agent, because only such a model may hear a voice note (docs/LIVE-RUN.md, Model trial). `models` are the ids to look for in the agent's list, best first; any other is not tried. The voice note goes first, then these messages in this order. The trial model stays only when the note is understood, every message calls one of `expect_fn` (and gets `expect_result` when named), every reply is one of `ok_replies` and the free daily limit is at least `min_daily_requests`. Scored by scripts/model-trial.mjs.",
-    "models": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"],
+    "_about": "A trial of one other model on the live agent, because the one it runs on does not hear a voice note (docs/LIVE-RUN.md, Model trial). `models` are the ids to look for in the agent's list, best first; any other is not tried. The voice note goes first, then these messages in this order. The trial model stays only when the note opened a request for `note_until_time`, every message calls one of `expect_fn` (and gets `expect_result` when named), every reply is one of `ok_replies` and, with an own key, the free daily limit is at least `min_daily_requests`. Scored by scripts/model-trial.mjs.",
+    "models": ["gemini-3.7-flash"],
     "min_daily_requests": 500,
     "note_until_time": "16:00",
     "ok_replies": ["answer", "question"],

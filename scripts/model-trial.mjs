@@ -1,4 +1,4 @@
-// The trial of an own-key model on the live agent (docs/LIVE-RUN.md, Model trial). Reads only: no Kipps call, no credits.
+// The trial of another model on the live agent (docs/LIVE-RUN.md, Model trial). Reads only: no Kipps call, no credits.
 // npm run model:trial -- --sheet <file> --db <copy of nod.db>            prints KEEP (exit 0) or GO BACK (exit 3), with the reasons
 // npm run model:trial -- --sheet <file> --db <copy of nod.db> --write    after the session, with left_on filled in: saves the
 //   evidence as voice-note-<YYYYMMDD>-understood.json (kept) or -model-trial.json (not kept). It refuses a sheet whose left_on
@@ -35,12 +35,12 @@ db.close();
 const heard = overlap(live.voice_note.text, sheet.note?.transcript ?? "");
 const result = scoreTrial({ plan, notePlan: live.voice_note, sheet, calls, opened, slackS: live.window_slack_s, heard });
 const out = {
-  question: "With an own-key model that takes audio, does the live agent understand a Hindi voice note, and does it still call the server for typed messages?",
+  question: "With another model that takes audio, does the live agent understand a Hindi voice note, and does it still call the server for typed messages?",
   measured_at: new Date().toISOString(),
   session: { from: new Date(first).toISOString(), to: new Date(sheet.ended_at).toISOString() },
   chat: sheet.chat,
   model: sheet.model,
-  key: "an own key without billing; never written down here",
+  key: sheet.key === "own" ? "an own key without billing; never written down here" : "none: the model is run by Kipps and billed in platform credits",
   daily_requests: sheet.daily_requests,
   billing_asked: sheet.billing_asked,
   voice_source: "tts",
@@ -50,9 +50,9 @@ const out = {
   note: "Reply kinds, the daily limit and the note's transcript are read by the tester from the dashboard and the chat; calls and opened requests are from the server. Message texts are config/live-run.json model_trial. The guest and the requests are fictional.",
 };
 console.log(JSON.stringify(out, null, 2));
-console.log(result.keep ? "KEEP the trial model" : `GO BACK to the managed model: ${result.reasons.join("; ")}`);
+console.log(result.keep ? "KEEP the trial model" : `GO BACK to the model it ran on before: ${result.reasons.join("; ")}`);
 if (a.write) {
-  const want = result.keep ? "trial" : "managed";
+  const want = result.keep ? "trial" : "before";
   if (sheet.left_on !== want) fail(`left_on is ${sheet.left_on}, but the verdict asks for ${want}; nothing written.`);
   const file = trialFile(out.session.from.slice(0, 10).replace(/-/g, ""), result.keep);
   if (existsSync(at(file))) fail(`${file} exists; it is not overwritten.`);

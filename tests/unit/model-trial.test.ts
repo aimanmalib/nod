@@ -11,7 +11,7 @@ import { checkSheet, scoreTrial, trialFile, type OpenedRequest, type TrialPlan, 
 import { overlap, type VoiceNotePlan } from "@/src/live/voice-note";
 import { deskCtx } from "./kipps-fixture";
 
-// F9: the trial of an own-key model on the live agent. The rule under test is "go back unless everything held", because the same
+// F9: the trial of another model on the live agent. The rule under test is "go back unless everything held", because the same
 // agent answers the judges.
 
 const root = new URL("../../", import.meta.url);
@@ -26,14 +26,14 @@ const iso = (s: number) => new Date(T0 + s * 1000).toISOString();
 /** A session where everything held: the note at 0 s, one message a minute after it, one call 5 s after each. */
 function good() {
   const sheet: TrialSheet = {
-    chat: "used", model: plan.models[0], daily_requests: plan.min_daily_requests, billing_asked: false,
+    chat: "used", model: plan.models[0], key: "own", daily_requests: plan.min_daily_requests, billing_asked: false,
     note: { at: iso(0), transcript: notePlan.text, reply: "answer" },
     messages: plan.messages.map((m, i) => ({ id: m.id, at: iso(60 * (i + 1)), reply: "answer" as const })),
     ended_at: iso(600), left_on: "trial",
   };
   const call = (s: number, fn: string, result: string | null): FunctionCall => ({ at: iso(s), fn, status: 200, result, booking_code: null, sender: null });
   const calls = [call(5, notePlan.expect_fn, "sent_to_manager"), ...plan.messages.map((m, i) => call(60 * (i + 1) + 5, m.expect_fn[0], m.expect_result ?? "ok"))];
-  return { sheet, calls, opened: [] as OpenedRequest[] };
+  return { sheet, calls, opened: [{ created_at: iso(5), until_time: plan.note_until_time }] as OpenedRequest[] };
 }
 const score = (g: ReturnType<typeof good>) => scoreTrial({ plan, notePlan, slackS: live.window_slack_s, heard: overlap(notePlan.text, g.sheet.note?.transcript ?? ""), ...g });
 
@@ -64,7 +64,7 @@ describe("config/live-run.json model_trial", () => {
 
 describe("scoreTrial", () => {
   test("everything held: keep", () => {
-    expect(score(good())).toMatchObject({ keep: true, reasons: [], messages_ok: plan.messages.length, voice_note: { understood: true, understood_by: "transcript" } });
+    expect(score(good())).toMatchObject({ keep: true, reasons: [], messages_ok: plan.messages.length, voice_note: { understood: true, understood_by: "request" } });
   });
 
   test("one thing missing is enough to go back", () => {
@@ -73,7 +73,8 @@ describe("scoreTrial", () => {
       ["daily limit", (g) => (g.sheet.daily_requests = null)],
       ["billing", (g) => (g.sheet.billing_asked = true)],
       ["no planned model", (g) => (g.sheet.model = "some-other-model")],
-      ["not understood", (g) => (g.sheet.note!.transcript = null)],
+      ["not understood", (g) => (g.opened = [])],
+      ["not understood", (g) => (g.opened[0].until_time = "14:00")],
       ["not understood", (g) => (g.sheet.note!.reply = "platform")],
       ["not understood", (g) => g.calls.shift()],
       ["mt-01 failed", (g) => g.calls.splice(1, 1)],
@@ -90,6 +91,16 @@ describe("scoreTrial", () => {
     }
   });
 
+  test("a model run by Kipps has no free daily limit to read; an own key still needs one", () => {
+    const g = good();
+    Object.assign(g.sheet, { key: "managed", daily_requests: null });
+    expect(checkSheet(g.sheet, plan)).toEqual([]);
+    expect(score(g).keep).toBe(true);
+    g.sheet.billing_asked = true;
+    expect(score(g).reasons).toEqual(["billing was asked for"]);
+    expect(checkSheet({ ...g.sheet, key: undefined }, plan)).toEqual(["key must be own or managed"]);
+  });
+
   test("a call belongs to the message before it, never to a later one", () => {
     const g = good();
     g.calls[1].at = iso(115); // mt-01's call, still before mt-02 at 120 s
@@ -100,9 +111,9 @@ describe("scoreTrial", () => {
 
   test("stopped before the model was changed: nothing sent, go back", () => {
     const g = good();
-    Object.assign(g.sheet, { note: null, messages: [], daily_requests: 20, left_on: "managed" });
+    Object.assign(g.sheet, { note: null, messages: [], daily_requests: 20, left_on: "before" });
     expect(checkSheet(g.sheet, plan)).toEqual([]);
-    expect(score({ ...g, calls: [] })).toMatchObject({ keep: false, messages_ok: 0, voice_note: { sent: false } });
+    expect(score({ ...g, calls: [], opened: [] })).toMatchObject({ keep: false, messages_ok: 0, voice_note: { sent: false } });
   });
 
   test("no transcript shown, but the request the server opened carries the spoken hour: understood", async () => {
@@ -114,9 +125,7 @@ describe("scoreTrial", () => {
     const g = good();
     g.sheet.note!.transcript = null;
     g.opened = [{ ...opened[0], created_at: iso(5) }];
-    expect(score(g)).toMatchObject({ keep: true, voice_note: { understood_by: "request" } });
-    g.opened = [{ created_at: iso(5), until_time: "14:00" }];
-    expect(score(g).keep).toBe(false);
+    expect(score(g)).toMatchObject({ keep: true, voice_note: { transcript_overlap: 0, understood_by: "request" } });
   });
 });
 
@@ -144,6 +153,7 @@ describe("scripts/model-trial.mjs", () => {
       const { sheet, calls } = good();
       const db = new DatabaseSync(join(dir, "nod.db"));
       db.exec("CREATE TABLE function_calls (id INTEGER PRIMARY KEY, at, fn, status, result, booking_code); CREATE TABLE escalations (created_at, fields)");
+      db.prepare("INSERT INTO escalations VALUES (?, ?)").run(iso(5), JSON.stringify({ until_time: plan.note_until_time }));
       for (const c of calls) db.prepare("INSERT INTO function_calls (at, fn, status, result) VALUES (?, ?, ?, ?)").run(c.at, c.fn, c.status, c.result);
       db.close();
       const run = (change: Partial<TrialSheet>, ...flags: string[]) => {
@@ -169,7 +179,8 @@ describe("recorded trials", () => {
     for (const f of files) {
       const t = read(`evidence/live/${f}`);
       expect(trialFile(f.slice(11, 19), t.keep)).toBe(`evidence/live/${f}`);
-      expect(t.left_on).toBe(t.keep ? "trial" : "managed");
+      // The first trial (22 December) says "managed" for the model the agent ran on before.
+      expect(t.keep ? ["trial"] : ["before", "managed"]).toContain(t.left_on);
       expect(text("docs/LIMITS.md")).toContain(f);
     }
   });

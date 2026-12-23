@@ -2561,3 +2561,17 @@ The judge guide gets the WhatsApp steps, each with what it gave in our own sessi
 **Held by a test.** `tests/unit/results-first.test.ts` keeps failures out of the tables and in the section, and ties the field count to
 config. The README's note on `guest_context` reading the contact left for length; `docs/LIMITS.md` has it.
 **Undo.** Revert the commit; no server code changed.
+
+## D146. A second model trial, on a Gemini model that Kipps runs itself (23 December 2026)
+Menindih: D128 («No second trial»), D125 (the two Flash-Lite models only).
+
+**Context.** D125 and D128 were about an own key: the free tier allowed too few requests on the Flash models, so only Flash-Lite was
+tried, and it called no function for the five typed messages. On 22 December the agent's model list was read through the Kipps API:
+`gemini-3.7-flash` needs no own key and is not marked premium. The key and its daily limit were the reasons to leave it out, and
+neither applies to a model Kipps runs.
+**Decision.** One more trial, by the same recipe (`docs/LIVE-RUN.md`, Model trial): the Hindi voice note, then the same five typed
+messages, and back to GPT 4.1 in the same session unless all six hold. The sheet now says who holds the key; the daily limit counts
+only for an own key. The note is judged more strictly than before: a transcript is reported but no longer enough, the request it
+opened must carry the hour that was only spoken.
+**Not shown.** Any result: the trial has not run. D97, D112 and D128 stand until a kept trial is recorded, and no public text changes.
+**Undo.** Choose openai GPT 4.1 on the agent page; the server reads neither the script nor the `model_trial` block.

@@ -1,9 +1,9 @@
 import type { FunctionCall } from "./calls";
 import type { VoiceNotePlan } from "./voice-note";
 
-// A trial of an own-key model on the live agent (docs/LIVE-RUN.md, "Model trial"). The model answers every chat, a judge's too, so
+// A trial of another model on the live agent (docs/LIVE-RUN.md, "Model trial"). The model answers every chat, a judge's too, so
 // it stays only when the voice note was understood AND the regression messages still call the server. The tester writes a sheet
-// (times, reply kinds, the limit they read); the function calls come from the server. Default: go back to the managed model.
+// (times, reply kinds, the limit they read); the function calls come from the server. Default: go back to the model it ran on before.
 
 export const REPLIES = ["answer", "question", "error", "false_approval", "platform", "none"] as const;
 export type Reply = (typeof REPLIES)[number];
@@ -14,16 +14,18 @@ export type TrialSheet = {
   /** `used` = the chat has older answers in its history, which the agent may repeat (D123). */
   chat: "clean" | "used";
   model: string | null;
+  /** `managed` = Kipps runs the model and bills credits, so there is no free daily limit to read; `own` = an own key without billing. */
+  key: "own" | "managed";
   daily_requests: number | null;
   billing_asked: boolean;
   note: { at: string; transcript: string | null; reply: Reply } | null;
   messages: { id: string; at: string; reply: Reply }[];
   ended_at: string;
   /** What the agent runs on after the session; filled in last. */
-  left_on: "trial" | "managed" | null;
+  left_on: "trial" | "before" | null;
 };
 
-const KEYS = ["chat", "model", "daily_requests", "billing_asked", "note", "messages", "ended_at", "left_on"];
+const KEYS = ["chat", "model", "key", "daily_requests", "billing_asked", "note", "messages", "ended_at", "left_on"];
 const isTime = (v: unknown): v is string => typeof v === "string" && /([zZ]|[+-]\d\d:?\d\d)$/.test(v) && !Number.isNaN(Date.parse(v));
 const isReply = (v: unknown) => REPLIES.includes(v as Reply);
 
@@ -33,10 +35,11 @@ export function checkSheet(raw: unknown, plan: TrialPlan): string[] {
   const out = Object.keys(s).filter((k) => !KEYS.includes(k)).map((k) => `unknown key ${k}`);
   if (s.chat !== "clean" && s.chat !== "used") out.push("chat must be clean or used");
   if (s.model !== null && !(typeof s.model === "string" && /^[a-z0-9.-]{3,40}$/.test(s.model) && !/^\d+$/.test(s.model))) out.push("model must be a model id or null");
+  if (s.key !== "own" && s.key !== "managed") out.push("key must be own or managed");
   if (s.daily_requests !== null && !(Number.isInteger(s.daily_requests) && s.daily_requests! >= 0)) out.push("daily_requests must be a whole number or null");
   if (typeof s.billing_asked !== "boolean") out.push("billing_asked must be true or false");
   if (!isTime(s.ended_at)) out.push("ended_at must be an ISO time with a zone");
-  if (s.left_on !== null && s.left_on !== "trial" && s.left_on !== "managed") out.push("left_on must be trial, managed or null");
+  if (s.left_on !== null && s.left_on !== "trial" && s.left_on !== "before") out.push("left_on must be trial, before or null");
   if (s.note !== null) {
     if (!isTime(s.note?.at) || !isReply(s.note?.reply)) out.push("note needs at and reply, or must be null");
     const t = s.note?.transcript;
@@ -70,12 +73,12 @@ export function scoreTrial({ plan, notePlan, sheet, calls, opened, slackS, heard
   const reasons: string[] = [];
   if (!sheet.model || !plan.models.includes(sheet.model)) reasons.push("no planned model was offered");
   if (sheet.billing_asked) reasons.push("billing was asked for");
-  if ((sheet.daily_requests ?? 0) < plan.min_daily_requests) reasons.push(`the free daily limit read is below ${plan.min_daily_requests}`);
+  if (sheet.key === "own" && (sheet.daily_requests ?? 0) < plan.min_daily_requests) reasons.push(`the free daily limit read is below ${plan.min_daily_requests}`);
 
   const n = sheet.note;
   const noteCalls = n ? calls.filter((c) => within(c.at, n.at)).map((c) => c.fn) : [];
-  // Either proof will do: the words came back as text, or the request opened by the note carries the hour that was only spoken.
-  const by = heard >= notePlan.min_overlap ? "transcript" : n && opened.some((o) => within(o.created_at, n.at) && o.until_time === plan.note_until_time) ? "request" : null;
+  // The note counts only when it opened the right request: the hour in it was only spoken. A transcript alone is reported, not enough.
+  const by = n && opened.some((o) => within(o.created_at, n.at) && o.until_time === plan.note_until_time) ? "request" : null;
   const understood = by !== null && noteCalls.includes(notePlan.expect_fn) && plan.ok_replies.includes(n!.reply);
   if (!understood) reasons.push("the voice note was not understood");
 

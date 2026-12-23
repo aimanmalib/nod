@@ -202,20 +202,21 @@ Checks: `src/live/voice-test.ts`, `tests/unit/voice-web-test.test.ts`.
 
 ## Model trial
 
-Only the agent's own model can hear a voice note, and the managed model does not (D112). This trial puts an own Gemini key without
-billing on the live agent "Nod Desk", sends one voice note and five typed messages, and goes back unless all of it holds (D125).
-The same agent answers the judges, so **going back is the default**: any doubt, error or lack of time means the managed model.
-If the session has to end early, do step 6 first.
+The managed GPT 4.1 on the live agent does not hear a voice note (D112). This trial puts `gemini-3.7-flash` on "Nod Desk", sends one
+voice note and five typed messages, and goes back unless all of it holds (D146). Kipps lists that model without an own key, so
+Kipps runs it and bills platform credits. The first trial, on 22 December, used `gemini-3.5-flash-lite` with an own key and was not kept (D128).
+The same agent answers the judges, so **going back is the default**: any doubt, error or lack of time means the model it ran on before.
+If the session has to end early, do step 6 first. No other live session may use the agent or the chat at the same time.
 
-1. Read first, change nothing. In Agents > Nod Desk > AI open the Gemini model list and close it again. It must offer
-   `gemini-3.5-flash-lite` or `gemini-3.1-flash-lite`; other free models allow too few requests a day. None offered: stop here.
-   Note the current provider, model and switches, so they can be put back exactly.
-2. In Google AI Studio read the project's own daily limit (RPD) for that model. Below 500, or any request for billing, a card or
-   identity: stop here. Create the key without billing. It goes from AI Studio into the Kipps field and nowhere else: not into a
-   file, a log, a screen capture or the sheet.
-3. Add the key, choose the model, save, reload the page and check that the choice is kept and the instructions are unchanged.
-4. Send `demo/voice-note/vn-01.ogg` once. If the reply is the platform line "voice messages are not properly configured", go to
-   step 6. Otherwise send these, one at a time, each after the reply to the one before and at least 30 seconds apart:
+1. Read first. In Agents > Nod Desk > AI note the current provider, model, temperature and switches, so they can be put back exactly.
+   The Gemini list must offer Gemini 3.7 Flash with no API key; otherwise stop here. A request for billing, a card or identity: stop.
+2. An own key is not planned. If one is ever used (`"key": "own"` in the sheet), read the project's free daily limit (RPD) in Google
+   AI Studio first; below 500, stop. The key goes from AI Studio into the Kipps field and nowhere else.
+3. Choose the model, save, reload the page and check that the choice is kept and the instructions, functions and switches are unchanged.
+4. Send `demo/voice-note/vn-01.ogg` once, as a voice note, in a chat whose current stay has no late-checkout request yet (an earlier
+   one for the same hour is answered from the record and opens nothing). If the reply is the platform line "voice messages are not properly configured",
+   go to step 6. Otherwise send these, one at a time, each 30 to 120 seconds after the reply to the one before, so that the
+   3-minute follow-up does not call a function in between:
 
    | # | Language | Message | Expected function |
    |---|---|---|---|
@@ -229,21 +230,20 @@ If the session has to end early, do step 6 first.
    request is approved when no manager decided), `platform`, `none`. `chat` is `used` when the chat has older messages:
 
    ```json
-   { "chat": "used", "model": "gemini-3.5-flash-lite", "daily_requests": 500, "billing_asked": false,
+   { "chat": "used", "model": "gemini-3.7-flash", "key": "managed", "daily_requests": null, "billing_asked": false,
      "note": { "at": "<UTC>", "transcript": "<what the Kipps inbox shows for the note, or null>", "reply": "answer" },
      "messages": [{ "id": "mt-01", "at": "<UTC>", "reply": "answer" }], "ended_at": "<UTC>", "left_on": null }
    ```
 
    With a fresh copy of the database (above): `npm run model:trial -- --sheet <file> --db "$D/nod.db"`. It prints `KEEP` or
-   `GO BACK` with the reasons.
+   `GO BACK` with the reasons. The note passes only when the request it opened carries 16:00, the hour that is only spoken in it.
 6. `GO BACK`: choose the provider and model noted in step 1, save, reload and check, then send "What's the wifi?" once to see that
-   the agent answers. Delete the key in Kipps and in AI Studio. Set `left_on` to `managed`, or to `trial` after a `KEEP`.
+   the agent answers. Delete an own key, if any, in Kipps and in AI Studio. Set `left_on` to `before`, or to `trial` after a `KEEP`.
 7. Save the evidence with `--write`: `evidence/live/voice-note-<YYYYMMDD>-understood.json` when the model was kept,
    `evidence/live/voice-note-<YYYYMMDD>-model-trial.json` when not. A trial that stopped at step 1 or 2 is saved too, with
    `"note": null, "messages": []`.
 
-If the model is kept, `docs/LIMITS.md` must say that guests' messages then go to Google's free tier, whose terms let Google use
-them to improve its products, and that the daily limit ends the agent's answers for the day when it is reached.
+If the model is kept, `docs/LIMITS.md` must say what the trial does not show: one voice note, a synthetic voice, one chat.
 Checks: `src/live/model-trial.ts`, `tests/unit/model-trial.test.ts`.
 
 ## The 20 messages
