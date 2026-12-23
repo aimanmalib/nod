@@ -36,16 +36,17 @@ test("each crop is a box below the chat header row", () => {
     const [l, t, r, b] = c.box;
     assert.ok(Number.isInteger(l) && l >= 0 && r > l && b > t, c.name);
     // Second-run frames are full WhatsApp Web captures: the crop starts below the header that holds the bot number.
-    // Eleventh-try frames were captured as the chat pane or one dialog only, with numbers and links masked.
-    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+|d-t3-minit-pertama|f3b-[a-z0-9-]+)\.png$/);
+    // On the 23 December frames the blurred header ends at 64 px. Eleventh-try frames were captured as the chat pane or one dialog only, with numbers and links masked.
+    assert.match(c.frame, /^(lr-\d\d|w3e11-[a-z]+|d2-[a-z]+|f3b-[a-z0-9-]+)\.png$/);
     if (c.frame.startsWith("lr-")) assert.ok(t >= 192, `${c.name} starts inside the header, which holds the bot number`);
+    if (/^d2-(minta|berita)/.test(c.frame)) assert.ok(t >= 64 && l >= 526, `${c.name} shows the header or the tester's chat list`);
   }
 });
 
 // Seconds in which a real chat crop is the frame on top: from its scene start (or fade-in) to the next frame's fade-in.
 const FADE = /tl\.fromTo\("#([\w-]+)",\{opacity:0\},\{opacity:1[^}]*\},([\d.]+)\)/g;
 const fadeAt = Object.fromEntries([...tmpl.matchAll(FADE)].map((m) => [m[1], Number(m[2])]));
-const runOf = (frame) => (frame.startsWith("lr-") ? "ulang" : frame.startsWith("d-") ? "langsung3" : "langsung");
+const runOf = (frame) => (frame.startsWith("lr-") ? "ulang" : "langsung");
 const chatWindows = () => {
   const out = [];
   for (const m of tmpl.matchAll(/<div id="s-[\w-]+" class="clip scene[^"]*" data-start="([\d.]+)" data-duration="([\d.]+)"[^>]*>([\s\S]*?)(?=<div id="s-|<div id="tanda-)/g)) {
@@ -82,13 +83,13 @@ test("each run's badge is up exactly while that run's chat is on screen", () => 
   const shown = badges("ulang");
   assert.equal(shown.length, real.length);
   for (const [a, b] of real) assert.ok(shown.some(([s, e]) => near(s, a) && near(e, b)), `chat ${a}-${b} has no real-chat badge of its own`);
-  // The 21 December badge also covers that run's decision page, so it only has to cover its chat.
+  // The live badge also covers that session's decision page, so it only has to cover its chat. Its date is the crops' date.
   const texts = JSON.parse(readFileSync("video/filem.json", "utf8")).teks;
-  for (const [key, date] of [["langsung", /21 December/], ["langsung3", /22 December/]]) {
-    const run = badges(key);
-    for (const [a, b] of stretches(key)) assert.ok(run.some(([s, e]) => s <= a + 0.011 && e >= b - 0.011), `chat ${a}-${b} has no live badge`);
-    assert.match(texts[key], date);
-  }
+  const live = chat.crops.filter((c) => c.name.startsWith("wa-") && runOf(c.frame) === "langsung");
+  const dates = new Set(live.map((c) => c.shows.match(/\((\d+) Dec\)/)[1]));
+  assert.deepEqual([...dates], [texts.langsung.match(/(\d+) December/)[1]]);
+  const run = badges("langsung");
+  for (const [a, b] of stretches("langsung")) assert.ok(run.some(([s, e]) => s <= a + 0.011 && e >= b - 0.011), `chat ${a}-${b} has no live badge`);
 });
 
 test("no demo-site replay shot shares a scene with a real chat, and the name card does not say 'real chat'", () => {
@@ -97,12 +98,12 @@ test("no demo-site replay shot shares a scene with a real chat, and the name car
   assert.doesNotMatch(tmpl, /class="halus">\{\{ulang\}\}/);
 });
 
-// The 21 Dec captures masked the decision link as a Malay placeholder; the video is English, so the crop redraws it.
-test("a crop showing a masked link redraws the mask in English, inside the crop", () => {
+// The 21 Dec captures masked the decision link as a Malay placeholder, which a crop had to redraw; the 23 Dec ones blur it.
+test("a crop showing a masked link is blurred, or redraws the mask in English inside the crop", () => {
   const MALAY = /\b(pautan|nombor|tautan|alamat|dipadam|sembunyi)\b/i;
   const withLink = chat.crops.filter((c) => /decision link/.test(c.shows));
   assert.ok(withLink.length >= 1);
-  for (const c of withLink) assert.ok((c.relabel ?? []).length >= 1, `${c.name} shows the masked link as captured`);
+  for (const c of withLink) assert.ok(c.blurred === "link" || (c.relabel ?? []).length >= 1, `${c.name} shows the masked link as captured`);
   for (const c of chat.crops) {
     for (const r of c.relabel ?? []) {
       assert.doesNotMatch(r.text, MALAY, c.name);

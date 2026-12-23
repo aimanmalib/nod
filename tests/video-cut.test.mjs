@@ -50,18 +50,22 @@ test("the narration never pauses for 3 seconds, and the film ends soon after the
 const cardNumber = (id) => Number(tmpl.match(new RegExp(`<span id="${id}">(\\d+)</span>`))[1]);
 const tweenTo = (id) => Number(tmpl.match(new RegExp(`"#${id}",\\{innerText:0\\},\\{innerText:(\\d+)`))[1]);
 
-test("the live-run card shows the eleventh try as measured", () => {
-  const ev = JSON.parse(readFileSync("evidence/live/20261221-w3e11-attempt.json", "utf8"));
+test("the live-run card shows the session of 23 December as measured", () => {
+  const name = "evidence/live/20261223-judge-first-minutes.json";
+  const run = JSON.parse(readFileSync(name, "utf8")).first_minutes;
   const t = film.teks;
-  assert.equal(ev.server.function_calls_status_200, ev.server.function_calls);
-  assert.equal(Number(t.bukti_n), ev.server.function_calls);
-  assert.equal(tweenTo("bukti-n"), ev.server.function_calls);
-  assert.ok(t.bukti_e.includes("evidence/live/20261221-w3e11-attempt.json"));
-  const seconds = t.bukti_b.match(/(\d+) s/)[1];
-  assert.match(ev.decision, new RegExp(`\\(${seconds} s after the ask\\)`));
-  assert.ok(ev.guest_answered, "the card says the guest got the answer, so the evidence must record when");
-  assert.match(ev.contact, /stage closed/);
-  assert.match(t.bukti_d, /stage closed/);
+  const calls = run.messages.flatMap((m) => m.called).length;
+  assert.ok(run.messages.every((m) => m.replied_at), "the card says every call was answered");
+  assert.equal(Number(t.bukti_n), calls);
+  assert.equal(tweenTo("bukti-n"), calls);
+  assert.ok(t.bukti_e.includes(name));
+  assert.equal(Number(t.bukti_b.match(/(\d+) s/)[1]), run.seconds_ask_to_approval);
+  assert.ok(run.guest_told_it_was_approved && run.guest_had_to_write_again);
+  assert.match(t.bukti_c, /asked again and got the answer/);
+  assert.equal(Number(t.bukti_d.match(/rating of (\d)/)[1]), run.rating.kipps_contact_csat);
+  // The contact beside the card is an older capture, so the card has to give its date.
+  const contact = JSON.parse(readFileSync("video/chat.json", "utf8")).crops.find((c) => c.name === "k-contact-after");
+  assert.ok(t.bukti_k.includes(`${contact.shows.match(/\((\d+) Dec\)/)[1]} December`));
 });
 
 test("the not-live card keeps the limits the evidence still records", () => {

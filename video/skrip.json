@@ -1,13 +1,14 @@
 {
- "_nota": "Narration. sari = caption on screen, baca = text read (optional), dari = a line cut out of an earlier recorded line (scripts/video-trim-line.py: same recording, no new voice). The manager heard at 3:01 is not narration and not in this list: it is the recorded test voice of the 22 December web test call (video/index.tmpl bunyi-panggil, scripts/video-test-line.py). Every claim traces to a file: the opening chat, decision page and contact = the eleventh try at one full escalation, evidence/live/20261221-w3e11-attempt.json + 20261221-escalation-complete.json + 20261221-contact-after.json (crops: video/chat.json); template delivery refused (Meta 131042) = the same attempt file; suite numbers = evidence/suite/offline-202612191819.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; voice test = evidence/voice/20261222-web-test.json; second live run = evidence/live/20261219.json (chat crops: video/chat.json); human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen and fast clock = config/nod.json fix_check, reopen, fast_clock; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the demo-site scenes replay the server's states.",
+ "_nota": "Narration. sari = caption on screen, baca = text read (optional), dari = a line cut out of an earlier recorded line (scripts/video-trim-line.py: same recording, no new voice). The manager heard in the voice scene is not narration and not in this list: it is the recorded test voice of the 22 December web test call (video/index.tmpl bunyi-panggil, scripts/video-test-line.py). Every claim traces to a file: the opening chat, decision page, rating and numbers card = the session of 23 December, evidence/live/20261223-judge-first-minutes.json; the contact beside the card = 21 December, evidence/live/20261221-contact-after.json (crops: video/chat.json); template delivery refused (Meta 131042) = evidence/live/20261221-w3e11-attempt.json; suite numbers = evidence/suite/offline-202612222051.json; contact write = evidence/contacts/live-20261217.json + live-20261217-stage.json; ladder minutes = config/nod.json sla.ladder; flow + n8n = evidence/flow/, n8n/; limits = docs/LIMITS.md; voice test = evidence/voice/20261222-web-test.json; second live run = evidence/live/20261219.json (chat crops: video/chat.json); human handover = kipps/agent.md rules 6-8; reply languages = the suite file; fix check, reopen and fast clock = config/nod.json fix_check, reopen, fast_clock; idea-sheet list = the home page section (data/demo.json mustShow, messages/en.json must). The hotel, guests and bookings are fictional; the demo-site scenes replay the server's states.",
  "baris": [
   {
    "id": "masalah",
    "sari": "A chatbot alone either refuses what it is unsure about, or promises what the hotel never agreed to. Nod acts inside the rules and asks a person only for the one yes."
   },
   {
-   "id": "nod",
-   "sari": "Keeping the room until two is outside the hotel's rules. So the agent tells the guest the duty manager has been asked, and Nod puts that one question on one card. On the demo site, one tap approves it."
+   "id": "nod2",
+   "sari": "So the agent tells the guest the duty manager has been asked, and Nod puts that one question on one card.",
+   "dari": "nod"
   },
   {
    "id": "cuba",

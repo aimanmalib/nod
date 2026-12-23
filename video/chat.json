@@ -1,24 +1,7 @@
 {
-  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a, wa-b, wa-f) and the eleventh try at one full escalation (21 Dec 2026, wa-e, wa-g and k-*); k-call-* = the voice test of 22 Dec in the Kipps dashboard; wa-r = the first live session on v1.0.15 (22 Dec UTC). Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; size + sha256 = the frame the box was measured on: later runs reuse frame names, and the crop script stops when the file is another one or a box leaves it; scale enlarges 1x captures. relabel = a masked span redrawn in English (text after it on the line slides left to close the gap). Run: python3 scripts/video-chat-crop.py <frames dir> [font.ttf].",
+  "_nota": "Crops of real WhatsApp and Kipps captures from the live runs, for the video: the second run (19 Dec 2026, wa-a, wa-b, wa-f) and the eleventh try at one full escalation (21 Dec 2026, k-contact-after and k-131042); k-call-* = the voice test of 22 Dec in the Kipps dashboard; wa-g, wa-m, wa-n, wa-r, k-ask and k-yes = the session of 23 Dec. Source frames are kept outside git: they show the tester's own chat list and name. Each crop keeps only what the scene needs: no header with the bot number, no chat list, no input bar, no name or phone (numbers and links in the 21 and 23 Dec frames were masked at capture). box = [left, top, right, bottom] in source pixels; size + sha256 = the frame the box was measured on: later runs reuse frame names, and the crop script stops when the file is another one or a box leaves it; scale enlarges 1x captures. relabel = a masked span redrawn in English (none at present); blurred = what the capture blurred. Run: python3 scripts/video-chat-crop.py <frames dir> [font.ttf].",
   "out": "video/work/ui",
   "crops": [
-    {
-      "name": "wa-g",
-      "frame": "w3e11-susulan.png",
-      "box": [
-        122,
-        236,
-        498,
-        300
-      ],
-      "scale": 2.5,
-      "shows": "lr-06: the guest asks to keep the room until 2 pm (21 Dec)",
-      "size": [
-        550,
-        550
-      ],
-      "sha256": "48b937ea18995ea2b4c2a3e88ce5d7e129f466dab49701c4379acf2c8ab881d9"
-    },
     {
       "name": "wa-a",
       "frame": "lr-05.png",
@@ -66,60 +49,6 @@
         2490
       ],
       "sha256": "49e0316d86469620f449eb54657cd45dce91225dd48e977e79a58ce2daf2610c"
-    },
-    {
-      "name": "wa-e",
-      "frame": "w3e11-susulan.png",
-      "box": [
-        0,
-        0,
-        550,
-        550
-      ],
-      "scale": 2,
-      "shows": "judge mode, lr-06 late checkout to 14:00 asked, decision link, guest asks again and gets the approval (21 Dec)",
-      "relabel": [
-        {
-          "box": [
-            99,
-            370,
-            184,
-            390
-          ],
-          "line_end": 412,
-          "text": "<link /d/>",
-          "color": [
-            27,
-            135,
-            85
-          ],
-          "size": 14,
-          "underline": 387,
-          "why": "the capture masked the decision link with a Malay placeholder; the video is English"
-        }
-      ],
-      "size": [
-        550,
-        550
-      ],
-      "sha256": "48b937ea18995ea2b4c2a3e88ce5d7e129f466dab49701c4379acf2c8ab881d9"
-    },
-    {
-      "name": "k-decided",
-      "frame": "w3e11-approve.png",
-      "box": [
-        0,
-        0,
-        1024,
-        678
-      ],
-      "scale": 2,
-      "shows": "decision page after Approve: rule, suggestion, APPROVED, what the guest is told (21 Dec)",
-      "size": [
-        1024,
-        678
-      ],
-      "sha256": "d84b3653e6bb03b63f174fee9e1fef590f53b6c5f35083ad594320064b4d23cd"
     },
     {
       "name": "k-contact-after",
@@ -208,21 +137,108 @@
       "sha256": "157c63c00c1d550e4fe94efd26fe82beec210156b8a6bc0e1706f93843f1e8f1"
     },
     {
-      "name": "wa-r",
-      "frame": "d-t3-minit-pertama.png",
+      "name": "wa-g",
+      "frame": "d2-minta.png",
       "box": [
-        580,
-        345,
-        1092,
-        428
+        1150,
+        318,
+        1476,
+        356
       ],
-      "scale": 2.6,
-      "shows": "the agent tells the guest the approval and asks for a rating (22 Dec UTC)",
+      "scale": 3,
+      "shows": "the guest asks to check out at 15:00 tomorrow (23 Dec)",
       "size": [
         1536,
         599
       ],
-      "sha256": "118dd04f503ee55d9753381c2909d753d96190d1a2f633de024e4a82e091f1dc"
+      "sha256": "61616956991b8d9e9d4920de1a798bd00e4d9568a5bd50847936a2b70e705c47"
+    },
+    {
+      "name": "wa-m",
+      "frame": "d2-minta.png",
+      "box": [
+        580,
+        318,
+        1476,
+        514
+      ],
+      "scale": 2,
+      "shows": "the same question, the duty manager has been asked, the decision link blurred (23 Dec)",
+      "blurred": "link",
+      "size": [
+        1536,
+        599
+      ],
+      "sha256": "61616956991b8d9e9d4920de1a798bd00e4d9568a5bd50847936a2b70e705c47"
+    },
+    {
+      "name": "k-ask",
+      "frame": "d2-kad.png",
+      "box": [
+        640,
+        95,
+        1262,
+        745
+      ],
+      "scale": 2,
+      "shows": "decision page from that link: what the guest wrote, what was tried, the rule (23 Dec)",
+      "size": [
+        1920,
+        749
+      ],
+      "sha256": "4ec0cf140a7f30a984abc7be86271ed73dca20d0be4e775ad5a7461a43c62b5e"
+    },
+    {
+      "name": "k-yes",
+      "frame": "d2-lulus.png",
+      "box": [
+        640,
+        120,
+        1262,
+        620
+      ],
+      "scale": 2,
+      "shows": "the same page after Approve: suggestion, APPROVED, what the guest is told (23 Dec)",
+      "size": [
+        1920,
+        749
+      ],
+      "sha256": "93a0ac41b96aad0e0307372df78446e1cc1d784481335aa1e950cb0beb80e804"
+    },
+    {
+      "name": "wa-n",
+      "frame": "d2-berita.png",
+      "box": [
+        580,
+        185,
+        1476,
+        514
+      ],
+      "scale": 2,
+      "shows": "the same chat: the guest asks for news, hears the approval, is asked for a rating; decision link blurred (23 Dec)",
+      "blurred": "link",
+      "size": [
+        1536,
+        599
+      ],
+      "sha256": "917334769a2c56680922c2deced016756c810b78296c3fa32d21c8691cbcf3af"
+    },
+    {
+      "name": "wa-r",
+      "frame": "d2-berita.png",
+      "box": [
+        580,
+        438,
+        1080,
+        518
+      ],
+      "scale": 2.6,
+      "shows": "the agent tells the guest the approval and asks for a rating (23 Dec)",
+      "size": [
+        1536,
+        599
+      ],
+      "sha256": "917334769a2c56680922c2deced016756c810b78296c3fa32d21c8691cbcf3af"
     }
   ]
 }

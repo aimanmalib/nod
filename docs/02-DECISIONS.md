@@ -2675,3 +2675,21 @@ link keeps its own time. A guest's own request never leaves the list by age.
 (D140) stayed silent a fourth time. Both stay on: they cost nothing while nothing is sent, and no text says they work.
 **Not shown.** Either fix on WhatsApp.
 **Undo.** Revert the commit.
+
+## D154. The video opens on the session of 23 December, and its pictures of the site are v1.0.16 (23 December 2026)
+Menindih: D149 (the opening scenes and the length only).
+
+**Context.** The sixth cut told one late checkout with the chat of 21 December and stopped before the rating, which was not saved in the
+session it showed. On 23 December the same story ran on the live agent with the rating saved. The site also changed in 1.0.16: another
+opening story, a solid stamp, and a board that starts with who is waiting.
+**Decision.** The question, the decision page, the approval and the answer are now the chat of 23 December. The numbers card quotes that
+session: five agent calls, approved 55 s after the ask, a rating of 5 on the contact. No capture of the contact was made that day, so the
+one beside the card stays that of 21 December, with its date and «before any rating» under it. Every picture of the site, the four README
+screenshots and the thumbnail were taken again from the hosted v1.0.16.
+**Narration.** The same recording. «Keeping the room until two is outside the hotel's rules» is cut, as the guest now asks for 15:00, and
+so is «On the demo site, one tap approves it», as the tap on screen was on the live request.
+**Not told in the film.** In that session the agent also asked for a room move that went to the manager by mistake (D153). The evidence
+file and `docs/LIMITS.md` say it.
+**Tests.** The card is tied to the evidence file, and the date on each chat to the date of its crops.
+**Not uploaded.** One upload, after the sessions still to come today.
+**Undo.** Restore `video/`, `docs/images/` and the two tests from the commit before this one.

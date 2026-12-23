@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+- The demo video has a seventh cut, 3:04.1, not uploaded yet: it opens on the WhatsApp session of 23 December, with the approval told and the
+  rating saved (D154).
+- The README screenshots and the video thumbnail are taken from v1.0.16.
+
 ## [1.0.16] - 2026-12-23
 
 ### Added

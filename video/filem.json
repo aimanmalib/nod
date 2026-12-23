@@ -1,6 +1,6 @@
 {
- "_nota": "Film values (method v2, video v6): total length, start and end second of each voice line, caption limits, template text. Every scene has a voice line; the gap between two lines stays under 3 s. Rebuild with the video engine (pakej video bina).",
- "tempoh": 188.83,
+ "_nota": "Film values (method v2, video v7): total length, start and end second of each voice line, caption limits, template text. Every scene has a voice line; the gap between two lines stays under 3 s. Rebuild with the video engine (pakej video bina).",
+ "tempoh": 184.08,
  "sari": {
   "maks_perkataan": 7,
   "tanpa": [
@@ -14,104 +14,104 @@
    "tamat": 11.38
   },
   {
-   "id": "nod",
+   "id": "nod2",
    "mula": 12.18,
-   "tamat": 25.11
+   "tamat": 18.95
   },
   {
    "id": "cuba",
-   "mula": 25.71,
-   "tamat": 32.63
+   "mula": 19.58,
+   "tamat": 26.5
   },
   {
    "id": "simpan2",
-   "mula": 33.53,
-   "tamat": 37.63
+   "mula": 28.78,
+   "tamat": 32.88
   },
   {
    "id": "nama",
-   "mula": 39.93,
-   "tamat": 44.68
+   "mula": 35.18,
+   "tamat": 39.93
   },
   {
    "id": "kipps",
-   "mula": 45.98,
-   "tamat": 55.7
+   "mula": 41.23,
+   "tamat": 50.95
   },
   {
    "id": "kontak",
-   "mula": 56.5,
-   "tamat": 63.11
+   "mula": 51.75,
+   "tamat": 58.36
   },
   {
    "id": "manusia",
-   "mula": 63.91,
-   "tamat": 70.75
+   "mula": 59.16,
+   "tamat": 66.0
   },
   {
    "id": "seni",
-   "mula": 71.55,
-   "tamat": 83.83
+   "mula": 66.8,
+   "tamat": 79.08
   },
   {
    "id": "papan",
-   "mula": 84.73,
-   "tamat": 93.64
+   "mula": 79.98,
+   "tamat": 88.89
   },
   {
    "id": "susul",
-   "mula": 94.44,
-   "tamat": 104.31
+   "mula": 89.69,
+   "tamat": 99.56
   },
   {
    "id": "semak",
-   "mula": 105.11,
-   "tamat": 116.19
+   "mula": 100.36,
+   "tamat": 111.44
   },
   {
    "id": "satuya",
-   "mula": 116.99,
-   "tamat": 121.67
+   "mula": 112.24,
+   "tamat": 116.92
   },
   {
    "id": "suara3",
-   "mula": 125.42,
-   "tamat": 128.95
+   "mula": 120.67,
+   "tamat": 124.2
   },
   {
    "id": "buka",
-   "mula": 130.45,
-   "tamat": 143.12
+   "mula": 125.7,
+   "tamat": 138.37
   },
   {
    "id": "suite",
-   "mula": 144.02,
-   "tamat": 152.85
+   "mula": 139.27,
+   "tamat": 148.1
   },
   {
    "id": "larian3",
-   "mula": 154.4,
-   "tamat": 157.72
+   "mula": 149.65,
+   "tamat": 152.97
   },
   {
    "id": "jujur3",
-   "mula": 160.25,
-   "tamat": 162.63
+   "mula": 155.5,
+   "tamat": 157.88
   },
   {
    "id": "wajib",
-   "mula": 165.05,
-   "tamat": 172.94
+   "mula": 160.3,
+   "tamat": 168.19
   },
   {
    "id": "juri",
-   "mula": 173.74,
-   "tamat": 181.94
+   "mula": 168.99,
+   "tamat": 177.19
   },
   {
    "id": "tutup",
-   "mula": 182.84,
-   "tamat": 186.63
+   "mula": 178.09,
+   "tamat": 181.88
   }
  ],
  "teks": {
@@ -123,16 +123,16 @@
   "ulang": "Real WhatsApp chat from the 19 December test run. The hotel, guests and bookings are fictional.",
   "fiksyen": "The hotel, guests and bookings in this video are fictional.",
   "label_ai": "",
-  "langsung": "Live on WhatsApp, 21 December 2026. Fictional hotel, guest and booking.",
+  "langsung": "Live on WhatsApp, 23 December 2026. Fictional hotel, guest and booking.",
   "bab_ui": "UI: set up in the Kipps dashboard",
   "bab_backend": "Backend: Nod's server",
-  "bukti_n": "4",
-  "bukti_l": "function calls from the Kipps agent reached Nod's server, all answered",
-  "bukti_a": "request opened",
-  "bukti_b": "approved 139 s later",
+  "bukti_n": "5",
+  "bukti_l": "Kipps agent calls reached Nod's server, all answered",
+  "bukti_a": "late checkout asked",
+  "bukti_b": "approved 55 s later",
   "bukti_c": "guest asked again and got the answer in the same WhatsApp chat",
-  "bukti_d": "Kipps contact: stage closed",
-  "bukti_e": "Measured 21 December: evidence/live/20261221-w3e11-attempt.json",
+  "bukti_d": "rating of 5 saved on the guest's Kipps contact",
+  "bukti_e": "Measured 23 December: evidence/live/20261223-judge-first-minutes.json",
   "had_tajuk": "Not live yet",
   "had_a": "Template messages are approved by Meta but refused on delivery (error 131042, a billing setting on the account)",
   "had_b": "So the guest got the decision by writing again",
@@ -145,12 +145,12 @@
   "panggil_b": "The manager's line is a recorded test voice, played into the browser",
   "panggil_e": "evidence/voice/20261222-web-test.json",
   "panggil_l": "18 s into the call the waiting request closed. A script had opened it; the booking is fictional.",
-  "langsung3": "Live on WhatsApp, 22 December 2026 UTC. Fictional hotel, guest and booking.",
   "larian_l": "live test messages on WhatsApp called the right function",
   "larian_a": "All 5 planned escalations reached the manager step; none was decided in that run",
   "larian_b": "2 answers carried a wrong fact, 2 asked back instead of acting",
   "larian_c": "1 guest who asked for a person was not handed over",
-  "larian_e": "22 December: evidence/live/20261222-rerun20.json, 20261222-rerun20-outcomes.json"
+  "larian_e": "22 December: evidence/live/20261222-rerun20.json, 20261222-rerun20-outcomes.json",
+  "bukti_k": "The contact on 21 December, before any rating"
  },
  "senyap": []
 }
