@@ -35,7 +35,7 @@ jobs:
     # arrays behave differently, so the whole gate runs under that shell too.
     name: scripts/gate.sh under macOS bash 3.2
     if: ${{ !github.event.repository.private }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
