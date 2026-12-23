@@ -16,6 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   escalations decided within 5 minutes. Three Tamil messages: 3 of 3 (D156).
 
 ### Changed
+- The form's Kipps answer says what a judge can try now: the call from the decision page and the rating question that comes with the
+  decision. Both cite their reading of 23 December (D160).
 - README, form, limits, site and slides quote the run of 23 December instead of the one of 22 December (D156).
 - README, limits, judge guide, site and slides cite the call of 23 December instead of the web test call of 22 December (D155).
 - The README, the submission form and the site link the eighth demo video (https://youtu.be/k-1_duaHwZA, 3 min 19 s); the fourth

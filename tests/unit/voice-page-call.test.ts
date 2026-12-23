@@ -134,7 +134,7 @@ describe("the call on file", () => {
       expect(said(p), p).not.toMatch(/No spoken decision|no decision has been taken with it/);
       if (/^deck|PRESENTATION/.test(p)) expect(said(p), p).not.toMatch(/switched off/);
     }
-    expect(said("docs/submission/FORM.md")).toMatch(/evidence\/voice\/\d{8}-(browser-call|web-test)\.json/);
+    expect(said("docs/submission/FORM.md")).toContain(`evidence/voice/${name}`);
   });
 
   test("the site's voice row is live and cites it", () => {

@@ -2761,3 +2761,15 @@ thumbnail link, the form table and `kit.config.json` still pointed at the fourth
 **Decision.** All four link the eighth cut and the README label says 3 min 19 s. The fourth cut stays unlisted and is linked from
 nowhere. The site reads the link from `kit.config.json`, so the live page changes with the next deploy, not with this commit.
 **Undo.** Put https://youtu.be/VI-k20uzGm8 and «3 min 28 s» back in those four places.
+
+## D160. The form's Kipps answer describes the call and the rating a judge can try (23 December 2026)
+
+**Context.** The answer still told the story of the web test call of 22 December and of a rating question sent ten minutes after close, which
+Meta refuses. Two readings of 23 December show better: the call from the decision page (`evidence/voice/20261223-browser-call.json`) and
+the rating asked with the decision and saved on the Kipps contact (`evidence/live/20261223-judge-first-minutes.json`).
+**Decision.** Both sentences are replaced and each has its file in the table under the answer. The step at 15 minutes keeps «the request
+waits for a Kipps Voice Agent»: no phone is called, so «takes over» would say too much. Five other phrases are a word shorter,
+so the answer stays at 425 words, 450 with the sentence that carries the bot number.
+**Kept as they were.** The guest still had to write again to hear the decision, and the alert to the manager did not arrive, so those two
+sentences do not change. The follow-up row in the README stays «Offline».
+**Undo.** Revert the commit and run `npm run submission:snapshot`.

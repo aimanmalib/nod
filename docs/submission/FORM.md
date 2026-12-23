@@ -32,15 +32,15 @@ On 21 December one late checkout ran end to end. The guest asked on WhatsApp, th
 
 Nod runs on a Kipps WhatsApp agent, Nod Desk, on a real business number. It answers in English, Hindi, Hinglish, Malay and Tamil. On 23 December it understood a Hindi voice note. When an answer depends on the booking or the house rules, it calls one of ten API functions on my server.
 
-Save. When a guest gives a booking code, lookup_booking finds the stay and writes seven custom fields to the guest's Kipps contact: booking code, room, language, last request, request status, CSAT and stage. The stage moves from new to waiting_manager to decided to closed, and an outcome tag goes on.
+Save. When a guest gives a booking code, lookup_booking finds the stay and writes seven custom fields to their Kipps contact: booking code, room, language, last request, request status, CSAT and stage. The stage moves from new to waiting_manager to decided to closed, and an outcome tag goes on.
 
 Action. request_action checks the request against the hotel's written rules. A 12:00 checkout when the hotel is not full is inside them, so Nod does it. A refund is outside them, so it goes up. Offline, all 47 test conversations come out right, and only the 17 that need a manager reach one.
 
-Escalation. The duty manager gets one card: what the guest asked, the rule that stops the front desk and a suggested answer. One tap on a one-time signed link decides it. After 5 minutes the manager gets a reminder. At 10 the backup manager is asked. At 15 the request waits for a Kipps Voice Agent, and at 30 it closes. I tested the voice step on 22 December in a web call: a recorded voice said approve and the agent closed the request. No phone rang.
+Escalation. The duty manager gets one card: what the guest asked, the rule that stops the front desk and a suggested answer. One tap on a one-time signed link decides it. After 5 minutes the manager is reminded. At 10 the backup manager is asked. At 15 the request waits for a Kipps Voice Agent, and at 30 it closes. In judge mode open the link and press Take the call: the agent reads you the request and takes your answer by voice, in the browser. No phone rings.
 
-Follow-up. Ten minutes after a request closes, the guest gets a 1 to 5 rating question. Thirty minutes after a room change, Nod asks if the problem is fixed. A "no" reopens the request.
+Follow-up. The decision reply asks for a 1 to 5 rating, and the score goes onto the contact. Thirty minutes after a room change, Nod asks if the problem is fixed. A "no" reopens the request.
 
-On 23 December I sent the 20 scripted messages again: 19 right function calls, 1 wrong, and 5 of the 5 planned escalations decided within 5 minutes. Meta still blocks my own templates over a billing setting (error 131042), so the card, the reminders and the rating question don't arrive on their own yet.
+On 23 December I sent the 20 scripted messages: 19 right function calls, 1 wrong, and 5 of the 5 planned escalations decided within 5 minutes. Meta still blocks my templates over a billing setting (error 131042), so the card, the reminders and the rating question don't arrive on their own yet.
 
 I sent Kipps a private security report on 22 December. The 16 platform issues I hit are in docs/KIPPS-FEEDBACK.md.
 <!-- kipps end -->
@@ -60,7 +60,7 @@ When the form is filled, one sentence is added after this answer with the bot nu
 | Seven custom fields and an outcome tag; stage moves new → waiting_manager → decided → closed | `config/nod.json` (`kipps.contacts.fields`), `evidence/contacts/live-20261217.json`, `evidence/contacts/live-20261217-stage.json` |
 | 47 of 47 offline, five languages; 17 of 17 escalated; 0 wrong | `evidence/suite/offline-202612222051.json` |
 | Ladder at 5, 10, 15 and 30 minutes | `config/nod.json` (`sla.ladder`), `src/escalation/` |
-| Rating 10 minutes after close; fix check 30 minutes after a room change (also after a repair); a "no" reopens | `config/nod.json` (`csat`, `fix_check`), `src/csat/`, `src/fixcheck/` |
+| Rating by template 10 minutes after close (refused by Meta so far, error 131042); fix check 30 minutes after a room change (also after a repair); a "no" reopens | `config/nod.json` (`csat`, `fix_check`), `src/csat/`, `src/fixcheck/` |
 | Eight templates approved by Meta, the manager card (`nod_manager_card_btn_en`, `nod_manager_card_short_en`) among them; one rating and one card send accepted | `evidence/templates.json`, `evidence/templates/send-20261218.json`, `evidence/templates/send-20261219.json` |
 | 23 December, the 20 messages on the model the agent runs on now: 19 of 20 right function calls, the other (an 11 am checkout) looked up instead of requested and answered correctly; 5 of 5 planned escalations reached the manager and were decided within 5 minutes, with us as the manager | `evidence/live/20261223-rerun20.json`, `evidence/live/20261223-rerun20-sends.json`, `evidence/live/20261223-rerun20-outcomes.json`, `docs/LIMITS.md` |
 | 22 December, the 20 messages again, on another model: 18 of 20 right function calls, the other two answered wrongly without a call; 5 of 5 planned escalations reached the manager | `evidence/live/20261222-rerun20.json`, `evidence/live/20261222-rerun20-sends.json`, `evidence/live/20261222-rerun20-outcomes.json`, `docs/LIMITS.md` |
@@ -70,5 +70,6 @@ When the form is filled, one sentence is added after this answer with the bot nu
 | Signed link that works once; card with the guest's words, the rule and a suggested answer | `src/escalation/card.ts`, `src/escalation/links.ts` |
 | 16 platform issues written down | `docs/KIPPS-FEEDBACK.md` |
 | A private security report sent to Kipps on 22 December | `evidence/security-report-sent.json` |
-| Voice step at 15 minutes; one web test call on 22 December: a recorded «approve» closed the waiting request; no phone rang | `evidence/voice/20261222-web-test.json`, `config/nod.json` (`sla.ladder`, `kipps.voice`), `docs/LIMITS.md` |
+| Voice step at 15 minutes; «Take the call» on the decision page, once from a WhatsApp request on 23 December: the voice agent read the room and the request out, a recorded «approve» closed it and the guest was told in the chat; in the browser, no phone rang | `evidence/voice/20261223-browser-call.json`, `config/nod.json` (`sla.ladder`, `kipps.voice`), `docs/LIMITS.md` |
+| The reply that tells the guest the decision asks for a 1 to 5 rating; on 23 December the guest's «5» was saved and their Kipps contact reads `csat` 5 | `evidence/live/20261223-judge-first-minutes.json`, `config/nod.json` (`csat.in_chat`) |
 | Walk-through of one request as guest and manager | `app/(site)/try/page.tsx`, `tests/e2e/judge-path.spec.ts` |

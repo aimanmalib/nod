@@ -29,6 +29,15 @@ describe("closed-loop claims follow the evidence", () => {
     expect(answered.some((f) => form.includes(`evidence/live/${f}`))).toBe(true);
   });
 
+  test("the rating question that comes with the decision is said only while a cited reading shows the score on the contact", () => {
+    expect(kipps).toMatch(/decision reply asks for a 1 to 5 rating, and the score goes onto the contact/);
+    const shown = readdirSync(new URL("evidence/live/", root)).filter((f) => /-judge-first-minutes\.json$/.test(f)).filter((f) => {
+      const m = (JSON.parse(read(`evidence/live/${f}`)) as { first_minutes?: { rating_asked?: boolean; rating?: { score?: number; kipps_contact_csat?: number } } }).first_minutes;
+      return m?.rating_asked === true && typeof m.rating?.score === "number" && m.rating.kipps_contact_csat === m.rating.score;
+    });
+    expect(shown.some((f) => form.includes(`evidence/live/${f}`))).toBe(true);
+  });
+
   test("«closed with the approval tag» is said only while a cited contact reading shows it", () => {
     expect(kipps).toMatch(/Kipps contact closed with the approval tag/);
     const shown = readdirSync(new URL("evidence/live/", root)).filter((f) => /-contact-after\.json$/.test(f)).filter((f) => {
