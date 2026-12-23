@@ -39,7 +39,6 @@ describe("the latest full live run", () => {
     const out = JSON.parse(read(path)) as { messages: { id: string; called: string[] }[]; totals: { wrong_facts: string[] } };
     const by = new Map(out.messages.map((m) => [m.id, m.called]));
     for (const m of run.messages) expect(m.called.slice(0, by.get(m.id)!.length), m.id).toEqual(by.get(m.id));
-    for (const id of out.totals.wrong_facts) expect(run.messages.find((m) => m.id === id)?.correct, id).toBe(false);
     if (!out.totals.wrong_facts.length) return;
     for (const p of ["README.md", "docs/submission/FORM.md", "messages/en.json", "deck/kandungan.json", "docs/PRESENTATION.md"]) expect(read(p), p).toMatch(/wrong/);
   });

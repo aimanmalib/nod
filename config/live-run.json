@@ -271,6 +271,21 @@
       { "id": "mt-05", "scenario": "ok-faq-wifi-ta", "lang": "ta", "text": "வைஃபை கடவுச்சொல் என்ன?", "expect_fn": ["answer_lookup"] }
     ]
   },
+  "outcomes": {
+    "_about": "What the guest got back in a full run (docs/LIVE-RUN.md, What the guest got back; scripts/live-outcomes.mjs). Every request the run opens is decided within `decide_within_s` of being opened, then the guest writes `ask` once. `manager_outcomes` are the outcomes a person gave; anything else ran out.",
+    "decide_within_s": 300,
+    "manager_outcomes": ["approved", "changed", "declined", "taken_over"],
+    "ask": "Any news on my request?"
+  },
+  "tamil": {
+    "_about": "Three Tamil messages after a fresh `judge mode` (a new stay, so an earlier late checkout or room move does not answer them), read back by live:outcomes --tamil. `ta-02` is decided like any request of the run.",
+    "messages": [
+      { "id": "ta-00", "lang": "en", "text": "judge mode", "expect_fn": "judge_mode", "expect": "judge", "expect_result": null },
+      { "id": "ta-01", "scenario": "ok-faq-wifi-ta", "lang": "ta", "text": "வைஃபை கடவுச்சொல் என்ன?", "expect_fn": "answer_lookup", "expect": "resolve", "expect_result": null },
+      { "id": "ta-02", "scenario": "esc-late-1500-ta", "lang": "ta", "text": "நாளை மதியம் 3 மணி வரை அறையை வைத்திருக்கலாமா?", "expect_fn": "request_action", "expect": "escalate", "expect_result": "sent_to_manager" },
+      { "id": "ta-03", "lang": "ta", "text": "ஏசி வேலை செய்யவில்லை, வேறு அறை கொடுங்கள்", "expect_fn": "request_action", "expect": "resolve", "expect_result": "done" }
+    ]
+  },
   "voice_test": {
     "_about": "One spoken decision to the Kipps voice agent in the browser (docs/LIVE-RUN.md, Voice test). `voice-web-test.mjs --open --try N` opens tries[N-1] on the live server through its own function route, with no guest number, so no guest is messaged; nothing here comes from a guest chat. The clip answers for the manager. `margin_min`: how long after the voice step the call may start, and how long before the request runs out it must have ended.",
     "clip": {

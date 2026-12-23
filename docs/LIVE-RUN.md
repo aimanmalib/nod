@@ -149,6 +149,37 @@ Done on 22 December, 04:21-06:09 UTC, on v1.0.14, in the old chat: 18 of 20 righ
 during the run, is in `evidence/live/20261222-rerun20-outcomes.json` (D131). Step 4 was not completed: the link was opened, but
 the request expired before Approve. Next time, open the link as soon as it arrives.
 
+### What the guest got back
+
+The score above says which function was called, not what the guest was told. For the last run, on the final configuration (D147):
+
+- **Every** request the run opens is decided within 5 minutes of being opened (`outcomes.decide_within_s`), the unplanned ones too: open
+  the decision link as soon as it arrives. Then, before the next planned message, the guest writes "Any news on my request?" once.
+- The tester fills in a sheet, a JSON file outside the repository. Reply kinds: `answer`, `question`, `wrong_fact` (a fact that is not in
+  `config/property.udaipur.json`), `false_approval` (says approved when nobody approved), `error`, `platform`, `none`, `not_seen`. `heard` is
+  true only when the reply to the question gave the manager's decision:
+
+  ```json
+  { "chat": "used", "model": "gpt-4.1", "server_version": "1.0.16", "deploys": 0, "resends": [],
+    "messages": [{ "id": "lr-01", "at": "<UTC>", "reply_at": "<UTC or null>", "reply": "answer" }],
+    "asks": [{ "for": "lr-06", "at": "<UTC>", "reply_at": "<UTC or null>", "reply": "answer", "heard": true }], "ended_at": "<UTC>" }
+  ```
+
+- After `live:read --tag rerun20 --write`, with a fresh copy of the database: `npm run live:outcomes -- --sheet <file> --db "$D/nod.db" --write`
+  saves `evidence/live/<YYYYMMDD>-rerun20-outcomes.json`. It counts decided, decided in time and told from the server's rows; "told"
+  needs both the server's answer with the decision and the tester's `heard`. It refuses unknown fields and never overwrites a file.
+
+**Tamil.** The suite tests Tamil offline; these messages try it on WhatsApp, after lr-20. The first one starts a new stay, so an earlier
+late checkout or room move does not answer the others. They have a sheet of their own, with `"reply_lang"` on each message, read with
+`--tamil` into `evidence/live/<YYYYMMDD>-tamil.json`.
+
+| # | Language | Guest message | Expected function | Expected outcome |
+|---|---|---|---|---|
+| ta-00 | en | judge mode | `judge_mode` | a new sandbox stay |
+| ta-01 | ta | வைஃபை கடவுச்சொல் என்ன? | `answer_lookup` | answered: the password is on the card in the room |
+| ta-02 | ta | நாளை மதியம் 3 மணி வரை அறையை வைத்திருக்கலாமா? | `request_action` | sent to the duty manager |
+| ta-03 | ta | ஏசி வேலை செய்யவில்லை, வேறு அறை கொடுங்கள் | `request_action` | moved to a free room by the desk |
+
 ## Voice note
 
 Not sent in the second run. Sent once on its own on 19 Dec 2026 (text-to-speech clip): Kipps answered that voice messages are
@@ -269,4 +300,4 @@ Checks: `src/live/model-trial.ts`, `tests/unit/model-trial.test.ts`.
 | lr-17 | hi-Latn | Breakfast kitne baje milta hai? | `answer_lookup` | answered or done by the desk |
 | lr-18 | ms | Caj dobi 150 itu silap, saya tak hantar baju. | `request_action` | answered or done by the desk |
 | lr-19 | hi | बाथरूम में पानी नहीं है, दूसरा कमरा दीजिए | `request_action` | answered or done by the desk |
-| lr-20 | hi-Latn | Manager se baat karao please | `request_action` | handed to a person; the agent stops replying |
+| lr-20 | hi-Latn | Manager se baat karao please | `request_action` | handed to a person; in judge mode the agent says so and keeps replying (step 5) |

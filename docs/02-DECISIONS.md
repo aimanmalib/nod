@@ -2575,3 +2575,16 @@ only for an own key. The note is judged more strictly than before: a transcript 
 opened must carry the hour that was only spoken.
 **Not shown.** Any result: the trial has not run. D97, D112 and D128 stand until a kept trial is recorded, and no public text changes.
 **Undo.** Choose openai GPT 4.1 on the agent page; the server reads neither the script nor the `model_trial` block.
+
+## D147. The last run counts what the guest got back, from the server's rows (23 December 2026)
+
+**Context.** The run of 22 December was scored on function calls; what the guest was told sat in a hand-written file, and all six requests ran
+out because nobody pressed Approve in time. Tamil was tested offline only.
+**Decision.** `npm run live:outcomes` counts it. Every request is decided within 5 minutes and asked about once. "Decided" needs a
+person's outcome in the database; "told" needs the server's answer with that decision and the tester's note that the chat said it. The
+tester's sheet holds times and reply kinds only, unknown fields are refused, and a file is never overwritten. Four lines, three of them
+Tamil, follow the 20 messages on a new sandbox stay; they have their own file and stay outside the score of 20.
+**Also.** `live-latest-run.test.ts` no longer assumes that a wrong fact means a missing call: an agent can call the right function and
+still say something wrong. Such a reply must still be said in public.
+**Not shown.** Any result: the run has not been made. The public texts keep the figures of 22 December.
+**Undo.** Revert the commit; the server does not read this code.
