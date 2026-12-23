@@ -108,6 +108,30 @@
       "balance": 755.2,
       "source": "dashboard",
       "note": "Kipps Billing «Available Credits» after the 20 messages were sent again (evidence/live/20261222-rerun20.json)."
+    },
+    {
+      "at": "2026-12-22T11:33Z",
+      "balance": 729.29,
+      "source": "dashboard",
+      "note": "Kipps Billing «Available Credits» after the sampling-temperature and same-chat tests (evidence/live/20261222-same-chat.json)."
+    },
+    {
+      "at": "2026-12-22T21:23Z",
+      "balance": 723.63,
+      "source": "dashboard",
+      "note": "Kipps Billing «Available Credits» after one web test call of the voice agent with the request filled in by hand; no phone rang."
+    },
+    {
+      "at": "2026-12-22T23:21Z",
+      "balance": 689.92,
+      "source": "dashboard",
+      "note": "Kipps Billing «Available Credits» after the judge's first minutes, three silences and one photo (evidence/live/20261222-judge-minutes-attempt.json)."
+    },
+    {
+      "at": "2026-12-23T00:55Z",
+      "balance": 680.92,
+      "source": "dashboard",
+      "note": "Kipps Billing «Available Credits» after the second model trial (evidence/live/voice-note-20261223-understood.json)."
     }
   ],
   "spent": [
@@ -164,6 +188,30 @@
       "use": "live run",
       "credits": 33.3,
       "what": "F8: the 20 messages again on WhatsApp plus one follow-up: 788.50 before, 755.20 after (evidence/live/20261222-rerun20.json)"
+    },
+    {
+      "at": "2026-12-22T11:33Z",
+      "use": "development",
+      "credits": 25.91,
+      "what": "U1, U21: same-chat and temperature tests, 17 messages: 755.20 before, 729.29 after"
+    },
+    {
+      "at": "2026-12-22T21:23Z",
+      "use": "development",
+      "credits": 5.66,
+      "what": "Web test call of the voice agent, 46 seconds: 729.29 before, 723.63 after"
+    },
+    {
+      "at": "2026-12-22T23:21Z",
+      "use": "live run",
+      "credits": 33.71,
+      "what": "The judge's first minutes, the quiet guest and one photo, 12 messages: 723.63 before, 689.92 after"
+    },
+    {
+      "at": "2026-12-23T00:55Z",
+      "use": "development",
+      "credits": 9.0,
+      "what": "Second model trial, one voice note and five typed messages: 689.92 before, 680.92 after"
     }
   ]
 }

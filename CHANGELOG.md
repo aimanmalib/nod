@@ -15,9 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   on 22 December; it sent nothing in three silences (D140, D143).
 - `demo/photo/`: a drawn picture of a leaking air conditioner, for one live test of the photo rule.
 - The demo video plays on the home page; nothing is asked from YouTube before the tap (D144).
-
 - `npm run voice:page`: reads a call from the decision page back from the server's rows; only a call that passed gets the name the public
   texts may cite (D150).
+- `kit.config.json` proposes the GitHub topics of the repository, and `evidence/credits.json` has the four wallet readings since the
+  22 December re-run; a test keeps it as new as the newest live evidence (D151).
 
 ### Changed
 - The voice agent's text names its escalation id once; it used to say that a browser call has none and, further down, that it does (D150).

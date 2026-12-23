@@ -12,6 +12,8 @@ export const config = kit as {
   video: string;
   event: string;
   track: string;
+  /** GitHub topics proposed for the repository; the site does not read them. */
+  topics: string[];
   defaultLocale: string;
   locales: string[];
   theme: "light" | "dark";

@@ -2633,3 +2633,12 @@ line. Only a pass is called `browser-call`; a failed call is `page-call-attempt`
 `/speech/web-call/`. It does not itself check `phone_number`; whether Kipps' server does is seen on the first call.
 **Not shown.** Any call from the page, and this text on Kipps.
 **Undo.** Revert the commit and paste the earlier text; the server reads none of this.
+
+## D151. Repository topics are chosen by hand, and the wallet record keeps up with the live evidence (23 December 2026)
+**Context.** The topics on GitHub were cut from the description word by word («built», «desk», «front», «small»): nobody searches for
+those. The last wallet reading in `evidence/credits.json` was 755.20, while four sessions after it had read 729.29 to 680.92.
+**Decision.** `kit.config.json` `topics` holds ten topics; nine name what Nod is or is made with and are used by other repositories,
+`kipps-ai` names the platform. The file proposes them, setting them on GitHub is a separate step. The four readings are added. A test
+fails when live evidence is newer than the last reading, or when a balance rises: nobody tops up (D-N05).
+**Not shown.** The topics on GitHub: still the old ones when this was written.
+**Undo.** Revert the commit; nothing at run time reads either value.

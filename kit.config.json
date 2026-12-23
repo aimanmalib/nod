@@ -7,6 +7,18 @@
   "video": "https://youtu.be/VI-k20uzGm8",
   "event": "Kipps.AI Developer Hackathon Season 2",
   "track": "Track 02 · Support: WhatsApp Resolution + Escalation",
+  "topics": [
+    "whatsapp",
+    "whatsapp-bot",
+    "ai-agent",
+    "human-in-the-loop",
+    "customer-support",
+    "hotel",
+    "hospitality",
+    "kipps-ai",
+    "nextjs",
+    "typescript"
+  ],
   "defaultLocale": "en",
   "locales": [
     "en",
