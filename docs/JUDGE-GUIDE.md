@@ -15,7 +15,7 @@ account, a key or a phone number. The hotel, its guests and their bookings are f
 
 ## On WhatsApp, as guest and manager
 
-The bot number is in the entry form, not in this repository. Send these in one chat. The last column is what happened in our own
+The bot number is in the entry form, not in this repository. Send these in one chat. The last column is what happened in my own
 session on 23 December (UTC; [reading](../evidence/live/20261223-judge-first-minutes.json)).
 
 | Send or do | What happened on 23 December |
@@ -25,13 +25,13 @@ session on 23 December (UTC; [reading](../evidence/live/20261223-judge-first-min
 | «Can I check out at 15:00 tomorrow?» | Sent to the manager; the decision link came in the reply |
 | Open the link, press Approve | Approved 55 seconds after the ask |
 | Or, on that page, press «Take the call», allow the microphone and say approve | In a later session: the voice agent read out the room and the request, and a recorded «approve» closed it 25 seconds into the call ([reading](../evidence/voice/20261223-browser-call.json)) |
-| «Any news on my late checkout?» | «The manager approved it», with a question: rate us 1 to 5 |
+| «Any news on my late checkout?» | «The manager approved it», with a question asking for a rating from 1 to 5 |
 | «5» | Saved as the rating, on the Kipps contact too |
 | A photo of a leaking air conditioner, no words | Sent to the manager as a repair request ([reading](../evidence/live/20261223-photo.json)) |
 
 Press Approve within ten minutes: after that the request closes by its rule. The guest hears the decision when they write
 again. In a chat that already holds old answers the agent sometimes replies from them without calling the server; what went wrong
-in our sessions is in [LIMITS.md](LIMITS.md).
+in my sessions is in [LIMITS.md](LIMITS.md).
 
 ## The live desk
 

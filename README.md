@@ -7,7 +7,7 @@
 <a href="https://youtu.be/k-1_duaHwZA"><b>▶︎ Demo video, 3 min 19 s</b></a> · <a href="https://nod.sasateguh.com"><b>Live demo</b></a> · <a href="https://nod.sasateguh.com/stage">All three screens</a> · <a href="#judges-quick-start">Judges: quick start</a> · <a href="docs/deck.pdf">Pitch deck (PDF)</a> · <a href="#run-it">Run it</a> · <a href="#limits">Limits</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a></p>
 
-On WhatsApp, 21 to 23 December, with us playing the guest:
+On WhatsApp, 21 to 23 December, with me playing the guest:
 - A late checkout approved with one tap 139 seconds after the ask; the guest got the answer in the same chat ([21 December](evidence/live/20261221-w3e11-attempt.json)).
 - That guest's Kipps contact afterwards: stage `closed`, tag `nod:late_checkout:approved` ([reading](evidence/live/20261221-contact-after.json)).
 - 19 of 20 planned guest messages, in four languages, got the right function call, and 5 of 5 planned escalations reached the manager, decided within 5 minutes ([23 December](evidence/live/20261223-rerun20.json); [what missed](#limits)); 3 of 3 Tamil messages got the right call and a Tamil answer ([reading](evidence/live/20261223-tamil.json)).
@@ -21,7 +21,7 @@ On WhatsApp, 21 to 23 December, with us playing the guest:
 
 Entry for the **Kipps.AI Developer Hackathon Season 2 (WhatsApp + Kipps)**, Track 02 · Support: WhatsApp Resolution + Escalation.
 Built 13–23 December 2026. The hotel, its guests and their bookings are fictional.
-The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PARTY.md)).
+The page scaffold is my own pre-event starter code ([THIRD_PARTY.md](THIRD_PARTY.md)).
 
 ## Every submission must show
 
@@ -133,7 +133,7 @@ npm run e2e            # WebKit on iPhone 13 and Chromium at 1440 px (needs a bu
 The offline suite plays 47 guest conversations against a fake Kipps: 47 pass, all 17 that must reach a manager do, and none
 escalates wrongly ([result](evidence/suite/offline-202612222051.json)).
 
-Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems we met: [docs/KIPPS-FEEDBACK.md](docs/KIPPS-FEEDBACK.md).
+Kipps API measurements: [docs/P0.md](docs/P0.md). Platform problems I met: [docs/KIPPS-FEEDBACK.md](docs/KIPPS-FEEDBACK.md).
 
 ## Limits
 
