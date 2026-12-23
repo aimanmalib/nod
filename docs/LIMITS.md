@@ -115,7 +115,8 @@ What still limits it. Each row is measured in the section it links to:
     claimed an approval; the text of the lr-15 reply was not captured.
   - lr-18 (a ₹150 charge) went up, against the plan but by the rules: one waiver per stay is automatic, and lr-14 had used it.
 - **The 20 messages on 23 December (06:03-06:34 UTC, v1.0.16, Gemini 3.7 Flash, the same old chat).** 19 of 20 got the expected function call and
-  all five planned escalations reached the manager (`evidence/live/20261223-rerun20.json`). Nod answered its 39 calls in 23 ms at the median and 1.7 s at the slowest;
+  all five planned escalations reached the manager (`evidence/live/20261223-rerun20.json`). Nod answered the 39 calls of the session, the Tamil ones
+  included, in 23 ms at the median and 1.7 s at the slowest;
   the guest had a reply in 20 to 35 s by the tester's clock. Nine requests went up and all nine were decided, the slowest after 182 s. No wrong fact
   and no approval without a decision was read (`evidence/live/20261223-rerun20-outcomes.json`). What was not as planned:
   - lr-05 (checkout at 11 am, Malay) called `answer_lookup`, not `request_action`. The answer was right: 11 am is the normal checkout time.
@@ -125,7 +126,7 @@ What still limits it. Each row is measured in the section it links to:
     no hour in it. The manager chose another answer both times. Neither is fixed yet.
   - lr-13, lr-14 and lr-18 (charges) went up although the plan did not expect it. For lr-13 the agent passed an amount the guest had not
     given in that message; lr-14 and lr-18 came after the one waiver per stay that needs no manager.
-  - In three calls the agent passed the code of an older judge stay. The server used the current stay each time (D101).
+  - In lr-04, lr-06 and the Tamil room move the agent passed the code of an older judge stay. The server used the current stay each time (D101).
 - **Three Tamil messages, 23 December.** The wifi password, a late checkout and a room move each called the right function with the planned
   result and were answered in Tamil; the late checkout was approved after 43 s and the guest was told (`evidence/live/20261223-tamil.json`). The question
   that brought the decision was in English, and so was its answer. Three typed messages, no voice note, no Tamil-speaking guest.
