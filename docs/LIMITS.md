@@ -233,7 +233,8 @@ What still limits it. Each row is measured in the section it links to:
   9, 10 and 19 minutes in that session. Kipps returns the setting as saved, and the longest silence had no other message in it, so the
   cause is not known. Until one arrives, a guest hears the decision when they next write.
 - **A photo did not become a request.** The one test photo reached `request_action` without a request type the server knows and was
-  refused; the agent asked the guest what they wanted. The photo rule now names the type (D143), not yet tried.
+  refused; the agent asked the guest what they wanted. The photo rule now names the type (D143), and without one the
+  server asks the guest what they need (D152); neither has been tried on WhatsApp.
 - **What the live runs show.** It works only if the sender's number reaches the function (spike S1). In the first live run
   (18 December) 0 of 13 calls carried it; in the second (19 December) 17 of 21 did, every call to a function with a `phone`
   parameter, through `{{phone_number}}` in the agent's instructions (D54, `evidence/spikes/S1.json`). The host has one manager

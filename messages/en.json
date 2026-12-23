@@ -256,7 +256,8 @@
         "development": "live building",
         "web_chat": "web chat on /try",
         "voice_call": "voice call to the duty manager",
-        "manager_alert": "alert to the duty manager's WhatsApp"
+        "manager_alert": "alert to the duty manager's WhatsApp",
+        "guest_notice": "notice to a guest after a decision"
       }
     },
     "langs": {

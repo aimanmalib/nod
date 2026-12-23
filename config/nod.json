@@ -143,6 +143,16 @@
         "last_request": "{what}. To decide, write cards in the Nod Desk chat",
         "nod_request": "{ref}"
       }
+    },
+    "guest_notice": {
+      "enabled": false,
+      "include_judge": false,
+      "campaign_id": "",
+      "path": "/campaign/webhook/{campaign}/inbound/",
+      "hours": { "from": "09:00", "to": "20:00", "timezone": "Asia/Kolkata" },
+      "max_per_day": 30,
+      "credit_use": "guest_notice",
+      "fields": { "nod_request": "{ref}", "nod_outcome": "{outcome}" }
     }
   },
   "learn": {

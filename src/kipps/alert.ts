@@ -4,7 +4,7 @@ import { isWaiting } from "@/src/escalation/machine";
 import type { Escalation } from "@/src/escalation/store";
 import { agentLine, cardInput, isJudge } from "./cards";
 import type { Ctx } from "./desk";
-import { fill } from "./texts";
+import { hookFields, hookStop, postHook } from "./webhook";
 
 // The alert to the duty manager's own WhatsApp (T4, D138). Meta refuses the card templates sent from the hotel's number, so
 // the server also calls the webhook of the Kipps workflow nod-manager-alert, whose WhatsApp Notification step writes to the
@@ -14,7 +14,6 @@ import { fill } from "./texts";
 // «alert.sent» means Kipps accepted the call, not that the message arrived. A failed alert never touches the SLA ladder.
 
 const KINDS = ["alert.sent", "alert.failed", "alert.skipped"] as const;
-const DAY_MS = 24 * 60 * 60_000;
 
 /** What the alert says about the request: its kind, then the agent's English line unless that is the guest's own text. */
 export function alertWhat(ctx: Ctx, esc: Escalation): string {
@@ -28,15 +27,7 @@ export function alertBody(ctx: Ctx, esc: Escalation, to: string, manager: string
     what: alertWhat(ctx, esc),
     ref: esc.id,
   };
-  const custom_fields = Object.fromEntries(Object.entries(ctx.nod.kipps.alert.fields).map(([k, v]) => [k, fill(v, vars)]));
-  return { phone: to, first_name: manager, custom_fields };
-}
-
-/** Is it within the hours in which Kipps delivers these notices? */
-export function alertHour(ctx: Ctx, at: Date): boolean {
-  const { from, to, timezone } = ctx.nod.kipps.alert.hours;
-  const t = new Intl.DateTimeFormat("en-GB", { timeZone: timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(at);
-  return t >= from && t < to;
+  return { phone: to, first_name: manager, custom_fields: hookFields(ctx.nod.kipps.alert.fields, vars) };
 }
 
 const handled = (ctx: Ctx, id: string, atMin: number) =>
@@ -45,13 +36,6 @@ const handled = (ctx: Ctx, id: string, atMin: number) =>
       .prepare(`SELECT 1 FROM events WHERE ref = ? AND kind IN (${KINDS.map(() => "?").join(", ")}) AND json_extract(data, '$.at_min') = ? LIMIT 1`)
       .get(id, ...KINDS, atMin),
   );
-
-const triedToday = (ctx: Ctx) =>
-  (
-    ctx.db.prepare("SELECT COUNT(*) AS n FROM events WHERE kind IN ('alert.sent', 'alert.failed') AND at > ?").get(new Date(ctx.now().getTime() - DAY_MS).toISOString()) as {
-      n: number;
-    }
-  ).n;
 
 /** The alert minute that is due for this request now, or null. An older minute that was missed is not made up for. */
 export function dueMinute(ctx: Ctx, esc: Escalation): number | null {
@@ -75,12 +59,12 @@ export async function tickAlerts(ctx: Ctx): Promise<string[]> {
     if (!esc || at_min === null) continue;
     const log = (kind: (typeof KINDS)[number], data: Record<string, string | number | null>) =>
       ctx.log.append({ kind, booking_code: esc.booking_code, ref: esc.id, data: { at_min, ...data } });
-    const stop = !alertHour(ctx, ctx.now()) ? "outside_hours" : triedToday(ctx) >= cfg.max_per_day ? "daily_limit" : null;
+    const stop = hookStop(ctx, "alert", cfg);
     if (stop) {
       log("alert.skipped", { reason: stop });
       continue;
     }
-    const r = await ctx.client.request("POST", fill(cfg.path, { campaign: cfg.campaign_id }), cfg.credit_use, alertBody(ctx, esc, m.phone, m.name));
+    const r = await postHook(ctx, cfg, alertBody(ctx, esc, m.phone, m.name));
     log(r.ok ? "alert.sent" : "alert.failed", { manager: m.id, status: r.status ?? null, ...(r.ok ? {} : { reason: r.reason }) });
     tried.push(esc.id);
   }

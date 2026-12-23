@@ -1,7 +1,7 @@
 import { tx } from "@/src/db/open";
 import { isDecidable } from "@/src/escalation/machine";
 import type { Ctx } from "@/src/kipps/desk";
-import { messageGuest } from "@/src/kipps/effect";
+import { tellDecision } from "@/src/kipps/guest-notice";
 import type { Learned } from "./store";
 
 // The manager answers a new question (an unknown_question escalation): the request is decided and closed, the answer is
@@ -30,5 +30,5 @@ export function answerQuestion(ctx: Ctx, escalationId: string, a: { answer_en: s
     return l;
   });
   const decided = ctx.store.get(esc.id)!;
-  return { ok: true, learned, later: () => messageGuest(ctx, decided, "answered") };
+  return { ok: true, learned, later: () => tellDecision(ctx, decided, "answered") };
 }

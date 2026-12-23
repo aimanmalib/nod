@@ -3,7 +3,7 @@ import { scheduleFixCheck } from "@/src/fixcheck/runner";
 import { tx } from "@/src/db/open";
 import type { Ctx } from "@/src/kipps/desk";
 import { syncContact } from "@/src/kipps/contacts";
-import { messageGuest } from "@/src/kipps/effect";
+import { tellDecision } from "@/src/kipps/guest-notice";
 import { answerQuestion } from "@/src/learn/teach";
 import { isPmsError } from "@/src/pms/port";
 import { isPaymentError } from "@/src/payment/port";
@@ -159,5 +159,5 @@ function record(ctx: Ctx, esc: Escalation, c: Choice, by: string): () => Promise
     ctx.store.move(esc.id, "closed");
   }
   const closed = ctx.store.get(esc.id)!;
-  return () => messageGuest(ctx, closed, `decided_${c.outcome}`);
+  return () => tellDecision(ctx, closed, `decided_${c.outcome}`);
 }

@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `kit.config.json` proposes the GitHub topics of the repository, and `evidence/credits.json` has the four wallet readings since the
   22 December re-run; a test keeps it as new as the newest live evidence (D151).
 
+- `kipps.guest_notice`: a second Kipps workflow can write to a guest whose request was decided. Off, and no workflow exists yet (D152).
+
 ### Changed
 - The voice agent's text names its escalation id once; it used to say that a browser call has none and, further down, that it does (D150).
 - The demo video has a sixth cut, 3:08.8, not uploaded yet: the stale scenes are out and the numbers are those of 22 December (D149).
@@ -36,6 +38,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   22 December a «5» was lost and a photo was refused. Not tried on WhatsApp yet (D143).
 
 ### Fixed
+- `request_action` without a request type it knows asks the guest one question, in their language, instead of answering Kipps with
+  HTTP 400. A photo arrived that way on 22 December. Not on the live server yet (D152).
 - The «Yes» stamp is solid red with dark letters: red letters on the page measured 3.6:1. On a 320 px screen it lands inside the drawn
   phone (D144).
 - The decision page showed an internal id as the decider after a spoken decision; it now says who decided and that it was on the call.

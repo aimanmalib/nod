@@ -2642,3 +2642,20 @@ those. The last wallet reading in `evidence/credits.json` was 755.20, while four
 fails when live evidence is newer than the last reading, or when a balance rises: nobody tops up (D-N05).
 **Not shown.** The topics on GitHub: still the old ones when this was written.
 **Undo.** Revert the commit; nothing at run time reads either value.
+
+## D152. A request without a type is a question to the guest, and a notice to the guest is ready but off (23 December 2026)
+**Context.** On 22 December a guest's photo reached `request_action` without a request type the server knows. It answered HTTP 400, which
+helps no guest. The same evening a quiet guest was not told a decision: Kipps' AI Follow-up sent nothing in three silences, and Meta does
+not deliver the hotel's own templates.
+**Decision, type.** No type, or an unknown one, is `needs_info` with HTTP 200 and one question from `config/lang` (`hint.ask_what`), in the
+guest's language. Nothing is opened, no judge stay starts, a decision not yet told waits for the next real request, and the call counts
+against the hourly limits. The log (`desk.no_type`) keeps the word that was passed only when it looks like a type name. A body that is
+not an object, an unknown function and a wrong secret are errors as before.
+**Decision, notice.** `kipps.guest_notice` can ask a second workflow to write to the guest once a manager has decided, once per request, within
+hours and a daily limit; a judge's request is left out unless `include_judge` is true. It shares `src/kipps/webhook.ts` with the manager's
+alert. When Kipps accepts the call the template is not sent too, so a guest does not get two messages; otherwise the template is tried as
+before. An accepted call proves nothing: the decision is still told when the guest next writes, and no failure touches it.
+**Why off.** Kipps' notification step writes to a fixed list of numbers, not to the contact, so a test with a listed number would not show
+that a guest was told. It goes on only with a WhatsApp template step whose message was seen delivered.
+**Not shown.** Either part on WhatsApp. The agent's text and function list are unchanged.
+**Undo.** Revert the commit; for the notice alone, `kipps.guest_notice.enabled` false.

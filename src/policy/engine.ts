@@ -40,13 +40,17 @@ export function priorityOf(req: Request, cfg: PolicyConfig): Priority {
   return (raised ? t.raise!.to : t.priority) as Priority;
 }
 
-export function decide(req: Request, facts: Facts, load: Load, cfg: PolicyConfig = policyConfig()): Decision {
+/** The rate limits alone: which one is reached, or null. */
+export function overLimit(load: Load, cfg: PolicyConfig): Extract<Decision, { kind: "busy" }> | null {
   const limits = cfg.rateLimits;
-  if (!NEVER_BUSY.has(req.type)) {
-    if (load.functions_last_hour >= limits.functions_per_hour) return { kind: "busy", status: 429, scope: "global", hint: "busy" };
-    if (load.booking_last_hour >= limits.request_action_per_booking_per_hour)
-      return { kind: "busy", status: 429, scope: "booking", hint: "busy" };
-  }
+  if (load.functions_last_hour >= limits.functions_per_hour) return { kind: "busy", status: 429, scope: "global", hint: "busy" };
+  if (load.booking_last_hour >= limits.request_action_per_booking_per_hour) return { kind: "busy", status: 429, scope: "booking", hint: "busy" };
+  return null;
+}
+
+export function decide(req: Request, facts: Facts, load: Load, cfg: PolicyConfig = policyConfig()): Decision {
+  const busy = NEVER_BUSY.has(req.type) ? null : overLimit(load, cfg);
+  if (busy) return busy;
 
   const missing = missingFields(req, cfg);
   if (missing.length) return { kind: "needs_info", type: req.type, missing, hint: "needs_info" };

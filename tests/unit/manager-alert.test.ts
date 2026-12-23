@@ -2,8 +2,9 @@ import { describe, expect, test } from "vitest";
 import { alertSchema } from "@/src/config/alert-schema";
 import { settings } from "@/src/config/load";
 import type { NodConfig } from "@/src/config/schema";
-import { alertHour, alertWhat, dueMinute, tickAlerts } from "@/src/kipps/alert";
+import { alertWhat, dueMinute, tickAlerts } from "@/src/kipps/alert";
 import { runFunction } from "@/src/kipps/functions";
+import { withinHours } from "@/src/kipps/webhook";
 import { deskCtx, GUEST, PRIMARY, settle, type Call } from "./kipps-fixture";
 
 // The alert to the duty manager through the Kipps workflow nod-manager-alert (T4, D138). The alert config is frozen here, so
@@ -108,7 +109,7 @@ describe("when an alert is sent", () => {
 
   test("the hours are read in the workflow's time zone, first minute in, last minute out", () => {
     const { ctx } = desk({ hours: { from: "09:00", to: "20:00", timezone: "Asia/Kolkata" } });
-    const at = (hm: string) => alertHour(ctx, new Date(`2026-12-23T${hm}:00Z`));
+    const at = (hm: string) => withinHours(ctx.nod.kipps.alert.hours, new Date(`2026-12-23T${hm}:00Z`));
     expect([at("03:29"), at("03:30"), at("14:29"), at("14:30")]).toEqual([false, true, true, false]);
   });
 

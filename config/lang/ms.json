@@ -3,6 +3,7 @@
   "hint": {
     "auto_done": "Selesai: {detail}.",
     "needs_info": "Saya perlukan satu butiran lagi dahulu: {field}.",
+    "ask_what": "Apa yang anda perlukan, atau apa yang rosak? Beritahu saya dalam satu ayat.",
     "sent_to_manager": "Saya sudah bertanya kepada pengurus bertugas. Anda akan menerima jawapan dalam {eta_min} minit.",
     "refused": "Saya tidak dapat melakukannya di sini. {clause}",
     "duplicate": "Permintaan anda sebelum ini sudah ada pada pengurus. Saya akan beritahu sebaik sahaja beliau memutuskan.",

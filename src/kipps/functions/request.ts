@@ -1,15 +1,15 @@
 import { bestMatch } from "@/src/learn/match";
 import { knownAnswers } from "@/src/learn/store";
-import { decide, dedupeKey, missingFields } from "@/src/policy/engine";
+import { decide, dedupeKey, missingFields, overLimit } from "@/src/policy/engine";
 import type { EscalationType, Fields, Request } from "@/src/policy/types";
 import type { Ctx } from "../desk";
 import { digits, phoneHash } from "../managers";
 import { fill, hintText, textsFor } from "../texts";
 import { act, toManager } from "./act";
-import { answerDecision, sameAskAgain, supersede, unansweredDecision } from "./answered";
+import { answerDecision, bookingOf, sameAskAgain, supersede, unansweredDecision } from "./answered";
 import { escalate, judgeLink } from "./escalate";
 import { currentStayCode, judgeStayFor, knownJudgeStay } from "./judge-stay";
-import { bad, META, ok, text, type Fn, type FnResult, type Input } from "./shape";
+import { META, ok, text, type Fn, type FnResult, type Input } from "./shape";
 
 // request_action(type, booking_code, details{} or flat fields, guest_lang | lang, guest_text, ask_en, tried, sentiment, phone): the one function that changes
 // something. The policy engine decides (D6); the desk acts alone when allowed, refuses with the clause, asks for a missing
@@ -58,10 +58,26 @@ function stayFor(ctx: Ctx, req: Request, phone: string, input: Input) {
   return booking && { booking, started: false };
 }
 
+/** No type, or one the server does not know (a photo came that way on 22 December, D152): ask the guest one question instead of
+ *  answering the agent with an error. Nothing is opened and no judge stay starts; the call counts like any other. */
+function askWhat(ctx: Ctx, input: Input): FnResult {
+  const code = bookingOf(ctx, input) || undefined;
+  const now = ctx.now().getTime();
+  const busy = overLimit(ctx.rate.load(code, now), ctx.policy);
+  ctx.rate.hit(code, now);
+  const { t } = textsFor(ctx.langs, guestLang(ctx, input, code), ctx.nod.kipps.template_lang_fallback);
+  if (busy) return tooBusy(busy.scope, t.hint.busy);
+  const passed = text(input.type);
+  ctx.log.append({ kind: "desk.no_type", booking_code: code ?? null, data: { passed: /^[a-z_]{0,40}$/.test(passed) ? passed : "?" } });
+  return ok({ result: "needs_info", missing: ["type"], reply: t.hint.ask_what });
+}
+
+const tooBusy = (scope: string, reply: string): FnResult => ({ status: 429, body: { ok: false, result: "busy", scope, reply } });
+
 export const requestAction: Fn = (ctx, input) => {
   const type = text(input.type);
   const types = Object.keys(ctx.policy.escalation.types);
-  if (!types.includes(type)) return bad("unknown_type", `type must be one of: ${types.join(", ")}`);
+  if (!types.includes(type)) return askWhat(ctx, input);
   const phone = text(input.phone);
   const req: Request = {
     type: type as EscalationType,
@@ -117,7 +133,7 @@ export const requestAction: Fn = (ctx, input) => {
   const outcome = (): FnResult => {
     switch (d.kind) {
       case "busy":
-        return { status: 429, body: { ok: false, result: "busy", scope: d.scope, reply: reply() } };
+        return tooBusy(d.scope, reply());
       case "needs_info":
         return ok({ result: "needs_info", missing: d.missing, reply: reply() });
       case "duplicate":

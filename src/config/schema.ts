@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { alertSchema } from "./alert-schema";
+import { alertSchema, guestNoticeSchema } from "./alert-schema";
 import { apiPath } from "./atoms";
 import { contactsSchema } from "./contacts-schema";
 import { decideReplySchema } from "./reply-schema";
@@ -132,6 +132,8 @@ export const nodSchema = z.object({
     voice: voiceSchema,
     /** The alert to the duty manager through a Kipps workflow (T4, D138): ./alert-schema.ts. */
     alert: alertSchema,
+    /** The notice to a guest whose request was decided, through a second workflow (D152); off. */
+    guest_notice: guestNoticeSchema,
   }),
   learn: z.object({ jaccard_min: z.number().gt(0).max(1), stopwords: z.array(z.string().min(1)) }),
   judge: z.object({
@@ -310,7 +312,7 @@ export const guestLangSchema = z.object({
     fix_check: text,
     fix_check_buttons: z.array(z.string().min(1).max(20)).length(2),
   }),
-  hint: z.record(z.enum(["auto_done", "needs_info", "sent_to_manager", "refused", "duplicate", "busy", "handover", "safety"]), text),
+  hint: z.record(z.enum(["auto_done", "needs_info", "ask_what", "sent_to_manager", "refused", "duplicate", "busy", "handover", "safety"]), text),
   update: z.object({ waiting: text, learned_intro: text }),
   outcome: z.record(z.enum(["approved", "changed", "declined", "taken_over"]), text),
   expire: z.record(expireOutcome, text),

@@ -52,14 +52,14 @@ describe("request_action", () => {
     expect(ctx.pms.booking("NOD-0001")?.room).toBe((r.body.detail as { room: string }).room);
   });
 
-  test("missing field → needs_info; past the manager limit → refused with the clause; unknown type → 400", async () => {
+  test("missing field → needs_info; past the manager limit → refused with the clause; unknown type → asked for", async () => {
     const { ctx } = deskCtx();
     expect((await run(ctx, "request_action", { type: "late_checkout", booking_code: "NOD-0001" })).body).toMatchObject({ result: "needs_info", missing: ["until_time"] });
     expect((await run(ctx, "request_action", { type: "late_checkout", booking_code: "NOD-0001", until_time: "18:00" })).body).toMatchObject({
       result: "refused",
       clause: ctx.policy.property.clauses.late_checkout,
     });
-    expect((await run(ctx, "request_action", { type: "teleport" })).status).toBe(400);
+    expect(await run(ctx, "request_action", { type: "teleport" })).toMatchObject({ status: 200, body: { result: "needs_info", missing: ["type"] } });
   });
 
   test("manager → escalation sent, answer first, then the eight-slot card to the primary manager with a valid link", async () => {
