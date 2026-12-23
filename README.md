@@ -40,7 +40,7 @@ The page scaffold is our own pre-event starter code ([THIRD_PARTY.md](THIRD_PART
 1. **[/stage](https://nod.sasateguh.com/stage)**, press **Play**: one request moves across the guest's WhatsApp, the manager's
    decision card and the front desk board. A labelled replay, not a live chat.
 2. **[/try](https://nod.sasateguh.com/try)**: pick a guest message, send it, then approve or decline as the manager and see what
-   the guest is told. Try "Can we check out at 11:30 tomorrow?": the rules settle it, no one is asked.
+   the guest is told. Pick "AC kharab hai, room badal do": the rules settle it, no one is asked.
 3. **[docs/JUDGE-GUIDE.md](docs/JUDGE-GUIDE.md)**: each judging criterion, and how to call the agent's functions yourself.
 
 ## The problem
